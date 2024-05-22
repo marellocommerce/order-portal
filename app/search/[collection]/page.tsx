@@ -1,4 +1,4 @@
-import { getCollection, getCollectionProducts } from 'lib/shopify';
+import { getCollectionProducts } from 'lib/marello';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
@@ -8,21 +8,21 @@ import { defaultSort, sorting } from 'lib/constants';
 
 export const runtime = 'edge';
 
-export async function generateMetadata({
-  params
-}: {
-  params: { collection: string };
-}): Promise<Metadata> {
-  const collection = await getCollection(params.collection);
+// export async function generateMetadata({
+//   params
+// }: {
+//   params: { collection: string };
+// }): Promise<Metadata> {
+//   const collection = await getCollection(params.collection);
 
-  if (!collection) return notFound();
+//   if (!collection) return notFound();
 
-  return {
-    title: collection.seo?.title || collection.title,
-    description:
-      collection.seo?.description || collection.description || `${collection.title} products`
-  };
-}
+//   return {
+//     title: collection.seo?.title || collection.title,
+//     description:
+//       collection.seo?.description || collection.description || `${collection.title} products`
+//   };
+// }
 
 export default async function CategoryPage({
   params,
@@ -32,8 +32,8 @@ export default async function CategoryPage({
   searchParams?: { [key: string]: string | string[] | undefined };
 }) {
   const { sort } = searchParams as { [key: string]: string };
-  const { sortKey, reverse } = sorting.find((item) => item.slug === sort) || defaultSort;
-  const products = await getCollectionProducts({ collection: params.collection, sortKey, reverse });
+  // const { sortKey, reverse } = sorting.find((item) => item.slug === sort) || defaultSort;
+  const products = await getCollectionProducts({ collection: params.collection });
 
   return (
     <section>

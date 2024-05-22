@@ -1,0 +1,29 @@
+export type Category = {
+  id: string;
+  attributes: {
+    name: string;
+    code: string;
+    description: string;
+  };
+};
+
+export type Categories = {
+  data: Category[];
+};
+
+export type Product = {
+  id: string;
+  name: string;
+  imagePath: string;
+  attributes: {
+    productId: string;
+    denormalizedDefaultName: string;
+  };
+  relationships: {
+    image: {
+      data: {
+        id: string;
+      };
+    };
+  };
+};
