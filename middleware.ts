@@ -24,11 +24,7 @@ function applySetCookie(req: NextRequest, res: NextResponse): void {
 
 export function middleware(req: NextRequest) {
   if (req.cookies.get('marello_token')?.value) {
-    if (!req.cookies.get('user_id')) {
-      return NextResponse.redirect(new URL('/login', req.url));
-    } else {
-      return NextResponse.next();
-    }
+    return NextResponse.next();
   } else {
     const response = NextResponse.next();
 
