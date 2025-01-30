@@ -8,6 +8,33 @@ module.exports = {
       fontFamily: {
         sans: ['var(--font-geist-sans)']
       },
+      backgroundImage: {
+        'login-page': "url('/images/login-page-bg.jpg')"
+      },
+      backgroundColor: {
+        primary: '',
+        secondary: 'var(--geist-foreground)',
+        tertiary: 'var(--geist-selection)',
+        inverse: 'var(--geist-foreground)',
+        link: 'var(--geist-selection)',
+        'link-hover': 'var(--geist-selection)',
+        'link-visited': 'var(--geist-selection)'
+      },
+      textColor: {
+        primary: 'var(--geist-foreground)',
+        secondary: 'var(--geist-secondary)',
+        tertiary: 'var(--geist-muted)',
+        inverse: 'var(--geist-background)',
+        link: 'var(--geist-link-color)',
+        'link-hover': 'var(--geist-link-hover-color)',
+        'link-visited': 'var(--geist-link-visited-color)',
+        'link-active': 'var(--geist-link-active-color)',
+        'link-inactive': 'var(--geist-link-inactive-color)',
+        'link-hover-underline': 'var(--geist-link-hover-underline)',
+        'link-visited-underline': 'var(--geist-link-visited-underline)',
+        'link-active-underline': 'var(--geist-link-active-underline)',
+        'link-inactive-underline': 'var(--geist-link-inactive-underline)'
+      },
       keyframes: {
         fadeIn: {
           from: { opacity: 0 },

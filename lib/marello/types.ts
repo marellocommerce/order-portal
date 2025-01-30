@@ -19,7 +19,16 @@ export type Product = {
     productId: string;
     denormalizedDefaultName: string;
   };
+  prices: {
+    defaultPrice: string;
+    specialPrice: string;
+  };
   relationships: {
+    names: {
+      data: {
+        id: string;
+      }[];
+    };
     image: {
       data: {
         id: string;

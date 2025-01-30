@@ -12,7 +12,8 @@ export function GridTileImage({
   active?: boolean;
   label?: {
     title: string;
-    amount: string;
+    specialPrice: string;
+    defaultPrice: string;
     currencyCode: string;
     position?: 'bottom' | 'center';
   };
@@ -40,7 +41,8 @@ export function GridTileImage({
       {label ? (
         <Label
           title={label.title}
-          amount={label.amount}
+          specialPrice={label.specialPrice}
+          defaultPrice={label.defaultPrice}
           currencyCode={label.currencyCode}
           position={label.position}
         />

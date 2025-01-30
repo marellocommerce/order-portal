@@ -9,6 +9,7 @@ import { ProductDescription } from 'components/product/product-description';
 import { HIDDEN_PRODUCT_TAG } from 'lib/constants';
 import { getProduct } from 'lib/marello';
 import { Image } from 'lib/marello/types';
+import { getSalesChannelDetails } from 'lib/marello';
 import Link from 'next/link';
 
 export const runtime = 'edge';
@@ -56,6 +57,9 @@ export default async function ProductPage({ params }: { params: { handle: string
 
   if (!product) return notFound();
 
+  const salesChannelDetails = await getSalesChannelDetails();
+  const { currency } = salesChannelDetails;
+
   // const productJsonLd = {
   //   '@context': 'https://schema.org',
   //   '@type': 'Product',
@@ -82,18 +86,18 @@ export default async function ProductPage({ params }: { params: { handle: string
         }}
       /> */}
       <div className="mx-auto max-w-screen-2xl px-4">
-        <div className="flex flex-col rounded-lg border border-neutral-200 bg-white p-8 md:p-12 lg:flex-row lg:gap-8 dark:border-neutral-800 dark:bg-black">
+        <div className="flex flex-col rounded-lg p-8 md:p-12 lg:flex-row lg:gap-8">
           <div className="h-full w-full basis-full lg:basis-4/6">
             <Suspense
               fallback={
-                <div className="relative aspect-square h-full max-h-[550px] w-full overflow-hidden" />
+                <div className="relative mx-auto aspect-square h-full max-h-[550px] overflow-hidden" />
               }
             >
               <Gallery
                 images={[
                   {
-                    src: product ? process.env.MARELLO_STORE_DOMAIN + '/' + product?.imagePath : '',
-                    altText: product?.attributes?.denormalizedDefaultName ?? ''
+                    src: product ? product?.imagePath : '',
+                    altText: product?.name ?? ''
                   }
                 ]}
               />
@@ -101,12 +105,14 @@ export default async function ProductPage({ params }: { params: { handle: string
           </div>
 
           <div className="basis-full lg:basis-2/6">
-            {/* <ProductDescription product={product} /> */}
+            <ProductDescription product={product} currency={currency} />
           </div>
         </div>
         <Suspense>{/* <RelatedProducts id={product.id} /> */}</Suspense>
       </div>
-      <Suspense>{/* <Footer /> */}</Suspense>
+      <Suspense>
+        <Footer />
+      </Suspense>
     </>
   );
 }

@@ -10,12 +10,12 @@ module.exports = {
     }
   },
   images: {
-    domains: ['demo7.marello.com'],
+    domains: ['demo1.marello.com'],
     formats: ['image/avif', 'image/webp'],
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: 'demo7.marello.com',
+        hostname: 'demo1.marello.com',
         pathname: '/media/'
       }
     ]

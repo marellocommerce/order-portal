@@ -1,9 +1,9 @@
-import { getCollectionProducts } from 'lib/marello';
+import { getCollectionProducts, getCategoryDetails, getSalesChannelDetails } from 'lib/marello';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+// import { useState } from 'react';
 
-import Grid from 'components/grid';
-import ProductGridItems from 'components/layout/product-grid-items';
+import ProductGrid from 'components/layout/product-grid';
 import { defaultSort, sorting } from 'lib/constants';
 
 export const runtime = 'edge';
@@ -33,16 +33,22 @@ export default async function CategoryPage({
 }) {
   const { sort } = searchParams as { [key: string]: string };
   // const { sortKey, reverse } = sorting.find((item) => item.slug === sort) || defaultSort;
+  // const [viewMode, setViewMode] = useState('grid');
   const products = await getCollectionProducts({ collection: params.collection });
+  const categoryDetails = await getCategoryDetails({ collection: params.collection });
+  const salesChannelDetails = await getSalesChannelDetails();
+
+  const { currency } = salesChannelDetails;
+
+  const { name, description } = categoryDetails.attributes;
 
   return (
     <section>
+      {name ? <h1 className="mb-4 text-4xl font-thin">{name}</h1> : null}
       {products.length === 0 ? (
         <p className="py-3 text-lg">{`No products found in this collection`}</p>
       ) : (
-        <Grid className="grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
-          <ProductGridItems products={products} />
-        </Grid>
+        <ProductGrid products={products} currency={currency} />
       )}
     </section>
   );

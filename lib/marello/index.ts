@@ -1,120 +1,120 @@
+'use server';
+
 import { headers } from 'next/headers';
 import { NextRequest, NextResponse } from 'next/server';
 import { revalidateTag } from 'next/cache';
-import { OAuth2Client, OAuth2Fetch, OAuth2Token } from '@badgateway/oauth2-client';
 import { TAGS } from 'lib/constants';
 import { Categories, Product } from './types';
 import { cookies } from 'next/headers';
-import { getAuthToken } from '../../app/layout';
 
 const domain = process.env.MARELLO_STORE_DOMAIN;
 const apiEndpoint = `${domain}/api`;
-
-// const client = new OAuth2Client({
-
-//     // The base URI of your OAuth2 server
-//     server: domain,
-
-//     // OAuth2 client id
-//     clientId: process.env.MARELLO_STOREFRONT_CLIENT_ID!,
-
-//     // OAuth2 client secret. Only required for 'client_credentials', 'password'
-//     // flows. Don't specify this in insecure contexts, such as a browser using
-//     // the authorization_code flow.
-//     clientSecret: process.env.MARELLO_STOREFRONT_CLIENT_SECRET,
-
-//     // The following URIs are all optional. If they are not specified, we will
-//     // attempt to discover them using the oauth2 discovery document.
-//     // If your server doesn't have support this, you may need to specify these.
-//     // you may use relative URIs for any of these.
-
-//     // Token endpoint. Most flows need this.
-//     // If not specified we'll use the information for the discovery document
-//     // first, and otherwise default to /token
-//     tokenEndpoint: '/oauth2-token',
-
-//     // Authorization endpoint.
-//     //
-//     // You only need this to generate URLs for authorization_code flows.
-//     // If not specified we'll use the information for the discovery document
-//     // first, and otherwise default to /authorize
-//     // authorizationEndpoint: '/oauth2-token/authorize',
-//   });
-
-//   const fetchWrapper = new OAuth2Fetch({
-//     client: client,
-
-//     /**
-//      * You are responsible for implementing this function.
-//      * it's purpose is to supply the 'initial' oauth2 token.
-//      */
-//     getNewToken: async () => {
-//       const token = await getAuthToken();
-//       const clientCredentials = client.clientCredentials();
-//       console.log(clientCredentials);
-
-// // console.log((await clientCredentials.clientCredentials()))
-//       return  {
-//         accessToken: token.access_token,
-//         expiresAt: token.expires_in,
-//         refreshToken: null
-//       }
-
-//       // Example
-//       // return client.clientCredentials();
-
-//       // Another example
-//       // return client.authorizationCode.getToken({
-//       //   code: '..',
-//       //   redirectUri: '..',
-//       // });
-
-//       // You can return null to fail the process. You may want to do this
-//       // when a user needs to be redirected back to the authorization_code
-//       // endpoints.
-//       return null;
-
-//     },
-
-//     /**
-//      * Optional. This will be called for any fatal authentication errors.
-//      */
-//     onError: (err) => {
-//         console.error(err);
-//       // err is of type Error
-//     }
-
-//   });
+const saleschannel = process.env.MARELLO_SALES_CHANNEL;
 
 const getAuthToken = async () => {
-  console.log('hello');
-  // 'use server';
   const cookie = await cookies().get('marello_token');
+
+  return cookie ? cookie.value : null;
+};
+
+export async function getCustomerData() {
+  const cookie = await cookies().get('customer_auth');
+
+  return cookie ? cookie.value : null;
+}
+
+export async function authorizeUser(email: string) {
+  const token = await getAuthToken();
+
+  if (!token) {
+    return false;
+  }
+  const res = await fetch(`${apiEndpoint}/marellocustomers/${email}`, {
+    method: 'GET',
+    headers: {
+      'Content-Type': 'application/vnd.api+json',
+      Authorization: `Bearer ${token}`
+    }
+  });
+
+  const data = await res.json();
+
+  if (res.ok) {
+    const customerData = data?.data?.attributes;
+    cookies().set('customer_auth', JSON.stringify(customerData), {
+      maxAge: 24 * 60 * 60,
+      httpOnly: true
+    });
+    return true;
+  } else {
+    return false;
+  }
+}
+
+const getSalesChannelData = async () => {
+  const cookie = await cookies().get('sales_channel_details');
   if (cookie) {
     return cookie.value;
   }
 
-  return null;
+  return '';
 };
 
+export async function getSalesChannelDetails() {
+  const salesChannelData = await getSalesChannelData();
+
+  const salesChannelDataJson = salesChannelData ? JSON.parse(salesChannelData) : '{}';
+  return salesChannelDataJson;
+}
+
 // Function to merge product array with image path
-function mergeProductsWithImages(products: Product[], images: any[]) {
-  if (!images) return products; // If no images found
+function mergeProductsWithIncluded(
+  products: Product[],
+  included: any[],
+  productPriceList: any[],
+  salesChannelData: string
+) {
+  const localization = salesChannelData
+    ? JSON.parse(salesChannelData)?.relationships?.localization?.data?.id
+    : 'nl_NL';
+
+  if (!included) return products; // If no images found
+
+  const productImages = included.filter((item: any) => item.type === 'files');
+  const productLocalizations = included.filter(
+    (item: any) => item.type === 'localizedfallbackvalues'
+  );
+  const filteredProductLocalizations = productLocalizations.filter(
+    (item: any) => item.relationships.localization?.data?.id === localization
+  );
 
   return products.map((product) => {
-    const image = images.find((img) => img.id === product?.relationships?.image?.data?.id);
-    if (image) {
-      return { ...product, imagePath: image.attributes?.media_url };
-    } else {
-      return { ...product, imagePath: null }; // If image not found
-    }
+    const productLocalization = filteredProductLocalizations.filter((item: any) =>
+      product.relationships.names.data.find((name: any) => name.id === item.id)
+    );
+    const productPrices = productPriceList.find((price: any) => price.productId === product.id);
+
+    const image = productImages.find((img) => img.id === product?.relationships?.image?.data?.id);
+    return {
+      ...product,
+      imagePath: image ? domain + image.attributes?.media_url : null,
+      name:
+        productLocalization.length > 0 && productLocalization[0].attributes.string
+          ? productLocalization[0].attributes.string
+          : product.attributes.denormalizedDefaultName,
+      prices: productPrices
+    };
   });
 }
 
 export async function getCategories() {
   const token = await getAuthToken();
 
-  const res = await fetch(`${apiEndpoint}/marellocategories`, {
+  if (!token) {
+    return [];
+  }
+
+  const res = await fetch(`${apiEndpoint}/marellocategories?page[number]=1&page[size]=20&sort=id`, {
     method: 'GET',
     headers: {
       'Content-Type': 'application/vnd.api+json',
@@ -125,6 +125,29 @@ export async function getCategories() {
   const categories = await res.json();
 
   return categories;
+}
+
+export async function getCategoryDetails({ collection }: { collection: string }) {
+  const token = await getAuthToken();
+
+  if (!token) {
+    return [];
+  }
+
+  const res = await fetch(
+    `${apiEndpoint}/marellocategories/${collection}?fields[marellocategories]=name,description`,
+    {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/vnd.api+json',
+        Authorization: `Bearer ${token}`
+      }
+    }
+  );
+
+  const category = await res.json();
+
+  return category?.data;
 }
 
 export async function getCollectionProducts({
@@ -138,37 +161,158 @@ export async function getCollectionProducts({
 }) {
   const token = await getAuthToken();
 
-  const res = await fetch(`${apiEndpoint}/marellocategories/${collection}/products?include=image`, {
-    method: 'GET',
-    headers: {
-      'Content-Type': 'application/vnd.api+json',
-      Authorization: `Bearer ${token}`
+  if (!token) {
+    return [];
+  }
+
+  const salesChannelData = await getSalesChannelData();
+
+  const res = await fetch(
+    `${apiEndpoint}/marellocategories/${collection}/products?filter[saleschannels]=${saleschannel}&include=names,image&page[number]=1&page[size]=20&sort=id`,
+    {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/vnd.api+json',
+        Authorization: `Bearer ${token}`
+      }
     }
-  });
+  );
 
   const products = await res.json();
 
-  const productsWithImages = mergeProductsWithImages(products.data, products.included);
+  if (products.data.length > 0) {
+    const productIds = products.data.map((product: any) => product.id);
+    const productPrices = await getProductPrices([productIds]);
+    const productsWithMappedAttributes = mergeProductsWithIncluded(
+      products.data,
+      products.included,
+      productPrices,
+      salesChannelData
+    );
 
-  return productsWithImages;
+    return productsWithMappedAttributes;
+  }
+
+  return [];
 }
 
 export async function getProduct(handle: string) {
   const token = await getAuthToken();
-  const res = await fetch(`${apiEndpoint}/marelloproducts/${handle}?include=image`, {
+  const res = await fetch(`${apiEndpoint}/marelloproducts/${handle}?include=names,image`, {
     method: 'GET',
     headers: {
       'Content-Type': 'application/vnd.api+json',
       Authorization: `Bearer ${token}`
     }
   });
+  const salesChannelData = await getSalesChannelData();
 
   const product = await res.json();
+  const productPrices = await getProductPrices([product.data.id]);
 
-  const productWithImages: Product[] = mergeProductsWithImages([product.data], product.included);
+  const productWithIncluded: Product[] = mergeProductsWithIncluded(
+    [product.data],
+    product.included,
+    productPrices,
+    salesChannelData
+  );
 
   // return NextResponse.json(categories);
-  return productWithImages[0];
+  return productWithIncluded[0];
+}
+
+export async function getProductPrices(products: string[]) {
+  const token = await getAuthToken();
+
+  const res = await fetch(
+    `${apiEndpoint}/marelloassembledpricelists?filter[product]=${products}&page[size]=20&sort=id&page[number]=1&include=defaultPrice,specialPrice,msrpPrice`,
+    {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/vnd.api+json',
+        Authorization: `Bearer ${token}`
+      }
+    }
+  );
+  const productPriceList = await res.json();
+
+  const channelRes = await fetch(
+    `${apiEndpoint}/marelloassembledchannelpricelists?filter[product]=${products}&filter[saleschannel]=marello_order_portal&page[size]=10&sort=id&page[number]=1&include=defaultPrice,specialPrice`,
+    {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/vnd.api+json',
+        Authorization: `Bearer ${token}`
+      }
+    }
+  );
+
+  const productChannelPriceList = await channelRes.json();
+
+  const formattedProductPriceList = productPriceList.data.map((product: any) => {
+    const productPrices = productPriceList.included.filter(
+      (price: any) => price.relationships.product.data.id === product.relationships.product.data.id
+    );
+    const defaultPrice = productPrices.find(
+      (price: any) => price.relationships.pricetype.data.id === 'default'
+    );
+    const specialPrice = productPrices.find(
+      (price: any) => price.relationships.pricetype.data.id === 'special'
+    );
+    const msrpPrice = productPrices.find(
+      (price: any) => price.relationships.pricetype.data.id === 'msrp'
+    );
+
+    return {
+      productId: product.relationships.product.data.id,
+      defaultPrice: defaultPrice.attributes.value,
+      specialPrice: specialPrice ? specialPrice.attributes.value : null,
+      msrpPrice: msrpPrice ? msrpPrice.attributes.value : null
+    };
+  });
+
+  const formattedProductChannelPriceList = productChannelPriceList.data.map((product: any) => {
+    const productPrices = productChannelPriceList.included.filter(
+      (price: any) => price.relationships.product.data.id === product.relationships.product.data.id
+    );
+    const defaultPrice = productPrices.find(
+      (price: any) => price.relationships.pricetype.data.id === 'default'
+    );
+    const specialPrice = productPrices.find(
+      (price: any) => price.relationships.pricetype.data.id === 'special'
+    );
+    const msrpPrice = productPrices.find(
+      (price: any) => price.relationships.pricetype.data.id === 'msrp'
+    );
+
+    return {
+      productId: product.relationships.product.data.id,
+      defaultPrice: defaultPrice.attributes.value,
+      specialPrice: specialPrice ? specialPrice.attributes.value : null,
+      msrpPrice: msrpPrice ? msrpPrice.attributes.value : null
+    };
+  });
+
+  const updatedProductPriceList = formattedProductPriceList.map((product: any) => {
+    const channelPrice = formattedProductChannelPriceList.find(
+      (channelProduct: any) => channelProduct.productId === product.productId
+    );
+
+    if (channelPrice) {
+      // Override the prices if a match is found
+      return {
+        ...product,
+        defaultPrice: channelPrice.defaultPrice || product.defaultPrice,
+        specialPrice: channelPrice.specialPrice || product.specialPrice,
+        msrpPrice: channelPrice.msrpPrice || product.msrpPrice
+      };
+    }
+
+    // Return the original product if no match is found
+    return product;
+  });
+
+  return updatedProductPriceList;
 }
 
 // This is called from `app/api/revalidate.ts` so providers can control revalidation logic.

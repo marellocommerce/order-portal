@@ -1,77 +1,72 @@
-import { NextResponse, NextRequest } from 'next/server';
-import { ResponseCookies, RequestCookies } from 'next/dist/server/web/spec-extension/cookies';
+import { NextRequest, NextResponse } from 'next/server';
 
-/**
- * Copy cookies from the Set-Cookie header of the response to the Cookie header of the request,
- * so that it will appear to SSR/RSC as if the user already has the new cookies.
- */
-function applySetCookie(req: NextRequest, res: NextResponse): void {
-  // parse the outgoing Set-Cookie header
-  const setCookies = new ResponseCookies(res.headers);
-  // Build a new Cookie header for the request by adding the setCookies
-  const newReqHeaders = new Headers(req.headers);
-  const newReqCookies = new RequestCookies(newReqHeaders);
-  setCookies.getAll().forEach((cookie) => newReqCookies.set(cookie));
-  // set “request header overrides” on the outgoing response
-  NextResponse.next({
-    request: { headers: newReqHeaders }
-  }).headers.forEach((value, key) => {
-    if (key === 'x-middleware-override-headers' || key.startsWith('x-middleware-request-')) {
-      res.headers.set(key, value);
-    }
-  });
-}
+const domain = process.env.MARELLO_STORE_DOMAIN;
+const apiEndpoint = `${domain}/api`;
+const saleschannel = process.env.MARELLO_SALES_CHANNEL;
 
 export function middleware(req: NextRequest) {
-  if (req.cookies.get('marello_token')?.value) {
+  const path = req.nextUrl.pathname;
+  const marelloToken = req.cookies.get('marello_token')?.value;
+  const customerAuth = req.cookies.get('customer_auth')?.value;
+  const salesChannelDetails = req.cookies.get('sales_channel_details')?.value;
+
+  if (!marelloToken) {
+    // Redirect to the loading page if no token
+    if (path !== '/loading') {
+      return NextResponse.redirect(new URL('/loading', req.url));
+    }
+
     return NextResponse.next();
-  } else {
-    const response = NextResponse.next();
+  }
 
-    console.log('The return of the middleware');
-    const requestBody = {
-      grant_type: 'client_credentials',
-      client_id: process.env.MARELLO_STOREFRONT_CLIENT_ID,
-      client_secret: process.env.MARELLO_STOREFRONT_CLIENT_SECRET
-    };
+  // Ensure customer authentication if required
+  if (!customerAuth && path !== '/login') {
+    return NextResponse.redirect(new URL('/login', req.url));
+  }
 
-    const fetchTokenPromise = new Promise((resolve, reject) => {
-      fetch(`${process.env.MARELLO_STORE_DOMAIN}/oauth2-token`, {
-        method: 'POST',
-        body: JSON.stringify(requestBody),
-        headers: {
-          'Content-Type': 'application/json'
+  if (marelloToken && customerAuth && path === '/') {
+    return NextResponse.redirect(new URL('/dashboard', req.url));
+  }
+
+  const response = NextResponse.next();
+
+  // Fetch sales channel details if missing
+  if (!salesChannelDetails) {
+    return fetch(`${apiEndpoint}/marellosaleschannels/${saleschannel}`, {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/vnd.api+json',
+        Authorization: `Bearer ${marelloToken}`
+      }
+    })
+      .then((res) => {
+        if (!res.ok) {
+          throw new Error('Failed to fetch sales channel details');
         }
+        return res.json();
       })
-        .then((res) => {
-          if (!res.ok) {
-            throw new Error('Failed to fetch token');
-          }
-          return res.json();
-        })
-        .then((data) => resolve(data))
-        .catch((error) => reject(error));
-    });
-
-    return fetchTokenPromise
       .then((data) => {
-        const token = data.access_token;
-        const expiresIn = data.expires_in;
-
-        response.cookies.set('marello_token', token, {
-          maxAge: expiresIn - 300,
-          httpOnly: true,
-          path: '/',
-          secure: process.env.NODE_ENV === 'production'
-        });
-        applySetCookie(req, response);
-
+        if (data.data) {
+          response.cookies.set('sales_channel_details', JSON.stringify(data.data?.attributes), {
+            maxAge: 24 * 60 * 60,
+            httpOnly: true,
+            path: '/',
+            secure: process.env.NODE_ENV === 'production'
+          });
+        }
         return response;
       })
       .catch((error) => {
-        console.error('Error fetching token:', error);
-        // Handle error appropriately
+        console.error('Error fetching sales channel details:', error);
         return new Response('Internal Server Error', { status: 500 });
       });
   }
+
+  return response;
 }
+
+export const config = {
+  matcher: [
+    '/((?!_next/static|_next/image|__nextjs_original-stack-frame|favicon.ico|loading|api/auth/token|images/).*)'
+  ]
+};

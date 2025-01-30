@@ -7,7 +7,7 @@ import { cookies } from 'next/headers';
 export const runtime = 'edge';
 
 export const metadata = {
-  description: 'High-performance ecommerce store built with Next.js, Vercel, and Shopify.',
+  description: 'High-performance order portal built with Next.js, Vercel, and Marello.',
   openGraph: {
     type: 'website'
   }
@@ -19,7 +19,12 @@ export default async function HomePage() {
       {/* <ThreeItemGrid /> */}
       <Suspense>
         {/* <Carousel /> */}
-        <Suspense>{/* <Footer /> */}</Suspense>
+        <div className="p-16">
+          <h1 className="text-center text-5xl font-bold">Welcome to the ACME order portal</h1>
+        </div>
+        <Suspense>
+          <Footer />
+        </Suspense>
       </Suspense>
     </>
   );
