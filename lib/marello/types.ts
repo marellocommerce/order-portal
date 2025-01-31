@@ -36,3 +36,10 @@ export type Product = {
     };
   };
 };
+
+export type TicketCategory = {
+  attributes: {
+    name: string;
+  };
+  id: string;
+};

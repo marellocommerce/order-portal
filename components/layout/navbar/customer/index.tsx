@@ -22,12 +22,12 @@ export default async function Customer() {
           <LogoutButton />
         </li>
         <li>
-          <a href="/dashboard/account" className="uppercase">
+          <a href="/dashboard/customer/orders" className="uppercase">
             My orders
           </a>
         </li>
         <li>
-          <a href="/dashboard/account" className="uppercase">
+          <a href="/dashboard/customer/info" className="uppercase">
             My account
           </a>
         </li>

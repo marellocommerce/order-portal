@@ -1,0 +1,14 @@
+import { getTicketCategories } from 'lib/marello';
+import ContactForm from './contact-form';
+import { TicketCategory } from 'lib/marello/types';
+
+export default async function Contact() {
+  const ticketCategories: TicketCategory[] = await getTicketCategories();
+
+  return (
+    <div className="mx-auto max-w-screen-2xl py-16">
+      <h1 className="text-5xl font-bold">Contact us</h1>
+      <ContactForm ticketCategories={ticketCategories} />
+    </div>
+  );
+}

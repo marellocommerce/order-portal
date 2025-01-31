@@ -1,4 +1,5 @@
 const plugin = require('tailwindcss/plugin');
+const colors = require('tailwindcss/colors');
 
 /** @type {import('tailwindcss').Config} */
 module.exports = {
@@ -12,7 +13,11 @@ module.exports = {
         'login-page': "url('/images/login-page-bg.jpg')"
       },
       backgroundColor: {
-        primary: '',
+        primary: {
+          light: colors.amber[100],
+          DEFAULT: colors.amber[500],
+          dark: colors.amber[700]
+        },
         secondary: 'var(--geist-foreground)',
         tertiary: 'var(--geist-selection)',
         inverse: 'var(--geist-foreground)',

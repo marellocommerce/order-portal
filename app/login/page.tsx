@@ -60,19 +60,10 @@ export default function LoginPage() {
                 <label className="font-semibold" htmlFor="email">
                   Username
                 </label>
-                <input
-                  className="h-8 w-full border border-slate-600 p-2"
-                  type="email"
-                  name="email"
-                  placeholder="Username"
-                  required
-                />
+                <input className="" type="email" name="email" placeholder="Username" required />
               </div>
             </div>
-            <button
-              className="ml-auto mt-4 w-full max-w-[160px] rounded-lg bg-amber-500 px-4 py-2 font-bold leading-none text-white hover:bg-amber-600"
-              type="submit"
-            >
+            <button className="btn btn-primary ml-auto mt-4 w-full max-w-[160px]" type="submit">
               Log in
             </button>
           </form>

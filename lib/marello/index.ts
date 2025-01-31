@@ -315,6 +315,104 @@ export async function getProductPrices(products: string[]) {
   return updatedProductPriceList;
 }
 
+export async function getTicketCategories() {
+  const token = await getAuthToken();
+
+  if (!token) {
+    return [];
+  }
+
+  const res = await fetch(`${apiEndpoint}/marelloticketcategories`, {
+    method: 'GET',
+    headers: {
+      'Content-Type': 'application/vnd.api+json',
+      Authorization: `Bearer ${token}`
+    }
+  });
+
+  const categories = await res.json();
+
+  const categoriesData = categories ? categories.data : [];
+
+  return categoriesData;
+}
+
+export async function createTicket({
+  customerData,
+  relationshipData
+}: {
+  customerData: any;
+  relationshipData: any;
+}) {
+  const token = await getAuthToken();
+
+  if (!token) {
+    return null;
+  }
+
+  const ticketCategoryData = {
+    category: {
+      data: {
+        type: 'marelloticketcategories',
+        id: relationshipData?.category
+      }
+    }
+  };
+  const ticketSourceData = {
+    ticketSource: {
+      data: {
+        type: 'marelloticketsources',
+        id: relationshipData?.ticketSource
+      }
+    }
+  };
+  const ticketStatusData = {
+    ticketStatus: {
+      data: {
+        type: 'marelloticketstatuses',
+        id: relationshipData?.ticketStatus
+      }
+    }
+  };
+
+  const ticketPriorityData = {
+    ticketPriority: {
+      data: {
+        type: 'marelloticketpriorities',
+        id: relationshipData?.ticketPriority
+      }
+    }
+  };
+
+  const res = await fetch(`${apiEndpoint}/marellotickets`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/vnd.api+json',
+      Authorization: `Bearer ${token}`
+    },
+    body: JSON.stringify({
+      data: {
+        type: 'marellotickets',
+        attributes: {
+          ...customerData
+        },
+        relationships: {
+          ...ticketCategoryData,
+          ...ticketStatusData,
+          ...ticketPriorityData,
+          ...ticketSourceData
+        }
+      }
+    })
+  });
+
+  if (!res.ok) {
+    throw new Error('Failed to submit the data. Please try again.');
+  }
+
+  return res.ok;
+}
+
 // This is called from `app/api/revalidate.ts` so providers can control revalidation logic.
 export async function revalidate(req: NextRequest): Promise<NextResponse> {
   return NextResponse.json({

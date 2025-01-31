@@ -86,8 +86,8 @@ export default async function ProductPage({ params }: { params: { handle: string
         }}
       /> */}
       <div className="mx-auto max-w-screen-2xl px-4">
-        <div className="flex flex-col rounded-lg p-8 md:p-12 lg:flex-row lg:gap-8">
-          <div className="h-full w-full basis-full lg:basis-4/6">
+        <div className="grid grid-cols-2 rounded-lg p-8 md:p-12 lg:flex-row lg:gap-8">
+          <div className="h-full w-full">
             <Suspense
               fallback={
                 <div className="relative mx-auto aspect-square h-full max-h-[550px] overflow-hidden" />
@@ -104,7 +104,7 @@ export default async function ProductPage({ params }: { params: { handle: string
             </Suspense>
           </div>
 
-          <div className="basis-full lg:basis-2/6">
+          <div className="basis-full">
             <ProductDescription product={product} currency={currency} />
           </div>
         </div>
