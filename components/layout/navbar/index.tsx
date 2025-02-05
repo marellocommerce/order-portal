@@ -10,7 +10,6 @@ import Image from 'next/image';
 import Customer from './customer';
 import MobileMenu from './mobile-menu';
 import Search, { SearchSkeleton } from './search';
-import Customer from './customer';
 const { SITE_NAME, MARELLO_STORE_DOMAIN } = process.env;
 
 export default async function Navbar() {
