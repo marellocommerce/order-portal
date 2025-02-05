@@ -1,7 +1,7 @@
 'use server';
 
 import { TAGS } from 'lib/constants';
-import { addToCart, createCart, getCart, removeFromCart, updateCart } from 'lib/marello';
+// import { addToCart, createCart, getCart, removeFromCart, updateCart } from 'lib/marello';
 import { revalidateTag } from 'next/cache';
 import { cookies } from 'next/headers';
 
@@ -9,26 +9,26 @@ export async function addItem(prevState: any, selectedVariantId: string | undefi
   let cartId = cookies().get('cartId')?.value;
   let cart;
 
-  if (cartId) {
-    cart = await getCart(cartId);
-  }
+  // if (cartId) {
+  //   cart = await getCart(cartId);
+  // }
 
-  if (!cartId || !cart) {
-    cart = await createCart();
-    cartId = cart.id;
-    cookies().set('cartId', cartId);
-  }
+  // if (!cartId || !cart) {
+  //   cart = await createCart();
+  //   cartId = cart.id;
+  //   cookies().set('cartId', cartId);
+  // }
 
-  if (!selectedVariantId) {
-    return 'Missing product variant ID';
-  }
+  // if (!selectedVariantId) {
+  //   return 'Missing product variant ID';
+  // }
 
-  try {
-    await addToCart(cartId, [{ merchandiseId: selectedVariantId, quantity: 1 }]);
-    revalidateTag(TAGS.cart);
-  } catch (e) {
-    return 'Error adding item to cart';
-  }
+  // try {
+  //   await addToCart(cartId, [{ merchandiseId: selectedVariantId, quantity: 1 }]);
+  //   revalidateTag(TAGS.cart);
+  // } catch (e) {
+  //   return 'Error adding item to cart';
+  // }
 }
 
 export async function removeItem(prevState: any, lineId: string) {
@@ -38,12 +38,12 @@ export async function removeItem(prevState: any, lineId: string) {
     return 'Missing cart ID';
   }
 
-  try {
-    await removeFromCart(cartId, [lineId]);
-    revalidateTag(TAGS.cart);
-  } catch (e) {
-    return 'Error removing item from cart';
-  }
+  // try {
+  //   await removeFromCart(cartId, [lineId]);
+  //   revalidateTag(TAGS.cart);
+  // } catch (e) {
+  //   return 'Error removing item from cart';
+  // }
 }
 
 export async function updateItemQuantity(
@@ -62,22 +62,22 @@ export async function updateItemQuantity(
 
   const { lineId, variantId, quantity } = payload;
 
-  try {
-    if (quantity === 0) {
-      await removeFromCart(cartId, [lineId]);
-      revalidateTag(TAGS.cart);
-      return;
-    }
+  // try {
+  //   if (quantity === 0) {
+  //     await removeFromCart(cartId, [lineId]);
+  //     revalidateTag(TAGS.cart);
+  //     return;
+  //   }
 
-    await updateCart(cartId, [
-      {
-        id: lineId,
-        merchandiseId: variantId,
-        quantity
-      }
-    ]);
-    revalidateTag(TAGS.cart);
-  } catch (e) {
-    return 'Error updating item quantity';
-  }
+  //   await updateCart(cartId, [
+  //     {
+  //       id: lineId,
+  //       merchandiseId: variantId,
+  //       quantity
+  //     }
+  //   ]);
+  //   revalidateTag(TAGS.cart);
+  // } catch (e) {
+  //   return 'Error updating item quantity';
+  // }
 }

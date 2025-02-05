@@ -4,7 +4,7 @@ import { Dialog, Transition } from '@headlessui/react';
 import { ShoppingCartIcon } from '@heroicons/react/24/outline';
 import Price from 'components/price';
 import { DEFAULT_OPTION } from 'lib/constants';
-import type { Cart } from 'lib/marello/types';
+import type { Cart } from 'lib/shopify/types';
 import { createUrl } from 'lib/utils';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -20,22 +20,22 @@ type MerchandiseSearchParams = {
 
 export default function CartModal({ cart }: { cart: Cart | undefined }) {
   const [isOpen, setIsOpen] = useState(false);
-  const quantityRef = useRef(cart?.totalQuantity);
+  // const quantityRef = useRef(cart?.totalQuantity);
   const openCart = () => setIsOpen(true);
   const closeCart = () => setIsOpen(false);
 
-  useEffect(() => {
-    // Open cart modal when quantity changes.
-    if (cart?.totalQuantity !== quantityRef.current) {
-      // But only if it's not already open (quantity also changes when editing items in cart).
-      if (!isOpen) {
-        setIsOpen(true);
-      }
+  // useEffect(() => {
+  //   // Open cart modal when quantity changes.
+  //   if (cart?.totalQuantity !== quantityRef.current) {
+  //     // But only if it's not already open (quantity also changes when editing items in cart).
+  //     if (!isOpen) {
+  //       setIsOpen(true);
+  //     }
 
-      // Always update the quantity reference
-      quantityRef.current = cart?.totalQuantity;
-    }
-  }, [isOpen, cart?.totalQuantity, quantityRef]);
+  //     // Always update the quantity reference
+  //     quantityRef.current = cart?.totalQuantity;
+  //   }
+  // }, [isOpen, cart?.totalQuantity, quantityRef]);
 
   return (
     <>
@@ -80,7 +80,7 @@ export default function CartModal({ cart }: { cart: Cart | undefined }) {
                   </button>
                 </div>
 
-                {!cart || cart.lines.length === 0 ? (
+                {/* {!cart || cart.lines.length === 0 ? (
                   <div className="mt-20 flex w-full flex-col items-center justify-center overflow-hidden">
                     <ShoppingCartIcon className="h-16" />
                     <p className="mt-6 text-center text-2xl font-bold">Your cart is empty.</p>
@@ -188,7 +188,7 @@ export default function CartModal({ cart }: { cart: Cart | undefined }) {
                       Proceed to Checkout
                     </a>
                   </div>
-                )}
+                )} */}
               </Dialog.Panel>
             </Transition.Child>
           </Dialog>

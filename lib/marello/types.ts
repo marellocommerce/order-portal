@@ -22,6 +22,7 @@ export type Product = {
   prices: {
     defaultPrice: string;
     specialPrice: string;
+    msrpPrice: string;
   };
   relationships: {
     names: {

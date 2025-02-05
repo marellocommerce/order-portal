@@ -1,11 +1,10 @@
 import OpengraphImage from 'components/opengraph-image';
-import { getPage } from 'lib/marello';
+// import { getPage } from 'lib/marello';
 
 export const runtime = 'edge';
 
 export default async function Image({ params }: { params: { page: string } }) {
-  const page = await getPage(params.page);
-  const title = page.seo?.title || page.title;
-
-  return await OpengraphImage({ title });
+  // const page = await getPage(params.page);
+  // const title = page.seo?.title || page.title;
+  // return await OpengraphImage({ title });
 }

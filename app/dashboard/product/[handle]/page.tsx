@@ -8,7 +8,7 @@ import { Gallery } from 'components/product/gallery';
 import { ProductDescription } from 'components/product/product-description';
 import { HIDDEN_PRODUCT_TAG } from 'lib/constants';
 import { getProduct } from 'lib/marello';
-import { Image } from 'lib/marello/types';
+// import { Image } from 'lib/marello/types';
 import { getSalesChannelDetails } from 'lib/marello';
 import Link from 'next/link';
 

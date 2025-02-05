@@ -10,7 +10,7 @@ export default function ProductGridItem({
   currency,
   viewMode
 }: {
-  product: Product[];
+  product: Product;
   currency: string;
   viewMode: string;
 }) {
