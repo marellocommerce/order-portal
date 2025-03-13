@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { getCartsForCustomer } from 'lib/marello';
 
 const domain = process.env.MARELLO_STORE_DOMAIN;
 const apiEndpoint = `${domain}/api`;
@@ -9,6 +10,7 @@ export function middleware(req: NextRequest) {
   const marelloToken = req.cookies.get('marello_token')?.value;
   const customerAuth = req.cookies.get('customer_auth')?.value;
   const salesChannelDetails = req.cookies.get('sales_channel_details')?.value;
+  const cart = req.cookies.get('cart')?.value;
 
   if (!marelloToken) {
     // Redirect to the loading page if no token
@@ -30,6 +32,62 @@ export function middleware(req: NextRequest) {
 
   const response = NextResponse.next();
 
+  if (customerAuth && !cart) {
+    const email = customerAuth ? JSON.parse(customerAuth).emailLowercase : '';
+
+    return fetch(
+      `${apiEndpoint}/marelloshoppinglists?filter[customer]=${email}&page[number]=1&page[size]=100&sort=id`,
+      {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/vnd.api+json',
+          Authorization: `Bearer ${marelloToken}`
+        }
+      }
+    )
+      .then((res) => {
+        if (!res.ok) {
+          throw new Error('Failed to fetch carts for customer');
+        }
+        return res.json();
+      })
+      .then((data) => {
+        if (data.data && data.data.length > 0) {
+          let cartId = '';
+          let cartLabel = '';
+          let carts = [];
+          for (const cart of data.data) {
+            carts.push({
+              id: cart.id,
+              label: cart.attributes.label,
+              current: cart.attributes.current
+            });
+            if (cart.attributes.current === true) {
+              cartId = cart.id;
+              cartLabel = cart.attributes.label;
+            }
+          }
+
+          response.cookies.set(
+            'cart',
+            JSON.stringify({
+              cartId,
+              cartLabel,
+              carts
+            }),
+            {
+              maxAge: 24 * 60 * 60,
+              httpOnly: true
+            }
+          );
+        }
+        return response;
+      })
+      .catch((error) => {
+        console.error('Error fetching carts for customer:', error);
+        return new Response('Internal Server Error', { status: 500 });
+      });
+  }
   // Fetch sales channel details if missing
   if (!salesChannelDetails) {
     return fetch(`${apiEndpoint}/marellosaleschannels/${saleschannel}`, {

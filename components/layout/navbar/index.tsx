@@ -63,7 +63,7 @@ export default async function Navbar() {
                   <li key={category.attributes.name}>
                     <Link
                       href={`/dashboard/search/${category.id}`}
-                      className="font-semibold uppercase text-white underline-offset-4 hover:underline"
+                      className="font-medium uppercase text-white underline-offset-4 hover:underline"
                     >
                       {category.attributes.name}
                     </Link>

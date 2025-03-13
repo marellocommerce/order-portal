@@ -1,14 +1,13 @@
-// import { getCart } from 'lib/marello';
+import { getCart } from 'lib/marello';
 import { cookies } from 'next/headers';
 import CartModal from './modal';
 
 export default async function Cart() {
-  const cartId = cookies().get('cartId')?.value;
-  let cart;
+  const cart = cookies().get('cart')?.value;
 
-  // if (cartId) {
-  //   cart = await getCart(cartId);
-  // }
+  if (!cart) {
+    return null;
+  }
 
   return <CartModal cart={cart} />;
 }

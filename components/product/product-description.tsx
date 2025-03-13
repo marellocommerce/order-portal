@@ -40,7 +40,7 @@ export function ProductDescription({ product, currency }: { product: Product; cu
       ) : null} */}
 
       <Suspense fallback={null}>
-        {/* <AddToCart variants={[product.id]} availableForSale={true} /> */}
+        <AddToCart availableForSale={true} productId={product.id} />
       </Suspense>
     </>
   );

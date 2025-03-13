@@ -22,9 +22,6 @@ export default async function HomePage() {
         <div className="p-16">
           <h1 className="text-center text-5xl font-bold">Welcome to the ACME order portal</h1>
         </div>
-        <Suspense>
-          <Footer />
-        </Suspense>
       </Suspense>
     </>
   );

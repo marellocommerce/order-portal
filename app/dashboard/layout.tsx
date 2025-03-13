@@ -3,6 +3,7 @@ import { GeistSans } from 'geist/font';
 import { ensureStartsWith } from 'lib/utils';
 import { ReactNode, Suspense } from 'react';
 import '../globals.css';
+import Footer from 'components/layout/footer';
 import { request } from 'http';
 
 const { TWITTER_CREATOR, TWITTER_SITE, SITE_NAME } = process.env;
@@ -37,6 +38,9 @@ export default async function Dashboard({ children }: { children: ReactNode }) {
     <Suspense>
       <Navbar />
       <Suspense>{children}</Suspense>
+      <Suspense>
+        <Footer />
+      </Suspense>
     </Suspense>
   );
 }

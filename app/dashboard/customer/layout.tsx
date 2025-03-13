@@ -22,9 +22,6 @@ export default async function AccountPage({ children }: { children: ReactNode })
           <div>{children}</div>
         </Suspense>
       </div>
-      <Suspense>
-        <Footer />
-      </Suspense>
     </>
   );
 }

@@ -1,10 +1,9 @@
 import LogoutButton from './logout-button';
-import { getCustomerData, getSalesChannelDetails } from 'lib/marello';
+import { getCustomerData } from 'lib/marello';
 import { UserIcon } from '@heroicons/react/24/outline';
 
 export default async function Customer() {
   const customerData = await getCustomerData();
-  const salesChannelDetails = await getSalesChannelDetails();
 
   if (!customerData) {
     return;
@@ -12,8 +11,7 @@ export default async function Customer() {
 
   const customer = JSON.parse(customerData);
 
-  const { name } = salesChannelDetails;
-  const { firstName, lastName, namePrefix } = customer;
+  const { company, firstName, lastName, namePrefix } = customer;
 
   return (
     <div className="flex items-center gap-x-4">
@@ -40,7 +38,7 @@ export default async function Customer() {
           <span>
             {namePrefix} {firstName} {lastName}
           </span>
-          <span>{name}</span>
+          <span>{company}</span>
         </div>
       </div>
     </div>

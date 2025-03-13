@@ -26,6 +26,7 @@ button {
 }
 
 input[type='text'],
+input[type='number'],
 input[type='email'],
 input[type='password'],
 input[type='search'] {
@@ -38,7 +39,7 @@ textarea {
 }
 
 .btn {
-  @apply rounded-lg px-4 py-2 font-bold leading-none;
+  @apply rounded px-4 py-2 font-semibold leading-none;
 }
 
 .btn-primary {

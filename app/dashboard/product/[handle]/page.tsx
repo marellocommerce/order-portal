@@ -110,9 +110,6 @@ export default async function ProductPage({ params }: { params: { handle: string
         </div>
         <Suspense>{/* <RelatedProducts id={product.id} /> */}</Suspense>
       </div>
-      <Suspense>
-        <Footer />
-      </Suspense>
     </>
   );
 }

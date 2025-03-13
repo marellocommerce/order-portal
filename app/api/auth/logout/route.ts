@@ -10,5 +10,11 @@ export async function POST() {
     maxAge: 0 // Expires immediately
   });
 
+  // Remove the 'cartId' cookie by setting maxAge to 0
+  response.cookies.set('cart', '', {
+    path: '/',
+    maxAge: 0 // Expires immediately
+  });
+
   return response;
 }

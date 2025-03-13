@@ -29,19 +29,27 @@ export async function authorizeUser(email: string) {
   if (!token) {
     return false;
   }
-  const res = await fetch(`${apiEndpoint}/marellocustomers/${email}`, {
-    method: 'GET',
-    headers: {
-      'Content-Type': 'application/vnd.api+json',
-      Authorization: `Bearer ${token}`
+  const res = await fetch(
+    `${apiEndpoint}/marellocustomers/${email}?fields[marellocompanies]=name&include=company`,
+    {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/vnd.api+json',
+        Authorization: `Bearer ${token}`
+      }
     }
-  });
+  );
 
   const data = await res.json();
 
   if (res.ok) {
     const customerData = data?.data?.attributes;
-    cookies().set('customer_auth', JSON.stringify(customerData), {
+    const companyData = data?.included?.find(
+      (item: any) => item.type === 'marellocompanies'
+    )?.attributes;
+    const companyName = companyData ? companyData.name : '';
+
+    cookies().set('customer_auth', JSON.stringify({ company: companyName, ...customerData }), {
       maxAge: 24 * 60 * 60,
       httpOnly: true
     });
@@ -105,6 +113,391 @@ function mergeProductsWithIncluded(
       prices: productPrices
     };
   });
+}
+
+export async function getCartsForCustomer(email: string) {
+  const token = await getAuthToken();
+
+  if (!token) {
+    return null;
+  }
+  const cartCookie = await cookies().get('cart')?.value;
+
+  const cartId = cartCookie ? JSON.parse(cartCookie) : null;
+
+  if (cartId) {
+    return cartId;
+  }
+
+  const res = await fetch(
+    `${apiEndpoint}/marelloshoppinglists?filter[customer]=${email}&page[number]=1&page[size]=100&sort=id`,
+    {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/vnd.api+json',
+        Authorization: `Bearer ${token}`
+      }
+    }
+  );
+
+  const cartsRes = await res.json();
+
+  // // If no cart is found, create a new cart
+  if (cartsRes.data.length === 0) {
+    const newCart = await createCart(email);
+
+    if (!newCart) {
+      return false;
+    }
+
+    return true;
+  }
+
+  if (cartsRes.data && cartsRes.data.length > 0) {
+    let cartId = '';
+    let cartLabel = '';
+    let carts = [];
+    for (const cart of cartsRes.data) {
+      carts.push({
+        id: cart.id,
+        label: cart.attributes.label,
+        current: cart.attributes.current
+      });
+      if (cart.attributes.current === true) {
+        cartId = cart.id;
+        cartLabel = cart.attributes.label;
+      }
+    }
+
+    cookies().set(
+      'cart',
+      JSON.stringify({
+        cartId,
+        cartLabel,
+        carts
+      }),
+      {
+        maxAge: 24 * 60 * 60,
+        httpOnly: true
+      }
+    );
+
+    return true;
+  }
+
+  return false;
+}
+
+export async function getCartDetails(cartId: string) {
+  const token = await getAuthToken();
+
+  if (!token) {
+    return null;
+  }
+
+  const res = await fetch(`${apiEndpoint}/marelloshoppinglists/${cartId}?include=items`, {
+    method: 'GET',
+    headers: {
+      'Content-Type': 'application/vnd.api+json',
+      Authorization: `Bearer ${token}`
+    }
+  });
+
+  const cart = await res.json();
+  const cartAttributes = cart?.data?.attributes;
+  const cartItems = cart?.included?.filter((item: any) => item.type === 'marelloshoppinglistitems');
+
+  return {
+    ...cartAttributes,
+    items: cartItems
+  };
+}
+
+export async function createCart(cartName: string) {
+  const token = await getAuthToken();
+
+  if (!token) {
+    return null;
+  }
+
+  const customerData = await getCustomerData();
+  const email = customerData ? JSON.parse(customerData).emailLowercase : '';
+
+  if (!email) {
+    return null;
+  }
+
+  const res = await fetch(`${apiEndpoint}/marelloshoppinglists`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/vnd.api+json',
+      Authorization: `Bearer ${token}`
+    },
+    body: JSON.stringify({
+      data: {
+        type: 'marelloshoppinglists',
+        attributes: {
+          current: 1,
+          label: cartName ? cartName : 'Shopping List'
+        },
+        relationships: {
+          customer: {
+            data: {
+              type: 'marellocustomers',
+              id: email
+            }
+          }
+        }
+      }
+    })
+  });
+
+  if (!res.ok) {
+    throw new Error('Failed to create a new cart. Please try again.');
+  }
+
+  const cartRes = await res.json();
+  const currentCartCookie = cookies().get('cart')?.value;
+  const currentCartData = currentCartCookie ? JSON.parse(currentCartCookie) : null;
+
+  if (cartRes?.data?.id && currentCartData) {
+    let cartId = cartRes?.data?.id;
+    let cartLabel = 'Shopping List';
+    let currentCarts = currentCartData.carts;
+    let newCarts = [{ id: cartId, label: cartName, current: true }];
+
+    for (const cart of currentCarts) {
+      newCarts.push({
+        id: cart.id,
+        label: cart.label,
+        current: false
+      });
+    }
+
+    cookies().set(
+      'cart',
+      JSON.stringify({
+        cartId,
+        cartLabel,
+        carts: newCarts
+      }),
+      {
+        maxAge: 24 * 60 * 60,
+        httpOnly: true
+      }
+    );
+
+    return true;
+  } else if (cartRes.data?.id && !currentCartData) {
+    cookies().set(
+      'cart',
+      JSON.stringify({
+        cartId: cartRes.data.id,
+        cartLabel: 'Shopping List',
+        carts: [
+          {
+            id: cartRes.data.id,
+            label: 'Shopping List',
+            current: true
+          }
+        ]
+      }),
+      {
+        maxAge: 24 * 60 * 60,
+        httpOnly: true
+      }
+    );
+
+    return true;
+  }
+
+  return false;
+}
+
+export async function deleteCart(cartId: string) {
+  const token = await getAuthToken();
+
+  if (!token) {
+    return null;
+  }
+
+  const res = await fetch(`${apiEndpoint}/marelloshoppinglists/${cartId}`, {
+    method: 'DELETE',
+    headers: {
+      'Content-Type': 'application/vnd.api+json',
+      Authorization: `Bearer ${token}`
+    }
+  });
+
+  if (!res.ok) {
+    throw new Error('Failed to delete the cart. Please try again.');
+  }
+
+  const currentCartCookie = cookies().get('cart')?.value;
+  const currentCartData = currentCartCookie ? JSON.parse(currentCartCookie) : null;
+
+  if (currentCartData) {
+    let currentCartId = currentCartData.cartId;
+    let cartLabel = currentCartData.cartLabel;
+    let carts = [];
+    for (const cart of currentCartData.carts) {
+      if (cart.id !== cartId) {
+        carts.push({
+          id: cart.id,
+          label: cart.label,
+          current: cart.current
+        });
+      }
+    }
+
+    cookies().set(
+      'cart',
+      JSON.stringify({
+        cartId: currentCartId,
+        cartLabel,
+        carts
+      }),
+      {
+        maxAge: 24 * 60 * 60,
+        httpOnly: true
+      }
+    );
+
+    return true;
+  }
+
+  return true;
+}
+
+export async function updateCurrentSelectedCart(cartId: string) {
+  const token = await getAuthToken();
+
+  if (!token) {
+    return null;
+  }
+
+  const res = await fetch(`${apiEndpoint}/marelloshoppinglists/${cartId}`, {
+    method: 'PATCH',
+    headers: {
+      'Content-Type': 'application/vnd.api+json',
+      Authorization: `Bearer ${token}`
+    },
+    body: JSON.stringify({
+      data: {
+        type: 'marelloshoppinglists',
+        id: cartId,
+        attributes: {
+          current: 1
+        }
+      }
+    })
+  });
+
+  if (!res.ok) {
+    throw new Error('Failed to update the cart. Please try again.');
+  }
+
+  const cartResp = await res.json();
+  const currentCartCookie = cookies().get('cart')?.value;
+  const currentCartData = currentCartCookie ? JSON.parse(currentCartCookie) : null;
+
+  if (cartResp?.data && currentCartData) {
+    let cartId = cartResp.data.id;
+    let cartLabel = cartResp?.data?.attributes.label;
+    let carts = [];
+    for (const cart of currentCartData.carts) {
+      carts.push({
+        id: cart.id,
+        label: cart.label,
+        current: cart.id === cartId
+      });
+    }
+
+    cookies().set(
+      'cart',
+      JSON.stringify({
+        cartId,
+        cartLabel,
+        carts
+      }),
+      {
+        maxAge: 24 * 60 * 60,
+        httpOnly: true
+      }
+    );
+
+    return true;
+  }
+}
+
+export async function getCartItems(cartId: string) {
+  const token = await getAuthToken();
+
+  if (!token) {
+    return [];
+  }
+
+  const res = await fetch(`${apiEndpoint}/marelloshoppinglists/${cartId}/items`, {
+    method: 'GET',
+    headers: {
+      'Content-Type': 'application/vnd.api+json',
+      Authorization: `Bearer ${token}`
+    }
+  });
+
+  const cartItems = await res.json();
+
+  return cartItems?.data;
+}
+
+export async function addToCart({
+  cartId,
+  productId,
+  quantity
+}: {
+  cartId: string;
+  productId: string;
+  quantity: number;
+}) {
+  const token = await getAuthToken();
+
+  if (!token) {
+    return [];
+  }
+
+  const res = await fetch(`${apiEndpoint}/marelloshoppinglistitems`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/vnd.api+json',
+      Authorization: `Bearer ${token}`
+    },
+    body: JSON.stringify({
+      data: {
+        type: 'marelloshoppinglistitems',
+        attributes: {
+          quantity
+        },
+        relationships: {
+          shoppingList: {
+            data: {
+              type: 'marelloshoppinglists',
+              id: cartId
+            }
+          },
+          product: {
+            data: {
+              type: 'marelloproducts',
+              id: productId
+            }
+          }
+        }
+      }
+    })
+  });
+
+  const cartItems = await res.json();
+
+  return cartItems?.data;
 }
 
 export async function getCategories() {

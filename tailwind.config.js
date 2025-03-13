@@ -25,6 +25,19 @@ module.exports = {
         'link-hover': 'var(--geist-selection)',
         'link-visited': 'var(--geist-selection)'
       },
+      borderColor: {
+        primary: {
+          light: colors.amber[100],
+          DEFAULT: colors.amber[500],
+          dark: colors.amber[700]
+        },
+        secondary: 'var(--geist-foreground)',
+        tertiary: 'var(--geist-selection)',
+        inverse: 'var(--geist-foreground)',
+        link: 'var(--geist-selection)',
+        'link-hover': 'var(--geist-selection)',
+        'link-visited': 'var(--geist-selection)'
+      },
       textColor: {
         primary: 'var(--geist-foreground)',
         secondary: 'var(--geist-secondary)',
