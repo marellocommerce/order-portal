@@ -11,12 +11,14 @@ export function ProductDescription({
   currency,
   hasVariants
 }: {
-  product: Product;
+  product: Product | undefined;
   currency: string;
   variantData: any;
   hasVariants: boolean;
 }) {
   const { variantName } = variantData;
+
+  if (!product) return null;
 
   return (
     <>
@@ -55,7 +57,11 @@ export function ProductDescription({
       ) : null} */}
       {!hasVariants ? (
         <Suspense fallback={null}>
-          <AddToCart availableForSale={true} productsToAdd={[{ id: product.id, quantity: 1 }]} />
+          <AddToCart
+            availableForSale={true}
+            productsToAdd={[{ id: product.id, quantity: 1 }]}
+            afterSubmit={() => {}}
+          />
         </Suspense>
       ) : null}
     </>

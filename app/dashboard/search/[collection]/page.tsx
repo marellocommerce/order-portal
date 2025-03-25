@@ -56,7 +56,7 @@ export default async function CategoryPage({
       {products.length === 0 ? (
         <p className="py-3 text-lg">{`No products found in this collection`}</p>
       ) : (
-        <ProductGrid products={products} currency={currency} discount={discount} />
+        <ProductGrid products={products} currency={currency} />
       )}
     </section>
   );

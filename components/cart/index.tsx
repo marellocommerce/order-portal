@@ -1,4 +1,3 @@
-import { getCart } from 'lib/marello';
 import { cookies } from 'next/headers';
 import CartModal from './modal';
 
