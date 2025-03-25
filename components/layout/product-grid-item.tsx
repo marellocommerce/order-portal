@@ -4,6 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import clsx from 'clsx';
 import Price from 'components/price';
+import { ProductInventory } from 'components/product/product-inventory';
 
 export default function ProductGridItem({
   product,
@@ -19,70 +20,71 @@ export default function ProductGridItem({
 
   if (!product) return;
 
+  const { id, prices, imagePath, name, balancedInventory, inventoryItem, suppliers } = product;
+
   return (
     <>
       <li className={`p-4 ${viewMode === 'list' ? viewModeListClasses : viewModeGridClasses}`}>
         <Link
           className="relative inline-block aspect-square w-full border border-slate-500"
-          href={`/dashboard/product/${product.id}`}
+          href={`/dashboard/product/${id}`}
         >
-          {product.imagePath && (
+          {imagePath && (
             <Image
-              alt={product.name}
+              alt={name}
               className={clsx('relative h-full object-contain')}
-              src={product.imagePath}
+              src={imagePath}
               fill
               sizes="(min-width: 768px) 33vw, (min-width: 640px) 50vw, 100vw"
             />
           )}
         </Link>
-        <div></div>
         <div className={`mt-6 flex h-full ${viewMode === 'grid' ? 'flex-col' : ''}`}>
-          <Link className="" href={`/dashboard/product/${product.id}`}>
-            <h3 className="mr-4 line-clamp-2 flex-grow font-semibold leading-none tracking-tight">
-              {product?.name}
-            </h3>
-          </Link>
-          <div>{product.id}</div>
-          <div className="mb-2 mt-6">
-            <div className="flex items-center justify-between font-semibold">
+          <div className="mb-6">
+            <Link className="" href={`/dashboard/product/${id}`}>
+              <h3 className="mr-4 line-clamp-2 flex-grow font-medium leading-none tracking-tight">
+                {name}
+              </h3>
+            </Link>
+            <div>{id}</div>
+            <ProductInventory
+              inventoryItem={inventoryItem}
+              balancedInventory={balancedInventory}
+              suppliers={suppliers}
+              isCategoryPage={true}
+            />
+          </div>
+          <div className="mb-2 mt-auto h-12">
+            <div className="flex items-center justify-between font-medium">
               <div>Your price</div>
               <div className="flex gap-x-2">
-                {product?.prices?.specialPrice ? (
+                {prices?.specialPrice ? (
                   <Price
                     className="text-sm font-normal leading-6 text-gray-400 line-through"
-                    amount={product?.prices?.defaultPrice}
+                    amount={prices?.defaultPrice}
                     currencyCode={currency}
                   />
                 ) : (
-                  <Price
-                    className=""
-                    amount={product?.prices?.defaultPrice}
-                    currencyCode={currency}
-                  />
+                  <Price className="" amount={prices?.defaultPrice} currencyCode={currency} />
                 )}
-                {product?.prices?.specialPrice ? (
-                  <Price
-                    className="ml-2"
-                    amount={product?.prices?.specialPrice}
-                    currencyCode={currency}
-                  />
+                {prices?.specialPrice ? (
+                  <Price className="ml-2" amount={prices?.specialPrice} currencyCode={currency} />
                 ) : null}
               </div>
             </div>
-            {product?.prices?.msrpPrice && (
+            {prices?.msrpPrice && (
               <div className="flex items-center justify-between">
                 <div>MSRP</div>
                 <div className="flex gap-x-2">
-                  <Price className="" amount={product.prices.msrpPrice} currencyCode={currency} />
+                  <Price className="" amount={prices.msrpPrice} currencyCode={currency} />
                 </div>
               </div>
             )}
           </div>
 
           <Link
-            className="mt-auto w-full rounded-lg bg-slate-500 py-2 text-center leading-none text-white hover:bg-slate-600"
-            href={`/dashboard/product/${product.id}`}
+            className="w-full rounded-lg bg-slate-500 py-2 text-center leading-none text-white hover:bg-slate-600"
+            href={`/dashboard/product/${id}`}
           >
             <span>Show details</span>
           </Link>

@@ -6,16 +6,15 @@ import { Dialog, Transition } from '@headlessui/react';
 import { ShoppingCartIcon } from '@heroicons/react/24/outline';
 import Price from 'components/price';
 import { DEFAULT_OPTION } from 'lib/constants';
-import type { Cart } from 'lib/shopify/types';
+import type { Cart } from 'lib/marello/types';
 import { createUrl } from 'lib/utils';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Fragment, useEffect, useRef, useState } from 'react';
 import CloseCart from './close-cart';
-import { DeleteItemButton } from './delete-item-button';
-import { EditItemQuantityButton } from './edit-item-quantity-button';
 import OpenCart from './open-cart';
 import { RemoveCartButton } from './remove-cart-button';
+import { EditCartButton } from './edit-cart-button';
 import { SetCurrentCartButton } from './set-current-cart-button';
 
 type MerchandiseSearchParams = {
@@ -86,7 +85,7 @@ export default function CartModal({ cart }: { cart: string }) {
                 </div>
                 {carts && carts.length && (
                   <div className="flex flex-col gap-4">
-                    {carts.map((cart: any) => (
+                    {carts.map((cart: Cart) => (
                       <div
                         key={cart.id}
                         className={clsx(
@@ -97,26 +96,21 @@ export default function CartModal({ cart }: { cart: string }) {
                           }
                         )}
                       >
-                        <div className="grid w-full grid-cols-[2fr_1fr] items-start">
+                        <div className="grid w-full grid-cols-[3fr_1fr] items-start">
                           <h3 className="text-lg font-semibold">{cart.label}</h3>
-                          {cart.current === true ? (
-                            <span className="flex items-center justify-center rounded-full bg-slate-500 px-2 py-1 text-sm font-semibold text-white">
-                              current
-                            </span>
-                          ) : (
-                            <SetCurrentCartButton cartId={cart.id} />
-                          )}
+                          <div className="flex h-7 items-center justify-end gap-x-1">
+                            <EditCartButton cart={cart} />
+                            {cart.current === false ? <RemoveCartButton cartId={cart.id} /> : null}
+                          </div>
                         </div>
-                        <div className="flex w-full items-center justify-between">
+                        <div className="flex w-full items-center gap-x-2">
                           <a
                             className="btn bg-slate-500 p-2 text-center text-sm leading-none text-white hover:bg-slate-600"
                             href={`/dashboard/cart/${cart.id}`}
                           >
-                            <span>View cart</span>
+                            <span>View list</span>
                           </a>
-                          <div className="flex">
-                            {cart.current === false ? <RemoveCartButton cartId={cart.id} /> : null}
-                          </div>
+                          <SetCurrentCartButton cart={cart} />
                         </div>
                       </div>
                     ))}

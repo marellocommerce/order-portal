@@ -1,6 +1,6 @@
 'use client';
 
-import { TrashIcon } from '@heroicons/react/24/outline';
+import { TrashIcon } from '@heroicons/react/24/solid';
 import clsx from 'clsx';
 import { removeCart } from 'components/cart/actions';
 import LoadingDots from 'components/loading-dots';
@@ -37,11 +37,9 @@ export function RemoveCartButton({ cartId }: { cartId: string }) {
         type="button"
         onClick={() => setIsOpen(true)}
         aria-label="Delete shopping list"
-        className={
-          'ease justify-centertransition-all flex h-[17px] w-[17px] items-center duration-200'
-        }
+        className={'ease flex h-5 w-5 items-center justify-center transition-all duration-200'}
       >
-        <TrashIcon className="hover:text-accent-3 mx-[1px] h-4 w-4 text-red-500" />
+        <TrashIcon className="hover:text-accent-3 h-4 w-4" />
       </button>
 
       <Transition show={isOpen}>

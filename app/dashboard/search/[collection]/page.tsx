@@ -1,4 +1,9 @@
-import { getCollectionProducts, getCategoryDetails, getSalesChannelDetails } from 'lib/marello';
+import {
+  getCollectionProducts,
+  getCategoryDetails,
+  getSalesChannelDetails,
+  getCustomerData
+} from 'lib/marello';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 // import { useState } from 'react';
@@ -37,8 +42,11 @@ export default async function CategoryPage({
   const products = await getCollectionProducts({ collection: params.collection });
   const categoryDetails = await getCategoryDetails({ collection: params.collection });
   const salesChannelDetails = await getSalesChannelDetails();
+  const customerDataJson = await getCustomerData();
+  const customerData = customerDataJson ? JSON.parse(customerDataJson) : '';
 
   const { currency } = salesChannelDetails;
+  const discount = customerData ? customerData.discount : 0;
 
   const { name, description } = categoryDetails.attributes;
 
@@ -48,7 +56,7 @@ export default async function CategoryPage({
       {products.length === 0 ? (
         <p className="py-3 text-lg">{`No products found in this collection`}</p>
       ) : (
-        <ProductGrid products={products} currency={currency} />
+        <ProductGrid products={products} currency={currency} discount={discount} />
       )}
     </section>
   );

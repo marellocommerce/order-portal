@@ -15,7 +15,7 @@ export default async function Customer() {
 
   return (
     <div className="flex items-center gap-x-4">
-      <ul className="flex items-center gap-x-4 font-semibold">
+      <ul className="flex items-center gap-x-4 font-medium">
         <li>
           <LogoutButton />
         </li>

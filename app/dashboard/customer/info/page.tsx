@@ -12,27 +12,27 @@ export default async function Info() {
 
   return (
     <>
-      <h1 className="mb-8 text-5xl font-bold">Account information</h1>
+      <h1 className="mb-8 text-5xl font-thin uppercase">Account information</h1>
       <div>
-        <h2 className="mb-4 text-xl font-bold">Personal details</h2>
+        <h2 className="mb-4 text-xl font-semibold">Personal details</h2>
         {namePrefix && (
           <div>
-            <span className="font-bold">Prefix: </span> {namePrefix}
+            <span className="font-medium">Prefix: </span> {namePrefix}
           </div>
         )}
         {firstName && (
           <div>
-            <span className="font-bold">Name: </span> {firstName} {lastName}
+            <span className="font-medium">Name: </span> {firstName} {lastName}
           </div>
         )}
         {emailLowercase && (
           <div>
-            <span className="font-bold">Email: </span> {emailLowercase}
+            <span className="font-medium">Email: </span> {emailLowercase}
           </div>
         )}
         {company && (
           <div>
-            <span className="font-bold">Company: </span> {company}
+            <span className="font-medium">Company: </span> {company}
           </div>
         )}
       </div>

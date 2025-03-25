@@ -1,0 +1,72 @@
+import { BalancedInventory, InventoryItem, Supplier } from 'lib/marello/types';
+
+export function ProductInventory({
+  balancedInventory,
+  inventoryItem,
+  suppliers,
+  isCategoryPage = false
+}: {
+  balancedInventory: BalancedInventory;
+  inventoryItem: InventoryItem;
+  suppliers: Supplier[];
+  isCategoryPage: boolean | null;
+}) {
+  if (!balancedInventory || !inventoryItem) return null;
+  const { quantity } = balancedInventory;
+  const {
+    attributes,
+    onHandPromise,
+    dropShipPromise,
+    backOrderPromise,
+    preOrderPromise,
+    orderOnDemandPromise
+  } = inventoryItem;
+
+  const { backorderAllowed, canPreorder, orderOnDemandAllowed } = attributes;
+
+  const isOnHand = quantity > 0;
+  const showOnHand = isOnHand && onHandPromise;
+  const canBeDropShipped =
+    suppliers &&
+    suppliers.length > 0 &&
+    suppliers.some((supplier) => supplier.attributes.canDropship === true);
+  const showDropShip = canBeDropShipped && dropShipPromise;
+  const showBackOrder = backorderAllowed && backOrderPromise;
+  const showPreOrder = canPreorder && preOrderPromise;
+  const showOrderOnDemand = orderOnDemandAllowed && orderOnDemandPromise;
+  const fallback = {
+    id: 'fallback',
+    attributes: {
+      code: 'fallback',
+      denormalizedDefaultLabel: 'Not currently available'
+    }
+  };
+
+  const promiseToShow = showOnHand
+    ? onHandPromise
+    : showDropShip
+      ? dropShipPromise
+      : showBackOrder
+        ? backOrderPromise
+        : showPreOrder
+          ? preOrderPromise
+          : showOrderOnDemand
+            ? orderOnDemandPromise
+            : fallback;
+
+  return (
+    <>
+      {promiseToShow ? (
+        <span className="flex items-center gap-x-1">
+          {isCategoryPage ? (
+            <span
+              className={`inline-block h-4 w-4 rounded-full py-1
+              ${showOnHand || showDropShip || showBackOrder ? 'bg-emerald-500 text-white' : 'bg-red-500 text-white'}`}
+            ></span>
+          ) : null}
+          {promiseToShow?.attributes?.denormalizedDefaultLabel}
+        </span>
+      ) : null}
+    </>
+  );
+}

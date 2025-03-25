@@ -1,21 +1,40 @@
+'use client';
 import { ReactNode, Suspense } from 'react';
 
-import Footer from 'components/layout/footer';
+import { usePathname } from 'next/navigation';
 
 export const runtime = 'edge';
 
 export default async function AccountPage({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
+
+  const customerNavigationItems = [
+    {
+      label: 'Account information',
+      href: '/dashboard/customer/info'
+    },
+    {
+      label: 'Orders',
+      href: '/dashboard/customer/orders'
+    }
+  ];
+
   return (
     <>
-      <div className="mx-auto grid max-w-screen-2xl grid-cols-[400px_1fr] gap-x-16 py-16">
-        <div className="bg-slate-200 p-6">
-          <ul>
-            <li>
-              <a href="/dashboard/customer/info">Account information</a>
-            </li>
-            <li>
-              <a href="/dashboard/customer/orders">Orders</a>
-            </li>
+      <div className="mx-auto grid max-w-screen-2xl grid-cols-[400px_1fr] gap-x-16 py-12">
+        <div className="">
+          <h1 className="mb-6 text-5xl font-thin uppercase">My account</h1>
+          <ul className="flex flex-col gap-y-4">
+            {customerNavigationItems.map((item) => (
+              <li key={item.href} className="flex">
+                <a
+                  className={`flex h-10 w-full items-center rounded px-2 text-xl ${pathname === item.href ? 'font-medium' : ''}`}
+                  href={item.href}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
           </ul>
         </div>
         <Suspense>

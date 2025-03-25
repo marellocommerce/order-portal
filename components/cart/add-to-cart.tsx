@@ -2,8 +2,10 @@
 
 import { PlusIcon } from '@heroicons/react/24/outline';
 import clsx from 'clsx';
+import { useEffect } from 'react';
 import { addItem } from 'components/cart/actions';
 import LoadingDots from 'components/loading-dots';
+import { ProductToAdd } from 'lib/marello/types';
 // import { ProductVariant } from 'lib/marello/types';
 import { useSearchParams } from 'next/navigation';
 import { useFormState, useFormStatus } from 'react-dom';
@@ -11,13 +13,13 @@ import { useFormState, useFormStatus } from 'react-dom';
 function SubmitButton({ availableForSale }: { availableForSale: boolean }) {
   const { pending } = useFormStatus();
   const buttonClasses =
-    'relative flex w-full items-center justify-center rounded-full bg-blue-600 p-4 tracking-wide text-white';
+    'relative flex w-full items-center justify-center btn bg-slate-600 p-4 tracking-wide text-white min-w-[160px]';
   const disabledClasses = 'cursor-not-allowed opacity-60 hover:opacity-60';
 
   if (!availableForSale) {
     return (
       <button aria-disabled className={clsx(buttonClasses, disabledClasses)}>
-        Out Of Stock
+        Add To Cart
       </button>
     );
   }
@@ -35,7 +37,7 @@ function SubmitButton({ availableForSale }: { availableForSale: boolean }) {
       })}
     >
       <div className="absolute left-0 ml-4">
-        {pending ? <LoadingDots className="mb-3 bg-white" /> : <PlusIcon className="h-5" />}
+        {pending ? <LoadingDots className="mb-3 bg-white" /> : null}
       </div>
       Add To Cart
     </button>
@@ -43,20 +45,28 @@ function SubmitButton({ availableForSale }: { availableForSale: boolean }) {
 }
 
 export function AddToCart({
-  productId,
-  availableForSale
+  productsToAdd,
+  availableForSale,
+  afterSubmit
 }: {
-  productId: string;
+  productsToAdd: ProductToAdd[];
   availableForSale: boolean;
+  afterSubmit: () => void;
 }) {
   const [message, formAction] = useFormState(addItem, null);
   const searchParams = useSearchParams();
 
-  const addProductAction = formAction.bind(null, productId);
+  useEffect(() => {
+    if (message && message.includes('added') && typeof afterSubmit === 'function') {
+      afterSubmit();
+    }
+  }, [message]);
+
+  const addProductAction = formAction.bind(null, productsToAdd);
 
   return (
     <form action={addProductAction}>
-      <SubmitButton availableForSale={availableForSale} />
+      <SubmitButton availableForSale={availableForSale && productsToAdd.length > 0} />
       <p aria-live="polite" className="sr-only" role="status">
         {message}
       </p>

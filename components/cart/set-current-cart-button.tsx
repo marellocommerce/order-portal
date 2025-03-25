@@ -7,6 +7,7 @@ import LoadingDots from 'components/loading-dots';
 import { useState } from 'react';
 import { useFormState, useFormStatus } from 'react-dom';
 import { Dialog, Transition } from '@headlessui/react';
+import { Cart } from 'lib/marello/types';
 
 function SubmitButton() {
   const { pending } = useFormStatus();
@@ -17,7 +18,7 @@ function SubmitButton() {
       onClick={(e: React.FormEvent<HTMLButtonElement>) => {
         if (pending) e.preventDefault();
       }}
-      className="text-sm font-semibold"
+      className="btn bg-slate-500 text-sm text-white hover:bg-slate-600"
       aria-label="Remove shopping list"
       aria-disabled={pending}
     >
@@ -26,12 +27,16 @@ function SubmitButton() {
   );
 }
 
-export function SetCurrentCartButton({ cartId }: { cartId: string }) {
+export function SetCurrentCartButton({ cart }: { cart: Cart }) {
   const [message, formAction] = useFormState(setCurrentCart, null);
-  const actionWithCartId = formAction.bind(null, cartId);
+
+  const { current } = cart;
+  const actionWithCart = formAction.bind(null, cart);
+
+  if (current) return <span className="text-sm font-semibold">current</span>;
 
   return (
-    <form action={actionWithCartId} className="flex w-full flex-col gap-y-4">
+    <form action={actionWithCart} className="flex flex-col gap-y-4">
       <SubmitButton />
       <p aria-live="polite" className="sr-only" role="status">
         {message}

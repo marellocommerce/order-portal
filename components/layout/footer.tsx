@@ -14,9 +14,16 @@ export default async function Footer() {
   // const menu = await getMenu('next-js-frontend-footer-menu');
   const copyrightName = COMPANY_NAME || SITE_NAME || '';
 
+  const menu = [
+    {
+      title: 'Contact',
+      path: '/dashboard/contact'
+    }
+  ];
+
   return (
     <footer className="bg-slate-200 text-sm">
-      <div className="mx-auto flex w-full max-w-screen-2xl flex-col gap-6 px-6 py-12 text-sm md:flex-row md:gap-12 md:px-4 min-[1320px]:px-0 dark:border-neutral-700">
+      <div className="mx-auto grid w-full max-w-screen-2xl grid-cols-3 flex-col gap-6 gap-x-8 px-6 py-12 text-sm md:flex-row md:gap-12 md:px-4 min-[1320px]:px-0 dark:border-neutral-700">
         <Suspense
           fallback={
             <div className="flex h-[188px] w-[200px] flex-col gap-2">
@@ -29,7 +36,7 @@ export default async function Footer() {
             </div>
           }
         >
-          {/* <FooterMenu menu={menu} /> */}
+          <FooterMenu menu={menu} />
         </Suspense>
       </div>
       <div className="bg-white py-4">

@@ -24,6 +24,12 @@ export type Product = {
     specialPrice: string;
     msrpPrice: string;
   };
+  suppliers: Supplier[];
+  balancedInventory: {
+    productId: string;
+    quantity: number;
+  };
+  inventoryItem: InventoryItem;
   relationships: {
     names: {
       data: {
@@ -35,7 +41,83 @@ export type Product = {
         id: string;
       };
     };
+    suppliers: {
+      data: {
+        id: string;
+      }[];
+    };
   };
+};
+
+export type InventoryItem = {
+  productId: string;
+  attributes: {
+    backOrdersDatetime: Date;
+    backorderAllowed: boolean;
+    canPreorder: boolean;
+    desiredInventory: number;
+    enableBatchInventory: boolean;
+    maxQtyToBackorder: number;
+    maxQtyToPreorder: number;
+    orderOnDemandAllowed: boolean;
+    preOrdersDatetime: Date;
+    purchaseInventory: number;
+  };
+  onHandPromise: {
+    id: string;
+    attributes: {
+      code: string;
+      denormalizedDefaultLabel: string;
+    };
+  };
+  dropShipPromise: {
+    id: string;
+    attributes: {
+      code: string;
+      denormalizedDefaultLabel: string;
+    };
+  };
+  backOrderPromise: {
+    id: string;
+    attributes: {
+      code: string;
+      denormalizedDefaultLabel: string;
+    };
+  };
+  preOrderPromise: {
+    id: string;
+    attributes: {
+      code: string;
+      denormalizedDefaultLabel: string;
+    };
+  };
+  orderOnDemandPromise: {
+    id: string;
+    attributes: {
+      code: string;
+      denormalizedDefaultLabel: string;
+    };
+  };
+};
+
+export type Supplier = {
+  id: string;
+  attributes: {
+    quantityOfUnit: number;
+    priority: number;
+    cost: number;
+    canDropship: boolean;
+  };
+};
+
+export type BalancedInventory = {
+  productId: string;
+  quantity: number;
+};
+
+export type ProductToAdd = {
+  id: string;
+  quantity: number;
 };
 
 export type TicketCategory = {
@@ -43,4 +125,32 @@ export type TicketCategory = {
     name: string;
   };
   id: string;
+};
+
+export type Cart = {
+  id: string;
+  label: string;
+  current: boolean;
+};
+
+export type CartItem = {
+  type: string;
+  id: string;
+  attributes: {
+    productName: string;
+    productSku: string;
+    quantity: number;
+  };
+};
+
+export type Variant = {
+  id: string;
+  attributes: {
+    denormalizedDefaultName: string;
+  };
+};
+
+export type Menu = {
+  title: string;
+  path: string;
 };
