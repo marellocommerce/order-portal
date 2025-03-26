@@ -91,7 +91,8 @@ export async function getSalesChannelDetails() {
 async function mergeProductsWithIncluded(
   products: Product[],
   included: any[],
-  salesChannelData: string
+  salesChannelData: string,
+  variantFields?: any
 ) {
   const localization = salesChannelData
     ? JSON.parse(salesChannelData)?.relationships?.localization?.data?.id
@@ -130,6 +131,15 @@ async function mergeProductsWithIncluded(
       (supplier: any) => supplier.relationships.product.data.id === product.id
     );
 
+    const variantFieldValues = variantFields
+      ? variantFields.reduce((acc: any, key: any) => {
+          if (product.relationships[key] && product.relationships[key].data) {
+            acc.push({ id: key, value: product.relationships[key].data.id });
+          }
+          return acc;
+        }, [])
+      : null;
+
     const image = productImages.find((img) => img.id === product?.relationships?.image?.data?.id);
     return {
       ...product,
@@ -141,7 +151,8 @@ async function mergeProductsWithIncluded(
       prices: productPrices,
       balancedInventory: productBalancedInventory,
       inventoryItem: productInventoryItems,
-      suppliers: productSuppliersData
+      suppliers: productSuppliersData,
+      variantFieldValues: variantFieldValues
     };
   });
 }
@@ -887,12 +898,15 @@ export async function getProductVariants(variantId: string) {
   const variantDescription =
     variantDescriptions.length > 0 ? variantDescriptions[0].attributes.text : '';
 
+  const variantFields = productVariantsData?.attributes?.variantFields;
+
   const salesChannelData = await getSalesChannelData();
 
   const productsWithMappedAttributes = await mergeProductsWithIncluded(
     variantProducts?.data,
     variantProducts?.included ? variantProducts?.included : [],
-    salesChannelData
+    salesChannelData,
+    variantFields
   );
 
   return {

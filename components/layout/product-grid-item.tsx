@@ -51,7 +51,6 @@ export default function ProductGridItem({
               inventoryItem={inventoryItem}
               balancedInventory={balancedInventory}
               suppliers={suppliers}
-              isCategoryPage={true}
             />
           </div>
           <div className="mb-2 mt-auto h-12">

@@ -10,7 +10,9 @@ import { HIDDEN_PRODUCT_TAG } from 'lib/constants';
 import { getProduct } from 'lib/marello';
 import { Variant } from 'lib/marello/types';
 import { getSalesChannelDetails } from 'lib/marello';
-import { ProductVariants } from 'components/product/productVariants';
+import { ProductVariants } from 'components/product/product-variants';
+import { ProductSpecifications } from 'components/product/product-specifications';
+import { ProductAssets } from 'components/product/product-assets';
 import Link from 'next/link';
 
 export const runtime = 'edge';
@@ -95,7 +97,11 @@ export default async function ProductPage({ params }: { params: { handle: string
             />
           </div>
           {variantProducts && variantProducts.length > 0 && (
-            <ProductVariants variants={variantProducts} currency={currency} />
+            <>
+              <ProductVariants variants={variantProducts} currency={currency} />
+              <ProductSpecifications />
+              <ProductAssets />
+            </>
           )}
         </div>
       </div>

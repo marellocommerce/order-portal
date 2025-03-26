@@ -3,13 +3,11 @@ import { BalancedInventory, InventoryItem, Supplier } from 'lib/marello/types';
 export function ProductInventory({
   balancedInventory,
   inventoryItem,
-  suppliers,
-  isCategoryPage = false
+  suppliers
 }: {
   balancedInventory: BalancedInventory;
   inventoryItem: InventoryItem;
   suppliers: Supplier[];
-  isCategoryPage: boolean | null;
 }) {
   if (!balancedInventory || !inventoryItem) return null;
   const { quantity } = balancedInventory;
@@ -22,7 +20,7 @@ export function ProductInventory({
     orderOnDemandPromise
   } = inventoryItem;
 
-  const { backorderAllowed, canPreorder, orderOnDemandAllowed } = attributes;
+  const { backorderAllowed, canPreorder, orderOnDemandAllowed, preOrdersDatetime } = attributes;
 
   const isOnHand = quantity > 0;
   const showOnHand = isOnHand && onHandPromise;
@@ -58,13 +56,22 @@ export function ProductInventory({
     <>
       {promiseToShow ? (
         <span className="flex items-center gap-x-1">
-          {isCategoryPage ? (
-            <span
-              className={`inline-block h-4 w-4 rounded-full py-1
-              ${showOnHand || showDropShip ? 'bg-emerald-500' : showBackOrder || showPreOrder || showOrderOnDemand ? 'bg-blue-500' : 'bg-red-500'}`}
-            ></span>
-          ) : null}
+          <span
+            className={`inline-block h-4 w-4 rounded-full py-1
+            ${showOnHand || showDropShip ? 'bg-emerald-500' : showBackOrder || showPreOrder || showOrderOnDemand ? 'bg-blue-500' : 'bg-red-500'}`}
+          ></span>
           {promiseToShow?.attributes?.denormalizedDefaultLabel}
+          {showPreOrder && preOrdersDatetime ? (
+            <span className="text-xs text-gray-500">
+              (
+              {new Date(preOrdersDatetime).toLocaleDateString('en-US', {
+                month: 'short',
+                day: 'numeric',
+                year: 'numeric'
+              })}
+              )
+            </span>
+          ) : null}
         </span>
       ) : null}
     </>

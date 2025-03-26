@@ -24,6 +24,15 @@ export function ProductVariants({ variants, currency }: { variants: Product[]; c
   const hasMsrpPrice = variants.find((variant: Product) => variant.prices?.msrpPrice)?.prices
     ?.msrpPrice;
 
+  const customAttributes = variants.find(
+    (variant: Product) => variant.variantFieldValues
+  )?.variantFieldValues;
+  const customAttributesCount = customAttributes?.length;
+
+  if (customAttributesCount) {
+    gridColumns += customAttributesCount;
+  }
+
   if (hasDefaultPrice) {
     gridColumns++;
   }
@@ -76,13 +85,19 @@ export function ProductVariants({ variants, currency }: { variants: Product[]; c
           style={{ gridTemplateColumns: gridColumnsStyle }}
         >
           <div>SKU</div>
+          {customAttributes
+            ? customAttributes.map((attribute: any) => (
+                <div key={attribute.id}>{attribute.id ? attribute.id.split('_')[0] : null}</div>
+              ))
+            : null}
           {hasDefaultPrice ? <div>Price</div> : null}
           {hasDefaultPrice ? <div>MSRP</div> : null}
           <div>Est. Shipping</div>
           <div className="sr-only">Quantity</div>
         </div>
         {variants.map((variant: Product) => {
-          const { id, prices, balancedInventory, inventoryItem, suppliers } = variant;
+          const { id, prices, balancedInventory, inventoryItem, suppliers, variantFieldValues } =
+            variant;
           const price = prices?.specialPrice || prices?.defaultPrice;
           const msrpPrice = prices?.msrpPrice;
           const quantity =
@@ -91,6 +106,13 @@ export function ProductVariants({ variants, currency }: { variants: Product[]; c
           return (
             <div key={id} className={gridClass} style={{ gridTemplateColumns: gridColumnsStyle }}>
               <span className="">{id}</span>
+              {variantFieldValues
+                ? variantFieldValues.map((attribute: any) => (
+                    <span className="capitalize" key={attribute.id}>
+                      {attribute.value}
+                    </span>
+                  ))
+                : null}
               {hasDefaultPrice ? (
                 <span className="font-medium">
                   {price ? <Price amount={price} currencyCode={currency} /> : null}
@@ -105,7 +127,6 @@ export function ProductVariants({ variants, currency }: { variants: Product[]; c
                 balancedInventory={balancedInventory}
                 inventoryItem={inventoryItem}
                 suppliers={suppliers}
-                isCategoryPage={false}
               />
               <QuantityStepper handleChange={handleQuantityChange} id={id} value={quantity} />
             </div>

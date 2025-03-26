@@ -30,23 +30,8 @@ export type Product = {
     quantity: number;
   };
   inventoryItem: InventoryItem;
-  relationships: {
-    names: {
-      data: {
-        id: string;
-      }[];
-    };
-    image: {
-      data: {
-        id: string;
-      };
-    };
-    suppliers: {
-      data: {
-        id: string;
-      }[];
-    };
-  };
+  relationships: any;
+  variantFieldValues: any;
 };
 
 export type InventoryItem = {
