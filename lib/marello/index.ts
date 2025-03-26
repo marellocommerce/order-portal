@@ -45,6 +45,7 @@ export async function authorizeUser(email: string) {
 
   if (res.ok) {
     const customerData = data?.data?.attributes;
+    const customerEmail = data?.data?.id.toLowerCase();
     const companyData = data?.included?.find(
       (item: any) => item.type === 'marellocompanies'
     )?.attributes;
@@ -54,9 +55,10 @@ export async function authorizeUser(email: string) {
     cookies().set(
       'customer_auth',
       JSON.stringify({
+        ...customerData,
         company: companyName,
         discountPercentage: customerDiscount,
-        ...customerData
+        emailLowercase: customerData?.emailLowercase ? customerData.emailLowercase : customerEmail
       }),
       {
         maxAge: 24 * 60 * 60,
@@ -858,7 +860,7 @@ export async function getProductVariants(variantId: string) {
   const productVariantsData = productVariants?.data;
 
   const productsRes = await fetch(
-    `${apiEndpoint}/marellovariants/${variantId}/products?include=suppliers`,
+    `${apiEndpoint}/marellovariants/${variantId}/products?include=suppliers,descriptions`,
     {
       method: 'GET',
       headers: {
@@ -870,25 +872,32 @@ export async function getProductVariants(variantId: string) {
 
   const variantProducts = await productsRes.json();
 
-  const variantName = productVariantsData.attributes.denormalizedDefaultName;
-
   if (!variantProducts) {
     return {
       variantName: '',
+      variantDescription: '',
       variantProducts: []
     };
   }
+
+  const variantName = productVariantsData.attributes.denormalizedDefaultName;
+  const variantDescriptions = productVariants?.included?.filter(
+    (item: any) => item.type === 'localizedfallbackvalues' && !item.relationships.localization.data
+  );
+  const variantDescription =
+    variantDescriptions.length > 0 ? variantDescriptions[0].attributes.text : '';
 
   const salesChannelData = await getSalesChannelData();
 
   const productsWithMappedAttributes = await mergeProductsWithIncluded(
     variantProducts?.data,
-    variantProducts?.included,
+    variantProducts?.included ? variantProducts?.included : [],
     salesChannelData
   );
 
   return {
     variantName,
+    variantDescription,
     variantProducts: productsWithMappedAttributes
   };
 }

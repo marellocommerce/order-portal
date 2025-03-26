@@ -37,10 +37,12 @@ export default async function Navbar() {
             >
               <Image
                 src={logo ? MARELLO_STORE_DOMAIN + logo : '/images/placeholder-logo-black.png'}
-                width={120}
-                height={36}
+                width={0}
+                height={0}
+                sizes="100vw"
+                style={{ width: '100%', height: 'auto' }} // optional
                 alt="Logo"
-                className="max-h-16 w-auto"
+                className="max-h-10 w-auto"
                 priority
               />
             </Link>

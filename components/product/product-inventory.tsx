@@ -61,7 +61,7 @@ export function ProductInventory({
           {isCategoryPage ? (
             <span
               className={`inline-block h-4 w-4 rounded-full py-1
-              ${showOnHand || showDropShip || showBackOrder ? 'bg-emerald-500 text-white' : 'bg-red-500 text-white'}`}
+              ${showOnHand || showDropShip ? 'bg-emerald-500' : showBackOrder || showPreOrder || showOrderOnDemand ? 'bg-blue-500' : 'bg-red-500'}`}
             ></span>
           ) : null}
           {promiseToShow?.attributes?.denormalizedDefaultLabel}

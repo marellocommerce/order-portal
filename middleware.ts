@@ -56,6 +56,7 @@ export function middleware(req: NextRequest) {
           let cartId = '';
           let cartLabel = '';
           let carts = [];
+
           for (const cart of data.data) {
             carts.push({
               id: cart.id,
@@ -68,20 +69,67 @@ export function middleware(req: NextRequest) {
             }
           }
 
-          response.cookies.set(
-            'cart',
-            JSON.stringify({
-              cartId,
-              cartLabel,
-              carts
-            }),
-            {
-              maxAge: 24 * 60 * 60,
-              httpOnly: true
-            }
-          );
+          response.cookies.set('cart', JSON.stringify({ cartId, cartLabel, carts }), {
+            maxAge: 24 * 60 * 60,
+            httpOnly: true
+          });
+
+          return response;
+        } else {
+          return fetch(`${apiEndpoint}/marelloshoppinglists`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/vnd.api+json',
+              Authorization: `Bearer ${marelloToken}`
+            },
+            body: JSON.stringify({
+              data: {
+                type: 'marelloshoppinglists',
+                attributes: {
+                  current: 1,
+                  label: 'Shopping List'
+                },
+                relationships: {
+                  customer: {
+                    data: {
+                      type: 'marellocustomers',
+                      id: email
+                    }
+                  }
+                }
+              }
+            })
+          })
+            .then((res) => {
+              if (!res.ok) {
+                throw new Error('Failed to create cart for customer. ' + res.statusText);
+              }
+              return res.json();
+            })
+            .then((createCartRes) => {
+              if (createCartRes.data) {
+                response.cookies.set(
+                  'cart',
+                  JSON.stringify({
+                    cartId: createCartRes.data.id,
+                    cartLabel: 'Shopping List',
+                    carts: [
+                      {
+                        id: createCartRes.data.id,
+                        label: 'Shopping List',
+                        current: true
+                      }
+                    ]
+                  }),
+                  {
+                    maxAge: 24 * 60 * 60,
+                    httpOnly: true
+                  }
+                );
+              }
+              return response;
+            });
         }
-        return response;
       })
       .catch((error) => {
         console.error('Error fetching carts for customer:', error);

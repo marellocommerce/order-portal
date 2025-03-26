@@ -16,15 +16,17 @@ export function ProductDescription({
   variantData: any;
   hasVariants: boolean;
 }) {
-  const { variantName } = variantData;
+  const { variantName, variantDescription } = variantData;
 
   if (!product) return null;
 
   return (
     <>
       <div className="mb-6 flex flex-col pb-6">
-        <h1 className="mb-2 text-5xl font-thin">{variantName ? variantName : product.name}</h1>
-
+        <h1 className="mb-4 text-5xl font-thin">{variantName ? variantName : product.name}</h1>
+        {variantDescription ? (
+          <Prose className="mb-6 text-xl font-light" html={variantDescription} />
+        ) : null}
         {!hasVariants ? (
           product.prices?.specialPrice ? (
             <Fragment>
@@ -57,11 +59,7 @@ export function ProductDescription({
       ) : null} */}
       {!hasVariants ? (
         <Suspense fallback={null}>
-          <AddToCart
-            availableForSale={true}
-            productsToAdd={[{ id: product.id, quantity: 1 }]}
-            afterSubmit={() => {}}
-          />
+          <AddToCart availableForSale={true} productsToAdd={[{ id: product.id, quantity: 1 }]} />
         </Suspense>
       ) : null}
     </>

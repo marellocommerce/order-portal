@@ -51,7 +51,7 @@ export function AddToCart({
 }: {
   productsToAdd: ProductToAdd[];
   availableForSale: boolean;
-  afterSubmit: () => void;
+  afterSubmit?: () => void;
 }) {
   const [message, formAction] = useFormState(addItem, null);
   const searchParams = useSearchParams();
