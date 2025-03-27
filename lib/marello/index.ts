@@ -46,10 +46,10 @@ export async function authorizeUser(email: string) {
   if (res.ok) {
     const customerData = data?.data?.attributes;
     const customerEmail = data?.data?.id.toLowerCase();
-    const companyData = data?.included?.find(
-      (item: any) => item.type === 'marellocompanies'
-    )?.attributes;
-    const companyName = companyData ? companyData.name : '';
+    const companyData = data?.included?.find((item: any) => item.type === 'marellocompanies');
+
+    const companyName = companyData ? companyData?.attributes?.name : '';
+    const companyId = companyData ? companyData.id : '';
     const customerDiscount = companyData ? companyData.discountPercentage : 0;
 
     cookies().set(
@@ -57,6 +57,7 @@ export async function authorizeUser(email: string) {
       JSON.stringify({
         ...customerData,
         company: companyName,
+        companyId: companyId,
         discountPercentage: customerDiscount,
         emailLowercase: customerData?.emailLowercase ? customerData.emailLowercase : customerEmail
       }),
@@ -306,7 +307,7 @@ export async function createCart(cartName: string) {
 
   if (cartRes?.data?.id && currentCartData) {
     let cartId = cartRes?.data?.id;
-    let cartLabel = 'Shopping List';
+    let cartLabel = cartName ? cartName : 'Shopping List';
     let currentCarts = currentCartData.carts;
     let newCarts = [{ id: cartId, label: cartName, current: true }];
 
@@ -1009,6 +1010,155 @@ export async function createTicket({
 
   if (!res.ok) {
     throw new Error('Failed to submit the data. Please try again.');
+  }
+
+  return res.ok;
+}
+
+export async function getCompanyAddresses(companyId: string) {
+  const token = await getAuthToken();
+
+  if (!token) {
+    return [];
+  }
+
+  const res = await fetch(
+    `${apiEndpoint}/marellocompanies/${companyId}?fields[marellocompanies]=addresses&include=addresses`,
+    {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/vnd.api+json',
+        Authorization: `Bearer ${token}`
+      }
+    }
+  );
+
+  const companyResponse = await res.json();
+
+  const addresses = companyResponse?.included?.filter(
+    (item: any) => item.type === 'marelloaddresses'
+  );
+  const formattedAddresses = addresses.map((address: any) => {
+    return {
+      id: address.id,
+      street: address.attributes.street,
+      city: address.attributes.city,
+      postalCode: address.attributes.postalCode
+    };
+  });
+
+  return formattedAddresses;
+}
+
+export async function createOrder({
+  items,
+  shippingAddress,
+  shippingDate,
+  poNumber,
+  orderNote
+}: {
+  items: any;
+  shippingAddress: string;
+  shippingDate: string;
+  poNumber: string;
+  orderNote: string;
+}) {
+  const token = await getAuthToken();
+
+  if (!token) {
+    return null;
+  }
+
+  const customerData = await getCustomerData();
+  const email = customerData ? JSON.parse(customerData).emailLowercase : '';
+
+  if (!email) {
+    return null;
+  }
+
+  const res = await fetch(`${apiEndpoint}/marelloorders`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/vnd.api+json',
+      Authorization: `Bearer ${token}`
+    },
+    body: JSON.stringify({
+      data: {
+        type: 'marelloorders',
+        attributes: {
+          poNumber: poNumber,
+          orderNote: orderNote,
+          paymentMethod: 'mastercard',
+          shippingMethod: 'manual_shipping_3'
+        },
+        relationships: {
+          billingAddress: {
+            data: {
+              type: 'marelloaddresses',
+              id: shippingAddress
+            }
+          },
+          shippingAddress: {
+            data: {
+              type: 'marelloaddresses',
+              id: shippingAddress
+            }
+          },
+          customer: {
+            data: {
+              type: 'marellocustomers',
+              id: email
+            }
+          },
+          salesChannel: {
+            data: {
+              type: 'marellosaleschannels',
+              id: saleschannel
+            }
+          },
+          items: {
+            data: items.map((item: any) => {
+              return {
+                type: 'marelloorderitems',
+                id: `unique-id-${item.id}`
+              };
+            })
+          }
+        }
+      },
+      included: items.map((item: any) => {
+        return {
+          type: 'marelloorderitems',
+          id: `unique-id-${item.id}`,
+          attributes: {
+            quantity: item.quantity,
+            price: 0,
+            tax: 0,
+            rowTotalInclTax: 0,
+            rowTotalExclTax: 0,
+            itemType: 'delivery'
+          },
+          relationships: {
+            product: {
+              data: {
+                type: 'marelloproducts',
+                id: item.id
+              }
+            },
+            taxCode: {
+              data: {
+                type: 'marellotaxcodes',
+                id: 'NL_high'
+              }
+            }
+          }
+        };
+      })
+    })
+  });
+
+  if (!res.ok) {
+    throw new Error('Failed to create the order. Please try again.');
   }
 
   return res.ok;

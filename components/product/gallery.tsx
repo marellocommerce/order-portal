@@ -28,7 +28,7 @@ export function Gallery({ images }: { images: { src: string; altText: string }[]
 
   return (
     <>
-      <div className="relative mx-auto aspect-square h-full max-h-[550px] overflow-hidden rounded-lg border border-slate-400">
+      <div className="relative mx-auto aspect-square max-h-[550px] w-full overflow-hidden rounded-lg border border-slate-400">
         {images[imageIndex] && (
           <Image
             className="h-full w-full object-contain"

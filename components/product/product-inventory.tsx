@@ -9,7 +9,21 @@ export function ProductInventory({
   inventoryItem: InventoryItem;
   suppliers: Supplier[];
 }) {
-  if (!balancedInventory || !inventoryItem) return null;
+  const fallback = {
+    id: 'fallback',
+    attributes: {
+      code: 'fallback',
+      denormalizedDefaultLabel: 'Not currently available'
+    }
+  };
+
+  if (!balancedInventory || !inventoryItem)
+    return (
+      <span className="flex items-center gap-x-1">
+        <span className={`inline-block h-4 w-4 rounded-full bg-red-500 py-1`}></span>
+        {fallback.attributes.denormalizedDefaultLabel}
+      </span>
+    );
   const { quantity } = balancedInventory;
   const {
     attributes,
@@ -32,13 +46,6 @@ export function ProductInventory({
   const showBackOrder = backorderAllowed && backOrderPromise;
   const showPreOrder = canPreorder && preOrderPromise;
   const showOrderOnDemand = orderOnDemandAllowed && orderOnDemandPromise;
-  const fallback = {
-    id: 'fallback',
-    attributes: {
-      code: 'fallback',
-      denormalizedDefaultLabel: 'Not currently available'
-    }
-  };
 
   const promiseToShow = showOnHand
     ? onHandPromise

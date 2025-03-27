@@ -1,5 +1,5 @@
 import Navbar from 'components/layout/navbar';
-import { Roboto } from 'next/font/google';
+import { Montserrat } from 'next/font/google';
 import { ensureStartsWith } from 'lib/utils';
 import { ReactNode, Suspense } from 'react';
 import './globals.css';
@@ -12,7 +12,7 @@ const baseUrl = process.env.NEXT_PUBLIC_VERCEL_URL
 const twitterCreator = TWITTER_CREATOR ? ensureStartsWith(TWITTER_CREATOR, '@') : undefined;
 const twitterSite = TWITTER_SITE ? ensureStartsWith(TWITTER_SITE, 'https://') : undefined;
 
-const roboto = Roboto({
+const montserrat = Montserrat({
   weight: ['100', '300', '400', '500', '700'], // Specify which font weights to load
   subsets: ['latin'] // Specify character subsets
 });
@@ -39,7 +39,7 @@ export const metadata = {
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={roboto.className}>
+    <html lang="en" className={montserrat.className}>
       <body className=" text-black">
         <Suspense>
           <main>{children}</main>

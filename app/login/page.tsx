@@ -4,6 +4,7 @@ import { FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import { authorizeUser } from 'lib/marello';
 import Image from 'next/image';
+import { getSalesChannelDetails } from 'lib/marello';
 
 export default function LoginPage() {
   const router = useRouter();

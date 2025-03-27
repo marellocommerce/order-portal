@@ -20,7 +20,7 @@ export default async function HomePage() {
       <Suspense>
         {/* <Carousel /> */}
         <div className="p-16">
-          <h1 className="text-center text-5xl font-bold">Welcome to the ACME order portal</h1>
+          <h1 className="text-center text-5xl font-bold">Welcome to your order portal</h1>
         </div>
       </Suspense>
     </>

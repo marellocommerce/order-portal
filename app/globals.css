@@ -30,12 +30,12 @@ input[type='number'],
 input[type='email'],
 input[type='password'],
 input[type='search'] {
-  @apply h-8 w-full border-[0.5px] border-gray-400 px-2;
+  @apply h-8 w-full rounded-sm border-[0.5px] border-gray-400 px-2;
 }
 
 select,
 textarea {
-  @apply w-full border-[0.5px] border-gray-400 px-2;
+  @apply min-h-8 w-full rounded-sm border-[0.5px] border-gray-400 px-2;
 }
 
 .btn {

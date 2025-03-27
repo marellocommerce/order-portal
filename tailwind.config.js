@@ -7,7 +7,7 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Roboto', 'sans-serif']
+        sans: ['Montserrat', 'sans-serif']
       },
       backgroundImage: {
         'login-page': "url('/images/login-page-bg.jpg')"
