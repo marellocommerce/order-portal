@@ -9,7 +9,7 @@ export default async function OrderPage() {
   if (!customerDataJson) return notFound();
   const customerData = JSON.parse(customerDataJson);
 
-  const { namePrefix, firstName, lastName, emailLowercase, company, companyId } = customerData;
+  const { emailLowercase } = customerData;
   const orders = await getCustomerOrders(emailLowercase);
 
   const nonCompletedOrders = orders.filter((order: any) => order.orderStatus.id !== 'shipped');
@@ -18,7 +18,7 @@ export default async function OrderPage() {
   return (
     <>
       <div>
-        <h1 className="mb-8 text-3xl font-thin uppercase">Orders</h1>
+        <h1 className="mb-4 text-3xl font-thin uppercase">Orders</h1>
         <div className="flex flex-col gap-y-2">
           {orders && orders.length > 0 ? (
             <>

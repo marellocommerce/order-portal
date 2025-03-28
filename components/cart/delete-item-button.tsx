@@ -61,7 +61,7 @@ export function DeleteItemButton({
         aria-label="Delete shopping list"
         className={'ease flex h-5 w-5 items-center justify-center transition-all duration-200'}
       >
-        <TrashIcon className="hover:text-accent-3 h-4 w-4" />
+        <TrashIcon className="hover:text-accent-3 h-4 w-4 text-slate-600" />
       </button>
 
       <Transition show={isOpen}>

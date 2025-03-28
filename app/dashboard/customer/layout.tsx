@@ -10,7 +10,7 @@ export default async function AccountPage({ children }: { children: ReactNode })
 
   const customerNavigationItems = [
     {
-      label: 'Account information',
+      label: 'My Profile',
       href: '/dashboard/customer/info'
     },
     {
@@ -21,14 +21,14 @@ export default async function AccountPage({ children }: { children: ReactNode })
 
   return (
     <>
-      <div className="mx-auto grid max-w-screen-2xl grid-cols-[280px_1fr] gap-x-2 py-16">
+      <div className="mx-auto grid max-w-screen-2xl grid-cols-[1fr_5fr] gap-x-6 py-16">
         <div className="">
           <h1 className="mb-6 text-3xl font-thin uppercase">My account</h1>
           <ul className="flex flex-col gap-y-4">
             {customerNavigationItems.map((item) => (
               <li key={item.href} className="flex">
                 <a
-                  className={`flex h-10 w-full items-center rounded px-2 text-xl ${pathname === item.href ? 'font-semibold' : ''}`}
+                  className={`flex h-10 w-full items-center rounded px-2 text-xl font-light ${pathname.includes(item.href) ? 'bg-slate-700 text-white' : ''}`}
                   href={item.href}
                 >
                   {item.label}

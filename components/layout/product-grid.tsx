@@ -8,17 +8,19 @@ import Toolbar from 'components/layout/search/toolbar';
 
 export default function ProductGrid({
   products,
-  currency
+  currency,
+  showToolbar = true
 }: {
   products: Product[];
   currency: string;
+  showToolbar?: boolean;
 }) {
   const [viewMode, setViewMode] = useState('grid');
 
   return (
     <>
-      <Toolbar viewMode={viewMode} setViewMode={setViewMode} />
-      <Grid className="grid-cols-1 py-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
+      {showToolbar ? <Toolbar viewMode={viewMode} setViewMode={setViewMode} /> : null}
+      <Grid className="grid-cols-1 py-8 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
         <ProductGridItems products={products} currency={currency} viewMode={viewMode} />
       </Grid>
     </>

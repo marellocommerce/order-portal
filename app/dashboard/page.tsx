@@ -3,8 +3,10 @@ import { ThreeItemGrid } from 'components/grid/three-items';
 import Footer from 'components/layout/footer';
 import { Suspense } from 'react';
 import { cookies } from 'next/headers';
-
+import Image from 'next/image';
 export const runtime = 'edge';
+import { getCollectionProducts } from 'lib/marello';
+import ProductGrid from 'components/layout/product-grid';
 
 export const metadata = {
   description: 'High-performance order portal built with Next.js, Vercel, and Marello.',
@@ -14,13 +16,51 @@ export const metadata = {
 };
 
 export default async function HomePage() {
+  const newProducts = await getCollectionProducts({ collection: '17' });
+
   return (
     <>
       {/* <ThreeItemGrid /> */}
       <Suspense>
         {/* <Carousel /> */}
-        <div className="p-16">
-          <h1 className="text-center text-5xl font-bold">Welcome to your order portal</h1>
+        <div className="">
+          <div className="grid grid-cols-3">
+            <Image
+              src={'/images/hero-image-1.png'}
+              width={0}
+              height={0}
+              sizes="100vw"
+              style={{ width: '100%', height: 'auto' }} // optional
+              alt="Logo"
+              className="w-auto"
+              priority
+            />
+            <Image
+              src={'/images/hero-image-2.png'}
+              width={0}
+              height={0}
+              sizes="100vw"
+              style={{ width: '100%', height: 'auto' }} // optional
+              alt="Logo"
+              className="w-auto"
+              priority
+            />
+            <Image
+              src={'/images/hero-image-3.png'}
+              width={0}
+              height={0}
+              sizes="100vw"
+              style={{ width: '100%', height: 'auto' }} // optional
+              alt="Logo"
+              className="w-auto"
+              priority
+            />
+          </div>
+          {newProducts.length > 0 ? (
+            <div className="mx-auto max-w-screen-2xl">
+              <ProductGrid products={newProducts} currency={'EUR'} showToolbar={false} />
+            </div>
+          ) : null}
         </div>
       </Suspense>
     </>

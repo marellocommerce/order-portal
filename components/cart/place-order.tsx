@@ -66,7 +66,7 @@ export function PlaceOrder({ items, addresses }: { items: CartItem[]; addresses:
       </div>
       <div>
         <span className="mb-1 block font-medium">Order note</span>
-        <textarea rows={4} name="order-note" placeholder="Leave a note for your vendor"></textarea>
+        <textarea name="order-note" placeholder="Leave a note for your vendor"></textarea>
       </div>
       <PlaceOrderButton />
       <p aria-live="polite" className="sr-only" role="status">

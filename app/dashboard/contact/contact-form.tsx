@@ -71,7 +71,7 @@ export default async function ContactForm({
         <input type="hidden" name="ticketSource" value="web" />
         <input type="hidden" name="ticketPriority" value="normal" />
         <div>
-          <h2 className="mb-8 text-2xl font-bold">Your details</h2>
+          <h2 className="mb-8 text-2xl font-medium">Your details</h2>
           <div className="flex flex-col gap-y-4">
             <div className="grid grid-cols-[166px_1fr] gap-x-6 text-end">
               <label className="leading-8" htmlFor="namePrefix">
@@ -127,7 +127,7 @@ export default async function ContactForm({
           </div>
         </div>
         <div>
-          <h2 className="mb-8 text-2xl font-bold">Message</h2>
+          <h2 className="mb-8 text-2xl font-medium">Message</h2>
           <div className="flex flex-col gap-y-4">
             <div className="grid grid-cols-[166px_1fr] gap-x-6 text-end">
               <label className="relative leading-8" htmlFor="category">
@@ -165,7 +165,7 @@ export default async function ContactForm({
           </div>
         </div>
         <div className="col-span-full flex justify-end">
-          <button className="btn btn-primary" type="submit">
+          <button className="btn btn-primary h-12 min-w-[160px]" type="submit">
             Submit
           </button>
         </div>

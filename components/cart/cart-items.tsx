@@ -19,11 +19,11 @@ export default function CartItems({
   return (
     <>
       {items.map((item: CartItem) => (
-        <div key={item.id} className="grid grid-cols-[1fr_160px_24px] gap-x-4">
+        <div key={item.id} className="grid grid-cols-[1fr_1fr_160px_24px] items-center gap-x-4">
           <div>
-            <h3 className="text-lg font-medium">{item.attributes.productName}</h3>
-            <p>{item.attributes.productSku}</p>
+            <h3 className="">{item.attributes.productName}</h3>
           </div>
+          <div>{item.attributes.productSku}</div>
           <div className="flex justify-center">
             <QuantityStepper
               handleChange={handleQuantityChange}

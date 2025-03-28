@@ -16,7 +16,12 @@ export default function ProductGridItems({
   return (
     <>
       {products.map((product) => (
-        <ProductGridItem product={product} currency={currency} viewMode={viewMode} />
+        <ProductGridItem
+          product={product}
+          currency={currency}
+          viewMode={viewMode}
+          key={product.id}
+        />
       ))}
     </>
   );

@@ -60,12 +60,12 @@ export default async function Navbar() {
         <div className="flex w-full justify-center bg-slate-800">
           <div className="flex w-full max-w-screen-2xl justify-between py-2">
             {categories.data.length ? (
-              <ul className="hidden gap-6 text-white md:flex md:items-center">
+              <ul className="hidden gap-4 text-white md:flex md:items-center">
                 {categories.data.map((category: Category) => (
                   <li key={category.attributes.name}>
                     <Link
                       href={`/dashboard/search/${category.id}`}
-                      className="font-medium uppercase text-white underline-offset-4 hover:underline"
+                      className="font-medium uppercase text-white"
                     >
                       {category.attributes.name}
                     </Link>

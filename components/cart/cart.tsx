@@ -51,13 +51,16 @@ export default function Cart({
 
   return (
     <div className="grid grid-cols-[2fr_1fr] gap-x-8">
-      <div>
-        <div className="mb-2 grid grid-cols-[1fr_160px_24px] gap-x-4">
+      <div className="flex flex-col gap-y-2">
+        <div className="mb-2 grid grid-cols-[1fr_1fr_160px_24px] gap-x-4 font-thin">
           <div>
-            <span className="font-bold">Items</span>
+            <span className="font-medium">Item</span>
+          </div>
+          <div>
+            <span className="font-medium">SKU</span>
           </div>
           <div className="flex justify-center">
-            <span className="font-bold">Quantity</span>
+            <span className="font-medium">Quantity</span>
           </div>
         </div>
         <CartItems
