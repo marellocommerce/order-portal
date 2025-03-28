@@ -50,7 +50,7 @@ export async function authorizeUser(email: string) {
 
     const companyName = companyData ? companyData?.attributes?.name : '';
     const companyId = companyData ? companyData.id : '';
-    const customerDiscount = companyData ? companyData.discountPercentage : 0;
+    const customerDiscount = companyData ? companyData.attributes?.discountPercentage : 0;
 
     cookies().set(
       'customer_auth',
@@ -1043,7 +1043,8 @@ export async function getCompanyAddresses(companyId: string) {
       id: address.id,
       street: address.attributes.street,
       city: address.attributes.city,
-      postalCode: address.attributes.postalCode
+      postalCode: address.attributes.postalCode,
+      country: address.relationships.country.data.id
     };
   });
 
@@ -1142,7 +1143,7 @@ export async function createOrder({
             product: {
               data: {
                 type: 'marelloproducts',
-                id: item.id
+                id: item.sku
               }
             },
             taxCode: {
@@ -1162,6 +1163,171 @@ export async function createOrder({
   }
 
   return res.ok;
+}
+
+export async function getCompanyDetails(companyId: string) {
+  const token = await getAuthToken();
+
+  if (!token) {
+    return null;
+  }
+
+  const res = await fetch(
+    `${apiEndpoint}/marellocompanies/${companyId}?fields[marellocompanies]=name,companyNumber,taxIdentificationNumber,discountPercentage,paymentTerm&include=paymentTerm`,
+    {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/vnd.api+json',
+        Authorization: `Bearer ${token}`
+      }
+    }
+  );
+
+  const companyData = await res.json();
+
+  if (companyData?.data?.attributes) {
+    const paymentTerm = companyData?.included?.find(
+      (item: any) => item.type === 'marellopaymentterms'
+    );
+    const paymentTermDays = paymentTerm ? paymentTerm.attributes.term : null;
+
+    return {
+      ...companyData.data.attributes,
+      paymentTerm: paymentTermDays
+    };
+  }
+
+  return null;
+}
+
+export async function getCustomerOrders(email: string) {
+  const token = await getAuthToken();
+
+  if (!token) {
+    return null;
+  }
+
+  const res = await fetch(
+    `${apiEndpoint}/marelloorders?filter[customer]=${email}&fields[marelloaddresses]=street,city,postalCode,country&fields[marelloorders]=orderNumber,grandTotal,purchaseDate,shippingAddress,orderStatus&include=shippingAddress,orderStatus&page[number]=1&page[size]=10&sort=id`,
+    {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/vnd.api+json',
+        Authorization: `Bearer ${token}`
+      }
+    }
+  );
+
+  const ordersJSON = await res.json();
+
+  if (!ordersJSON.data) {
+    return null;
+  }
+
+  const orders = ordersJSON.data;
+  const ordersIncluded = ordersJSON.included;
+
+  const formattedOrders = orders.map((order: any) => {
+    const shippingAddress = ordersIncluded.find(
+      (item: any) => item.id === order.relationships.shippingAddress.data.id
+    );
+    const orderStatus = ordersIncluded.find(
+      (item: any) => item.id === order.relationships.orderStatus.data.id
+    );
+
+    return {
+      id: order.id,
+      orderNumber: order.attributes.orderNumber,
+      grandTotal: order.attributes.grandTotal,
+      purchaseDate: order.attributes.purchaseDate,
+      shippingAddress: {
+        ...shippingAddress.attributes,
+        country: shippingAddress.relationships.country.data.id
+      },
+      orderStatus: {
+        id: orderStatus.id,
+        ...orderStatus.attributes
+      }
+    };
+  });
+
+  return formattedOrders;
+}
+
+export async function getOrderDetails(orderId: string) {
+  const token = await getAuthToken();
+
+  if (!token) {
+    return null;
+  }
+
+  const res = await fetch(
+    `${apiEndpoint}/marelloorders/${orderId}?include=items,shippingAddress,billingAddress,orderStatus`,
+    {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/vnd.api+json',
+        Authorization: `Bearer ${token}`
+      }
+    }
+  );
+
+  const orderJSON = await res.json();
+
+  if (!orderJSON.data) {
+    return null;
+  }
+
+  const order = orderJSON.data;
+  const orderIncluded = orderJSON.included;
+
+  const shippingAddress = orderIncluded.find(
+    (item: any) => item.id === order.relationships.shippingAddress.data.id
+  );
+  const billingAddress = orderIncluded.find(
+    (item: any) => item.id === order.relationships.billingAddress.data.id
+  );
+  const orderStatus = orderIncluded.find(
+    (item: any) => item.id === order.relationships.orderStatus.data.id
+  );
+
+  const formattedOrderItems = orderIncluded
+    .filter((item: any) => item.type === 'marelloorderitems')
+    .map((item: any) => {
+      return {
+        id: item.id,
+        name: item.attributes.productName,
+        sku: item.attributes.productSku,
+        quantity: item.attributes.quantity,
+        price: item.attributes.price,
+        tax: item.attributes.tax,
+        rowTotalInclTax: item.attributes.rowTotalInclTax,
+        rowTotalExclTax: item.attributes.rowTotalExclTax,
+        itemType: item.attributes.itemType
+      };
+    });
+
+  return {
+    id: order.id,
+    orderNumber: order.attributes.orderNumber,
+    totals: {
+      grandTotal: order.attributes.grandTotal,
+      subtotal: order.attributes.subtotal,
+      totalTax: order.attributes.totalTax,
+      shipping: order.attributes.shippingAmountInclTax
+    },
+    purchaseDate: order.attributes.purchaseDate,
+    shippingAddress: {
+      ...shippingAddress.attributes,
+      country: shippingAddress.relationships.country.data.id
+    },
+    billingAddress: {
+      ...billingAddress.attributes,
+      country: billingAddress.relationships.country.data.id
+    },
+    orderStatus: orderStatus.attributes,
+    items: formattedOrderItems
+  };
 }
 
 // This is called from `app/api/revalidate.ts` so providers can control revalidation logic.

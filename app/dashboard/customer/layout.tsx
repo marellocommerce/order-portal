@@ -21,14 +21,14 @@ export default async function AccountPage({ children }: { children: ReactNode })
 
   return (
     <>
-      <div className="mx-auto grid max-w-screen-2xl grid-cols-[400px_1fr] gap-x-16 py-12">
+      <div className="mx-auto grid max-w-screen-2xl grid-cols-[280px_1fr] gap-x-2 py-16">
         <div className="">
-          <h1 className="mb-6 text-5xl font-thin uppercase">My account</h1>
+          <h1 className="mb-6 text-3xl font-thin uppercase">My account</h1>
           <ul className="flex flex-col gap-y-4">
             {customerNavigationItems.map((item) => (
               <li key={item.href} className="flex">
                 <a
-                  className={`flex h-10 w-full items-center rounded px-2 text-xl ${pathname === item.href ? 'font-medium' : ''}`}
+                  className={`flex h-10 w-full items-center rounded px-2 text-xl ${pathname === item.href ? 'font-semibold' : ''}`}
                   href={item.href}
                 >
                   {item.label}

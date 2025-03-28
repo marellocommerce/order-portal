@@ -22,7 +22,7 @@ export default async function Footer() {
   ];
 
   return (
-    <footer className="bg-slate-200 text-sm">
+    <footer className="bg-slate-100 text-sm">
       <div className="mx-auto grid w-full max-w-screen-2xl grid-cols-3 flex-col gap-6 gap-x-8 px-6 py-12 text-sm md:flex-row md:gap-12 md:px-4 min-[1320px]:px-0 dark:border-neutral-700">
         <Suspense
           fallback={

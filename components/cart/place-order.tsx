@@ -19,7 +19,7 @@ function PlaceOrderButton() {
       // }}
       aria-label="Create cart"
       aria-disabled={pending}
-      className="rounded bg-slate-700 p-2 text-center leading-none text-white hover:bg-slate-800"
+      className="rounded bg-slate-700 p-4 text-center leading-none text-white hover:bg-slate-800"
     >
       Place order
     </button>
@@ -32,7 +32,8 @@ export function PlaceOrder({ items, addresses }: { items: CartItem[]; addresses:
   const formRef = useRef<HTMLFormElement>(null); // Create a ref for the form
   const formattedItems = items.map((item: CartItem) => {
     return {
-      id: item.attributes.productSku,
+      id: item.id,
+      sku: item.attributes.productSku,
       quantity: item.attributes.quantity
     };
   });
@@ -50,7 +51,7 @@ export function PlaceOrder({ items, addresses }: { items: CartItem[]; addresses:
           <option value="">Select shipping address</option>
           {addresses.map((address: any) => (
             <option key={address.id} value={address.id}>
-              {address.street} {address.postalCode} {address.city}
+              {address.street} {address.postalCode} {address.city}, {address.country}
             </option>
           ))}
         </select>

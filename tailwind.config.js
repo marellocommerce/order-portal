@@ -10,7 +10,7 @@ module.exports = {
         sans: ['Montserrat', 'sans-serif']
       },
       backgroundImage: {
-        'login-page': "url('/images/login-page-bg.jpg')"
+        'login-page': "url('/images/login-page-edelrid-bg.png')"
       },
       backgroundColor: {
         primary: {

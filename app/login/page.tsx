@@ -27,12 +27,16 @@ export default function LoginPage() {
       <div className="flex flex-col gap-y-16 bg-login-page bg-cover bg-center p-16">
         <div className="flex items-center justify-between">
           <Image
-            src="/images/placeholder-logo-white.png"
+            src="/images/logo-edelrid.png"
             alt={'Login image'}
-            width={160}
-            height={48}
+            width={0}
+            height={0}
+            sizes="100vw"
+            // style={{ width: '100%', height: 'auto' }} // optional
+            className="max-h-12 w-auto"
+            priority
           />
-          <h1 className="text-5xl font-thin text-white">ORDER PORTAL</h1>
+          <h1 className="text-5xl font-thin text-white">PORTAL</h1>
         </div>
         <div className="flex flex-col text-2xl text-white">
           <span className="font-semibold">FAST, EASY, SELF-SERVICE</span>
@@ -49,24 +53,47 @@ export default function LoginPage() {
           <span>Don't have an account?</span>
           <a
             href="/signup"
-            className="w-full max-w-[160px] rounded-lg border border-gray-900 px-4 py-2 text-center font-bold leading-none hover:bg-gray-900 hover:text-white"
+            className="w-full max-w-[160px] rounded-lg border border-gray-900 px-4 py-2 text-center font-medium leading-none hover:bg-gray-900 hover:text-white"
           >
             Register
           </a>
         </div>
         <div className="flex h-full w-full items-center">
           <form onSubmit={handleSubmit} className="flex w-full flex-col">
-            <div>
-              <div className="flex items-center gap-x-2 text-sm">
-                <label className="font-semibold" htmlFor="email">
+            <div className="flex flex-col gap-y-2">
+              <div className="grid grid-cols-[1fr_2fr] items-center gap-x-6 text-sm">
+                <label className="text-end font-semibold" htmlFor="email">
                   Username
                 </label>
                 <input className="" type="email" name="email" placeholder="Username" required />
               </div>
+              <div className="grid grid-cols-[1fr_2fr] items-center gap-x-6 text-sm">
+                <label className="text-end font-semibold" htmlFor="email">
+                  Password
+                </label>
+                <input
+                  className=""
+                  type="password"
+                  name="password"
+                  placeholder="Password"
+                  required
+                />
+              </div>
             </div>
-            <button className="btn btn-primary ml-auto mt-4 w-full max-w-[160px]" type="submit">
+            <button
+              className="ml-auto mt-4 h-8 w-full max-w-[160px] rounded-lg bg-slate-700 font-medium text-white hover:bg-slate-800"
+              type="submit"
+            >
               Log in
             </button>
+            <div className="mt-4 flex justify-end">
+              <span>
+                Forgot your username or password? Click{' '}
+                <a href="#" className="underline">
+                  here
+                </a>
+              </span>
+            </div>
           </form>
         </div>
       </div>

@@ -2,7 +2,7 @@ export function ProductSpecifications() {
   return (
     <div className="col-span-2">
       <h2 className="mb-4 text-3xl font-thin uppercase">Specifications</h2>
-      <ul className="flex flex-col gap-y-2 rounded-lg bg-slate-200 p-4">
+      <ul className="flex flex-col gap-y-2 rounded-lg bg-slate-100 p-4">
         <li className="grid grid-cols-[1fr_4fr] leading-8">
           <span className="font-medium">Certification</span>
           <span className="font-light">EN 397</span>

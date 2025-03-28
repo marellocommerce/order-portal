@@ -39,11 +39,11 @@ textarea {
 }
 
 .btn {
-  @apply rounded px-4 py-2 font-medium leading-none;
+  @apply rounded-lg px-4 py-2 font-medium leading-none;
 }
 
 .btn-primary {
-  @apply bg-primary text-white hover:bg-primary-dark;
+  @apply bg-slate-700 text-white hover:bg-slate-800;
 }
 
 @layer base {

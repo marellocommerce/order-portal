@@ -4,7 +4,7 @@ export function ProductAssets() {
   return (
     <div className="col-span-2">
       <h2 className="mb-4 text-3xl font-thin uppercase">Assets</h2>
-      <div className="rounded-lg bg-slate-200 p-4">
+      <div className="rounded-lg bg-slate-100 p-4">
         <div className="mb-1 grid grid-cols-[5fr_1fr_1.5fr_2fr] gap-x-2">
           <span className="font-medium">Name</span>
           <span className="font-medium">Type</span>
