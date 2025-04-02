@@ -51,10 +51,6 @@ export function middleware(req: NextRequest) {
     return NextResponse.redirect(new URL('/login', req.url));
   }
 
-  if (marelloToken && customerAuth && path === '/') {
-    return NextResponse.redirect(new URL('/dashboard', req.url));
-  }
-
   if (customerAuth && !cart) {
     const email = customerAuth ? JSON.parse(customerAuth).emailLowercase : '';
 
@@ -159,6 +155,11 @@ export function middleware(req: NextRequest) {
         return new Response('Internal Server Error', { status: 500 });
       });
   }
+
+  if (marelloToken && customerAuth && cart && path === '/') {
+    return NextResponse.redirect(new URL('/dashboard', req.url));
+  }
+
   // Fetch sales channel details if missing
   if (!salesChannelDetails) {
     return fetch(`${apiEndpoint}/marellosaleschannels/${saleschannel}`, {
