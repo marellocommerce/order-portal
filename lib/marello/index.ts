@@ -6,7 +6,6 @@ import { revalidateTag } from 'next/cache';
 import { TAGS } from 'lib/constants';
 import { Categories, Product, CartItem, ProductToAdd } from './types';
 import { cookies } from 'next/headers';
-import { getCart } from 'lib/shopify';
 
 const domain = process.env.MARELLO_STORE_DOMAIN;
 const apiEndpoint = `${domain}/api`;
@@ -48,6 +47,12 @@ const getAuthToken = async () => {
 
   return cookie ? cookie.value : null;
 };
+
+export async function getCart() {
+  const cookie = await cookies().get('customer_auth');
+
+  return cookie ? cookie.value : null;
+}
 
 export async function getCustomerData() {
   const cookie = await cookies().get('customer_auth');

@@ -2,7 +2,7 @@
 
 import { FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
-import { authorizeUser } from 'lib/marello';
+import { authorizeUser, getCart } from 'lib/marello';
 import Image from 'next/image';
 import { getSalesChannelDetails } from 'lib/marello';
 
@@ -16,8 +16,9 @@ export default function LoginPage() {
     const email = formData.get('email');
 
     const isAuthorized = await authorizeUser(email as string);
+    const hasCart = await getCart();
 
-    if (isAuthorized) {
+    if (isAuthorized && hasCart) {
       router.push('/dashboard');
     }
   }
