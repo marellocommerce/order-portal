@@ -82,14 +82,15 @@ export async function addItem(prevState: any, productsToAdd: ProductToAdd[]) {
   let cartId = cartCookie ? JSON.parse(cartCookie).cartId : null;
 
   if (!cartId) {
-    return 'Missing cart ID';
+    return { success: false, message: 'Missing cart ID' };
   }
 
   try {
     await addToCart({ cartId, productsToAdd });
-    return 'Item added to cart';
+
+    return { success: true, message: 'Item added to cart' };
   } catch (e) {
-    return 'Error adding item to cart';
+    return { success: false, message: (e as Error).message };
   }
 }
 

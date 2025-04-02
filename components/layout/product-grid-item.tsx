@@ -1,10 +1,13 @@
 import Grid from 'components/grid';
-import { Product } from 'lib/marello/types';
+import { Product, ProductToAdd } from 'lib/marello/types';
 import Link from 'next/link';
 import Image from 'next/image';
 import clsx from 'clsx';
 import Price from 'components/price';
+import { useState, Suspense } from 'react';
 import { ProductInventory } from 'components/product/product-inventory';
+import { QuantityStepper } from 'components/product/quantity-stepper';
+import { AddToCart } from 'components/cart/add-to-cart';
 
 export default function ProductGridItem({
   product,
@@ -21,6 +24,30 @@ export default function ProductGridItem({
   if (!product) return;
 
   const { id, prices, imagePath, name, balancedInventory, inventoryItem, suppliers } = product;
+  const [productsToAdd, setProductsToAdd] = useState<ProductToAdd>({ id: id, quantity: 1 });
+
+  const handleQuantityChange = (e: React.ChangeEvent<HTMLInputElement>, id: string) => {
+    const value = Number(e.target.value);
+    if (value === 0) {
+      setProductsToAdd({
+        id,
+        quantity: 1
+      });
+      return;
+    }
+
+    setProductsToAdd({
+      id,
+      quantity: value
+    });
+  };
+
+  const resetQuantities = () => {
+    setProductsToAdd({
+      id: id,
+      quantity: 1
+    });
+  };
 
   return (
     <>
@@ -42,9 +69,7 @@ export default function ProductGridItem({
         <div className={`mt-6 flex h-full ${viewMode === 'grid' ? 'flex-col' : ''}`}>
           <div className="mb-6">
             <Link className="" href={`/dashboard/product/${id}`}>
-              <h3 className="mr-4 line-clamp-2 flex-grow font-medium leading-none tracking-tight">
-                {name}
-              </h3>
+              <h3 className="mr-4 line-clamp-2 flex-grow font-semibold tracking-tight">{name}</h3>
             </Link>
             <div>{id}</div>
             <ProductInventory
@@ -81,11 +106,25 @@ export default function ProductGridItem({
             )}
           </div>
 
-          <Link
-            className="w-full rounded-lg bg-slate-500 py-2 text-center leading-none text-white hover:bg-slate-600"
-            href={`/dashboard/product/${id}`}
-          >
-            <span>Show details</span>
+          <div className="mb-2 grid grid-cols-[1fr_64px] gap-x-2">
+            <QuantityStepper
+              handleChange={handleQuantityChange}
+              id={id}
+              value={productsToAdd.quantity}
+            />
+
+            <Suspense fallback={null}>
+              <AddToCart
+                availableForSale={true}
+                productsToAdd={[productsToAdd]}
+                afterSubmit={resetQuantities}
+                label={'Add'}
+              />
+            </Suspense>
+          </div>
+
+          <Link className="btn btn-secondary w-full" href={`/dashboard/product/${id}`}>
+            <span>View details</span>
           </Link>
         </div>
       </li>

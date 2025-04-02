@@ -2,19 +2,21 @@
 
 import { useRef } from 'react';
 import { PlusIcon, MinusIcon } from '@heroicons/react/24/solid';
+import clsx from 'clsx';
 
 export function QuantityStepper({
   handleChange,
   id,
-  value
+  value,
+  isProductPage
 }: {
   handleChange: any;
   id: string;
   value: number;
+  isProductPage?: boolean;
 }) {
   const inputRef = useRef<HTMLInputElement>(null);
-  const buttonClass =
-    'flex shrink-0 justify-center items-center w-8 h-8 bg-slate-600 text-white rounded-lg text-lg';
+  const buttonClass = `flex shrink-0 justify-center items-center bg-slate-800 hover:bg-slate-900 text-white rounded-lg text-lg ${isProductPage ? 'h-12 w-12' : 'h-8 w-8'}`;
 
   const updateValue = (newValue: number) => {
     handleChange({ target: { value: newValue } }, id);
@@ -34,7 +36,10 @@ export function QuantityStepper({
         pattern="\d*"
         value={value}
         onChange={(e) => handleChange(e, id)}
-        className="max-w-[72px] text-center"
+        className={clsx({
+          'text-center': true,
+          'h-12': isProductPage
+        })}
       />
       <button type="button" onClick={() => updateValue(value + 1)} className={buttonClass}>
         <PlusIcon className="h-5 w-5 text-white" />

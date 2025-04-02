@@ -19,7 +19,7 @@ function PlaceOrderButton() {
       // }}
       aria-label="Create cart"
       aria-disabled={pending}
-      className="rounded bg-slate-700 p-4 text-center leading-none text-white hover:bg-slate-800"
+      className="btn btn-primary h-12"
     >
       Place order
     </button>
@@ -58,7 +58,7 @@ export function PlaceOrder({ items, addresses }: { items: CartItem[]; addresses:
       </div>
       <div>
         <span className="mb-1 block font-medium">Shipping date</span>
-        <input type="text" name="shipping-date" placeholder="dd-mm-yyyy"></input>
+        <input type="date" name="shipping-date" placeholder="dd-mm-yyyy"></input>
       </div>
       <div>
         <span className="mb-1 block font-medium">PO Number</span>

@@ -34,6 +34,11 @@ export type Product = {
   variantFieldValues: any;
 };
 
+export type FormState = {
+  success: boolean;
+  message: string;
+};
+
 export type InventoryItem = {
   productId: string;
   attributes: {

@@ -15,6 +15,37 @@ const saleschannel = process.env.MARELLO_SALES_CHANNEL;
 const getAuthToken = async () => {
   const cookie = await cookies().get('marello_token');
 
+  if (!cookie) {
+    const tokenResponse = await fetch(`${process.env.MARELLO_STORE_DOMAIN}/oauth2-token`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        grant_type: 'client_credentials',
+        client_id: process.env.MARELLO_STOREFRONT_CLIENT_ID,
+        client_secret: process.env.MARELLO_STOREFRONT_CLIENT_SECRET
+      })
+    });
+
+    if (!tokenResponse.ok) {
+      return NextResponse.json({ error: 'Failed to fetch token' }, { status: 401 });
+    }
+
+    const { access_token, expires_in } = await tokenResponse.json();
+
+    // Create response object
+    const response = NextResponse.json({ access_token, expires_in });
+
+    // Set token as a **secure, HTTP-only cookie**
+    response.cookies.set('marello_token', access_token, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production', // Only secure in production
+      path: '/',
+      maxAge: expires_in - 60 // Expire slightly before actual expiration
+    });
+
+    return access_token;
+  }
+
   return cookie ? cookie.value : null;
 };
 
@@ -663,7 +694,7 @@ export async function getProduct(handle: string) {
     : null;
   const productVariantData = productVariantsId
     ? await getProductVariants(productVariantsId)
-    : { variantName: '', variantProducts: [] };
+    : { variantProducts: [] };
 
   const productWithIncluded: Product[] = await mergeProductsWithIncluded(
     [product.data],
@@ -886,18 +917,9 @@ export async function getProductVariants(variantId: string) {
 
   if (!variantProducts) {
     return {
-      variantName: '',
-      variantDescription: '',
       variantProducts: []
     };
   }
-
-  const variantName = productVariantsData.attributes.denormalizedDefaultName;
-  const variantDescriptions = productVariants?.included?.filter(
-    (item: any) => item.type === 'localizedfallbackvalues' && !item.relationships.localization.data
-  );
-  const variantDescription =
-    variantDescriptions.length > 0 ? variantDescriptions[0].attributes.text : '';
 
   const variantFields = productVariantsData?.attributes?.variantFields;
 
@@ -911,8 +933,6 @@ export async function getProductVariants(variantId: string) {
   );
 
   return {
-    variantName,
-    variantDescription,
     variantProducts: productsWithMappedAttributes
   };
 }

@@ -28,7 +28,7 @@ export default async function AccountPage({ children }: { children: ReactNode })
             {customerNavigationItems.map((item) => (
               <li key={item.href} className="flex">
                 <a
-                  className={`flex h-10 w-full items-center rounded px-2 text-xl font-light ${pathname.includes(item.href) ? 'bg-slate-700 text-white' : ''}`}
+                  className={`flex h-10 w-full items-center rounded px-2 text-xl ${pathname.includes(item.href) ? 'bg-slate-700 text-white' : ''}`}
                   href={item.href}
                 >
                   {item.label}

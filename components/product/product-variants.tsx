@@ -11,7 +11,15 @@ import { QuantityStepper } from './quantity-stepper';
 import { ProductInventory } from './product-inventory';
 import Link from 'next/link';
 
-export function ProductVariants({ variants, currency }: { variants: Product[]; currency: string }) {
+export function ProductVariants({
+  parentId,
+  variants,
+  currency
+}: {
+  parentId: string;
+  variants: Product[];
+  currency: string;
+}) {
   if (!variants) {
     return null;
   }
@@ -40,8 +48,8 @@ export function ProductVariants({ variants, currency }: { variants: Product[]; c
     gridColumns++;
   }
 
-  const gridClass = `grid items-center gap-2`;
-  const gridColumnsStyle = `repeat(${gridColumns}, minmax(0, 1fr)) 156px`;
+  const gridClass = `grid items-center gap-8`;
+  const gridColumnsStyle = `repeat(${gridColumns}, minmax(0, 1fr)) 156px 70px`;
 
   const [productsToAdd, setProductsToAdd] = useState<ProductToAdd[]>([]);
 
@@ -79,7 +87,7 @@ export function ProductVariants({ variants, currency }: { variants: Product[]; c
   return (
     <div className="col-span-full">
       <h2 className="mb-4 text-3xl font-thin uppercase">Variants</h2>
-      <div className="flex flex-col gap-2 font-light">
+      <div className="flex flex-col gap-2">
         <div
           className={`${gridClass} font-medium`}
           style={{ gridTemplateColumns: gridColumnsStyle }}
@@ -90,10 +98,11 @@ export function ProductVariants({ variants, currency }: { variants: Product[]; c
                 <div key={attribute.id}>{attribute.id ? attribute.id.split('_')[0] : null}</div>
               ))
             : null}
-          {hasDefaultPrice ? <div>Price</div> : null}
-          {hasDefaultPrice ? <div>MSRP</div> : null}
+          {hasMsrpPrice ? <div>MSRP</div> : null}
           <div>Est. Shipping</div>
+          {hasDefaultPrice ? <div>Your Price</div> : null}
           <div className="sr-only">Quantity</div>
+          <div className="sr-only">View</div>
         </div>
         {variants.map((variant: Product) => {
           const { id, prices, balancedInventory, inventoryItem, suppliers, variantFieldValues } =
@@ -113,11 +122,6 @@ export function ProductVariants({ variants, currency }: { variants: Product[]; c
                     </span>
                   ))
                 : null}
-              {hasDefaultPrice ? (
-                <span className="font-medium">
-                  {price ? <Price amount={price} currencyCode={currency} /> : null}
-                </span>
-              ) : null}
               {hasMsrpPrice ? (
                 <span>
                   {msrpPrice ? <Price amount={msrpPrice} currencyCode={currency} /> : null}
@@ -128,12 +132,22 @@ export function ProductVariants({ variants, currency }: { variants: Product[]; c
                 inventoryItem={inventoryItem}
                 suppliers={suppliers}
               />
+              {hasDefaultPrice ? (
+                <span className="font-medium">
+                  {price ? <Price amount={price} currencyCode={currency} /> : null}
+                </span>
+              ) : null}
               <QuantityStepper handleChange={handleQuantityChange} id={id} value={quantity} />
+              {id !== parentId ? (
+                <Link href={`/dashboard/product/${id}`} className="btn btn-secondary">
+                  View
+                </Link>
+              ) : null}
             </div>
           );
         })}
       </div>
-      <div className="mt-4 flex justify-end pt-4">
+      <div className="mt-4 grid justify-end pr-[102px] pt-4">
         <AddToCart
           availableForSale={true}
           productsToAdd={productsToAdd}

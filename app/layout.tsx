@@ -1,9 +1,11 @@
 import Navbar from 'components/layout/navbar';
-import { Montserrat } from 'next/font/google';
+import { Montserrat, Open_Sans } from 'next/font/google';
 import { ensureStartsWith } from 'lib/utils';
 import { ReactNode, Suspense } from 'react';
 import './globals.css';
 import { request } from 'http';
+import { Toaster } from 'react-hot-toast';
+import clsx from 'clsx';
 
 const { TWITTER_CREATOR, TWITTER_SITE, SITE_NAME } = process.env;
 const baseUrl = process.env.NEXT_PUBLIC_VERCEL_URL
@@ -13,8 +15,13 @@ const twitterCreator = TWITTER_CREATOR ? ensureStartsWith(TWITTER_CREATOR, '@') 
 const twitterSite = TWITTER_SITE ? ensureStartsWith(TWITTER_SITE, 'https://') : undefined;
 
 const montserrat = Montserrat({
-  weight: ['100', '300', '400', '500', '700'], // Specify which font weights to load
-  subsets: ['latin'] // Specify character subsets
+  subsets: ['latin'],
+  variable: '--font-montserrat'
+});
+
+const openSans = Open_Sans({
+  subsets: ['latin'],
+  variable: '--font-open-sans'
 });
 
 export const metadata = {
@@ -39,9 +46,10 @@ export const metadata = {
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={montserrat.className}>
-      <body className=" text-black">
+    <html lang="en" className={clsx(openSans.variable, montserrat.variable)}>
+      <body className="font-sans font-light text-black">
         <Suspense>
+          <Toaster />
           <main>{children}</main>
         </Suspense>
       </body>

@@ -7,7 +7,9 @@ export default async function Contact() {
 
   return (
     <div className="mx-auto max-w-screen-2xl py-16">
-      <h1 className="text-4xl font-thin">Contact us</h1>
+      <h1 className="mb-4 border-b border-slate-700 pb-8 text-4xl font-thin uppercase">
+        Contact us
+      </h1>
       <ContactForm ticketCategories={ticketCategories} />
     </div>
   );

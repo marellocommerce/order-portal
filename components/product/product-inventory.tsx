@@ -19,7 +19,7 @@ export function ProductInventory({
 
   if (!balancedInventory || !inventoryItem)
     return (
-      <span className="flex items-center gap-x-1">
+      <span className="flex items-center gap-x-2">
         <span className={`inline-block h-4 w-4 rounded-full bg-red-500 py-1`}></span>
         {fallback.attributes.denormalizedDefaultLabel}
       </span>
@@ -62,7 +62,7 @@ export function ProductInventory({
   return (
     <>
       {promiseToShow ? (
-        <span className="flex items-center gap-x-1">
+        <span className="flex items-center gap-x-2">
           <span
             className={`inline-block h-4 w-4 rounded-full py-1
             ${showOnHand || showDropShip ? 'bg-emerald-500' : showBackOrder || showPreOrder || showOrderOnDemand ? 'bg-blue-500' : 'bg-red-500'}`}

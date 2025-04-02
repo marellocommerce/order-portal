@@ -19,7 +19,7 @@ export default async function OrderDetails({ params }: { params: { handle: strin
         <div className="relative">
           <Link
             href="/dashboard/customer/orders"
-            className="absolute bottom-full mb-4 ml-2 font-medium hover:underline"
+            className="absolute bottom-full mb-5 ml-2 font-medium hover:underline"
           >
             <ChevronLeftIcon className="-ml-4 -mt-1 mr-2 inline-block h-4 w-4" />
             Back to order overview
@@ -54,7 +54,7 @@ export default async function OrderDetails({ params }: { params: { handle: strin
         </div>
         {items.length > 0 && (
           <div className="mt-8 border-b border-slate-700 px-4 pb-8">
-            <h2 className="pb-4 text-3xl font-thin uppercase">Items</h2>
+            <h2 className="pb-4 text-3xl font-thin uppercase">Order Items</h2>
             <div className="grid w-full grid-cols-[2fr_2fr_1fr_1fr_1fr_128px] gap-x-16 gap-y-2 text-left font-medium">
               <div>SKU</div>
               <div>Product Name</div>
@@ -86,10 +86,7 @@ export default async function OrderDetails({ params }: { params: { handle: strin
                         currencyCodeClassName="hidden @[275px]/label:inline"
                       />
                     </div>
-                    <Link
-                      className="btn flex justify-center bg-slate-500 text-white hover:bg-slate-600"
-                      href={`/dashboard/product/${item?.sku}`}
-                    >
+                    <Link className="btn btn-secondary" href={`/dashboard/product/${item?.sku}`}>
                       Re-order
                     </Link>
                   </div>

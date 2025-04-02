@@ -67,11 +67,15 @@ export default async function ProductPage({ params }: { params: { handle: string
 
   const { variantProducts } = variantData;
 
+  if (!product) {
+    return notFound();
+  }
+
   return (
     <>
       <div className="mx-auto max-w-screen-2xl">
-        <div className="grid gap-x-8 gap-y-16 rounded-lg py-8 lg:grid-cols-4 lg:flex-row lg:py-12">
-          <div className="h-full w-full">
+        <div className="grid gap-x-6 gap-y-16 rounded-lg py-8 lg:grid-cols-12 lg:flex-row lg:py-12">
+          <div className="h-full w-full lg:col-span-4">
             <Suspense
               fallback={
                 <div className="relative mx-auto aspect-square h-full max-h-[550px] overflow-hidden rounded-lg" />
@@ -88,7 +92,7 @@ export default async function ProductPage({ params }: { params: { handle: string
             </Suspense>
           </div>
 
-          <div className="basis-full lg:col-span-3">
+          <div className="basis-full lg:col-span-8">
             <ProductDescription
               product={product}
               hasVariants={variantProducts && variantProducts.length > 0}
@@ -97,12 +101,10 @@ export default async function ProductPage({ params }: { params: { handle: string
             />
           </div>
           {variantProducts && variantProducts.length > 0 && (
-            <>
-              <ProductVariants variants={variantProducts} currency={currency} />
-              <ProductSpecifications />
-              <ProductAssets />
-            </>
+            <ProductVariants parentId={product.id} variants={variantProducts} currency={currency} />
           )}
+          <ProductSpecifications />
+          <ProductAssets />
         </div>
       </div>
     </>

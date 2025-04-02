@@ -51,25 +51,29 @@ export default function Cart({
 
   return (
     <div className="grid grid-cols-[2fr_1fr] gap-x-8">
-      <div className="flex flex-col gap-y-2">
-        <div className="mb-2 grid grid-cols-[1fr_1fr_160px_24px] gap-x-4 font-thin">
-          <div>
-            <span className="font-medium">Item</span>
+      {cartItems && cartItems.length > 0 ? (
+        <div className="flex flex-col gap-y-2">
+          <div className="mb-2 grid grid-cols-[1fr_1fr_160px_24px] gap-x-4 font-thin">
+            <div>
+              <span className="font-medium">Item</span>
+            </div>
+            <div>
+              <span className="font-medium">SKU</span>
+            </div>
+            <div className="flex justify-center">
+              <span className="font-medium">Quantity</span>
+            </div>
           </div>
-          <div>
-            <span className="font-medium">SKU</span>
-          </div>
-          <div className="flex justify-center">
-            <span className="font-medium">Quantity</span>
-          </div>
+          <CartItems
+            items={cartItems}
+            cartId={cartId}
+            handleDeleteItem={handleDeleteItem}
+            handleQuantityChange={handleQuantityChange}
+          />
         </div>
-        <CartItems
-          items={cartItems}
-          cartId={cartId}
-          handleDeleteItem={handleDeleteItem}
-          handleQuantityChange={handleQuantityChange}
-        />
-      </div>
+      ) : (
+        <div className="text-lg">No items in cart.</div>
+      )}
 
       <div className="flex bg-slate-100 p-4">
         {addresses && addresses.length > 0 ? (

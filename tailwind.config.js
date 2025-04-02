@@ -7,7 +7,8 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Montserrat', 'sans-serif']
+        sans: 'var(--font-open-sans)',
+        title: 'var(--font-montserrat)'
       },
       backgroundImage: {
         'login-page': "url('/images/login-page-edelrid-bg.png')"

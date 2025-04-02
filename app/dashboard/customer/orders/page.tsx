@@ -64,7 +64,7 @@ export default async function OrderPage() {
                           </div>
                           <div>
                             <a
-                              className="btn flex w-full justify-center bg-slate-500 text-white hover:bg-slate-600"
+                              className="btn btn-secondary w-full"
                               href={`/dashboard/customer/orders/${order.id}`}
                             >
                               View
@@ -118,7 +118,7 @@ export default async function OrderPage() {
                           </div>
                           <div>
                             <a
-                              className="btn flex w-full justify-center bg-slate-500 text-white hover:bg-slate-600"
+                              className="btn btn-secondary w-full"
                               href={`/dashboard/customer/orders/${order.id}`}
                             >
                               View

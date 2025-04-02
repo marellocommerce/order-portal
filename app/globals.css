@@ -13,6 +13,11 @@ body {
   min-height: 100%;
 }
 
+h1,
+h2 {
+  @apply font-title;
+}
+
 @supports (font: -apple-system-body) and (-webkit-appearance: none) {
   img[loading='lazy'] {
     clip-path: inset(0.6px);
@@ -29,8 +34,9 @@ input[type='text'],
 input[type='number'],
 input[type='email'],
 input[type='password'],
-input[type='search'] {
-  @apply h-8 w-full rounded-sm border-[0.5px] border-gray-400 px-2;
+input[type='search'],
+input[type='date'] {
+  @apply min-h-8 w-full rounded-sm border-[0.5px] border-gray-400 px-2;
 }
 
 select,
@@ -47,11 +53,15 @@ textarea {
 }
 
 .btn {
-  @apply rounded-lg px-4 py-2 font-medium leading-none;
+  @apply flex items-center justify-center rounded-lg px-4 py-2 font-medium leading-none;
 }
 
 .btn-primary {
-  @apply bg-slate-700 text-white hover:bg-slate-800;
+  @apply bg-slate-800 text-white hover:bg-slate-900;
+}
+
+.btn-secondary {
+  @apply border border-slate-800  hover:bg-slate-900 hover:text-white;
 }
 
 @layer base {

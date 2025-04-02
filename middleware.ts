@@ -12,13 +12,38 @@ export function middleware(req: NextRequest) {
   const salesChannelDetails = req.cookies.get('sales_channel_details')?.value;
   const cart = req.cookies.get('cart')?.value;
 
+  const response = NextResponse.next();
+
   if (!marelloToken) {
     // Redirect to the loading page if no token
-    if (path !== '/loading') {
-      return NextResponse.redirect(new URL('/loading', req.url));
-    }
+    // if (path !== '/loading') {
+    //   return NextResponse.redirect(new URL('/loading', req.url));
+    // }
 
-    return NextResponse.next();
+    return fetch(`${process.env.MARELLO_STORE_DOMAIN}/oauth2-token`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        grant_type: 'client_credentials',
+        client_id: process.env.MARELLO_STOREFRONT_CLIENT_ID,
+        client_secret: process.env.MARELLO_STOREFRONT_CLIENT_SECRET
+      })
+    }).then(async (tokenResponse) => {
+      if (!tokenResponse.ok) {
+        return NextResponse.json({ error: 'Failed to fetch token' }, { status: 401 });
+      }
+
+      const { access_token, expires_in } = await tokenResponse.json();
+
+      // Set token as a **secure, HTTP-only cookie**
+      response.cookies.set('marello_token', access_token, {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production', // Only secure in production
+        path: '/',
+        maxAge: expires_in - 60 // Expire slightly before actual expiration
+      });
+      return response;
+    });
   }
 
   // Ensure customer authentication if required
@@ -29,8 +54,6 @@ export function middleware(req: NextRequest) {
   if (marelloToken && customerAuth && path === '/') {
     return NextResponse.redirect(new URL('/dashboard', req.url));
   }
-
-  const response = NextResponse.next();
 
   if (customerAuth && !cart) {
     const email = customerAuth ? JSON.parse(customerAuth).emailLowercase : '';
