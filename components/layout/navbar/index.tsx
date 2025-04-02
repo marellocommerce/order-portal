@@ -73,9 +73,7 @@ export default async function Navbar() {
                 ))}
               </ul>
             ) : null}
-            <Suspense fallback={<OpenCart />}>
-              <Cart />
-            </Suspense>
+            <Cart />
           </div>
         </div>
       </div>
