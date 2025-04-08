@@ -38,6 +38,8 @@ export async function middleware(req: NextRequest) {
         path: '/',
         maxAge: expires_in - 60
       });
+
+      return response;
     } catch (error) {
       console.error('Error fetching Marello token:', error);
       return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
