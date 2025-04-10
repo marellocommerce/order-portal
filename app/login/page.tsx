@@ -25,7 +25,7 @@ export default function LoginPage() {
 
   return (
     <div className="grid min-h-dvh grid-cols-[auto_600px]">
-      <div className="flex flex-col gap-y-16 bg-login-page bg-cover bg-center p-16">
+      <div className="bg-start flex flex-col gap-y-16 bg-login-page bg-cover p-16">
         <div className="flex items-center justify-between">
           <Image
             src="/images/logo-edelrid.png"
@@ -53,7 +53,7 @@ export default function LoginPage() {
         <div className="flex items-center justify-end gap-x-4">
           <span>Don't have an account?</span>
           <a
-            href="/signup"
+            href="/register"
             className="w-full max-w-[160px] rounded-lg border border-gray-900 px-4 py-2 text-center font-medium leading-none hover:bg-gray-900 hover:text-white"
           >
             Register

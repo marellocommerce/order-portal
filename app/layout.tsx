@@ -49,7 +49,26 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
     <html lang="en" className={clsx(openSans.variable, montserrat.variable)}>
       <body className="font-sans font-light text-black">
         <Suspense>
-          <Toaster />
+          <Toaster
+            position="top-right"
+            toastOptions={{
+              duration: 2500,
+              style: {
+                maxWidth: '400px',
+                background: '#fff'
+              },
+              success: {
+                style: {
+                  background: '#f0fdf4'
+                }
+              },
+              error: {
+                style: {
+                  background: '#fef2f2'
+                }
+              }
+            }}
+          />
           <main>{children}</main>
         </Suspense>
       </body>

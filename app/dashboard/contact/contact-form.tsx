@@ -4,12 +4,9 @@ import { FormEvent, useRef } from 'react';
 import { TicketCategory } from 'lib/marello/types';
 import { createTicket } from 'lib/marello';
 import { useRouter, useSearchParams } from 'next/navigation';
+import toast from 'react-hot-toast';
 
-export default async function ContactForm({
-  ticketCategories
-}: {
-  ticketCategories: TicketCategory[];
-}) {
+export default function ContactForm({ ticketCategories }: { ticketCategories: TicketCategory[] }) {
   const searchParams = useSearchParams();
   const success = searchParams.get('success');
   const error = searchParams.get('error');
@@ -45,10 +42,9 @@ export default async function ContactForm({
       if (formRef.current) {
         formRef.current.reset();
       }
-
-      router.push('/dashboard/contact?success=true');
+      toast.success('Your request has been submitted successfully. We will get back to you soon.');
     } else {
-      router.push('/dashboard/contact?error=true');
+      toast.error('There was an error submitting your request. Please try again later.');
     }
   }
 

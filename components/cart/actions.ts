@@ -78,15 +78,8 @@ export async function setCurrentCart(prevState: any, cart: Cart) {
 }
 
 export async function addItem(prevState: any, productsToAdd: ProductToAdd[]) {
-  let cartCookie = cookies().get('cart')?.value;
-  let cartId = cartCookie ? JSON.parse(cartCookie).cartId : null;
-
-  if (!cartId) {
-    return { success: false, message: 'Missing cart ID' };
-  }
-
   try {
-    await addToCart({ cartId, productsToAdd });
+    await addToCart({ productsToAdd });
 
     return { success: true, message: 'Item added to cart' };
   } catch (e) {

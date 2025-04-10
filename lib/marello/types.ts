@@ -110,6 +110,23 @@ export type ProductToAdd = {
   quantity: number;
 };
 
+export type CartItemSuccess = {
+  error: false;
+  productId: string | undefined;
+  status: number;
+};
+
+export type CartItemError = {
+  error: true;
+  productId: string | undefined;
+  status: number;
+};
+
+export type CartItemResponse = {
+  cartItems: CartItemSuccess[];
+  errors: CartItemError[];
+};
+
 export type TicketCategory = {
   attributes: {
     name: string;

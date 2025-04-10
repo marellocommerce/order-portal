@@ -11,11 +11,12 @@ export async function middleware(req: NextRequest) {
   const customerAuth = req.cookies.get('customer_auth')?.value;
   const salesChannelDetails = req.cookies.get('sales_channel_details')?.value;
   const cart = req.cookies.get('cart')?.value;
-
   const response = NextResponse.next();
 
   // 🔹 Step 1: Fetch Marello Token if not available
   if (!marelloToken) {
+    const response =
+      path === '/' ? NextResponse.redirect(new URL('/dashboard', req.url)) : NextResponse.next();
     try {
       const tokenResponse = await fetch(`${domain}/oauth2-token`, {
         method: 'POST',
@@ -47,12 +48,13 @@ export async function middleware(req: NextRequest) {
   }
 
   // 🔹 Step 2: Ensure customer is authenticated
-  if (!customerAuth && path !== '/login') {
+  if (!customerAuth && path !== '/login' && path !== '/register') {
     return NextResponse.redirect(new URL('/login', req.url));
   }
 
   // 🔹 Step 3: Fetch or Create Cart if Missing
   if (customerAuth && !cart) {
+    const response = NextResponse.next();
     const email = JSON.parse(customerAuth).emailLowercase;
     try {
       const res = await fetch(
@@ -88,6 +90,8 @@ export async function middleware(req: NextRequest) {
           JSON.stringify({ cartId: currentCart?.id, cartLabel: currentCart?.label, carts }),
           { maxAge: 24 * 60 * 60, httpOnly: true }
         );
+
+        return response;
       } else {
         // No cart exists, create a new one
         const createRes = await fetch(`${apiEndpoint}/marelloshoppinglists`, {
@@ -123,6 +127,8 @@ export async function middleware(req: NextRequest) {
           }),
           { maxAge: 24 * 60 * 60, httpOnly: true }
         );
+
+        return response;
       }
     } catch (error) {
       console.error('Error fetching or creating carts:', error);
@@ -137,6 +143,7 @@ export async function middleware(req: NextRequest) {
 
   // 🔹 Step 5: Fetch Sales Channel Details if Missing
   if (!salesChannelDetails) {
+    const response = NextResponse.next();
     try {
       const res = await fetch(`${apiEndpoint}/marellosaleschannels/${saleschannel}`, {
         method: 'GET',
@@ -160,6 +167,7 @@ export async function middleware(req: NextRequest) {
           secure: process.env.NODE_ENV === 'production'
         });
       }
+      return response;
     } catch (error) {
       console.error('Error fetching sales channel details:', error);
       return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });

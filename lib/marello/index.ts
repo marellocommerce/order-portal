@@ -4,7 +4,15 @@ import { headers } from 'next/headers';
 import { NextRequest, NextResponse } from 'next/server';
 import { revalidateTag } from 'next/cache';
 import { TAGS } from 'lib/constants';
-import { Categories, Product, CartItem, ProductToAdd } from './types';
+import {
+  Categories,
+  Product,
+  CartItem,
+  ProductToAdd,
+  CartItemResponse,
+  CartItemSuccess,
+  CartItemError
+} from './types';
 import { cookies } from 'next/headers';
 
 const domain = process.env.MARELLO_STORE_DOMAIN;
@@ -513,16 +521,27 @@ export async function updateCart(id: string, label: string, current: boolean) {
 }
 
 export async function addToCart({
-  cartId,
   productsToAdd
 }: {
-  cartId: string;
   productsToAdd: ProductToAdd[];
-}) {
+}): Promise<CartItemResponse> {
   const token = await getAuthToken();
 
   if (!token) {
-    return [];
+    return {
+      cartItems: [],
+      errors: []
+    };
+  }
+
+  let cartCookie = cookies().get('cart')?.value;
+  let cartId = cartCookie ? JSON.parse(cartCookie).cartId : null;
+
+  if (!cartId) {
+    return {
+      cartItems: [],
+      errors: []
+    };
   }
 
   const requests = productsToAdd.map((productToAdd) =>
@@ -559,11 +578,35 @@ export async function addToCart({
 
   const responses = await Promise.all(requests);
 
-  const data = await Promise.all(responses.map((res) => res.json()));
+  const data = await Promise.all(
+    responses.map(async (res, index) => {
+      const productId = productsToAdd[index]?.id;
+      if (!res.ok) {
+        return {
+          error: true,
+          productId,
+          status: res.status
+        };
+      }
+      return {
+        error: false,
+        productId,
+        status: res.status
+      };
+    })
+  );
 
-  const cartItems = await data.map((item: any) => item.data);
+  // Type guards (optional but helps TS inference)
+  const isError = (item: CartItemSuccess | CartItemError): item is CartItemError => item.error;
+  const isSuccess = (item: CartItemSuccess | CartItemError): item is CartItemSuccess => !item.error;
 
-  return cartItems;
+  const errors = data.filter(isError);
+  const cartItems = data.filter(isSuccess);
+
+  return {
+    cartItems,
+    errors
+  };
 }
 
 export async function removeFromCart(cartItemId: string) {

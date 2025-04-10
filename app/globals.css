@@ -39,29 +39,24 @@ input[type='date'] {
   @apply min-h-8 w-full rounded-sm border-[0.5px] border-gray-400 px-2;
 }
 
-select,
-textarea {
-  @apply w-full rounded-sm border-[0.5px] border-gray-400 px-2;
-}
-
 select {
-  @apply min-h-8;
+  @apply min-h-8 w-full rounded-sm border-[0.5px] border-gray-400 px-2;
 }
 
 textarea {
-  @apply h-24 min-h-12;
+  @apply h-28 min-h-12 w-full rounded-sm border-[0.5px] border-gray-400 p-2 focus:border-blue-500 focus:outline-none;
 }
 
 .btn {
-  @apply flex items-center justify-center rounded-lg px-4 py-2 font-medium leading-none;
+  @apply flex items-center justify-center rounded-lg px-4 py-2 font-medium leading-none disabled:opacity-75;
 }
 
 .btn-primary {
-  @apply bg-slate-800 text-white hover:bg-slate-900;
+  @apply bg-slate-800 text-white hover:bg-slate-900 disabled:hover:bg-slate-800;
 }
 
 .btn-secondary {
-  @apply border border-slate-800  hover:bg-slate-900 hover:text-white;
+  @apply border border-slate-800  hover:bg-slate-900 hover:text-white disabled:hover:bg-none disabled:hover:text-black;
 }
 
 @layer base {
