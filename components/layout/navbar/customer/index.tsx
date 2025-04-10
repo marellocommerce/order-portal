@@ -34,6 +34,11 @@ export default async function Customer() {
             My account
           </a>
         </li>
+        <li>
+          <a href="/dashboard/quick-order" className="uppercase">
+            Quick order
+          </a>
+        </li>
       </ul>
       <div className="flex w-64 items-center border-l border-l-slate-800">
         <button className="flex p-4">
