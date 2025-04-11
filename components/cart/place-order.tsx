@@ -8,7 +8,7 @@ import { useFormState, useFormStatus } from 'react-dom';
 import { CartItem } from 'lib/marello/types';
 import { useRef } from 'react';
 
-function PlaceOrderButton() {
+function PlaceOrderButton({ items }: { items: CartItem[] }) {
   const { pending } = useFormStatus();
 
   return (
@@ -17,6 +17,7 @@ function PlaceOrderButton() {
       // onClick={(e: React.FormEvent<HTMLButtonElement>) => {
       //   if (pending) e.preventDefault();
       // }}
+      disabled={items.length === 0 || pending}
       aria-label="Create cart"
       aria-disabled={pending}
       className="btn btn-primary h-12"
@@ -47,7 +48,7 @@ export function PlaceOrder({ items, addresses }: { items: CartItem[]; addresses:
       <input type="hidden" name="items" value={JSON.stringify(formattedItems)}></input>
       <div>
         <span className="mb-1 block font-medium">Shipping address</span>
-        <select name="shipping-address">
+        <select name="shipping-address" className="h-10">
           <option value="">Select shipping address</option>
           {addresses.map((address: any) => (
             <option key={address.id} value={address.id}>
@@ -58,7 +59,7 @@ export function PlaceOrder({ items, addresses }: { items: CartItem[]; addresses:
       </div>
       <div>
         <span className="mb-1 block font-medium">Shipping date</span>
-        <input type="date" name="shipping-date" placeholder="dd-mm-yyyy"></input>
+        <input className="h-10" type="date" name="shipping-date" placeholder="dd-mm-yyyy"></input>
       </div>
       <div>
         <span className="mb-1 block font-medium">PO Number</span>
@@ -68,7 +69,7 @@ export function PlaceOrder({ items, addresses }: { items: CartItem[]; addresses:
         <span className="mb-1 block font-medium">Order note</span>
         <textarea name="order-note" placeholder="Leave a note for your vendor"></textarea>
       </div>
-      <PlaceOrderButton />
+      <PlaceOrderButton items={items} />
       <p aria-live="polite" className="sr-only" role="status">
         {message}
       </p>

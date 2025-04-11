@@ -32,6 +32,10 @@ export function ProductVariants({
   const hasMsrpPrice = variants.find((variant: Product) => variant.prices?.msrpPrice)?.prices
     ?.msrpPrice;
 
+  const hasUnit = variants.find(
+    (variant: Product) => variant.inventoryItem?.productUnit?.attributes?.name
+  )?.inventoryItem?.productUnit?.attributes?.name;
+
   const customAttributes = variants.find(
     (variant: Product) => variant.variantFieldValues
   )?.variantFieldValues;
@@ -45,6 +49,10 @@ export function ProductVariants({
     gridColumns++;
   }
   if (hasMsrpPrice) {
+    gridColumns++;
+  }
+
+  if (hasUnit) {
     gridColumns++;
   }
 
@@ -100,6 +108,7 @@ export function ProductVariants({
             : null}
           {hasMsrpPrice ? <div>MSRP</div> : null}
           <div>Est. Shipping</div>
+          {hasUnit ? <div>Unit</div> : null}
           {hasDefaultPrice ? <div>Your Price</div> : null}
           <div className="sr-only">Quantity</div>
           <div className="sr-only">View</div>
@@ -111,6 +120,8 @@ export function ProductVariants({
           const msrpPrice = prices?.msrpPrice;
           const quantity =
             productsToAdd.find((product: ProductToAdd) => product.id === id)?.quantity || 0;
+
+          const productUnit = inventoryItem?.productUnit;
 
           return (
             <div key={id} className={gridClass} style={{ gridTemplateColumns: gridColumnsStyle }}>
@@ -132,6 +143,7 @@ export function ProductVariants({
                 inventoryItem={inventoryItem}
                 suppliers={suppliers}
               />
+              {productUnit ? <span>{productUnit?.attributes?.name}</span> : null}
               {hasDefaultPrice ? (
                 <span className="font-medium">
                   {price ? <Price amount={price} currencyCode={currency} /> : null}
@@ -147,7 +159,8 @@ export function ProductVariants({
           );
         })}
       </div>
-      <div className="mt-4 grid justify-end pr-[102px] pt-4">
+      <div className="mt-4 grid grid-cols-[1fr_156px] justify-end pr-[102px] pt-4">
+        <span></span>
         <AddToCart
           availableForSale={true}
           productsToAdd={productsToAdd}

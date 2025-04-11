@@ -22,11 +22,10 @@ function SubmitButton({
 }) {
   const { pending } = useFormStatus();
   const buttonClasses = `relative flex w-full items-center justify-center btn btn-primary ${isProductPage ? 'h-12' : ''}`;
-  const disabledClasses = 'cursor-not-allowed opacity-60 hover:opacity-60';
 
   if (!availableForSale) {
     return (
-      <button aria-disabled className={clsx(buttonClasses, disabledClasses)}>
+      <button aria-disabled disabled={true} className={clsx(buttonClasses)}>
         {label ? label : 'Add To Cart'}
       </button>
     );
@@ -39,9 +38,8 @@ function SubmitButton({
       }}
       aria-label="Add to cart"
       aria-disabled={pending}
-      className={clsx(buttonClasses, {
-        disabledClasses: pending
-      })}
+      disabled={pending}
+      className={buttonClasses}
     >
       {label ? label : 'Add To Cart'}
     </button>

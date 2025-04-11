@@ -88,6 +88,13 @@ export type InventoryItem = {
       denormalizedDefaultLabel: string;
     };
   };
+  productUnit: {
+    id: string;
+    attributes: {
+      name: string;
+      priority: number;
+    };
+  };
 };
 
 export type Supplier = {

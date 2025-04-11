@@ -883,7 +883,7 @@ export async function getProductsInventoryItems(products: string[]) {
   const token = await getAuthToken();
 
   const res = await fetch(
-    `${apiEndpoint}/marelloinventoryitems?filter[product]=${products}&page[size]=20&sort=id&page[number]=1&include=onHandPromise,dropShipPromise,backOrderPromise,preOrderPromise,orderOnDemandPromise`,
+    `${apiEndpoint}/marelloinventoryitems?filter[product]=${products}&page[size]=20&sort=id&page[number]=1&include=onHandPromise,dropShipPromise,backOrderPromise,preOrderPromise,orderOnDemandPromise,productUnit`,
     {
       method: 'GET',
       headers: {
@@ -903,6 +903,7 @@ export async function getProductsInventoryItems(products: string[]) {
     const backOrderPromiseId = inventoryItem.relationships.backOrderPromise.data?.id;
     const preOrderPromiseId = inventoryItem.relationships.preOrderPromise.data?.id;
     const orderOnDemandId = inventoryItem.relationships.orderOnDemandPromise.data?.id;
+    const productUnitId = inventoryItem.relationships.productUnit.data?.id;
 
     const onHandPromise = onHandPromiseId
       ? productInventoryItemsIncluded.find((item: any) => item.id === onHandPromiseId)
@@ -924,6 +925,10 @@ export async function getProductsInventoryItems(products: string[]) {
       ? productInventoryItemsIncluded.find((item: any) => item.id === orderOnDemandId)
       : null;
 
+    const productUnit = productUnitId
+      ? productInventoryItemsIncluded.find((item: any) => item.id === productUnitId)
+      : null;
+
     return {
       productId: inventoryItem.relationships.product.data.id,
       attributes: inventoryItem.attributes,
@@ -931,7 +936,8 @@ export async function getProductsInventoryItems(products: string[]) {
       dropShipPromise: dropShipPromise ? dropShipPromise : null,
       backOrderPromise: backOrderPromise ? backOrderPromise : null,
       preOrderPromise: preOrderPromise ? preOrderPromise : null,
-      orderOnDemandPromise: orderOnDemandPromise ? orderOnDemandPromise : null
+      orderOnDemandPromise: orderOnDemandPromise ? orderOnDemandPromise : null,
+      productUnit: productUnit ? productUnit : null
     };
   });
 }

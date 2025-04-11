@@ -75,7 +75,7 @@ export default function Cart({
         <div className="text-lg">No items in cart.</div>
       )}
 
-      <div className="flex bg-slate-100 p-4">
+      <div className="col-start-2 flex rounded-lg bg-slate-100 p-4">
         {addresses && addresses.length > 0 ? (
           <PlaceOrder items={cartItems} addresses={addresses} />
         ) : (

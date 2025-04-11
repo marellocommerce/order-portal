@@ -18,7 +18,7 @@ function SubmitButton() {
       onClick={(e: React.FormEvent<HTMLButtonElement>) => {
         if (pending) e.preventDefault();
       }}
-      className="rounded bg-emerald-500 py-3 text-white hover:bg-emerald-600"
+      className="btn bg-emerald-500 py-3 text-white hover:bg-emerald-600"
       aria-label="Edit shopping list"
       aria-disabled={pending}
     >
@@ -66,7 +66,7 @@ export function EditCartButton({ cart }: { cart: Cart }) {
                   type="button"
                   onClick={() => setIsOpen(false)}
                   aria-label="Cancel"
-                  className="rounded bg-red-500 py-3 text-white hover:bg-red-600"
+                  className="btn bg-red-500 py-3 text-white hover:bg-red-600"
                 >
                   Cancel
                 </button>

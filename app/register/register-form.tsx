@@ -12,6 +12,7 @@ export default function RegisterForm() {
     const formData = new FormData(event.currentTarget);
 
     const customerData = {
+      company: formData.get('company') as string,
       namePrefix: formData.get('namePrefix') as string,
       firstName: formData.get('firstName') as string,
       middleName: formData.get('middleName') as string,
@@ -60,7 +61,7 @@ export default function RegisterForm() {
                   *
                 </em>
               </label>
-              <input className="" type="text" name="namePrefix" id="namePrefix" required />
+              <input className="" type="text" name="company" id="company" required />
             </div>
             <div className="grid grid-cols-[142px_290px] gap-x-2 text-end">
               <label className="mr-3 leading-8" htmlFor="namePrefix">

@@ -29,7 +29,7 @@ export function QuantityStepper({
         onClick={() => updateValue(Math.max(0, value - 1))}
         className={buttonClass}
       >
-        <MinusIcon className="h-4 w-4 text-white" />
+        <MinusIcon className="h-5 w-5 text-white" />
       </button>
       <input
         type="text"
