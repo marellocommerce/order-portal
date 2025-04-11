@@ -1,13 +1,14 @@
 'use client';
 
-import { FormEvent, useRef, useState } from 'react';
+import { FormEvent, useRef, useState, Fragment } from 'react';
 import { CartItemError, CartItemSuccess } from 'lib/marello/types';
 import { addToCart } from 'lib/marello';
 import toast from 'react-hot-toast';
 import * as XLSX from 'xlsx';
 import Papa from 'papaparse';
 import clsx from 'clsx';
-import { FolderArrowDownIcon } from '@heroicons/react/24/outline';
+import { FileUpIcon, FileDownIcon, InfoIcon, XIcon } from 'lucide-react';
+import { Dialog, Transition } from '@headlessui/react';
 
 export default function UploadFileForm() {
   const formRef = useRef<HTMLFormElement>(null);
@@ -15,6 +16,7 @@ export default function UploadFileForm() {
   const [parsedData, setParsedData] = useState<any[]>([]); // State to hold parsed data
   const [fileName, setFileName] = useState<string>('');
   const [isDragging, setIsDragging] = useState(false);
+  const [infoDialogOpen, setInfoDialogOpen] = useState(false);
 
   // Handle file parsing when a file is selected
   const handleFileChange = (file: File) => {
@@ -173,11 +175,19 @@ export default function UploadFileForm() {
                 type="button"
                 onClick={handleCustomFileClick}
               >
-                <FolderArrowDownIcon className="h-6 w-6 text-white" /> Upload file
+                <FileUpIcon className="h-6 w-6 text-white" /> Upload file
               </button>
               <div>
                 <strong>Uploaded File:</strong> {fileName ? fileName : 'No file selected'}
               </div>
+              <button
+                className="flex items-center gap-x-2 font-semibold"
+                type="button"
+                onClick={() => setInfoDialogOpen(true)}
+              >
+                <InfoIcon className="h-5 w-5" />
+                What file structure is accepted
+              </button>
             </div>
           </div>
           <div className="col-span-full mt-8 flex justify-end">
@@ -191,6 +201,74 @@ export default function UploadFileForm() {
           </div>
         </div>
       </form>
+      <Transition show={infoDialogOpen}>
+        <Dialog onClose={() => setInfoDialogOpen(false)} className="relative z-50">
+          <Transition.Child
+            as={Fragment}
+            enter="transition-all ease-in-out duration-300"
+            enterFrom="opacity-0 backdrop-blur-none"
+            enterTo="opacity-100 backdrop-blur-[.5px]"
+            leave="transition-all ease-in-out duration-200"
+            leaveFrom="opacity-100 backdrop-blur-[.5px]"
+            leaveTo="opacity-0 backdrop-blur-none"
+          >
+            <div className="fixed inset-0 bg-black/30" aria-hidden="true" />
+          </Transition.Child>
+          <Dialog.Panel className='dark:text-white" fixed left-1/2 top-1/2 flex w-full -translate-x-1/2 -translate-y-1/2 flex-col gap-y-4 border-l border-neutral-200 bg-white p-6 text-black backdrop-blur-xl md:w-[700px] dark:border-neutral-700 dark:bg-black/80'>
+            <div className="flex flex-col">
+              <button
+                type="button"
+                onClick={() => setInfoDialogOpen(false)}
+                aria-label="Delete shopping list"
+                className="ease absolute right-4 top-4 flex h-5 w-5"
+              >
+                <XIcon className="h-5 w-5" />
+              </button>
+              <h2 className="text-2xl font-thin">Accepted file structure</h2>
+              <p className="mt-4">
+                The file should contain the following columns: sku, quantity. The first row should
+                contain the headers.
+              </p>
+              <p className="pt-4">We have prepared some example files below:</p>
+              <div className="mt-4 grid grid-cols-3 gap-x-4">
+                <div className="flex flex-col items-center gap-y-2">
+                  <h3 className="font-semibold">CSV File</h3>
+                  <a
+                    className="btn btn-primary w-full gap-x-2"
+                    href={'/example-files/csv-example.csv'}
+                    download
+                  >
+                    <FileDownIcon className="h-5 w-5 text-white" />
+                    Download
+                  </a>
+                </div>
+                <div className="flex flex-col items-center gap-y-2">
+                  <h3 className="font-semibold">Excel File</h3>
+                  <a
+                    className="btn btn-primary w-full gap-x-2"
+                    href={'/example-files/xlsx-example.xlsx'}
+                    download
+                  >
+                    <FileDownIcon className="h-5 w-5 text-white" />
+                    Download
+                  </a>
+                </div>
+                <div className="flex flex-col items-center gap-y-2">
+                  <h3 className="font-semibold">OpenOffice File</h3>
+                  <a
+                    className="btn btn-primary w-full gap-x-2"
+                    href={'/example-files/ods-example.ods'}
+                    download
+                  >
+                    <FileDownIcon className="h-5 w-5 text-white" />
+                    Download
+                  </a>
+                </div>
+              </div>
+            </div>
+          </Dialog.Panel>
+        </Dialog>
+      </Transition>
     </>
   );
 }

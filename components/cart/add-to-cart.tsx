@@ -1,6 +1,6 @@
 'use client';
 
-import { PlusIcon } from '@heroicons/react/24/outline';
+import { PlusIcon } from 'lucide-react';
 import clsx from 'clsx';
 import { useEffect, useState } from 'react';
 import { addItem } from 'components/cart/actions';

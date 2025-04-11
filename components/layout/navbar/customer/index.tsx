@@ -1,6 +1,6 @@
 import LogoutButton from './logout-button';
 import { getCustomerData } from 'lib/marello';
-import { UserIcon } from '@heroicons/react/24/outline';
+import { UserIcon } from 'lucide-react';
 
 export default async function Customer() {
   const customerData = await getCustomerData();

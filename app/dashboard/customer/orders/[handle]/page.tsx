@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation';
 import { getOrderDetails } from 'lib/marello';
 import Link from 'next/link';
 import Price from 'components/price';
-import { ChevronLeftIcon } from '@heroicons/react/24/outline';
+import { ChevronLeftIcon } from 'lucide-react';
 
 export const runtime = 'edge';
 

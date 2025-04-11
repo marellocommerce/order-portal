@@ -1,4 +1,4 @@
-import { DocumentIcon, PhotoIcon } from '@heroicons/react/24/outline';
+import { FileIcon, ImageIcon } from 'lucide-react';
 
 export function ProductAssets() {
   return (
@@ -15,7 +15,7 @@ export function ProductAssets() {
           <div className="grid grid-cols-[5fr_1fr_1.5fr_2fr] items-center gap-x-2">
             {/* image */}
             <span className="flex gap-x-2">
-              <PhotoIcon className="h-6 w-6" />
+              <ImageIcon className="h-6 w-6" />
               Tectum - Work Safety Helmet
             </span>
             <span>JPEG</span>
@@ -39,7 +39,7 @@ export function ProductAssets() {
           {/* PDF */}
           <div className="grid grid-cols-[5fr_1fr_1.5fr_2fr] items-center gap-x-2">
             <span className="flex gap-x-2">
-              <DocumentIcon className="h-6 w-6" />
+              <FileIcon className="h-6 w-6" />
               User manual TECTUM
             </span>
             <span>PDF</span>
@@ -63,7 +63,7 @@ export function ProductAssets() {
           {/* PDF */}
           <div className="grid grid-cols-[5fr_1fr_1.5fr_2fr] items-center gap-x-2">
             <span className="flex gap-x-2">
-              <DocumentIcon className="h-6 w-6" />
+              <FileIcon className="h-6 w-6" />
               EU Declaration of Conformity Tectum
             </span>
             <span>PDF</span>
@@ -87,7 +87,7 @@ export function ProductAssets() {
           {/* PDF */}
           <div className="grid grid-cols-[5fr_1fr_1.5fr_2fr] items-center gap-x-2">
             <span className="flex gap-x-2">
-              <DocumentIcon className="h-6 w-6" />
+              <FileIcon className="h-6 w-6" />
               EN 397
             </span>
             <span>PDF</span>
@@ -111,7 +111,7 @@ export function ProductAssets() {
           {/* PDF */}
           <div className="grid grid-cols-[5fr_1fr_1.5fr_2fr] items-center gap-x-2">
             <span className="flex gap-x-2">
-              <DocumentIcon className="h-6 w-6" />
+              <FileIcon className="h-6 w-6" />
               EN 12492
             </span>
             <span>PDF</span>
@@ -135,7 +135,7 @@ export function ProductAssets() {
           {/* PDF */}
           <div className="grid grid-cols-[5fr_1fr_1.5fr_2fr] items-center gap-x-2">
             <span className="flex gap-x-2">
-              <DocumentIcon className="h-6 w-6" />
+              <FileIcon className="h-6 w-6" />
               Inspection Instruction Helmets
             </span>
             <span>PDF</span>

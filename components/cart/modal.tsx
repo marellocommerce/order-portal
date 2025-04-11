@@ -3,7 +3,7 @@
 import clsx from 'clsx';
 import { CreateCart } from 'components/cart/create-cart';
 import { Dialog, Transition } from '@headlessui/react';
-import { ShoppingCartIcon } from '@heroicons/react/24/outline';
+import { ShoppingCartIcon } from 'lucide-react';
 import Price from 'components/price';
 import { DEFAULT_OPTION } from 'lib/constants';
 import type { Cart } from 'lib/marello/types';
@@ -89,28 +89,25 @@ export default function CartModal({ cart }: { cart: string }) {
                       <div
                         key={cart.id}
                         className={clsx(
-                          'relative flex flex-col items-start gap-y-2 rounded border-2 border-slate-600 px-4 py-2',
+                          'relative flex flex-col items-start gap-y-2 rounded-lg p-4',
                           {
-                            ' order-1': cart.current === true,
-                            ' order-2': cart.current === false
+                            'order-1 bg-blue-100': cart.current === true,
+                            'order-2 bg-slate-100': cart.current === false
                           }
                         )}
                       >
                         <div className="grid w-full grid-cols-[3fr_1fr] items-start">
                           <h3 className="text-lg font-semibold">{cart.label}</h3>
                           <div className="flex h-7 items-center justify-end gap-x-1">
+                            <SetCurrentCartButton cart={cart} />
                             <EditCartButton cart={cart} />
                             {cart.current === false ? <RemoveCartButton cartId={cart.id} /> : null}
                           </div>
                         </div>
                         <div className="flex w-full items-center gap-x-2">
-                          <a
-                            className="btn bg-slate-500 p-2 text-center text-sm leading-none text-white hover:bg-slate-600"
-                            href={`/dashboard/cart/${cart.id}`}
-                          >
+                          <a className="btn btn-primary" href={`/dashboard/cart/${cart.id}`}>
                             <span>View list</span>
                           </a>
-                          <SetCurrentCartButton cart={cart} />
                         </div>
                       </div>
                     ))}

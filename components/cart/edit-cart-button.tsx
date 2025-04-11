@@ -1,6 +1,6 @@
 'use client';
 
-import { PencilIcon } from '@heroicons/react/24/solid';
+import { PencilLineIcon } from 'lucide-react';
 import clsx from 'clsx';
 import { editCart } from 'components/cart/actions';
 import LoadingDots from 'components/loading-dots';
@@ -40,12 +40,12 @@ export function EditCartButton({ cart }: { cart: Cart }) {
         aria-label="Edit shopping list"
         className={'ease flex h-5 w-5 items-center justify-center transition-all duration-200'}
       >
-        <PencilIcon className="hover:text-accent-3 h-4 w-4" />
+        <PencilLineIcon className="hover:text-accent-3 h-4 w-4" />
       </button>
 
       <Transition show={isOpen}>
         <Dialog onClose={() => setIsOpen(false)} className="relative z-50">
-          <Dialog.Panel className='dark:text-white" fixed left-1/2 top-1/2 flex w-full -translate-x-1/2 -translate-y-1/2 flex-col gap-y-4 border-l border-neutral-200 bg-white/80 p-6 text-black backdrop-blur-xl md:w-[500px] dark:border-neutral-700 dark:bg-black/80'>
+          <Dialog.Panel className='dark:text-white" fixed left-1/2 top-1/2 flex w-full -translate-x-1/2 -translate-y-1/2 flex-col gap-y-4 border-l border-neutral-200 bg-white p-6 text-black backdrop-blur-xl md:w-[500px] dark:border-neutral-700 dark:bg-black/80'>
             <form
               action={formAction}
               onSubmit={() => setIsOpen(false)}

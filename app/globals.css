@@ -27,7 +27,9 @@ h2 {
 a,
 input,
 button {
-  @apply focus-visible:outline-none;
+  &:not(.input-error) {
+    @apply focus-visible:outline-none;
+  }
 }
 
 input[type='text'],
@@ -37,6 +39,10 @@ input[type='password'],
 input[type='search'],
 input[type='date'] {
   @apply min-h-8 w-full rounded-sm border-[0.5px] border-gray-400 px-2;
+
+  &.input-error {
+    @apply border-none outline outline-1 outline-red-500;
+  }
 }
 
 select {
@@ -48,11 +54,11 @@ textarea {
 }
 
 .btn {
-  @apply flex items-center justify-center rounded-lg px-4 py-2 font-medium leading-none disabled:opacity-75;
+  @apply flex h-8 items-center justify-center rounded-lg px-4 font-medium leading-none disabled:opacity-75;
 }
 
 .btn-primary {
-  @apply bg-slate-800 text-white hover:bg-slate-900 disabled:hover:bg-slate-800;
+  @apply border border-slate-800 bg-slate-800 text-white hover:bg-slate-900 disabled:hover:bg-slate-800;
 }
 
 .btn-secondary {

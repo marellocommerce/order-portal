@@ -14,6 +14,7 @@ import {
   CartItemError
 } from './types';
 import { cookies } from 'next/headers';
+import { error } from 'console';
 
 const domain = process.env.MARELLO_STORE_DOMAIN;
 const apiEndpoint = `${domain}/api`;
@@ -72,7 +73,7 @@ export async function authorizeUser(email: string) {
   const token = await getAuthToken();
 
   if (!token) {
-    return false;
+    return { error: true, status: 401 };
   }
   const res = await fetch(
     `${apiEndpoint}/marellocustomers/${email}?fields[marellocompanies]=name,discountPercentage&include=company`,
@@ -110,9 +111,9 @@ export async function authorizeUser(email: string) {
         httpOnly: true
       }
     );
-    return true;
+    return { error: false, status: res.status };
   } else {
-    return false;
+    return { error: true, status: res.status };
   }
 }
 

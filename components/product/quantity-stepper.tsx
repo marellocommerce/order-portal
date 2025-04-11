@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef } from 'react';
-import { PlusIcon, MinusIcon } from '@heroicons/react/24/solid';
+import { PlusIcon, MinusIcon } from 'lucide-react';
 import clsx from 'clsx';
 
 export function QuantityStepper({

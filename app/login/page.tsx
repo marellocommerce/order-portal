@@ -1,13 +1,14 @@
 'use client';
 
-import { FormEvent } from 'react';
+import { FormEvent, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { authorizeUser, getCart } from 'lib/marello';
 import Image from 'next/image';
-import { getSalesChannelDetails } from 'lib/marello';
+import toast from 'react-hot-toast';
 
 export default function LoginPage() {
   const router = useRouter();
+  const [loginNotFound, setLoginNotFound] = useState(false);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -15,10 +16,21 @@ export default function LoginPage() {
     const formData = new FormData(event.currentTarget);
     const email = formData.get('email');
 
-    const isAuthorized = await authorizeUser(email as string);
+    const authorization = await authorizeUser(email as string);
+
+    if (authorization.error) {
+      if (authorization.status === 401) {
+        toast.error('Something went wrong, please try again');
+      } else if (authorization.status === 404) {
+        setLoginNotFound(true);
+        toast.error('Invalid username or password');
+      }
+      return;
+    }
+    setLoginNotFound(false);
     const hasCart = await getCart();
 
-    if (isAuthorized && hasCart) {
+    if (!authorization.error && hasCart) {
       router.push('/dashboard');
     }
   }
@@ -66,14 +78,20 @@ export default function LoginPage() {
                 <label className="text-end font-semibold" htmlFor="email">
                   Username
                 </label>
-                <input className="" type="email" name="email" placeholder="Username" required />
+                <input
+                  className={loginNotFound ? 'input-error' : ''}
+                  type="email"
+                  name="email"
+                  placeholder="Username"
+                  required
+                />
               </div>
               <div className="grid grid-cols-[1fr_2fr] items-center gap-x-6 text-sm">
                 <label className="text-end font-semibold" htmlFor="email">
                   Password
                 </label>
                 <input
-                  className=""
+                  className={loginNotFound ? 'input-error' : ''}
                   type="password"
                   name="password"
                   placeholder="Password"

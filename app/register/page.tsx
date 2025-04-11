@@ -3,7 +3,7 @@
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import RegisterForm from './register-form';
-import { ChevronLeftIcon } from '@heroicons/react/24/outline';
+import { ChevronLeftIcon } from 'lucide-react';
 import Link from 'next/link';
 
 export default function RegisterPage() {
