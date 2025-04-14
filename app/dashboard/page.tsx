@@ -16,7 +16,13 @@ export const metadata = {
 };
 
 export default async function HomePage() {
-  const newProducts = await getCollectionProducts({ collection: '17' });
+  const newProductsCollection = await getCollectionProducts({
+    collection: '17',
+    page: 1,
+    pageSize: 5
+  });
+
+  const { products } = newProductsCollection;
 
   return (
     <>
@@ -56,9 +62,9 @@ export default async function HomePage() {
               priority
             />
           </div>
-          {newProducts.length > 0 ? (
+          {products.length > 0 ? (
             <div className="mx-auto max-w-screen-2xl">
-              <ProductGrid products={newProducts} currency={'EUR'} showToolbar={false} />
+              <ProductGrid products={products} currency={'EUR'} showToolbar={false} />
             </div>
           ) : null}
         </div>
