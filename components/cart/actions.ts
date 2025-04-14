@@ -19,25 +19,27 @@ export async function createNewCart(prevState: any, formData: FormData) {
   const cartName = formData.get('cart-name') as string;
 
   if (!cartName) {
-    return 'Missing cart name';
+    return { success: false, message: 'Missing cart name', id: '', label: '' };
   }
 
   try {
-    const cart = await createCart(cartName);
+    const cartId = await createCart(cartName);
+    return { success: true, message: 'Cart successfully created', id: cartId, label: cartName };
   } catch (e) {
-    return 'Error creating cart';
+    return { success: false, message: 'Error creating cart', id: '', label: '' };
   }
 }
 
 export async function removeCart(prevState: any, cartId: string) {
   if (!cartId) {
-    return 'Missing cart ID';
+    return { success: false, message: 'Missing cart ID' };
   }
 
   try {
     const cart = await deleteCart(cartId);
+    return { success: true, message: 'Cart successfully removed' };
   } catch (e) {
-    return 'Error removing cart';
+    return { success: false, message: 'Error removing cart' };
   }
 }
 
@@ -49,17 +51,18 @@ export async function editCart(prevState: any, formData: FormData) {
   const cartName = formData.get('cart-new-label') as string;
 
   if (!cartName) {
-    return 'Missing cart name';
+    return { success: false, message: 'Missing cart name', label: '' };
   }
 
   if (cartName === label) {
-    return 'Cart name is the same';
+    return { success: false, message: 'Cart name is the same', label: '' };
   }
 
   try {
     await updateCart(id, cartName, current);
+    return { success: true, message: 'Cart successfully updated', label: cartName };
   } catch (e) {
-    return 'Error updating cart';
+    return { success: false, message: 'Error updating cart', label: '' };
   }
 }
 
@@ -67,13 +70,14 @@ export async function setCurrentCart(prevState: any, cart: Cart) {
   const { id, label } = cart;
 
   if (!id) {
-    return 'Missing cart ID';
+    return { success: false, message: 'Missing cart ID' };
   }
 
   try {
     const cart = await updateCart(id, label, true);
+    return { success: true, message: 'Cart set as current' };
   } catch (e) {
-    return 'Error setting current cart';
+    return { success: false, message: 'Error setting current cart' };
   }
 }
 

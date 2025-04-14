@@ -40,7 +40,7 @@ export default function LoginPage() {
       <div className="bg-start flex flex-col gap-y-16 bg-login-page bg-cover p-16">
         <div className="flex items-center justify-between">
           <Image
-            src="/images/logo-edelrid.png"
+            src="/images/placeholder-logo-black.png"
             alt={'Login image'}
             width={0}
             height={0}
@@ -49,9 +49,9 @@ export default function LoginPage() {
             className="max-h-12 w-auto"
             priority
           />
-          <h1 className="text-5xl font-thin text-white">PORTAL</h1>
+          <h1 className="text-5xl font-thin">PORTAL</h1>
         </div>
-        <div className="flex flex-col text-2xl text-white">
+        <div className="flex flex-col text-2xl">
           <span className="font-semibold">FAST, EASY, SELF-SERVICE</span>
           <span className="font-thin">
             One centralized platform for placing orders, tracking their status, and accessing all
@@ -108,7 +108,7 @@ export default function LoginPage() {
             <div className="mt-4 flex justify-end">
               <span>
                 Forgot your username or password? Click{' '}
-                <a href="#" className="underline">
+                <a href="/forgot-details" className="underline">
                   here
                 </a>
               </span>

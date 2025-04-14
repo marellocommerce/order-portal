@@ -1,0 +1,116 @@
+'use client';
+
+import { useState, useEffect } from 'react';
+import { RemoveCartButton } from './remove-cart-button';
+import { EditCartButton } from './edit-cart-button';
+import { SetCurrentCartButton } from './set-current-cart-button';
+import clsx from 'clsx';
+import { Cart } from 'lib/marello/types';
+import LoadingDots from 'components/loading-dots';
+import { CreateCart } from './create-cart';
+
+export default function CartList() {
+  const [carts, setCarts] = useState<Cart[]>([]);
+  const [isFetchingCarts, setIsFetchingCarts] = useState<Boolean>(false);
+  const [recentlyUpdatedId, setRecentlyUpdatedId] = useState<string | null>(null);
+  const [recentlyCreatedId, setRecentlyCreatedId] = useState<string | null>(null);
+
+  useEffect(() => {
+    setIsFetchingCarts(true);
+    async function fetchCarts() {
+      const res = await fetch('/api/carts');
+      const data = await res.json();
+      setCarts(data);
+    }
+
+    fetchCarts().then(() => {
+      setIsFetchingCarts(false);
+    });
+  }, []);
+
+  if (isFetchingCarts) {
+    return (
+      <div className="flex h-full items-center justify-center transition-opacity">
+        Loading shopping lists
+        <LoadingDots className="h-2 w-2 bg-black dark:bg-white" />
+      </div>
+    );
+  }
+
+  if (!carts || carts.length === 0) {
+    return null;
+  }
+
+  const handleCreateCart = (cartId: string, cartLabel: string) => {
+    setRecentlyCreatedId(cartId);
+    setCarts((prevCarts) => {
+      const prevCartsWithoutCurrent = prevCarts.filter((cart) => cart.current === false);
+      return [
+        ...prevCartsWithoutCurrent,
+        {
+          id: cartId,
+          label: cartLabel,
+          current: true
+        }
+      ];
+    });
+
+    setTimeout(() => setRecentlyCreatedId(null), 3000); // Reset after 3s
+  };
+
+  const handleRemoveCart = (cartId: string) => {
+    setCarts((prevCarts) => prevCarts.filter((cart) => cart.id !== cartId));
+  };
+
+  const handleSetCurrent = (cartId: string) => {
+    setRecentlyUpdatedId(cartId);
+    setCarts((prevCarts) =>
+      prevCarts?.map((cart) =>
+        cart.id === cartId ? { ...cart, current: true } : { ...cart, current: false }
+      )
+    );
+
+    setTimeout(() => setRecentlyUpdatedId(null), 3000); // Reset after 3s
+  };
+
+  const handleEditCart = (cartId: string, cartLabel: string) => {
+    setCarts((prevCarts) =>
+      prevCarts?.map((cart) => (cart.id === cartId ? { ...cart, label: cartLabel } : cart))
+    );
+  };
+
+  return (
+    <>
+      <div className="flex flex-col gap-4 overflow-y-auto">
+        {carts.map((cart: Cart) => (
+          <div
+            key={cart.id}
+            className={clsx('relative flex flex-col items-start gap-y-2 rounded-lg p-4', {
+              'order-1 bg-blue-100': cart.current === true,
+              'order-2 bg-slate-100': cart.current === false,
+              'animate-highlight-flash': recentlyUpdatedId === cart.id,
+              'animate-highlight-flash-success': recentlyCreatedId === cart.id
+            })}
+          >
+            <div className="grid w-full grid-cols-[3fr_1fr] items-start">
+              <h3 className="truncate text-lg font-semibold">{cart.label}</h3>
+              <div className="flex h-7 items-center justify-end gap-x-1">
+                <SetCurrentCartButton cart={cart} onSetCurrent={handleSetCurrent} />
+                <EditCartButton cart={cart} onEditCart={handleEditCart} />
+                {cart.current === false ? (
+                  <RemoveCartButton cartId={cart.id} onRemoveCart={handleRemoveCart} />
+                ) : null}
+              </div>
+            </div>
+            <div className="flex w-full items-center gap-x-2">
+              <a className="btn btn-primary" href={`/dashboard/cart/${cart.id}`}>
+                <span>View list</span>
+              </a>
+            </div>
+          </div>
+        ))}
+      </div>
+      <CreateCart onCreateCart={handleCreateCart} />
+    </>
+  );
+}

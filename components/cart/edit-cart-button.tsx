@@ -4,10 +4,11 @@ import { PencilLineIcon } from 'lucide-react';
 import clsx from 'clsx';
 import { editCart } from 'components/cart/actions';
 import LoadingDots from 'components/loading-dots';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useFormState, useFormStatus } from 'react-dom';
 import { Dialog, Transition } from '@headlessui/react';
 import { Cart } from 'lib/marello/types';
+import toast from 'react-hot-toast';
 
 function SubmitButton() {
   const { pending } = useFormStatus();
@@ -22,15 +23,36 @@ function SubmitButton() {
       aria-label="Edit shopping list"
       aria-disabled={pending}
     >
-      Confirm
+      {pending ? (
+        <>
+          <LoadingDots className="bg-white dark:bg-white" />
+          Editing
+        </>
+      ) : (
+        'Confirm'
+      )}
     </button>
   );
 }
 
-export function EditCartButton({ cart }: { cart: Cart }) {
+export function EditCartButton({
+  cart,
+  onEditCart
+}: {
+  cart: Cart;
+  onEditCart: (cartId: string, cartLabel: string) => void;
+}) {
   const [isOpen, setIsOpen] = useState(false);
-  const [message, formAction] = useFormState(editCart, null);
+  const [state, formAction] = useFormState(editCart, null);
   const { label } = cart;
+
+  useEffect(() => {
+    if (state && state.success) {
+      onEditCart(cart.id, state.label);
+      toast.success(state.message);
+      setIsOpen(false);
+    }
+  }, [state]);
 
   return (
     <>
@@ -46,11 +68,7 @@ export function EditCartButton({ cart }: { cart: Cart }) {
       <Transition show={isOpen}>
         <Dialog onClose={() => setIsOpen(false)} className="relative z-50">
           <Dialog.Panel className='dark:text-white" fixed left-1/2 top-1/2 flex w-full -translate-x-1/2 -translate-y-1/2 flex-col gap-y-4 border-l border-neutral-200 bg-white p-6 text-black backdrop-blur-xl md:w-[500px] dark:border-neutral-700 dark:bg-black/80'>
-            <form
-              action={formAction}
-              onSubmit={() => setIsOpen(false)}
-              className="flex w-full flex-col gap-y-4"
-            >
+            <form action={formAction} className="flex w-full flex-col gap-y-4">
               <span className="font-semibold">Edit shoppinglist</span>
               <div className="grid w-full grid-cols-2 gap-4">
                 <input type="hidden" name="cart-id" value={cart.id} />
@@ -76,9 +94,6 @@ export function EditCartButton({ cart }: { cart: Cart }) {
           </Dialog.Panel>
         </Dialog>
       </Transition>
-      <p aria-live="polite" className="sr-only" role="status">
-        {message}
-      </p>
     </>
   );
 }

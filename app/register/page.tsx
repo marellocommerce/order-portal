@@ -25,10 +25,10 @@ export default function RegisterPage() {
 
   return (
     <div className="grid min-h-dvh grid-cols-[600px_auto]">
-      <div className="bg-start flex flex-col gap-y-16 bg-login-page bg-cover p-16">
+      <div className="bg-start flex flex-col gap-y-16 bg-login-page bg-cover bg-center p-16">
         <div className="flex items-center justify-center">
           <Image
-            src="/images/logo-edelrid.png"
+            src="/images/placeholder-logo-black.png"
             alt={'Login image'}
             width={0}
             height={0}
@@ -42,7 +42,7 @@ export default function RegisterPage() {
       <div className="bg-white p-16">
         <div className="relative">
           <Link
-            href="/dashboard/customer/orders"
+            href="/login"
             className="absolute bottom-full mb-5 ml-2 font-medium hover:underline"
           >
             <ChevronLeftIcon className="-ml-4 -mt-1 mr-2 inline-block h-4 w-4" />

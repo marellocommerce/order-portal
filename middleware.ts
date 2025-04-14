@@ -1,5 +1,4 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getCartsForCustomer } from 'lib/marello';
 
 const domain = process.env.MARELLO_STORE_DOMAIN;
 const apiEndpoint = `${domain}/api`;
@@ -48,7 +47,7 @@ export async function middleware(req: NextRequest) {
   }
 
   // 🔹 Step 2: Ensure customer is authenticated
-  if (!customerAuth && path !== '/login' && path !== '/register') {
+  if (!customerAuth && path !== '/login' && path !== '/register' && path !== '/forgot-details') {
     return NextResponse.redirect(new URL('/login', req.url));
   }
 
@@ -87,7 +86,7 @@ export async function middleware(req: NextRequest) {
 
         response.cookies.set(
           'cart',
-          JSON.stringify({ cartId: currentCart?.id, cartLabel: currentCart?.label, carts }),
+          JSON.stringify({ cartId: currentCart?.id, cartLabel: currentCart?.label }),
           { maxAge: 24 * 60 * 60, httpOnly: true }
         );
 
@@ -122,8 +121,7 @@ export async function middleware(req: NextRequest) {
           'cart',
           JSON.stringify({
             cartId: newCart.id,
-            cartLabel: 'Shopping List',
-            carts: [{ id: newCart.id, label: 'Shopping List', current: true }]
+            cartLabel: 'Shopping List'
           }),
           { maxAge: 24 * 60 * 60, httpOnly: true }
         );

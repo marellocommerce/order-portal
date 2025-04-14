@@ -5,7 +5,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { revalidateTag } from 'next/cache';
 import { TAGS } from 'lib/constants';
 import {
-  Categories,
+  Cart,
   Product,
   CartItem,
   ProductToAdd,
@@ -14,7 +14,6 @@ import {
   CartItemError
 } from './types';
 import { cookies } from 'next/headers';
-import { error } from 'console';
 
 const domain = process.env.MARELLO_STORE_DOMAIN;
 const apiEndpoint = `${domain}/api`;
@@ -203,18 +202,17 @@ async function mergeProductsWithIncluded(
   });
 }
 
-export async function getCartsForCustomer(email: string) {
+export async function getCartsForCustomer() {
   const token = await getAuthToken();
 
   if (!token) {
-    return null;
+    return [];
   }
-  const cartCookie = await cookies().get('cart')?.value;
+  const customerData = await getCustomerData();
+  const email = customerData ? JSON.parse(customerData).emailLowercase : '';
 
-  const cartId = cartCookie ? JSON.parse(cartCookie) : null;
-
-  if (cartId) {
-    return cartId;
+  if (!email) {
+    return [];
   }
 
   const res = await fetch(
@@ -228,52 +226,19 @@ export async function getCartsForCustomer(email: string) {
     }
   );
 
+  if (!res.ok) {
+    throw new Error('Failed to fetch carts for customer');
+  }
+
   const cartsRes = await res.json();
 
-  // // If no cart is found, create a new cart
-  if (cartsRes.data.length === 0) {
-    const newCart = await createCart(email);
+  const carts: Cart[] = cartsRes.data.map((cart: any) => ({
+    id: cart.id,
+    label: cart.attributes.label,
+    current: cart.attributes.current
+  }));
 
-    if (!newCart) {
-      return false;
-    }
-
-    return true;
-  }
-
-  if (cartsRes.data && cartsRes.data.length > 0) {
-    let cartId = '';
-    let cartLabel = '';
-    let carts = [];
-    for (const cart of cartsRes.data) {
-      carts.push({
-        id: cart.id,
-        label: cart.attributes.label,
-        current: cart.attributes.current
-      });
-      if (cart.attributes.current === true) {
-        cartId = cart.id;
-        cartLabel = cart.attributes.label;
-      }
-    }
-
-    cookies().set(
-      'cart',
-      JSON.stringify({
-        cartId,
-        cartLabel,
-        carts
-      }),
-      {
-        maxAge: 24 * 60 * 60,
-        httpOnly: true
-      }
-    );
-
-    return true;
-  }
-
-  return false;
+  return carts;
 }
 
 export async function getCartDetails(cartId: string) {
@@ -307,14 +272,14 @@ export async function createCart(cartName: string) {
   const token = await getAuthToken();
 
   if (!token) {
-    return null;
+    return '';
   }
 
   const customerData = await getCustomerData();
   const email = customerData ? JSON.parse(customerData).emailLowercase : '';
 
   if (!email) {
-    return null;
+    return '';
   }
 
   const res = await fetch(`${apiEndpoint}/marelloshoppinglists`, {
@@ -353,23 +318,12 @@ export async function createCart(cartName: string) {
   if (cartRes?.data?.id && currentCartData) {
     let cartId = cartRes?.data?.id;
     let cartLabel = cartName ? cartName : 'Shopping List';
-    let currentCarts = currentCartData.carts;
-    let newCarts = [{ id: cartId, label: cartName, current: true }];
-
-    for (const cart of currentCarts) {
-      newCarts.push({
-        id: cart.id,
-        label: cart.label,
-        current: false
-      });
-    }
 
     cookies().set(
       'cart',
       JSON.stringify({
         cartId,
-        cartLabel,
-        carts: newCarts
+        cartLabel
       }),
       {
         maxAge: 24 * 60 * 60,
@@ -377,20 +331,13 @@ export async function createCart(cartName: string) {
       }
     );
 
-    return true;
+    return cartRes.data.id;
   } else if (cartRes.data?.id && !currentCartData) {
     cookies().set(
       'cart',
       JSON.stringify({
         cartId: cartRes.data.id,
-        cartLabel: 'Shopping List',
-        carts: [
-          {
-            id: cartRes.data.id,
-            label: 'Shopping List',
-            current: true
-          }
-        ]
+        cartLabel: 'Shopping List'
       }),
       {
         maxAge: 24 * 60 * 60,
@@ -398,10 +345,10 @@ export async function createCart(cartName: string) {
       }
     );
 
-    return true;
+    return cartRes.data.id;
   }
 
-  return false;
+  return '';
 }
 
 export async function deleteCart(cartId: string) {
@@ -429,23 +376,12 @@ export async function deleteCart(cartId: string) {
   if (currentCartData) {
     let currentCartId = currentCartData.cartId;
     let cartLabel = currentCartData.cartLabel;
-    let carts = [];
-    for (const cart of currentCartData.carts) {
-      if (cart.id !== cartId) {
-        carts.push({
-          id: cart.id,
-          label: cart.label,
-          current: cart.current
-        });
-      }
-    }
 
     cookies().set(
       'cart',
       JSON.stringify({
         cartId: currentCartId,
-        cartLabel,
-        carts
+        cartLabel
       }),
       {
         maxAge: 24 * 60 * 60,
@@ -495,21 +431,12 @@ export async function updateCart(id: string, label: string, current: boolean) {
   if (cartResp?.data && currentCartData) {
     let cartId = current ? cartResp.data.id : currentCartData.cartId;
     let cartLabel = current ? cartResp?.data?.attributes.label : currentCartData.cartLabel;
-    let carts = [];
-    for (const cart of currentCartData.carts) {
-      carts.push({
-        id: cart.id,
-        label: cart.id === id ? label : cart.label,
-        current: current && cart.id === id ? true : current ? false : cart.current
-      });
-    }
 
     cookies().set(
       'cart',
       JSON.stringify({
         cartId,
-        cartLabel,
-        carts
+        cartLabel
       }),
       {
         maxAge: 24 * 60 * 60,
@@ -677,31 +604,41 @@ export async function getCategoryDetails({ collection }: { collection: string })
 
 export async function getCollectionProducts({
   collection,
-  reverse,
-  sortKey
+  page,
+  pageSize
 }: {
   collection: string;
-  reverse?: boolean;
-  sortKey?: string;
+  page?: string | number;
+  pageSize?: string | number;
 }) {
   const token = await getAuthToken();
 
   if (!token) {
-    return [];
+    return {
+      products: [],
+      totalCount: 0
+    };
   }
 
   const salesChannelData = await getSalesChannelData();
 
   const res = await fetch(
-    `${apiEndpoint}/marellocategories/${collection}/products?filter[saleschannels]=${saleschannel}&include=names,image,suppliers&page[number]=1&page[size]=20&sort=id`,
+    `${apiEndpoint}/marellocategories/${collection}/products?filter[saleschannels]=${saleschannel}&include=names,image,suppliers&page[number]=${page}&page[size]=${pageSize}&sort=id`,
     {
       method: 'GET',
       headers: {
         'Content-Type': 'application/vnd.api+json',
+        'X-include': 'noHateoas;totalCount',
         Authorization: `Bearer ${token}`
       }
     }
   );
+
+  if (!res.ok) {
+    throw new Error('Failed to fetch products for the collection');
+  }
+
+  const totalCount = res.headers.get('x-include-total-count');
 
   const products = await res.json();
 
@@ -712,10 +649,16 @@ export async function getCollectionProducts({
       salesChannelData
     );
 
-    return productsWithMappedAttributes;
+    return {
+      products: productsWithMappedAttributes,
+      totalCount: totalCount ? parseInt(totalCount) : 0
+    };
   }
 
-  return [];
+  return {
+    products: [],
+    totalCount: 0
+  };
 }
 
 export async function getProduct(handle: string) {

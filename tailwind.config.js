@@ -11,7 +11,7 @@ module.exports = {
         title: 'var(--font-montserrat)'
       },
       backgroundImage: {
-        'login-page': "url('/images/login-page-edelrid-bg.png')"
+        'login-page': "url('/images/login-page-bg.jpg')"
       },
       backgroundColor: {
         primary: {
@@ -45,7 +45,9 @@ module.exports = {
       animation: {
         fadeIn: 'fadeIn .3s ease-in-out',
         carousel: 'marquee 60s linear infinite',
-        blink: 'blink 1.4s both infinite'
+        blink: 'blink 1.4s both infinite',
+        'highlight-flash': 'highlight-flash 1.5s ease-in-out infinite',
+        'highlight-flash-success': 'highlight-flash-success 1.5s ease-in-out infinite'
       }
     }
   },

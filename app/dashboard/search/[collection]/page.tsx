@@ -10,24 +10,11 @@ import { notFound } from 'next/navigation';
 
 import ProductGrid from 'components/layout/product-grid';
 import { defaultSort, sorting } from 'lib/constants';
+import Pagination from 'components/pagination';
 
 export const runtime = 'edge';
 
-// export async function generateMetadata({
-//   params
-// }: {
-//   params: { collection: string };
-// }): Promise<Metadata> {
-//   const collection = await getCollection(params.collection);
-
-//   if (!collection) return notFound();
-
-//   return {
-//     title: collection.seo?.title || collection.title,
-//     description:
-//       collection.seo?.description || collection.description || `${collection.title} products`
-//   };
-// }
+const pageSize = 20;
 
 export default async function CategoryPage({
   params,
@@ -36,19 +23,22 @@ export default async function CategoryPage({
   params: { collection: string };
   searchParams?: { [key: string]: string | string[] | undefined };
 }) {
-  const { sort } = searchParams as { [key: string]: string };
-  // const { sortKey, reverse } = sorting.find((item) => item.slug === sort) || defaultSort;
-  // const [viewMode, setViewMode] = useState('grid');
-  const products = await getCollectionProducts({ collection: params.collection });
+  const { page } = searchParams as { [key: string]: string };
+
+  const categoryData = await getCollectionProducts({
+    collection: params.collection,
+    page: page || 1,
+    pageSize
+  });
   const categoryDetails = await getCategoryDetails({ collection: params.collection });
   const salesChannelDetails = await getSalesChannelDetails();
-  const customerDataJson = await getCustomerData();
-  const customerData = customerDataJson ? JSON.parse(customerDataJson) : '';
+
+  const { products, totalCount } = categoryData;
 
   const { currency } = salesChannelDetails;
-  const discount = customerData ? customerData.discount : 0;
 
-  const { name, description } = categoryDetails.attributes;
+  const { name } = categoryDetails.attributes;
+  const totalPages = Math.ceil(totalCount / pageSize);
 
   return (
     <section>
@@ -56,7 +46,16 @@ export default async function CategoryPage({
       {products.length === 0 ? (
         <p className="py-3 text-lg">{`No products found in this collection`}</p>
       ) : (
-        <ProductGrid products={products} currency={currency} />
+        <>
+          <ProductGrid products={products} currency={currency} />
+          {totalPages > 1 ? (
+            <Pagination
+              totalPages={totalPages}
+              currentPage={page ? Number(page) : 1}
+              basePath={`/dashboard/search/` + params.collection}
+            />
+          ) : null}
+        </>
       )}
     </section>
   );

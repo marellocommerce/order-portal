@@ -1,7 +1,6 @@
 'use client';
 
 import clsx from 'clsx';
-import { CreateCart } from 'components/cart/create-cart';
 import { Dialog, Transition } from '@headlessui/react';
 import { ShoppingCartIcon } from 'lucide-react';
 import Price from 'components/price';
@@ -13,9 +12,8 @@ import Link from 'next/link';
 import { Fragment, useEffect, useRef, useState } from 'react';
 import CloseCart from './close-cart';
 import OpenCart from './open-cart';
-import { RemoveCartButton } from './remove-cart-button';
-import { EditCartButton } from './edit-cart-button';
-import { SetCurrentCartButton } from './set-current-cart-button';
+import CartList from './cart-list';
+import { getCartsForCustomer } from 'lib/marello';
 
 type MerchandiseSearchParams = {
   [key: string]: string;
@@ -23,7 +21,6 @@ type MerchandiseSearchParams = {
 
 export default function CartModal({ cart }: { cart: string }) {
   const [isOpen, setIsOpen] = useState(false);
-  // const quantityRef = useRef(cart?.totalQuantity);
   const openCart = () => setIsOpen(true);
   const closeCart = () => setIsOpen(false);
   const cartData = JSON.parse(cart);
@@ -31,20 +28,8 @@ export default function CartModal({ cart }: { cart: string }) {
   if (!cartData) {
     return null;
   }
-  const { carts, cartLabel } = cartData;
 
-  // useEffect(() => {
-  //   // Open cart modal when quantity changes.
-  //   if (cart?.totalQuantity !== quantityRef.current) {
-  //     // But only if it's not already open (quantity also changes when editing items in cart).
-  //     if (!isOpen) {
-  //       setIsOpen(true);
-  //     }
-
-  //     // Always update the quantity reference
-  //     quantityRef.current = cart?.totalQuantity;
-  //   }
-  // }, [isOpen, cart?.totalQuantity, quantityRef]);
+  const { cartLabel } = cartData;
 
   return (
     <>
@@ -83,37 +68,7 @@ export default function CartModal({ cart }: { cart: string }) {
                     <CloseCart />
                   </button>
                 </div>
-                {carts && carts.length && (
-                  <div className="flex flex-col gap-4 overflow-y-auto">
-                    {carts.map((cart: Cart) => (
-                      <div
-                        key={cart.id}
-                        className={clsx(
-                          'relative flex flex-col items-start gap-y-2 rounded-lg p-4',
-                          {
-                            'order-1 bg-blue-100': cart.current === true,
-                            'order-2 bg-slate-100': cart.current === false
-                          }
-                        )}
-                      >
-                        <div className="grid w-full grid-cols-[3fr_1fr] items-start">
-                          <h3 className="truncate text-lg font-semibold">{cart.label}</h3>
-                          <div className="flex h-7 items-center justify-end gap-x-1">
-                            <SetCurrentCartButton cart={cart} />
-                            <EditCartButton cart={cart} />
-                            {cart.current === false ? <RemoveCartButton cartId={cart.id} /> : null}
-                          </div>
-                        </div>
-                        <div className="flex w-full items-center gap-x-2">
-                          <a className="btn btn-primary" href={`/dashboard/cart/${cart.id}`}>
-                            <span>View list</span>
-                          </a>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                )}
-                <CreateCart />
+                <CartList />
               </Dialog.Panel>
             </Transition.Child>
           </Dialog>

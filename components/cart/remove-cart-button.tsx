@@ -4,9 +4,10 @@ import { Trash2Icon } from 'lucide-react';
 import clsx from 'clsx';
 import { removeCart } from 'components/cart/actions';
 import LoadingDots from 'components/loading-dots';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useFormState, useFormStatus } from 'react-dom';
 import { Dialog, Transition } from '@headlessui/react';
+import toast from 'react-hot-toast';
 
 function SubmitButton() {
   const { pending } = useFormStatus();
@@ -21,15 +22,36 @@ function SubmitButton() {
       aria-label="Remove shopping list"
       aria-disabled={pending}
     >
-      Proceed
+      {pending ? (
+        <>
+          <LoadingDots className="bg-white dark:bg-white" />
+          Removing
+        </>
+      ) : (
+        'Proceed'
+      )}
     </button>
   );
 }
 
-export function RemoveCartButton({ cartId }: { cartId: string }) {
+export function RemoveCartButton({
+  cartId,
+  onRemoveCart
+}: {
+  cartId: string;
+  onRemoveCart: (cartId: string) => void;
+}) {
   const [isOpen, setIsOpen] = useState(false);
-  const [message, formAction] = useFormState(removeCart, null);
+  const [state, formAction] = useFormState(removeCart, null);
   const actionWithCartId = formAction.bind(null, cartId);
+
+  useEffect(() => {
+    if (state && state.success) {
+      onRemoveCart(cartId);
+      toast.success(state.message);
+      setIsOpen(false);
+    }
+  }, [state]);
 
   return (
     <>
@@ -62,9 +84,6 @@ export function RemoveCartButton({ cartId }: { cartId: string }) {
           </Dialog.Panel>
         </Dialog>
       </Transition>
-      <p aria-live="polite" className="sr-only" role="status">
-        {message}
-      </p>
     </>
   );
 }

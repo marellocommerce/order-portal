@@ -5,8 +5,10 @@ import clsx from 'clsx';
 import { createNewCart } from 'components/cart/actions';
 import { useSearchParams } from 'next/navigation';
 import { useFormState, useFormStatus } from 'react-dom';
-import { Fragment, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { Dialog, Transition } from '@headlessui/react';
+import LoadingDots from 'components/loading-dots';
+import toast from 'react-hot-toast';
 
 function CreateCartButton() {
   const { pending } = useFormStatus();
@@ -14,28 +16,42 @@ function CreateCartButton() {
   return (
     <button
       type="submit"
-      // onClick={(e: React.FormEvent<HTMLButtonElement>) => {
-      //   if (pending) e.preventDefault();
-      // }}
+      onClick={(e: React.FormEvent<HTMLButtonElement>) => {
+        if (pending) e.preventDefault();
+      }}
       aria-label="Create cart"
       aria-disabled={pending}
       className="btn bg-emerald-500 py-3 text-white hover:bg-emerald-600"
     >
-      Create
+      {pending ? (
+        <>
+          <LoadingDots className="bg-white dark:bg-white" />
+          Creating
+        </>
+      ) : (
+        <>Create</>
+      )}
     </button>
   );
 }
 
-export function CreateCart() {
-  const [message, formAction] = useFormState(createNewCart, null);
+export function CreateCart({
+  onCreateCart
+}: {
+  onCreateCart: (cartId: string, cartLabel: string) => void;
+}) {
+  const [state, formAction] = useFormState(createNewCart, null);
   const searchParams = useSearchParams();
   const formRef = useRef<HTMLFormElement>(null); // Create a ref for the form
   const [isOpen, setIsOpen] = useState(false);
 
-  const createCartAction = async (formData: FormData) => {
-    await formAction(formData);
-    formRef.current?.reset(); // Reset the form after submission
-  };
+  useEffect(() => {
+    if (state && state.success) {
+      onCreateCart(state.id, state.label);
+      toast.success(state.message);
+      setIsOpen(false);
+    }
+  }, [state]);
 
   return (
     <>
@@ -61,12 +77,7 @@ export function CreateCart() {
             <div className="fixed inset-0 bg-black/30" aria-hidden="true" />
           </Transition.Child>
           <Dialog.Panel className='dark:text-white" fixed left-1/2 top-1/2 flex w-full -translate-x-1/2 -translate-y-1/2 flex-col gap-y-4 border-l border-neutral-200 bg-white p-6 text-black backdrop-blur-xl md:w-[500px] dark:border-neutral-700 dark:bg-black/80'>
-            <form
-              ref={formRef}
-              action={createCartAction}
-              onSubmit={() => setIsOpen(false)}
-              className="flex flex-col gap-y-2"
-            >
+            <form ref={formRef} action={formAction} className="flex flex-col gap-y-2">
               <h3 className="font-semibold">Create a new shopping list</h3>
               <div className="grid grid-cols-2 gap-4">
                 <input className="col-span-full" type="text" name="cart-name" placeholder="Name" />
@@ -80,10 +91,6 @@ export function CreateCart() {
                 </button>
                 <CreateCartButton />
               </div>
-
-              <p aria-live="polite" className="sr-only" role="status">
-                {message}
-              </p>
             </form>
           </Dialog.Panel>
         </Dialog>

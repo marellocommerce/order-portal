@@ -17,10 +17,20 @@ export default function Toolbar({
         <span className="font-semibold uppercase">{productCount} products</span>
         <div className="ml-auto flex gap-x-4">
           <button type="button" className="" onClick={() => setViewMode('grid')}>
-            <LayoutGridIcon className={clsx('h-6 text-slate-800 transition-all ease-in-out')} />
+            <LayoutGridIcon
+              className={clsx(
+                'h-6 transition-all ease-in-out',
+                viewMode === 'grid' ? 'text-blue-500' : 'text-slate-800'
+              )}
+            />
           </button>
           <button type="button" className="" onClick={() => setViewMode('list')}>
-            <ListIcon className={clsx('h-6 text-slate-800 transition-all ease-in-out')} />
+            <ListIcon
+              className={clsx(
+                'h-6 transition-all ease-in-out',
+                viewMode === 'list' ? 'text-blue-500' : 'text-slate-800'
+              )}
+            />
           </button>
         </div>
       </div>

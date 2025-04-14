@@ -77,3 +77,27 @@ textarea {
     margin: 0;
   }
 }
+
+@keyframes highlight-flash {
+  0% {
+    background-color: #dbeafe; /* blue-100 */
+  }
+  50% {
+    background-color: #f1f5f9; /* slate-100 */
+  }
+  100% {
+    background-color: #dbeafe; /* blue-100 */
+  }
+}
+
+@keyframes highlight-flash-success {
+  0% {
+    background-color: #dcfce7; /* green-100 */
+  }
+  50% {
+    background-color: #f1f5f9; /* slate-100 */
+  }
+  100% {
+    background-color: #dcfce7; /* green-100 */
+  }
+}
