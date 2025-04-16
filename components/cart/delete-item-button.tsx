@@ -58,7 +58,7 @@ export function DeleteItemButton({
         type="button"
         onClick={() => setIsOpen(true)}
         aria-label="Delete shopping list"
-        className={'ease flex h-5 w-5 items-center justify-center transition-all duration-200'}
+        className={'ease flex h-6 w-6 items-center justify-center transition-all duration-200'}
       >
         <Trash2Icon className="hover:text-accent-3 h-4 w-4 text-slate-800" />
       </button>

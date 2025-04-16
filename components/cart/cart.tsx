@@ -50,18 +50,24 @@ export default function Cart({
   };
 
   return (
-    <div className="grid grid-cols-[2fr_1fr] gap-x-8">
+    <div className="flex grid-cols-[3fr_1fr] flex-col gap-6 lg:grid">
       {cartItems && cartItems.length > 0 ? (
-        <div className="flex flex-col gap-y-2">
-          <div className="mb-2 grid grid-cols-[1fr_1fr_160px_24px] gap-x-4 font-thin">
+        <div className="flex flex-col gap-y-4 md:gap-y-2 lg:p-4">
+          <div className="mb-2 hidden grid-cols-[3fr_0.75fr_0.75fr_160px_1fr_24px] gap-x-6 font-thin md:grid">
             <div>
               <span className="font-medium">Item</span>
             </div>
             <div>
-              <span className="font-medium">SKU</span>
+              <span className="font-medium">Unit</span>
+            </div>
+            <div className="text-right">
+              <span className="font-medium">Price</span>
             </div>
             <div className="flex justify-center">
               <span className="font-medium">Quantity</span>
+            </div>
+            <div className="text-right">
+              <span className="font-medium">Total Price</span>
             </div>
           </div>
           <CartItems
@@ -75,7 +81,7 @@ export default function Cart({
         <div className="text-lg">No items in cart.</div>
       )}
 
-      <div className="col-start-2 flex rounded-lg bg-slate-100 p-4">
+      <div className="relative col-start-2 flex">
         {addresses && addresses.length > 0 ? (
           <PlaceOrder items={cartItems} addresses={addresses} />
         ) : (

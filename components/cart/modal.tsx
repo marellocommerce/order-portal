@@ -34,8 +34,8 @@ export default function CartModal({ cart }: { cart: string }) {
   return (
     <>
       <div>
-        <div className="flex w-64 items-center border-l border-l-white">
-          <button className="max-w-64 p-4" aria-label="Open cart" onClick={openCart}>
+        <div className="flex items-center border-l-white lg:w-64 lg:border-l">
+          <button className="max-w-64 p-2 lg:p-4" aria-label="Open cart" onClick={openCart}>
             <OpenCart cartLabel={cartLabel} />
           </button>
         </div>

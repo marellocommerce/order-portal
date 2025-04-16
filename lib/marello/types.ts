@@ -155,6 +155,32 @@ export type CartItem = {
     productSku: string;
     quantity: number;
   };
+  relationships: {
+    product: {
+      data: {
+        id: string;
+        attributes: {
+          name: string;
+          imagePath: string;
+          prices: {
+            defaultPrice: number | string;
+            specialPrice: string;
+            msrpPrice: string;
+          };
+          variantFieldValues: Variant[];
+        };
+      };
+    };
+  };
+  productData: {
+    imagePath: string;
+    prices: {
+      defaultPrice: number;
+      specialPrice: string;
+      msrpPrice: string;
+    };
+    inventoryItem: InventoryItem;
+  };
 };
 
 export type Variant = {

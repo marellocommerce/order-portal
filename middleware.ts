@@ -143,13 +143,16 @@ export async function middleware(req: NextRequest) {
   if (!salesChannelDetails) {
     const response = NextResponse.next();
     try {
-      const res = await fetch(`${apiEndpoint}/marellosaleschannels/${saleschannel}`, {
-        method: 'GET',
-        headers: {
-          'Content-Type': 'application/vnd.api+json',
-          Authorization: `Bearer ${marelloToken}`
+      const res = await fetch(
+        `${apiEndpoint}/marellosaleschannels/${saleschannel}?include=localization`,
+        {
+          method: 'GET',
+          headers: {
+            'Content-Type': 'application/vnd.api+json',
+            Authorization: `Bearer ${marelloToken}`
+          }
         }
-      });
+      );
 
       if (!res.ok) {
         throw new Error('Failed to fetch sales channel details');
@@ -158,12 +161,28 @@ export async function middleware(req: NextRequest) {
       const data = await res.json();
 
       if (data.data) {
-        response.cookies.set('sales_channel_details', JSON.stringify(data.data.attributes), {
-          maxAge: 24 * 60 * 60,
-          httpOnly: true,
-          path: '/',
-          secure: process.env.NODE_ENV === 'production'
-        });
+        const localization = data.included.find(
+          (item: any) =>
+            item.type === 'localizations' &&
+            item.id === data.data.relationships.localization.data.id
+        );
+
+        response.cookies.set(
+          'sales_channel_details',
+          JSON.stringify({
+            ...data.data.attributes,
+            localizationId: localization?.id ? localization.id : null,
+            formattingCode: localization?.attributes?.formattingCode
+              ? localization.attributes.formattingCode
+              : null
+          }),
+          {
+            maxAge: 24 * 60 * 60,
+            httpOnly: true,
+            path: '/',
+            secure: process.env.NODE_ENV === 'production'
+          }
+        );
       }
       return response;
     } catch (error) {

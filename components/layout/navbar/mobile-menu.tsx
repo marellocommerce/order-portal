@@ -35,9 +35,9 @@ export default function MobileMenu({ menu }: { menu: any[] }) {
       <button
         onClick={openMobileMenu}
         aria-label="Open mobile menu"
-        className="flex h-11 w-11 items-center justify-center rounded-md border border-neutral-200 text-black transition-colors md:hidden dark:border-neutral-700 dark:text-white"
+        className="flex h-10 w-10 items-center justify-center rounded-md border border-neutral-200 text-black transition-colors md:hidden dark:border-neutral-700 dark:text-white"
       >
-        <MenuIcon className="h-4" />
+        <MenuIcon className="h-6 text-white" />
       </button>
       <Transition show={isOpen}>
         <Dialog onClose={closeMobileMenu} className="relative z-50">
@@ -70,12 +70,12 @@ export default function MobileMenu({ menu }: { menu: any[] }) {
                 >
                   <XIcon className="h-6" />
                 </button>
-
-                <div className="mb-4 w-full">
+                {/* Remove search until proper implementation */}
+                {/* <div className="mb-4 w-full">
                   <Suspense fallback={<SearchSkeleton />}>
                     <Search />
                   </Suspense>
-                </div>
+                </div> */}
                 {menu.length ? (
                   <ul className="flex w-full flex-col">
                     {menu.map((item: any) => (

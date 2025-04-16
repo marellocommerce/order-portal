@@ -25,11 +25,8 @@ export default async function Navbar() {
 
   return (
     <nav className="relative mx-auto flex items-center justify-center">
-      <div className="block flex-none md:hidden">
-        <Suspense fallback={null}>{/* <MobileMenu menu={menu} /> */}</Suspense>
-      </div>
       <div className="flex w-full flex-wrap justify-center">
-        <div className="flex w-full max-w-screen-2xl justify-between py-2">
+        <div className="flex w-full max-w-screen-2xl justify-between px-4 py-2 2xl:px-0">
           <div className="flex">
             <Link
               href="/dashboard"
@@ -58,20 +55,36 @@ export default async function Navbar() {
           </div>
         </div>
         <div className="flex w-full justify-center bg-slate-800">
-          <div className="flex w-full max-w-screen-2xl justify-between py-2">
+          <div className="flex w-full max-w-screen-2xl items-center justify-between px-4 py-2 2xl:px-0">
             {categories.data.length ? (
-              <ul className="hidden gap-4 text-white md:flex md:items-center">
-                {categories.data.map((category: Category) => (
-                  <li key={category.attributes.name}>
-                    <Link
-                      href={`/dashboard/search/${category.id}`}
-                      className="font-medium uppercase text-white"
-                    >
-                      {category.attributes.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+              <>
+                <ul className="hidden gap-4 text-white md:flex md:items-center">
+                  {categories.data.map((category: Category) => (
+                    <li key={category.attributes.name}>
+                      <Link
+                        href={`/dashboard/search/${category.id}`}
+                        className="font-medium uppercase text-white"
+                      >
+                        {category.attributes.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+                <div className="block flex-none lg:hidden">
+                  <Suspense fallback={null}>
+                    {
+                      <MobileMenu
+                        menu={categories.data.map((category) => {
+                          return {
+                            title: category.attributes.name,
+                            path: `/dashboard/search/${category.id}`
+                          };
+                        })}
+                      />
+                    }
+                  </Suspense>
+                </div>
+              </>
             ) : null}
             <Cart />
           </div>

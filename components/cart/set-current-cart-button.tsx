@@ -8,7 +8,7 @@ import { PinIcon } from 'lucide-react';
 import LoadingDots from 'components/loading-dots';
 import { useEffect } from 'react';
 
-function SubmitButton() {
+function SubmitButton({ isListPage }: { isListPage?: boolean }) {
   const { pending } = useFormStatus();
 
   return (
@@ -17,21 +17,24 @@ function SubmitButton() {
       onClick={(e: React.FormEvent<HTMLButtonElement>) => {
         if (pending) e.preventDefault();
       }}
-      // className="btn btn-secondary"
+      className="flex items-center gap-x-2 font-medium"
       aria-label="Remove shopping list"
       aria-disabled={pending}
     >
       {pending ? <LoadingDots className="bg-black dark:bg-white" /> : <PinIcon size={16} />}
+      {isListPage ? 'Set as current' : ''}
     </button>
   );
 }
 
 export function SetCurrentCartButton({
   cart,
-  onSetCurrent
+  onSetCurrent,
+  isListPage
 }: {
   cart: Cart;
-  onSetCurrent: (id: string) => void;
+  onSetCurrent?: (id: string) => void;
+  isListPage?: boolean;
 }) {
   const [state, formAction] = useFormState(setCurrentCart, null);
 
@@ -40,7 +43,9 @@ export function SetCurrentCartButton({
 
   useEffect(() => {
     if (state && state.success) {
-      onSetCurrent(cart.id);
+      if (onSetCurrent) {
+        onSetCurrent(cart.id);
+      }
     }
   }, [state]);
 
@@ -48,7 +53,7 @@ export function SetCurrentCartButton({
 
   return (
     <form action={actionWithCart} className="flex flex-col gap-y-4">
-      <SubmitButton />
+      <SubmitButton isListPage={isListPage} />
     </form>
   );
 }

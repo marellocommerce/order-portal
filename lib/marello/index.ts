@@ -143,6 +143,8 @@ async function mergeProductsWithIncluded(
     ? JSON.parse(salesChannelData)?.relationships?.localization?.data?.id
     : 'nl_NL';
 
+  if (!products || products.length === 0) return products; // If no products found
+
   if (!included) return products; // If no images found
 
   const productIds = products.map((product: any) => product.id);
@@ -248,13 +250,16 @@ export async function getCartDetails(cartId: string) {
     return null;
   }
 
-  const res = await fetch(`${apiEndpoint}/marelloshoppinglists/${cartId}?include=items`, {
-    method: 'GET',
-    headers: {
-      'Content-Type': 'application/vnd.api+json',
-      Authorization: `Bearer ${token}`
+  const res = await fetch(
+    `${apiEndpoint}/marelloshoppinglists/${cartId}?include=items,items.product,items.product.image`,
+    {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/vnd.api+json',
+        Authorization: `Bearer ${token}`
+      }
     }
-  });
+  );
 
   const cart = await res.json();
   const cartAttributes = cart?.data?.attributes;
@@ -262,9 +267,40 @@ export async function getCartDetails(cartId: string) {
     (item: CartItem) => item.type === 'marelloshoppinglistitems'
   );
 
+  const cartItemsProducts = cart.included?.filter(
+    (item: CartItem) => item.type === 'marelloproducts'
+  );
+
+  const productImages = cart.included?.filter((item: any) => item.type === 'files');
+
+  const salesChannelData = await getSalesChannelData();
+
+  const productsWithMappedAttributes = await mergeProductsWithIncluded(
+    cartItemsProducts,
+    productImages ? productImages : [],
+    salesChannelData
+  );
+
+  const cartItemsWithMappedAttributes = cartItems?.map((cartItem: CartItem) => {
+    const product = productsWithMappedAttributes.find(
+      (product: Product) => product.id === cartItem.relationships.product.data.id
+    );
+
+    return {
+      ...cartItem,
+      productData: product
+        ? {
+            imagePath: product?.imagePath,
+            prices: product?.prices,
+            inventoryItem: product?.inventoryItem
+          }
+        : null
+    };
+  });
+
   return {
     ...cartAttributes,
-    items: cartItems ? cartItems : []
+    items: cartItemsWithMappedAttributes ? cartItemsWithMappedAttributes : []
   };
 }
 

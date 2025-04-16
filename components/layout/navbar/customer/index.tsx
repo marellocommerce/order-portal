@@ -19,32 +19,32 @@ export default async function Customer() {
         <li>
           <LogoutButton />
         </li>
-        <li>
+        <li className="hidden lg:list-item">
           <a href="/dashboard/contact" className="uppercase">
             Contact
           </a>
         </li>
-        <li>
+        <li className="hidden lg:list-item">
           <a href="/dashboard/customer/orders" className="uppercase">
             My orders
           </a>
         </li>
-        <li>
+        <li className="hidden lg:list-item">
           <a href="/dashboard/customer/info" className="uppercase">
             My account
           </a>
         </li>
-        <li>
+        <li className="hidden lg:list-item">
           <a href="/dashboard/quick-order" className="uppercase">
             Quick order
           </a>
         </li>
       </ul>
-      <div className="flex w-64 items-center border-l border-l-slate-800">
-        <button className="flex p-4">
+      <div className="flex items-center border-l-slate-800 lg:w-64 lg:border-l">
+        <a href="/dashboard/customer/info" className="flex p-2 lg:p-4">
           <UserIcon className="h-6 w-6" />
-        </button>
-        <div className="flex flex-col leading-tight">
+        </a>
+        <div className="hidden flex-col leading-tight lg:flex">
           <span>
             {namePrefix} {firstName} {lastName}
           </span>

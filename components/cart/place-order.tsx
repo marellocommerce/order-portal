@@ -44,7 +44,11 @@ export function PlaceOrder({ items, addresses }: { items: CartItem[]; addresses:
   };
 
   return (
-    <form ref={formRef} action={createCartAction} className="flex w-full flex-col gap-y-4">
+    <form
+      ref={formRef}
+      action={createCartAction}
+      className="sticky top-0 flex h-fit w-full flex-col gap-y-4 rounded-lg bg-slate-100 p-4 "
+    >
       <input type="hidden" name="items" value={JSON.stringify(formattedItems)}></input>
       <div>
         <span className="mb-1 block font-medium">Shipping address</span>
