@@ -12,12 +12,7 @@ export default function OpenCart({
 }) {
   return (
     <div className="relative flex items-center justify-center gap-x-4">
-      <ShoppingCartIcon
-        className={clsx(
-          'h-6 shrink-0 text-white transition-all ease-in-out hover:scale-110 ',
-          className
-        )}
-      />
+      <ShoppingCartIcon className={clsx('h-6 shrink-0 text-white ', className)} />
 
       {cartLabel ? (
         <span className="hidden truncate text-start text-white lg:block">{cartLabel}</span>

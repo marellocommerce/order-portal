@@ -171,6 +171,7 @@ export async function middleware(req: NextRequest) {
           'sales_channel_details',
           JSON.stringify({
             ...data.data.attributes,
+            organization: data?.data?.relationships?.organization?.data?.id,
             localizationId: localization?.id ? localization.id : null,
             formattingCode: localization?.attributes?.formattingCode
               ? localization.attributes.formattingCode

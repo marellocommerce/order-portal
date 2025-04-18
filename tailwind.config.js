@@ -48,6 +48,9 @@ module.exports = {
         blink: 'blink 1.4s both infinite',
         'highlight-flash': 'highlight-flash 1.5s ease-in-out infinite',
         'highlight-flash-success': 'highlight-flash-success 1.5s ease-in-out infinite'
+      },
+      gridTemplateColumns: {
+        'variant-custom-layout': 'repeat(var(--grid-columns), minmax(0, 1fr)) 156px 70px'
       }
     }
   },

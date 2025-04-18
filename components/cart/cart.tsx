@@ -1,25 +1,46 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { CartItem } from 'lib/marello/types';
-import { DeleteItemButton } from 'components/cart/delete-item-button';
 import CartItems from 'components/cart/cart-items';
 import { PlaceOrder } from './place-order';
+import LoadingDots from 'components/loading-dots';
 
 export default function Cart({
-  items,
   cartId,
-  addresses
+  addresses,
+  items
 }: {
-  items: CartItem[];
   cartId: string;
   addresses: any;
+  items: CartItem[];
 }) {
   if (!items) {
     return <div className="text-lg">No items in cart.</div>;
   }
+  const [cartItems, setCartItems] = useState<CartItem[]>([]);
+  const [isFetchingItems, setIsFetchingItems] = useState<Boolean>(false);
 
-  const [cartItems, setCartItems] = useState(items);
+  useEffect(() => {
+    setIsFetchingItems(true);
+    async function fetchCarts() {
+      const res = await fetch('/api/cartitems', {
+        method: 'POST', // or 'PUT', depending on your backend
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ items }) // wrap in an object if backend expects it
+      });
+
+      const data = await res.json();
+
+      setCartItems(data);
+    }
+
+    fetchCarts().then(() => {
+      setIsFetchingItems(false);
+    });
+  }, []);
 
   async function handleDeleteItem(cartItemId: string) {
     const updatedItems = cartItems.filter((item: CartItem) => item.id !== cartItemId);
@@ -52,30 +73,16 @@ export default function Cart({
   return (
     <div className="flex grid-cols-[3fr_1fr] flex-col gap-6 lg:grid">
       {cartItems && cartItems.length > 0 ? (
-        <div className="flex flex-col gap-y-4 md:gap-y-2 lg:p-4">
-          <div className="mb-2 hidden grid-cols-[3fr_0.75fr_0.75fr_160px_1fr_24px] gap-x-6 font-thin md:grid">
-            <div>
-              <span className="font-medium">Item</span>
-            </div>
-            <div>
-              <span className="font-medium">Unit</span>
-            </div>
-            <div className="text-right">
-              <span className="font-medium">Price</span>
-            </div>
-            <div className="flex justify-center">
-              <span className="font-medium">Quantity</span>
-            </div>
-            <div className="text-right">
-              <span className="font-medium">Total Price</span>
-            </div>
-          </div>
-          <CartItems
-            items={cartItems}
-            cartId={cartId}
-            handleDeleteItem={handleDeleteItem}
-            handleQuantityChange={handleQuantityChange}
-          />
+        <CartItems
+          items={cartItems}
+          cartId={cartId}
+          handleDeleteItem={handleDeleteItem}
+          handleQuantityChange={handleQuantityChange}
+        />
+      ) : isFetchingItems ? (
+        <div className="flex h-full items-center justify-center transition-opacity">
+          Loading items
+          <LoadingDots className="h-2 w-2 bg-black dark:bg-white" />
         </div>
       ) : (
         <div className="text-lg">No items in cart.</div>

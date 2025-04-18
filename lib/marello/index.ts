@@ -132,78 +132,6 @@ export async function getSalesChannelDetails() {
   return salesChannelDataJson;
 }
 
-// Function to merge product array with image path
-async function mergeProductsWithIncluded(
-  products: Product[],
-  included: any[],
-  salesChannelData: string,
-  variantFields?: any
-) {
-  const localization = salesChannelData
-    ? JSON.parse(salesChannelData)?.relationships?.localization?.data?.id
-    : 'nl_NL';
-
-  if (!products || products.length === 0) return products; // If no products found
-
-  if (!included) return products; // If no images found
-
-  const productIds = products.map((product: any) => product.id);
-  const productPriceList = await getProductPrices(productIds);
-  const productBalancedInventoryList = await getProductBalancedInventory(productIds);
-  const productInventoryItemList = await getProductsInventoryItems(productIds);
-
-  const productImages = included.filter((item: any) => item.type === 'files');
-  const productLocalizations = included.filter(
-    (item: any) => item.type === 'localizedfallbackvalues'
-  );
-  const filteredProductLocalizations = productLocalizations.filter(
-    (item: any) => item.relationships.localization?.data?.id === localization
-  );
-  const productSuppliers = included.filter(
-    (item: any) => item.type === 'marelloproductsupplierrelations'
-  );
-
-  return products.map((product) => {
-    const productLocalization = filteredProductLocalizations.filter((item: any) =>
-      product.relationships.names.data.find((name: any) => name.id === item.id)
-    );
-    const productPrices = productPriceList.find((price: any) => price.productId === product.id);
-    const productBalancedInventory = productBalancedInventoryList.find(
-      (inventory: any) => inventory.productId === product.id
-    );
-    const productInventoryItems = productInventoryItemList.find(
-      (inventory: any) => inventory.productId === product.id
-    );
-    const productSuppliersData = productSuppliers.filter(
-      (supplier: any) => supplier.relationships.product.data.id === product.id
-    );
-
-    const variantFieldValues = variantFields
-      ? variantFields.reduce((acc: any, key: any) => {
-          if (product.relationships[key] && product.relationships[key].data) {
-            acc.push({ id: key, value: product.relationships[key].data.id });
-          }
-          return acc;
-        }, [])
-      : null;
-
-    const image = productImages.find((img) => img.id === product?.relationships?.image?.data?.id);
-    return {
-      ...product,
-      imagePath: image ? domain + image.attributes?.media_url : null,
-      name:
-        productLocalization.length > 0 && productLocalization[0].attributes.string
-          ? productLocalization[0].attributes.string
-          : product.attributes.denormalizedDefaultName,
-      prices: productPrices,
-      balancedInventory: productBalancedInventory,
-      inventoryItem: productInventoryItems,
-      suppliers: productSuppliersData,
-      variantFieldValues: variantFieldValues
-    };
-  });
-}
-
 export async function getCartsForCustomer() {
   const token = await getAuthToken();
 
@@ -251,7 +179,7 @@ export async function getCartDetails(cartId: string) {
   }
 
   const res = await fetch(
-    `${apiEndpoint}/marelloshoppinglists/${cartId}?include=items,items.product,items.product.image`,
+    `${apiEndpoint}/marelloshoppinglists/${cartId}?fields[marelloshoppinglistitems]=product,quantity,productName,productSku&include=items`,
     {
       method: 'GET',
       headers: {
@@ -267,41 +195,68 @@ export async function getCartDetails(cartId: string) {
     (item: CartItem) => item.type === 'marelloshoppinglistitems'
   );
 
-  const cartItemsProducts = cart.included?.filter(
-    (item: CartItem) => item.type === 'marelloproducts'
+  return {
+    ...cartAttributes,
+    items: cartItems ? cartItems : []
+  };
+}
+
+export async function getCartItems(cartItems: CartItem[]) {
+  const token = await getAuthToken();
+
+  if (!token) {
+    return null;
+  }
+
+  const cartItemsProducts = cartItems?.map((cartItem: CartItem) => {
+    const product = cartItem?.relationships?.product?.data;
+    return product ? product.id : null;
+  });
+
+  if (!cartItemsProducts || cartItemsProducts.length === 0) {
+    return {
+      items: []
+    };
+  }
+
+  const cartItemsAmount = cartItemsProducts.length;
+  const salesChannelData = await getSalesChannelDetails();
+  const organization = salesChannelData?.organization;
+
+  const productRes = await fetch(
+    `${apiEndpoint}/marellofrontendproducts?filter[id]=${cartItemsProducts}&filter[organization]=${organization}&filter[saleschannels]=${saleschannel}&fields[marellofrontendproducts]=frontendAttributes&page[number]=1&page[size]=${cartItemsAmount}&sort=id`,
+    {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/vnd.api+json',
+        Authorization: `Bearer ${token}`
+      }
+    }
   );
 
-  const productImages = cart.included?.filter((item: any) => item.type === 'files');
-
-  const salesChannelData = await getSalesChannelData();
-
-  const productsWithMappedAttributes = await mergeProductsWithIncluded(
-    cartItemsProducts,
-    productImages ? productImages : [],
-    salesChannelData
-  );
+  const productResData = await productRes.json();
 
   const cartItemsWithMappedAttributes = cartItems?.map((cartItem: CartItem) => {
-    const product = productsWithMappedAttributes.find(
+    const product = productResData.data.find(
       (product: Product) => product.id === cartItem.relationships.product.data.id
     );
 
+    if (
+      product?.attributes?.frontendAttributes?.image.media_url &&
+      product?.attributes?.frontendAttributes?.image.media_url.startsWith('/media')
+    ) {
+      product.attributes.frontendAttributes.image.media_url = `${domain}${product.attributes.frontendAttributes.image.media_url}`;
+    }
+
     return {
       ...cartItem,
-      productData: product
-        ? {
-            imagePath: product?.imagePath,
-            prices: product?.prices,
-            inventoryItem: product?.inventoryItem
-          }
+      productData: product?.attributes.frontendAttributes
+        ? product.attributes.frontendAttributes
         : null
     };
   });
 
-  return {
-    ...cartAttributes,
-    items: cartItemsWithMappedAttributes ? cartItemsWithMappedAttributes : []
-  };
+  return cartItemsWithMappedAttributes ? cartItemsWithMappedAttributes : [];
 }
 
 export async function createCart(cartName: string) {
@@ -656,10 +611,10 @@ export async function getCollectionProducts({
     };
   }
 
-  const salesChannelData = await getSalesChannelData();
+  const salesChannelData = await getSalesChannelDetails();
 
   const res = await fetch(
-    `${apiEndpoint}/marellocategories/${collection}/products?filter[saleschannels]=${saleschannel}&include=names,image,suppliers&page[number]=${page}&page[size]=${pageSize}&sort=id`,
+    `${apiEndpoint}/marellocategories/${collection}/products?filter[saleschannels]=${saleschannel}&fields[marelloproducts]=id&page[number]=${page}&page[size]=${pageSize}&sort=id`,
     {
       method: 'GET',
       headers: {
@@ -677,16 +632,54 @@ export async function getCollectionProducts({
   const totalCount = res.headers.get('x-include-total-count');
 
   const products = await res.json();
+  const organization = salesChannelData?.organization;
 
   if (products.data.length > 0) {
-    const productsWithMappedAttributes = await mergeProductsWithIncluded(
-      products.data,
-      products.included,
-      salesChannelData
+    const productList = products.data.map((product: any) => product.id);
+
+    const productsRes = await fetch(
+      `${apiEndpoint}/marellofrontendproducts?filter[id]=${productList}&filter[organization]=${organization}&filter[saleschannels]=${saleschannel}&fields[marellofrontendproducts]=frontendAttributes&page[size]=${pageSize}&sort=id`,
+      {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/vnd.api+json',
+          Authorization: `Bearer ${token}`
+        }
+      }
     );
 
+    if (!productsRes.ok) {
+      return {
+        products: [],
+        totalCount: 0
+      };
+    }
+
+    const productData = await productsRes.json();
+
+    if (!productData) {
+      return {
+        products: [],
+        totalCount: 0
+      };
+    }
+
+    const productsData = productData?.data.map((product: any) => {
+      return {
+        id: product.id,
+        ...product.attributes.frontendAttributes
+      };
+    });
+
+    // add domain to image_url
+    productsData.forEach((product: any) => {
+      if (product.image.media_url) {
+        product.image.media_url = `${domain}${product.image.media_url}`;
+      }
+    });
+
     return {
-      products: productsWithMappedAttributes,
+      products: productsData,
       totalCount: totalCount ? parseInt(totalCount) : 0
     };
   }
@@ -697,64 +690,17 @@ export async function getCollectionProducts({
   };
 }
 
-export async function getProduct(handle: string) {
+export async function getProducts(handle: string) {
   const token = await getAuthToken();
-  const res = await fetch(
-    `${apiEndpoint}/marelloproducts/${handle}?include=names,image,suppliers`,
-    {
-      method: 'GET',
-      headers: {
-        'Content-Type': 'application/vnd.api+json',
-        Authorization: `Bearer ${token}`
-      }
-    }
-  );
-  const salesChannelData = await getSalesChannelData();
-
-  const product = await res.json();
-
-  if (!product.data) {
+  if (!token) {
     return null;
   }
 
-  const productVariantsId = product.data.relationships?.variants?.data
-    ? product.data.relationships?.variants?.data?.id
-    : null;
-  const productVariantData = productVariantsId
-    ? await getProductVariants(productVariantsId)
-    : { variantProducts: [] };
-
-  const productWithIncluded: Product[] = await mergeProductsWithIncluded(
-    [product.data],
-    product.included,
-    salesChannelData
-  );
-
-  return {
-    product: productWithIncluded[0],
-    variantData: productVariantData
-  };
-}
-
-export async function getProductPrices(products: string[]) {
-  const token = await getAuthToken();
-  const customerData = await getCustomerData();
-  const discountPercentage = customerData ? JSON.parse(customerData).discountPercentage : 0;
+  const salesChannelData = await getSalesChannelDetails();
+  const organization = salesChannelData?.organization;
 
   const res = await fetch(
-    `${apiEndpoint}/marelloassembledpricelists?filter[product]=${products}&page[size]=20&sort=id&page[number]=1&include=defaultPrice,specialPrice,msrpPrice`,
-    {
-      method: 'GET',
-      headers: {
-        'Content-Type': 'application/vnd.api+json',
-        Authorization: `Bearer ${token}`
-      }
-    }
-  );
-  const productPriceList = await res.json();
-
-  const channelRes = await fetch(
-    `${apiEndpoint}/marelloassembledchannelpricelists?filter[product]=${products}&filter[saleschannel]=marello_order_portal&page[size]=10&sort=id&page[number]=1&include=defaultPrice,specialPrice`,
+    `${apiEndpoint}/marellofrontendproducts?filter[id]=${handle}&filter[organization]=${organization}&filter[saleschannels]=${saleschannel}&fields[marellofrontendproducts]=frontendAttributes&include=variants`,
     {
       method: 'GET',
       headers: {
@@ -764,211 +710,23 @@ export async function getProductPrices(products: string[]) {
     }
   );
 
-  const productChannelPriceList = await channelRes.json();
+  if (!res.ok) {
+    return null;
+  }
+  const productData = await res.json();
 
-  const formattedProductPriceList = productPriceList.data.map((product: any) => {
-    const productPrices = productPriceList.included.filter(
-      (price: any) => price.relationships.product.data.id === product.relationships.product.data.id
-    );
-    const defaultPrice = productPrices.find(
-      (price: any) => price.relationships.pricetype.data.id === 'default'
-    );
-    const specialPrice = productPrices.find(
-      (price: any) => price.relationships.pricetype.data.id === 'special'
-    );
-    const msrpPrice = productPrices.find(
-      (price: any) => price.relationships.pricetype.data.id === 'msrp'
-    );
-
-    return {
-      productId: product.relationships.product.data.id,
-      defaultPrice: discountPercentage
-        ? ((100 - discountPercentage) / 100) * defaultPrice.attributes.value
-        : defaultPrice.attributes.value,
-      specialPrice: specialPrice ? specialPrice.attributes.value : null,
-      msrpPrice: msrpPrice ? msrpPrice.attributes.value : null
-    };
-  });
-
-  const formattedProductChannelPriceList = productChannelPriceList.data.map((product: any) => {
-    const productPrices = productChannelPriceList.included.filter(
-      (price: any) => price.relationships.product.data.id === product.relationships.product.data.id
-    );
-    const defaultPrice = productPrices.find(
-      (price: any) => price.relationships.pricetype.data.id === 'default'
-    );
-    const specialPrice = productPrices.find(
-      (price: any) => price.relationships.pricetype.data.id === 'special'
-    );
-    const msrpPrice = productPrices.find(
-      (price: any) => price.relationships.pricetype.data.id === 'msrp'
-    );
-
-    return {
-      productId: product.relationships.product.data.id,
-      defaultPrice: defaultPrice.attributes.value,
-      specialPrice: specialPrice ? specialPrice.attributes.value : null,
-      msrpPrice: msrpPrice ? msrpPrice.attributes.value : null
-    };
-  });
-
-  const updatedProductPriceList = formattedProductPriceList.map((product: any) => {
-    const channelPrice = formattedProductChannelPriceList.find(
-      (channelProduct: any) => channelProduct.productId === product.productId
-    );
-
-    if (channelPrice) {
-      // Override the prices if a match is found
-      return {
-        ...product,
-        defaultPrice: channelPrice.defaultPrice || product.defaultPrice,
-        specialPrice: channelPrice.specialPrice || product.specialPrice,
-        msrpPrice: channelPrice.msrpPrice || product.msrpPrice
-      };
-    }
-
-    // Return the original product if no match is found
-    return product;
-  });
-
-  return updatedProductPriceList;
-}
-
-export async function getProductBalancedInventory(products: string[]) {
-  const token = await getAuthToken();
-
-  const res = await fetch(
-    `${apiEndpoint}/marellobalancedinventorylevels?filter[product]=${products}&page[size]=20&sort=id&page[number]=1`,
-    {
-      method: 'GET',
-      headers: {
-        'Content-Type': 'application/vnd.api+json',
-        Authorization: `Bearer ${token}`
-      }
-    }
-  );
-
-  const productBalancedInventory = await res.json();
-
-  return productBalancedInventory.data.map((product: any) => {
-    return {
-      productId: product.relationships.product.data.id,
-      quantity: product.attributes.balancedInventory
-    };
-  });
-}
-
-export async function getProductsInventoryItems(products: string[]) {
-  const token = await getAuthToken();
-
-  const res = await fetch(
-    `${apiEndpoint}/marelloinventoryitems?filter[product]=${products}&page[size]=20&sort=id&page[number]=1&include=onHandPromise,dropShipPromise,backOrderPromise,preOrderPromise,orderOnDemandPromise,productUnit`,
-    {
-      method: 'GET',
-      headers: {
-        'Content-Type': 'application/vnd.api+json',
-        Authorization: `Bearer ${token}`
-      }
-    }
-  );
-
-  const productInventoryItems = await res.json();
-  const productInventoryItemsData = productInventoryItems.data;
-  const productInventoryItemsIncluded = productInventoryItems.included;
-
-  return productInventoryItemsData.map((inventoryItem: any) => {
-    const onHandPromiseId = inventoryItem.relationships.onHandPromise.data?.id;
-    const dropShipPromiseId = inventoryItem.relationships.dropShipPromise.data?.id;
-    const backOrderPromiseId = inventoryItem.relationships.backOrderPromise.data?.id;
-    const preOrderPromiseId = inventoryItem.relationships.preOrderPromise.data?.id;
-    const orderOnDemandId = inventoryItem.relationships.orderOnDemandPromise.data?.id;
-    const productUnitId = inventoryItem.relationships.productUnit.data?.id;
-
-    const onHandPromise = onHandPromiseId
-      ? productInventoryItemsIncluded.find((item: any) => item.id === onHandPromiseId)
-      : null;
-
-    const dropShipPromise = dropShipPromiseId
-      ? productInventoryItemsIncluded.find((item: any) => item.id === dropShipPromiseId)
-      : null;
-
-    const backOrderPromise = backOrderPromiseId
-      ? productInventoryItemsIncluded.find((item: any) => item.id === backOrderPromiseId)
-      : null;
-
-    const preOrderPromise = preOrderPromiseId
-      ? productInventoryItemsIncluded.find((item: any) => item.id === preOrderPromiseId)
-      : null;
-
-    const orderOnDemandPromise = orderOnDemandId
-      ? productInventoryItemsIncluded.find((item: any) => item.id === orderOnDemandId)
-      : null;
-
-    const productUnit = productUnitId
-      ? productInventoryItemsIncluded.find((item: any) => item.id === productUnitId)
-      : null;
-
-    return {
-      productId: inventoryItem.relationships.product.data.id,
-      attributes: inventoryItem.attributes,
-      onHandPromise: onHandPromise ? onHandPromise : null,
-      dropShipPromise: dropShipPromise ? dropShipPromise : null,
-      backOrderPromise: backOrderPromise ? backOrderPromise : null,
-      preOrderPromise: preOrderPromise ? preOrderPromise : null,
-      orderOnDemandPromise: orderOnDemandPromise ? orderOnDemandPromise : null,
-      productUnit: productUnit ? productUnit : null
-    };
-  });
-}
-
-export async function getProductVariants(variantId: string) {
-  const token = await getAuthToken();
-
-  const res = await fetch(`${apiEndpoint}/marellovariants/${variantId}?include=descriptions`, {
-    method: 'GET',
-    headers: {
-      'Content-Type': 'application/vnd.api+json',
-      Authorization: `Bearer ${token}`
-    }
-  });
-
-  const productVariants = await res.json();
-
-  const productVariantsData = productVariants?.data;
-
-  const productsRes = await fetch(
-    `${apiEndpoint}/marellovariants/${variantId}/products?include=suppliers,descriptions`,
-    {
-      method: 'GET',
-      headers: {
-        'Content-Type': 'application/vnd.api+json',
-        Authorization: `Bearer ${token}`
-      }
-    }
-  );
-
-  const variantProducts = await productsRes.json();
-
-  if (!variantProducts) {
-    return {
-      variantProducts: []
-    };
+  if (!productData.data) {
+    return null;
   }
 
-  const variantFields = productVariantsData?.attributes?.variantFields;
+  // add domain to image_url
+  productData.data.forEach((product: any) => {
+    if (product.attributes.frontendAttributes.image.media_url) {
+      product.attributes.frontendAttributes.image.media_url = `${domain}${product.attributes.frontendAttributes.image.media_url}`;
+    }
+  });
 
-  const salesChannelData = await getSalesChannelData();
-
-  const productsWithMappedAttributes = await mergeProductsWithIncluded(
-    variantProducts?.data,
-    variantProducts?.included ? variantProducts?.included : [],
-    salesChannelData,
-    variantFields
-  );
-
-  return {
-    variantProducts: productsWithMappedAttributes
-  };
+  return { id: productData.data[0]?.id, ...productData.data[0]?.attributes?.frontendAttributes };
 }
 
 export async function getTicketCategories() {

@@ -25,12 +25,13 @@ export default async function CategoryPage({
 }) {
   const { page } = searchParams as { [key: string]: string };
 
+  const categoryDetails = await getCategoryDetails({ collection: params.collection });
+
   const categoryData = await getCollectionProducts({
     collection: params.collection,
     page: page || 1,
     pageSize
   });
-  const categoryDetails = await getCategoryDetails({ collection: params.collection });
   const salesChannelDetails = await getSalesChannelDetails();
 
   const { products, totalCount } = categoryData;

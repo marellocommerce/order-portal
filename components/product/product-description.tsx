@@ -22,7 +22,7 @@ export function ProductDescription({
 }) {
   if (!product) return null;
 
-  const { id, prices, name, balancedInventory, inventoryItem, suppliers } = product;
+  const { id, attributes, prices, name, inventoryData, variantAttributes } = product;
 
   const [productsToAdd, setProductsToAdd] = useState<ProductToAdd>({ id: id, quantity: 1 });
 
@@ -52,18 +52,34 @@ export function ProductDescription({
   return (
     <>
       <h1 className="mb-4 text-4xl font-thin uppercase">{name}</h1>
-      <div className="grid grid-cols-2 gap-x-6">
-        <ul className="flex flex-col gap-y-2 p-4 text-xl">
+      <div className="grid gap-x-6 md:grid-cols-2">
+        <ul className="row-span-2 flex flex-col gap-y-2 p-4 text-xl">
           {id && (
             <li className="flex justify-between">
               <span className="font-medium">SKU</span>
               <span>{id}</span>
             </li>
           )}
-          {prices?.msrpPrice && (
+          {variantAttributes?.length > 0
+            ? variantAttributes.map((attribute, index) => (
+                <li key={index} className="flex justify-between">
+                  <span className="font-medium">{attribute.name}</span>
+                  <span>{attribute.value}</span>
+                </li>
+              ))
+            : null}
+          {attributes
+            ? attributes.map((attribute, index) => (
+                <li key={index} className="flex justify-between">
+                  <span className="font-medium">{attribute.name}</span>
+                  <span>{attribute.value}</span>
+                </li>
+              ))
+            : null}
+          {prices?.msrp && (
             <li className="flex justify-between">
               <span className="font-medium">MSRP</span>
-              <Price amount={prices?.msrpPrice} currencyCode={currency} />
+              <Price amount={prices?.msrp} currencyCode={currency} />
             </li>
           )}
         </ul>
@@ -71,21 +87,17 @@ export function ProductDescription({
         <div className="flex flex-col gap-y-4 rounded-lg bg-slate-100 p-4">
           <div className="flex justify-between text-xl">
             <span className="font-semibold">Shipping</span>
-            <ProductInventory
-              inventoryItem={inventoryItem}
-              balancedInventory={balancedInventory}
-              suppliers={suppliers}
-            />
+            <ProductInventory inventoryData={inventoryData} />
           </div>
 
-          {prices?.defaultPrice ? (
+          {prices?.default ? (
             <div className="flex justify-between text-2xl font-semibold">
               <span>Net Price</span>
-              <Price amount={prices?.defaultPrice} currencyCode={currency} />
+              <Price amount={prices?.default} currencyCode={currency} />
             </div>
           ) : null}
 
-          <div className="grid grid-cols-2 gap-x-4">
+          <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-1 xl:grid-cols-2">
             <QuantityStepper
               handleChange={handleQuantityChange}
               id={id}

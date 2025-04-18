@@ -1,51 +1,41 @@
-import { BalancedInventory, InventoryItem, Supplier } from 'lib/marello/types';
+import { BalancedInventory, InventoryData, Supplier } from 'lib/marello/types';
 
-export function ProductInventory({
-  balancedInventory,
-  inventoryItem,
-  suppliers
-}: {
-  balancedInventory: BalancedInventory;
-  inventoryItem: InventoryItem;
-  suppliers: Supplier[];
-}) {
+export function ProductInventory({ inventoryData }: { inventoryData: InventoryData }) {
   const fallback = {
-    id: 'fallback',
-    attributes: {
-      code: 'fallback',
-      denormalizedDefaultLabel: 'Not currently available'
-    }
+    type: 'fallback',
+    code: 'fallback',
+    label: 'Not currently available',
+    minDays: 0,
+    maxDays: 0
   };
 
-  if (!balancedInventory || !inventoryItem)
+  if (!inventoryData)
     return (
       <span className="flex items-center gap-x-2">
         <span className={`inline-block h-4 w-4 rounded-full bg-red-500 py-1`}></span>
-        {fallback.attributes.denormalizedDefaultLabel}
+        {fallback.label}
       </span>
     );
-  const { quantity } = balancedInventory;
-  const {
-    attributes,
-    onHandPromise,
-    dropShipPromise,
-    backOrderPromise,
-    preOrderPromise,
-    orderOnDemandPromise
-  } = inventoryItem;
 
-  const { backorderAllowed, canPreorder, orderOnDemandAllowed, preOrdersDatetime } = attributes;
+  const { qty, backorderAllowed, canPreOrder, onDemandAllowed, promises } = inventoryData;
 
-  const isOnHand = quantity > 0;
+  const onHandPromise = promises.find((promise) => promise.type === 'onHandPromise');
+  const dropShipPromise = promises.find((promise) => promise.type === 'dropShipPromise');
+  const backOrderPromise = promises.find((promise) => promise.type === 'backOrderPromise');
+  const preOrderPromise = promises.find((promise) => promise.type === 'preOrderPromise');
+  const orderOnDemandPromise = promises.find((promise) => promise.type === 'orderOnDemandPromise');
+
+  const isOnHand = qty > 0;
   const showOnHand = isOnHand && onHandPromise;
-  const canBeDropShipped =
-    suppliers &&
-    suppliers.length > 0 &&
-    suppliers.some((supplier) => supplier.attributes.canDropship === true);
+  const canBeDropShipped = false;
+  // suppliers &&
+  // suppliers.length > 0 &&
+  // suppliers.some((supplier) => supplier.attributes.canDropship === true);
   const showDropShip = canBeDropShipped && dropShipPromise;
   const showBackOrder = backorderAllowed && backOrderPromise;
-  const showPreOrder = canPreorder && preOrderPromise;
-  const showOrderOnDemand = orderOnDemandAllowed && orderOnDemandPromise;
+  const showPreOrder = canPreOrder && preOrderPromise;
+  const showOrderOnDemand = onDemandAllowed && orderOnDemandPromise;
+  const preOrdersDatetime = preOrderPromise?.minDays;
 
   const promiseToShow = showOnHand
     ? onHandPromise
@@ -67,7 +57,7 @@ export function ProductInventory({
             className={`inline-block h-4 w-4 rounded-full py-1
             ${showOnHand || showDropShip ? 'bg-emerald-500' : showBackOrder || showPreOrder || showOrderOnDemand ? 'bg-blue-500' : 'bg-red-500'}`}
           ></span>
-          {promiseToShow?.attributes?.denormalizedDefaultLabel}
+          {promiseToShow?.label}
           {showPreOrder && preOrdersDatetime ? (
             <span className="text-xs text-gray-500">
               (

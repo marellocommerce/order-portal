@@ -39,7 +39,7 @@ export default async function CartPage({ params }: { params: { handle: string } 
                 />
               )}
             </div>
-            <Cart items={items} cartId={params.handle} addresses={addresses} />
+            <Cart cartId={params.handle} items={items} addresses={addresses} />
           </div>
         </div>
       </div>

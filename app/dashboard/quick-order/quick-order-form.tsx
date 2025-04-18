@@ -59,7 +59,11 @@ export default function QuickOrderForm() {
 
   return (
     <>
-      <form className=" border-r border-slate-700 pl-4 pr-8" ref={formRef} onSubmit={handleSubmit}>
+      <form
+        className=" border-slate-700 lg:border-r lg:pl-4 lg:pr-8"
+        ref={formRef}
+        onSubmit={handleSubmit}
+      >
         <input type="hidden" name="ticketStatus" value="open" />
         <input type="hidden" name="ticketSource" value="web" />
         <input type="hidden" name="ticketPriority" value="normal" />

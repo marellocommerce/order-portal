@@ -13,25 +13,61 @@ export type Categories = {
 
 export type Product = {
   id: string;
+  sku: string;
   name: string;
-  imagePath: string;
-  attributes: {
-    productId: string;
-    denormalizedDefaultName: string;
+  image: {
+    media_url: string;
   };
+  attributes: [
+    {
+      name: string;
+      value: string;
+    }
+  ];
   prices: {
-    defaultPrice: string;
-    specialPrice: string;
-    msrpPrice: string;
+    default: string;
+    special: string;
+    msrp: string;
   };
   suppliers: Supplier[];
   balancedInventory: {
     productId: string;
     quantity: number;
   };
-  inventoryItem: InventoryItem;
+  inventoryData: InventoryData;
   relationships: any;
   variantFieldValues: any;
+  variantAttributes: [
+    {
+      name: string;
+      value: string;
+    }
+  ];
+  variantData: {
+    variantCode: string;
+    variantName: string;
+    variantImage: {
+      media_url: string;
+    };
+    variants: [
+      {
+        name: string;
+        sku: string;
+        prices: {
+          default: string;
+          special: string;
+          msrp: string;
+        };
+        attributes: [
+          {
+            name: string;
+            value: string;
+          }
+        ];
+        inventoryData: InventoryData;
+      }
+    ];
+  };
 };
 
 export type FormState = {
@@ -39,62 +75,21 @@ export type FormState = {
   message: string;
 };
 
-export type InventoryItem = {
-  productId: string;
-  attributes: {
-    backOrdersDatetime: Date;
-    backorderAllowed: boolean;
-    canPreorder: boolean;
-    desiredInventory: number;
-    enableBatchInventory: boolean;
-    maxQtyToBackorder: number;
-    maxQtyToPreorder: number;
-    orderOnDemandAllowed: boolean;
-    preOrdersDatetime: Date;
-    purchaseInventory: number;
-  };
-  onHandPromise: {
-    id: string;
-    attributes: {
+export type InventoryData = {
+  qty: number;
+  productUnit: string;
+  backorderAllowed: boolean;
+  canPreOrder: boolean;
+  onDemandAllowed: boolean;
+  promises: [
+    {
+      type: string;
       code: string;
-      denormalizedDefaultLabel: string;
-    };
-  };
-  dropShipPromise: {
-    id: string;
-    attributes: {
-      code: string;
-      denormalizedDefaultLabel: string;
-    };
-  };
-  backOrderPromise: {
-    id: string;
-    attributes: {
-      code: string;
-      denormalizedDefaultLabel: string;
-    };
-  };
-  preOrderPromise: {
-    id: string;
-    attributes: {
-      code: string;
-      denormalizedDefaultLabel: string;
-    };
-  };
-  orderOnDemandPromise: {
-    id: string;
-    attributes: {
-      code: string;
-      denormalizedDefaultLabel: string;
-    };
-  };
-  productUnit: {
-    id: string;
-    attributes: {
-      name: string;
-      priority: number;
-    };
-  };
+      label: string;
+      minDays: number;
+      maxDays: number;
+    }
+  ];
 };
 
 export type Supplier = {
@@ -163,24 +158,16 @@ export type CartItem = {
           name: string;
           imagePath: string;
           prices: {
-            defaultPrice: number | string;
-            specialPrice: string;
-            msrpPrice: string;
+            default: number | string;
+            special: string;
+            msrp: string;
           };
           variantFieldValues: Variant[];
         };
       };
     };
   };
-  productData: {
-    imagePath: string;
-    prices: {
-      defaultPrice: number;
-      specialPrice: string;
-      msrpPrice: string;
-    };
-    inventoryItem: InventoryItem;
-  };
+  productData: Product;
 };
 
 export type Variant = {

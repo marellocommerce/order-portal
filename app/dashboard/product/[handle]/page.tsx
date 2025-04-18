@@ -7,7 +7,7 @@ import Footer from 'components/layout/footer';
 import { Gallery } from 'components/product/gallery';
 import { ProductDescription } from 'components/product/product-description';
 import { HIDDEN_PRODUCT_TAG } from 'lib/constants';
-import { getProduct } from 'lib/marello';
+import { getProducts } from 'lib/marello';
 import { Variant } from 'lib/marello/types';
 import { getSalesChannelDetails } from 'lib/marello';
 import { ProductVariants } from 'components/product/product-variants';
@@ -56,25 +56,20 @@ export const runtime = 'edge';
 // }
 
 export default async function ProductPage({ params }: { params: { handle: string } }) {
-  const productData = await getProduct(params.handle);
-
+  const productData = await getProducts(params.handle);
   if (!productData) return notFound();
 
   const salesChannelDetails = await getSalesChannelDetails();
   const { currency } = salesChannelDetails;
 
-  const { product, variantData } = productData;
+  const { name, image, variantData } = productData;
 
-  const { variantProducts } = variantData;
-
-  if (!product) {
-    return notFound();
-  }
+  const { variants } = variantData;
 
   return (
     <>
       <div className="mx-auto max-w-screen-2xl">
-        <div className="grid gap-x-6 gap-y-16 rounded-lg py-8 lg:grid-cols-12 lg:flex-row lg:py-12">
+        <div className="grid gap-x-6 gap-y-16 rounded-lg px-4 py-8 lg:grid-cols-12 lg:flex-row lg:py-12 2xl:px-0">
           <div className="h-full w-full lg:col-span-4">
             <Suspense
               fallback={
@@ -84,8 +79,8 @@ export default async function ProductPage({ params }: { params: { handle: string
               <Gallery
                 images={[
                   {
-                    src: product ? product?.imagePath : '',
-                    altText: product?.name ?? ''
+                    src: image && image.media_url ? image.media_url : '',
+                    altText: name ?? ''
                   }
                 ]}
               />
@@ -94,14 +89,14 @@ export default async function ProductPage({ params }: { params: { handle: string
 
           <div className="basis-full lg:col-span-8">
             <ProductDescription
-              product={product}
-              hasVariants={variantProducts && variantProducts.length > 0}
+              product={productData}
+              hasVariants={variants && variants.length > 0}
               variantData={variantData}
               currency={currency}
             />
           </div>
-          {variantProducts && variantProducts.length > 0 && (
-            <ProductVariants parentId={product.id} variants={variantProducts} currency={currency} />
+          {variants && variants.length > 0 && (
+            <ProductVariants parentId={params.handle} variants={variants} currency={currency} />
           )}
           <ProductSpecifications />
           <ProductAssets />

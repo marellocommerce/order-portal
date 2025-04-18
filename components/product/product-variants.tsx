@@ -27,18 +27,19 @@ export function ProductVariants({
   // Variants always have a SKU and Est. shipping
   let gridColumns = 2;
 
-  const hasDefaultPrice = variants.find((variant: Product) => variant.prices?.defaultPrice)?.prices
-    ?.defaultPrice;
-  const hasMsrpPrice = variants.find((variant: Product) => variant.prices?.msrpPrice)?.prices
-    ?.msrpPrice;
+  const hasDefaultPrice = variants.find((variant: Product) => variant.prices?.default);
+  const hasMsrpPrice = variants.find((variant: Product) => variant.prices?.msrp);
 
-  const hasUnit = variants.find(
-    (variant: Product) => variant.inventoryItem?.productUnit?.attributes?.name
-  )?.inventoryItem?.productUnit?.attributes?.name;
+  const hasUnit = variants.find((variant: Product) => variant.inventoryData?.productUnit);
 
-  const customAttributes = variants.find(
-    (variant: Product) => variant.variantFieldValues
-  )?.variantFieldValues;
+  // Sort variants based on if the parent ID matches variant SKU
+  const orderedVariants = variants.sort((a: Product, b: Product) => {
+    if (a.sku === parentId) return -1;
+    if (b.sku === parentId) return 1;
+    return 0;
+  });
+
+  const customAttributes = variants.find((variant: Product) => variant.attributes)?.attributes;
   const customAttributesCount = customAttributes?.length;
 
   if (customAttributesCount) {
@@ -56,8 +57,7 @@ export function ProductVariants({
     gridColumns++;
   }
 
-  const gridClass = `grid items-center gap-8`;
-  const gridColumnsStyle = `repeat(${gridColumns}, minmax(0, 1fr)) 156px 70px`;
+  const gridClass = `grid items-center gap-2 md:gap-8`;
 
   const [productsToAdd, setProductsToAdd] = useState<ProductToAdd[]>([]);
 
@@ -95,15 +95,15 @@ export function ProductVariants({
   return (
     <div className="col-span-full">
       <h2 className="mb-4 text-3xl font-thin uppercase">Variants</h2>
-      <div className="flex flex-col gap-2">
+      <div className="flex flex-col gap-4 md:gap-2">
         <div
-          className={`${gridClass} font-medium`}
-          style={{ gridTemplateColumns: gridColumnsStyle }}
+          className={`hidden grid-cols-variant-custom-layout items-center gap-8 font-medium md:grid`}
+          style={{ '--grid-columns': gridColumns } as React.CSSProperties}
         >
           <div>SKU</div>
           {customAttributes
             ? customAttributes.map((attribute: any) => (
-                <div key={attribute.id}>{attribute.id ? attribute.id.split('_')[0] : null}</div>
+                <div key={attribute.name}>{attribute.name}</div>
               ))
             : null}
           {hasMsrpPrice ? <div>MSRP</div> : null}
@@ -113,45 +113,58 @@ export function ProductVariants({
           <div className="sr-only">Quantity</div>
           <div className="sr-only">View</div>
         </div>
-        {variants.map((variant: Product) => {
-          const { id, prices, balancedInventory, inventoryItem, suppliers, variantFieldValues } =
-            variant;
-          const price = prices?.specialPrice || prices?.defaultPrice;
-          const msrpPrice = prices?.msrpPrice;
+        {orderedVariants.map((variant: Product) => {
+          const { sku, prices, inventoryData, attributes } = variant;
+          const price = prices?.special || prices?.default;
+          const msrpPrice = prices?.msrp;
           const quantity =
-            productsToAdd.find((product: ProductToAdd) => product.id === id)?.quantity || 0;
+            productsToAdd.find((product: ProductToAdd) => product.id === sku)?.quantity || 0;
 
-          const productUnit = inventoryItem?.productUnit;
+          const productUnit = inventoryData?.productUnit;
 
           return (
-            <div key={id} className={gridClass} style={{ gridTemplateColumns: gridColumnsStyle }}>
-              <span className="">{id}</span>
-              {variantFieldValues
-                ? variantFieldValues.map((attribute: any) => (
-                    <span className="capitalize" key={attribute.id}>
+            <div
+              key={sku}
+              className={`${gridClass} text-sm md:grid-cols-variant-custom-layout md:text-base`}
+              style={{ '--grid-columns': gridColumns } as React.CSSProperties}
+            >
+              <span className="flex justify-between">
+                <span className="font-medium md:hidden">SKU</span>
+                {sku}
+              </span>
+              {attributes
+                ? attributes.map((attribute: any) => (
+                    <span className="flex justify-between capitalize" key={attribute.value}>
+                      <span className="font-medium md:hidden">{attribute.name}</span>
                       {attribute.value}
                     </span>
                   ))
                 : null}
               {hasMsrpPrice ? (
-                <span>
+                <span className="flex justify-between">
+                  <span className="font-medium md:hidden">MSRP</span>
                   {msrpPrice ? <Price amount={msrpPrice} currencyCode={currency} /> : null}
                 </span>
               ) : null}
-              <ProductInventory
-                balancedInventory={balancedInventory}
-                inventoryItem={inventoryItem}
-                suppliers={suppliers}
-              />
-              {productUnit ? <span>{productUnit?.attributes?.name}</span> : null}
+              <div className="flex justify-between">
+                <span className="font-medium md:hidden">Est. shipping</span>
+                <ProductInventory inventoryData={inventoryData} />
+              </div>
+              {productUnit ? (
+                <span className="flex justify-between">
+                  <span className="font-medium md:hidden">Unit</span>
+                  {productUnit}
+                </span>
+              ) : null}
               {hasDefaultPrice ? (
-                <span className="font-medium">
+                <span className="flex justify-between font-medium">
+                  <span className="md:hidden">Your price</span>
                   {price ? <Price amount={price} currencyCode={currency} /> : null}
                 </span>
               ) : null}
-              <QuantityStepper handleChange={handleQuantityChange} id={id} value={quantity} />
-              {id !== parentId ? (
-                <Link href={`/dashboard/product/${id}`} className="btn btn-secondary">
+              <QuantityStepper handleChange={handleQuantityChange} id={sku} value={quantity} />
+              {sku !== parentId ? (
+                <Link href={`/dashboard/product/${sku}`} className="btn btn-secondary">
                   View
                 </Link>
               ) : null}
@@ -159,7 +172,7 @@ export function ProductVariants({
           );
         })}
       </div>
-      <div className="mt-4 grid grid-cols-[1fr_156px] justify-end pr-[102px] pt-4">
+      <div className="mt-4 grid-cols-[1fr_156px] justify-end pt-4 md:grid md:pr-[102px]">
         <span></span>
         <AddToCart
           availableForSale={true}

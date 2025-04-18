@@ -22,7 +22,7 @@ export default function ProductGrid({
       {showToolbar ? (
         <Toolbar viewMode={viewMode} setViewMode={setViewMode} productCount={products.length} />
       ) : null}
-      <Grid className="grid-cols-1 py-8 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
+      <Grid className="grid-cols-1 py-8 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
         <ProductGridItems products={products} currency={currency} viewMode={viewMode} />
       </Grid>
     </>

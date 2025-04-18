@@ -24,7 +24,7 @@ export default function ProductGridItem({
 
   if (!product) return;
 
-  const { id, prices, imagePath, name, balancedInventory, inventoryItem, suppliers } = product;
+  const { id, prices, image, name, inventoryData, suppliers } = product;
   const [productsToAdd, setProductsToAdd] = useState<ProductToAdd>({ id: id, quantity: 1 });
 
   const handleQuantityChange = (e: React.ChangeEvent<HTMLInputElement>, id: string) => {
@@ -60,11 +60,11 @@ export default function ProductGridItem({
           )}
           href={`/dashboard/product/${id}`}
         >
-          {imagePath && (
+          {image && image.media_url && (
             <Image
               alt={name}
               className={clsx('relative h-full object-contain')}
-              src={imagePath}
+              src={image.media_url}
               fill
               sizes="(min-width: 768px) 33vw, (min-width: 640px) 50vw, 100vw"
             />
@@ -75,35 +75,31 @@ export default function ProductGridItem({
             <h3 className="mr-4 line-clamp-2 flex-grow font-semibold tracking-tight">{name}</h3>
           </Link>
           <div>{id}</div>
-          <ProductInventory
-            inventoryItem={inventoryItem}
-            balancedInventory={balancedInventory}
-            suppliers={suppliers}
-          />
+          <ProductInventory inventoryData={inventoryData} />
         </div>
         <div className={clsx('mb-2 h-12', viewMode === 'grid' ? 'mt-auto' : 'md:max-w-[320px]')}>
           <div className="flex items-center justify-between font-medium">
             <div>Your price</div>
             <div className="flex gap-x-2">
-              {prices?.specialPrice ? (
+              {prices?.special ? (
                 <Price
                   className="text-sm font-normal leading-6 text-gray-400 line-through"
-                  amount={prices?.defaultPrice}
+                  amount={prices?.default ?? 0}
                   currencyCode={currency}
                 />
               ) : (
-                <Price className="" amount={prices?.defaultPrice} currencyCode={currency} />
+                <Price className="" amount={prices?.default ?? 0} currencyCode={currency} />
               )}
-              {prices?.specialPrice ? (
-                <Price className="ml-2" amount={prices?.specialPrice} currencyCode={currency} />
+              {prices?.special ? (
+                <Price className="ml-2" amount={prices?.special} currencyCode={currency} />
               ) : null}
             </div>
           </div>
-          {prices?.msrpPrice && (
+          {prices?.msrp && (
             <div className="flex items-center justify-between">
               <div>MSRP</div>
               <div className="flex gap-x-2">
-                <Price className="" amount={prices.msrpPrice} currencyCode={currency} />
+                <Price className="" amount={prices.msrp} currencyCode={currency} />
               </div>
             </div>
           )}

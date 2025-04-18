@@ -1,0 +1,96 @@
+'use client';
+
+import { useState } from 'react';
+import type { CartItem } from 'lib/marello/types';
+import { DeleteItemButton } from 'components/cart/delete-item-button';
+import { QuantityStepper } from 'components/product/quantity-stepper';
+import Price from 'components/price';
+import Link from 'next/link';
+
+export default function Item({
+  item,
+  cartId,
+  handleDeleteItem,
+  handleQuantityChange
+}: {
+  item: CartItem;
+  cartId: string;
+  handleDeleteItem: (cartItemId: string) => void;
+  handleQuantityChange: (e: React.ChangeEvent<HTMLInputElement>, id: string) => void;
+}) {
+  const image =
+    item?.productData?.image && item.productData.image.media_url
+      ? item.productData.image.media_url
+      : null;
+  const prices = item?.productData?.prices;
+  const unit = item?.productData?.inventoryData?.productUnit;
+  const variantAttributes = item?.productData?.variantAttributes;
+  return (
+    <div className="relative grid grid-cols-2 items-start gap-2 text-sm md:grid-cols-[3fr_0.75fr_0.75fr_160px_1fr_24px] md:gap-6 md:text-base">
+      <div className="col-span-2 grid grid-cols-[80px_1fr] gap-2 md:col-span-1">
+        <Link href={`/dashboard/product/${item.attributes.productSku}`}>
+          {image ? (
+            <img
+              src={image}
+              alt={item.attributes.productName}
+              className="h-20 w-20 border-[0.5px] border-slate-500 object-contain"
+            />
+          ) : (
+            <div className="h-20 w-20 rounded-md bg-gray-200" />
+          )}
+        </Link>
+        <div className="flex flex-col">
+          <Link href={`/dashboard/product/${item.attributes.productSku}`}>
+            <h3 className="md:mt-1">{item.attributes.productName}</h3>
+          </Link>
+          <span className="text-xs text-gray-400">{item.attributes.productSku}</span>
+          {variantAttributes
+            ? variantAttributes.map((attribute: any) => {
+                return (
+                  <div key={attribute.name} className="text-xs">
+                    {attribute.name}: {attribute.value}
+                  </div>
+                );
+              })
+            : null}
+        </div>
+      </div>
+      <div className="col-span-2 flex justify-between sm:col-span-1 sm:col-start-1 md:col-start-auto md:leading-8">
+        <span className="font-medium md:hidden">Unit</span>
+        {unit}
+      </div>
+      <div className="col-span-2 flex justify-between sm:col-span-1 sm:col-start-1 md:col-start-auto md:justify-end md:leading-8">
+        <span className="font-medium md:hidden">Price</span>
+        {prices && (
+          <Price
+            amount={prices.default ? prices.default : '0'}
+            currencyCode={'EUR'}
+            currencyCodeClassName="hidden @[275px]/label:inline"
+          />
+        )}
+      </div>
+      <div className="col-span-2 row-start-5 flex justify-center sm:col-span-1 sm:col-start-2 sm:row-span-3 sm:row-start-2 md:col-start-auto md:row-span-1 md:row-start-auto">
+        <QuantityStepper
+          handleChange={handleQuantityChange}
+          id={item.id}
+          value={item.attributes.quantity}
+        />
+      </div>
+      <div className="col-span-2 flex justify-between font-medium sm:col-span-1 sm:col-start-1 md:col-start-auto md:justify-end md:leading-8">
+        <span className="font-medium md:hidden">Total Price</span>
+        {prices && (
+          <Price
+            amount={(
+              Number(item.attributes.quantity) * Number(prices.default ? prices.default : 0)
+            ).toFixed(2)}
+            currencyCode={'EUR'}
+            currencyCodeClassName="hidden @[275px]/label:inline"
+          />
+        )}
+      </div>
+      <div className="absolute right-0 top-0 md:static">
+        <DeleteItemButton cartId={cartId} item={item} handleDeleteItem={handleDeleteItem} />
+      </div>
+    </div>
+  );
+}
