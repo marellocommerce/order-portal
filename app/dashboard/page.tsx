@@ -5,7 +5,7 @@ import { Suspense } from 'react';
 import { cookies } from 'next/headers';
 import Image from 'next/image';
 export const runtime = 'edge';
-import { getCollectionProducts } from 'lib/marello';
+import { getCollectionProducts, getCustomerData } from 'lib/marello';
 import ProductGrid from 'components/layout/product-grid';
 
 export const metadata = {
@@ -22,7 +22,7 @@ export default async function HomePage() {
     pageSize: 5
   });
 
-  const customerData = cookies().get('customerData')?.value;
+  const customerData = await getCustomerData();
   const discountPercentage = customerData ? JSON.parse(customerData).discountPercentage : 0;
 
   const { products } = newProductsCollection;
