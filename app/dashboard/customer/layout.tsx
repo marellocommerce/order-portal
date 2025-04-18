@@ -2,6 +2,7 @@
 import { ReactNode, Suspense } from 'react';
 
 import { usePathname } from 'next/navigation';
+import Link from 'next/link';
 
 export const runtime = 'edge';
 
@@ -16,6 +17,10 @@ export default async function AccountPage({ children }: { children: ReactNode })
     {
       label: 'Orders',
       href: '/dashboard/customer/orders'
+    },
+    {
+      label: 'Shopping Lists',
+      href: '/dashboard/customer/shoppinglists'
     }
   ];
 
@@ -27,12 +32,12 @@ export default async function AccountPage({ children }: { children: ReactNode })
           <ul className="flex flex-col gap-y-4">
             {customerNavigationItems.map((item) => (
               <li key={item.href} className="flex">
-                <a
+                <Link
                   className={`flex h-10 w-full items-center rounded px-2 text-xl ${pathname.includes(item.href) ? 'bg-slate-700 text-white' : ''}`}
                   href={item.href}
                 >
                   {item.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

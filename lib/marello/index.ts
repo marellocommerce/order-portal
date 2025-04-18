@@ -205,7 +205,7 @@ export async function getCartItems(cartItems: CartItem[]) {
   const token = await getAuthToken();
 
   if (!token) {
-    return null;
+    return [];
   }
 
   const cartItemsProducts = cartItems?.map((cartItem: CartItem) => {
@@ -214,9 +214,7 @@ export async function getCartItems(cartItems: CartItem[]) {
   });
 
   if (!cartItemsProducts || cartItemsProducts.length === 0) {
-    return {
-      items: []
-    };
+    return [];
   }
 
   const cartItemsAmount = cartItemsProducts.length;
@@ -224,7 +222,7 @@ export async function getCartItems(cartItems: CartItem[]) {
   const organization = salesChannelData?.organization;
 
   const productRes = await fetch(
-    `${apiEndpoint}/marellofrontendproducts?filter[id]=${cartItemsProducts}&filter[organization]=${organization}&filter[saleschannels]=${saleschannel}&fields[marellofrontendproducts]=frontendAttributes&page[number]=1&page[size]=${cartItemsAmount}&sort=id`,
+    `${apiEndpoint}/marellofrontendproducts?filter[id]=${cartItemsProducts}&filter[organization]=${organization}&filter[saleschannels]=${saleschannel}&fields[marellofrontendproducts]=frontendData&page[number]=1&page[size]=${cartItemsAmount}&sort=id`,
     {
       method: 'GET',
       headers: {
@@ -242,17 +240,15 @@ export async function getCartItems(cartItems: CartItem[]) {
     );
 
     if (
-      product?.attributes?.frontendAttributes?.image.media_url &&
-      product?.attributes?.frontendAttributes?.image.media_url.startsWith('/media')
+      product?.attributes?.frontendData?.image.media_url &&
+      product?.attributes?.frontendData?.image.media_url.startsWith('/media')
     ) {
-      product.attributes.frontendAttributes.image.media_url = `${domain}${product.attributes.frontendAttributes.image.media_url}`;
+      product.attributes.frontendData.image.media_url = `${domain}${product.attributes.frontendData.image.media_url}`;
     }
 
     return {
       ...cartItem,
-      productData: product?.attributes.frontendAttributes
-        ? product.attributes.frontendAttributes
-        : null
+      productData: product?.attributes.frontendData ? product.attributes.frontendData : null
     };
   });
 
@@ -638,7 +634,7 @@ export async function getCollectionProducts({
     const productList = products.data.map((product: any) => product.id);
 
     const productsRes = await fetch(
-      `${apiEndpoint}/marellofrontendproducts?filter[id]=${productList}&filter[organization]=${organization}&filter[saleschannels]=${saleschannel}&fields[marellofrontendproducts]=frontendAttributes&page[size]=${pageSize}&sort=id`,
+      `${apiEndpoint}/marellofrontendproducts?filter[id]=${productList}&filter[organization]=${organization}&filter[saleschannels]=${saleschannel}&fields[marellofrontendproducts]=frontendData&page[size]=${pageSize}&sort=id`,
       {
         method: 'GET',
         headers: {
@@ -667,7 +663,7 @@ export async function getCollectionProducts({
     const productsData = productData?.data.map((product: any) => {
       return {
         id: product.id,
-        ...product.attributes.frontendAttributes
+        ...product.attributes.frontendData
       };
     });
 
@@ -700,7 +696,7 @@ export async function getProducts(handle: string) {
   const organization = salesChannelData?.organization;
 
   const res = await fetch(
-    `${apiEndpoint}/marellofrontendproducts?filter[id]=${handle}&filter[organization]=${organization}&filter[saleschannels]=${saleschannel}&fields[marellofrontendproducts]=frontendAttributes&include=variants`,
+    `${apiEndpoint}/marellofrontendproducts?filter[id]=${handle}&filter[organization]=${organization}&filter[saleschannels]=${saleschannel}&fields[marellofrontendproducts]=frontendData&include=variants`,
     {
       method: 'GET',
       headers: {
@@ -721,12 +717,12 @@ export async function getProducts(handle: string) {
 
   // add domain to image_url
   productData.data.forEach((product: any) => {
-    if (product.attributes.frontendAttributes.image.media_url) {
-      product.attributes.frontendAttributes.image.media_url = `${domain}${product.attributes.frontendAttributes.image.media_url}`;
+    if (product.attributes.frontendData.image.media_url) {
+      product.attributes.frontendData.image.media_url = `${domain}${product.attributes.frontendData.image.media_url}`;
     }
   });
 
-  return { id: productData.data[0]?.id, ...productData.data[0]?.attributes?.frontendAttributes };
+  return { id: productData.data[0]?.id, ...productData.data[0]?.attributes?.frontendData };
 }
 
 export async function getTicketCategories() {

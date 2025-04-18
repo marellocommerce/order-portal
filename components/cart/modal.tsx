@@ -1,23 +1,11 @@
 'use client';
 
-import clsx from 'clsx';
 import { Dialog, Transition } from '@headlessui/react';
-import { ShoppingCartIcon } from 'lucide-react';
-import Price from 'components/price';
-import { DEFAULT_OPTION } from 'lib/constants';
-import type { Cart } from 'lib/marello/types';
-import { createUrl } from 'lib/utils';
-import Image from 'next/image';
-import Link from 'next/link';
-import { Fragment, useEffect, useRef, useState } from 'react';
+import { Fragment, useState } from 'react';
 import CloseCart from './close-cart';
 import OpenCart from './open-cart';
 import CartList from './cart-list';
 import { getCartsForCustomer } from 'lib/marello';
-
-type MerchandiseSearchParams = {
-  [key: string]: string;
-};
 
 export default function CartModal({ cart }: { cart: string }) {
   const [isOpen, setIsOpen] = useState(false);

@@ -1,13 +1,9 @@
 import { Suspense } from 'react';
-import Footer from 'components/layout/footer';
-// import { Image } from 'lib/marello/types';
 import { getCartDetails, getCustomerData, getCompanyAddresses } from 'lib/marello';
 import { notFound } from 'next/navigation';
-import Link from 'next/link';
-import CartItems from 'components/cart/cart-items';
-import Cart from 'components/cart/cart';
-import { get } from 'http';
+import CartItemsSection from 'components/cart/cart-items-section';
 import { SetCurrentCartButton } from 'components/cart/set-current-cart-button';
+import CartSkeleton from 'components/cart/cart-skeleton';
 
 export const runtime = 'edge';
 
@@ -22,7 +18,8 @@ export default async function CartPage({ params }: { params: { handle: string } 
 
   const addresses = companyId ? await getCompanyAddresses(companyId) : null;
 
-  const { label, current, items, id } = cartDetails;
+  const { label, current, items } = cartDetails;
+
   return (
     <>
       <div className="mx-auto max-w-screen-2xl px-4 2xl:px-0">
@@ -39,7 +36,9 @@ export default async function CartPage({ params }: { params: { handle: string } 
                 />
               )}
             </div>
-            <Cart cartId={params.handle} items={items} addresses={addresses} />
+            <Suspense fallback={<CartSkeleton />}>
+              <CartItemsSection cartId={params.handle} items={items} addresses={addresses} />
+            </Suspense>
           </div>
         </div>
       </div>
