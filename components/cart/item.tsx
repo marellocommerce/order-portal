@@ -10,11 +10,13 @@ import Link from 'next/link';
 export default function Item({
   item,
   cartId,
+  discount,
   handleDeleteItem,
   handleQuantityChange
 }: {
   item: CartItem;
   cartId: string;
+  discount: number;
   handleDeleteItem: (cartItemId: string) => void;
   handleQuantityChange: (e: React.ChangeEvent<HTMLInputElement>, id: string) => void;
 }) {
@@ -61,13 +63,19 @@ export default function Item({
       </div>
       <div className="col-span-2 flex justify-between sm:col-span-1 sm:col-start-1 md:col-start-auto md:justify-end md:leading-8">
         <span className="font-medium md:hidden">Price</span>
-        {prices && (
+        {prices ? (
           <Price
-            amount={prices.default ? prices.default : '0'}
+            amount={
+              prices?.default
+                ? discount > 0
+                  ? (Number(prices.default) - (Number(prices.default) * discount) / 100).toFixed(2)
+                  : prices.default
+                : '0'
+            }
             currencyCode={'EUR'}
             currencyCodeClassName="hidden @[275px]/label:inline"
           />
-        )}
+        ) : null}
       </div>
       <div className="col-span-2 row-start-5 flex justify-center sm:col-span-1 sm:col-start-2 sm:row-span-3 sm:row-start-2 md:col-start-auto md:row-span-1 md:row-start-auto">
         <QuantityStepper
@@ -81,7 +89,14 @@ export default function Item({
         {prices && (
           <Price
             amount={(
-              Number(item.attributes.quantity) * Number(prices.default ? prices.default : 0)
+              Number(item.attributes.quantity) *
+              Number(
+                prices.default
+                  ? discount > 0
+                    ? Number(prices.default) - (Number(prices.default) * discount) / 100
+                    : prices.default
+                  : 0
+              )
             ).toFixed(2)}
             currencyCode={'EUR'}
             currencyCodeClassName="hidden @[275px]/label:inline"

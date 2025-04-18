@@ -8,12 +8,15 @@ import clsx from 'clsx';
 import { Cart } from 'lib/marello/types';
 import LoadingDots from 'components/loading-dots';
 import { CreateCart } from './create-cart';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 
-export default function CartList() {
+export default function CartList({ closeCart }: { closeCart: () => void }) {
   const [carts, setCarts] = useState<Cart[]>([]);
   const [isFetchingCarts, setIsFetchingCarts] = useState<Boolean>(false);
   const [recentlyUpdatedId, setRecentlyUpdatedId] = useState<string | null>(null);
   const [recentlyCreatedId, setRecentlyCreatedId] = useState<string | null>(null);
+  const router = useRouter();
 
   useEffect(() => {
     setIsFetchingCarts(true);
@@ -79,18 +82,27 @@ export default function CartList() {
     );
   };
 
+  const handleCardClick = (cartId: string) => {
+    closeCart();
+    router.push(`/dashboard/cart/${cartId}`);
+  };
+
   return (
     <>
       <div className="flex flex-col gap-4 overflow-y-auto">
         {carts.map((cart: Cart) => (
           <div
             key={cart.id}
-            className={clsx('relative flex flex-col items-start gap-y-2 rounded-lg p-4', {
-              'order-1 bg-blue-100': cart.current === true,
-              'order-2 bg-slate-100': cart.current === false,
-              'animate-highlight-flash': recentlyUpdatedId === cart.id,
-              'animate-highlight-flash-success': recentlyCreatedId === cart.id
-            })}
+            className={clsx(
+              'relative flex cursor-pointer flex-col items-start gap-y-2 rounded-lg p-4',
+              {
+                'order-1 bg-blue-100': cart.current === true,
+                'order-2 bg-slate-100 hover:bg-blue-100': cart.current === false,
+                'animate-highlight-flash': recentlyUpdatedId === cart.id,
+                'animate-highlight-flash-success': recentlyCreatedId === cart.id
+              }
+            )}
+            onClick={() => handleCardClick(cart.id)}
           >
             <div className="grid w-full grid-cols-[3fr_1fr] items-start">
               <h3 className="truncate text-lg font-semibold">{cart.label}</h3>
@@ -103,9 +115,9 @@ export default function CartList() {
               </div>
             </div>
             <div className="flex w-full items-center gap-x-2">
-              <a className="btn btn-primary" href={`/dashboard/cart/${cart.id}`}>
+              <Link className="btn btn-primary" href={`/dashboard/cart/${cart.id}`}>
                 <span>View list</span>
-              </a>
+              </Link>
             </div>
           </div>
         ))}

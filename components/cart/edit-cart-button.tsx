@@ -58,7 +58,10 @@ export function EditCartButton({
     <>
       <button
         type="button"
-        onClick={() => setIsOpen(true)}
+        onClick={(e) => {
+          e.stopPropagation();
+          setIsOpen(true);
+        }}
         aria-label="Edit shopping list"
         className={'ease flex h-5 w-5 items-center justify-center transition-all duration-200'}
       >

@@ -9,11 +9,13 @@ import LoadingDots from 'components/loading-dots';
 export default function CartWithItems({
   cartId,
   cartItems: initialItems,
-  addresses
+  addresses,
+  discount
 }: {
   cartId: string;
   cartItems: CartItem[];
   addresses: any[];
+  discount: number;
 }) {
   const [cartItems, setCartItems] = useState<CartItem[]>(initialItems);
 
@@ -40,6 +42,7 @@ export default function CartWithItems({
           cartId={cartId}
           handleDeleteItem={handleDeleteItem}
           handleQuantityChange={handleQuantityChange}
+          discount={discount}
         />
       ) : (
         <div className="text-lg">No items in cart.</div>

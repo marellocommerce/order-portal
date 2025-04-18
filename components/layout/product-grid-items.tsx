@@ -7,11 +7,13 @@ import Link from 'next/link';
 export default function ProductGridItems({
   products,
   currency,
-  viewMode
+  viewMode,
+  discount
 }: {
   products: Product[];
   currency: string;
   viewMode: string;
+  discount: number;
 }) {
   return (
     <>
@@ -19,6 +21,7 @@ export default function ProductGridItems({
         <ProductGridItem
           product={product}
           currency={currency}
+          discount={discount}
           viewMode={viewMode}
           key={product.id}
         />

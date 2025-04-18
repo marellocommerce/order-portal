@@ -12,11 +12,13 @@ import { AddToCart } from 'components/cart/add-to-cart';
 export default function ProductGridItem({
   product,
   currency,
-  viewMode
+  viewMode,
+  discount
 }: {
   product: Product;
   currency: string;
   viewMode: string;
+  discount: number;
 }) {
   const viewModeListClasses =
     'grid grid-cols-[160px_1fr_1fr_160px_160px] items-start h-full gap-x-6 col-span-full';
@@ -84,14 +86,49 @@ export default function ProductGridItem({
               {prices?.special ? (
                 <Price
                   className="text-sm font-normal leading-6 text-gray-400 line-through"
-                  amount={prices?.default ?? 0}
+                  amount={
+                    prices?.default
+                      ? discount > 0
+                        ? (
+                            Number(prices.default) -
+                            (Number(prices.default) * discount) / 100
+                          ).toFixed(2)
+                        : prices.default
+                      : '0'
+                  }
                   currencyCode={currency}
                 />
               ) : (
-                <Price className="" amount={prices?.default ?? 0} currencyCode={currency} />
+                <Price
+                  className=""
+                  amount={
+                    prices?.default
+                      ? discount > 0
+                        ? (
+                            Number(prices.default) -
+                            (Number(prices.default) * discount) / 100
+                          ).toFixed(2)
+                        : prices.default
+                      : '0'
+                  }
+                  currencyCode={currency}
+                />
               )}
               {prices?.special ? (
-                <Price className="ml-2" amount={prices?.special} currencyCode={currency} />
+                <Price
+                  className="ml-2"
+                  amount={
+                    prices?.special
+                      ? discount > 0
+                        ? (
+                            Number(prices.special) -
+                            (Number(prices.special) * discount) / 100
+                          ).toFixed(2)
+                        : prices.special
+                      : '0'
+                  }
+                  currencyCode={currency}
+                />
               ) : null}
             </div>
           </div>

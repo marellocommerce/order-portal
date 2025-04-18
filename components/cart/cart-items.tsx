@@ -4,11 +4,13 @@ import Item from 'components/cart/item';
 export default function CartItems({
   items,
   cartId,
+  discount,
   handleDeleteItem,
   handleQuantityChange
 }: {
   items: CartItem[];
   cartId: string;
+  discount: number;
   handleDeleteItem: (cartItemId: string) => void;
   handleQuantityChange: (e: React.ChangeEvent<HTMLInputElement>, id: string) => void;
 }) {
@@ -39,6 +41,7 @@ export default function CartItems({
             cartId={cartId}
             handleDeleteItem={handleDeleteItem}
             handleQuantityChange={handleQuantityChange}
+            discount={discount}
           />
         );
       })}

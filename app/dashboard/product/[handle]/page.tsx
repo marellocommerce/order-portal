@@ -7,9 +7,8 @@ import Footer from 'components/layout/footer';
 import { Gallery } from 'components/product/gallery';
 import { ProductDescription } from 'components/product/product-description';
 import { HIDDEN_PRODUCT_TAG } from 'lib/constants';
-import { getProducts } from 'lib/marello';
+import { getCustomerData, getProducts, getSalesChannelDetails } from 'lib/marello';
 import { Variant } from 'lib/marello/types';
-import { getSalesChannelDetails } from 'lib/marello';
 import { ProductVariants } from 'components/product/product-variants';
 import { ProductSpecifications } from 'components/product/product-specifications';
 import { ProductAssets } from 'components/product/product-assets';
@@ -61,6 +60,8 @@ export default async function ProductPage({ params }: { params: { handle: string
 
   const salesChannelDetails = await getSalesChannelDetails();
   const { currency } = salesChannelDetails;
+  const customerData = await getCustomerData();
+  const discountPercentage = customerData ? JSON.parse(customerData).discountPercentage : 0;
 
   const { name, image, variantData } = productData;
 
@@ -93,10 +94,16 @@ export default async function ProductPage({ params }: { params: { handle: string
               hasVariants={variants && variants.length > 0}
               variantData={variantData}
               currency={currency}
+              discount={discountPercentage}
             />
           </div>
           {variants && variants.length > 0 && (
-            <ProductVariants parentId={params.handle} variants={variants} currency={currency} />
+            <ProductVariants
+              parentId={params.handle}
+              variants={variants}
+              currency={currency}
+              discount={discountPercentage}
+            />
           )}
           <ProductSpecifications />
           <ProductAssets />

@@ -14,11 +14,13 @@ import Link from 'next/link';
 export function ProductVariants({
   parentId,
   variants,
-  currency
+  currency,
+  discount
 }: {
   parentId: string;
   variants: Product[];
   currency: string;
+  discount: number;
 }) {
   if (!variants) {
     return null;
@@ -116,6 +118,8 @@ export function ProductVariants({
         {orderedVariants.map((variant: Product) => {
           const { sku, prices, inventoryData, attributes } = variant;
           const price = prices?.special || prices?.default;
+          const priceWithDiscount =
+            discount > 0 ? (Number(price) - (Number(price) * discount) / 100).toFixed(2) : price;
           const msrpPrice = prices?.msrp;
           const quantity =
             productsToAdd.find((product: ProductToAdd) => product.id === sku)?.quantity || 0;
@@ -159,7 +163,7 @@ export function ProductVariants({
               {hasDefaultPrice ? (
                 <span className="flex justify-between font-medium">
                   <span className="md:hidden">Your price</span>
-                  {price ? <Price amount={price} currencyCode={currency} /> : null}
+                  {price ? <Price amount={priceWithDiscount} currencyCode={currency} /> : null}
                 </span>
               ) : null}
               <QuantityStepper handleChange={handleQuantityChange} id={sku} value={quantity} />

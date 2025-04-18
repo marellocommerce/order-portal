@@ -56,7 +56,7 @@ export default function CartModal({ cart }: { cart: string }) {
                     <CloseCart />
                   </button>
                 </div>
-                <CartList />
+                <CartList closeCart={closeCart} />
               </Dialog.Panel>
             </Transition.Child>
           </Dialog>

@@ -15,6 +15,7 @@ function SubmitButton({ isListPage }: { isListPage?: boolean }) {
     <button
       type="submit"
       onClick={(e: React.FormEvent<HTMLButtonElement>) => {
+        e.stopPropagation();
         if (pending) e.preventDefault();
       }}
       className="flex items-center gap-x-2 font-medium"

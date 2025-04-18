@@ -33,7 +33,8 @@ export default async function CategoryPage({
     pageSize
   });
   const salesChannelDetails = await getSalesChannelDetails();
-
+  const customerData = await getCustomerData();
+  const discountPercentage = customerData ? JSON.parse(customerData).discountPercentage : 0;
   const { products, totalCount } = categoryData;
 
   const { currency } = salesChannelDetails;
@@ -48,7 +49,7 @@ export default async function CategoryPage({
         <p className="py-3 text-lg">{`No products found in this collection`}</p>
       ) : (
         <>
-          <ProductGrid products={products} currency={currency} />
+          <ProductGrid products={products} currency={currency} discount={discountPercentage} />
           {totalPages > 1 ? (
             <Pagination
               totalPages={totalPages}

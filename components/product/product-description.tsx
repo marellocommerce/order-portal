@@ -8,17 +8,20 @@ import { Fragment, Suspense } from 'react';
 import { VariantSelector } from './variant-selector';
 import { QuantityStepper } from './quantity-stepper';
 import { ProductInventory } from './product-inventory';
+import clsx from 'clsx';
 
 export function ProductDescription({
   product,
   variantData,
   currency,
+  discount,
   hasVariants
 }: {
   product: Product | undefined;
   currency: string;
   variantData: any;
   hasVariants: boolean;
+  discount: number;
 }) {
   if (!product) return null;
 
@@ -60,14 +63,6 @@ export function ProductDescription({
               <span>{id}</span>
             </li>
           )}
-          {variantAttributes?.length > 0
-            ? variantAttributes.map((attribute, index) => (
-                <li key={index} className="flex justify-between">
-                  <span className="font-medium">{attribute.name}</span>
-                  <span>{attribute.value}</span>
-                </li>
-              ))
-            : null}
           {attributes
             ? attributes.map((attribute, index) => (
                 <li key={index} className="flex justify-between">
@@ -82,6 +77,20 @@ export function ProductDescription({
               <Price amount={prices?.msrp} currencyCode={currency} />
             </li>
           )}
+          {variantAttributes?.length > 0
+            ? variantAttributes.map((attribute, index) => (
+                <li
+                  key={index}
+                  className={clsx(
+                    'flex justify-between',
+                    index === 0 ? 'mt-2 border-t border-slate-700 pt-4' : ''
+                  )}
+                >
+                  <span className="font-medium">{attribute.name}</span>
+                  <span>{attribute.value}</span>
+                </li>
+              ))
+            : null}
         </ul>
 
         <div className="flex flex-col gap-y-4 rounded-lg bg-slate-100 p-4">
@@ -93,7 +102,19 @@ export function ProductDescription({
           {prices?.default ? (
             <div className="flex justify-between text-2xl font-semibold">
               <span>Net Price</span>
-              <Price amount={prices?.default} currencyCode={currency} />
+              <Price
+                amount={
+                  prices?.default
+                    ? discount > 0
+                      ? (
+                          Number(prices.default) -
+                          (Number(prices.default) * discount) / 100
+                        ).toFixed(2)
+                      : prices.default
+                    : '0'
+                }
+                currencyCode={currency}
+              />
             </div>
           ) : null}
 
