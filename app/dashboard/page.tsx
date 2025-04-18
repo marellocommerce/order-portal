@@ -22,6 +22,9 @@ export default async function HomePage() {
     pageSize: 5
   });
 
+  const customerData = cookies().get('customerData')?.value;
+  const discountPercentage = customerData ? JSON.parse(customerData).discountPercentage : 0;
+
   const { products } = newProductsCollection;
 
   return (
@@ -64,7 +67,12 @@ export default async function HomePage() {
           </div>
           {products.length > 0 ? (
             <div className="mx-auto max-w-screen-2xl">
-              <ProductGrid products={products} currency={'EUR'} showToolbar={false} />
+              <ProductGrid
+                products={products}
+                currency={'EUR'}
+                showToolbar={false}
+                discount={discountPercentage}
+              />
             </div>
           ) : null}
         </div>
