@@ -10,6 +10,8 @@ import Image from 'next/image';
 import Customer from './customer';
 import MobileMenu from './mobile-menu';
 import Search, { SearchSkeleton } from './search';
+import MegaMenu from './mega-menu';
+import MegaMenuData from './mega-menu.json';
 const { SITE_NAME, MARELLO_STORE_DOMAIN } = process.env;
 
 export default async function Navbar() {
@@ -55,10 +57,10 @@ export default async function Navbar() {
           </div>
         </div>
         <div className="flex w-full justify-center bg-slate-800">
-          <div className="flex w-full max-w-screen-2xl items-center justify-between px-4 py-2 2xl:px-0">
+          <div className="flex w-full max-w-screen-2xl items-center justify-between px-4 2xl:px-0">
             {categories.data.length ? (
               <>
-                <ul className="hidden gap-4 text-white md:flex md:items-center">
+                {/* <ul className="hidden gap-4 text-white md:flex md:items-center">
                   {categories.data.map((category: Category) => (
                     <li key={category.attributes.name}>
                       <Link
@@ -83,7 +85,8 @@ export default async function Navbar() {
                       />
                     }
                   </Suspense>
-                </div>
+                </div> */}
+                <MegaMenu menu={MegaMenuData} />
               </>
             ) : null}
             <Cart />

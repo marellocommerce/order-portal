@@ -1,0 +1,114 @@
+[
+  {
+    "id": "12",
+    "level": 1,
+    "label": "Industrial products",
+    "children": [
+      {
+        "id": "12",
+        "level": 2,
+        "label": "Harnesses",
+        "children": [
+          { "id": "12", "level": 3, "label": "Full body harnesses" },
+          { "id": "12", "level": 3, "label": "Chest harnesses" },
+          { "id": "12", "level": 3, "label": "Sit harnesses" },
+          { "id": "12", "level": 3, "label": "Accessoires & spare parts" }
+        ]
+      },
+      {
+        "id": "15",
+        "level": 2,
+        "label": "Hardware",
+        "children": [
+          { "id": "15", "level": 3, "label": "Anchors & Anchor devices" },
+          { "id": "14", "level": 3, "label": "Connectors" },
+          { "id": "15", "level": 3, "label": "Helmets" },
+          { "id": "13", "level": 3, "label": "Ascenders & Rope clamps" },
+          { "id": "15", "level": 3, "label": "Mobile fall arresters" },
+          { "id": "15", "level": 3, "label": "Fall arresters" },
+          { "id": "15", "level": 3, "label": "Pulleys" },
+          { "id": "15", "level": 3, "label": "Tree crampons" },
+          { "id": "15", "level": 3, "label": "Powerascenders" },
+          { "id": "15", "level": 3, "label": "Rescue devices" }
+        ]
+      },
+      {
+        "id": "15",
+        "level": 2,
+        "label": "Ropes & Lanyards",
+        "children": [
+          { "id": "15", "level": 3, "label": "Dynamic ropes" },
+          { "id": "15", "level": 3, "label": "Semi-static ropes" },
+          { "id": "16", "level": 3, "label": "Slings" },
+          { "id": "15", "level": 3, "label": "Lanyards" }
+        ]
+      },
+      {
+        "id": "15",
+        "level": 2,
+        "label": "Clothing",
+        "children": [
+          { "id": "15", "level": 3, "label": "Jackets" },
+          { "id": "15", "level": 3, "label": "Trousers" },
+          { "id": "15", "level": 3, "label": "Three-quarter trousers" },
+          { "id": "15", "level": 3, "label": "Shorts" },
+          { "id": "15", "level": 3, "label": "Overalls" },
+          { "id": "15", "level": 3, "label": "Knee protectors" },
+          { "id": "15", "level": 3, "label": "Shirts" },
+          { "id": "15", "level": 3, "label": "Sweaters" },
+          { "id": "15", "level": 3, "label": "Fleeces" },
+          { "id": "15", "level": 3, "label": "Belts" },
+          { "id": "15", "level": 3, "label": "Neck warmers" },
+          { "id": "15", "level": 3, "label": "Hats" },
+          { "id": "15", "level": 3, "label": "Balaclavas" },
+          { "id": "15", "level": 3, "label": "Underwear" },
+          { "id": "15", "level": 3, "label": "Socks" }
+        ]
+      },
+      {
+        "id": "15",
+        "level": 2,
+        "label": "Accessories & Others",
+        "children": [
+          { "id": "15", "level": 3, "label": "Sacks & bags" },
+          { "id": "15", "level": 3, "label": "Lighting" },
+          { "id": "15", "level": 3, "label": "Knives" },
+          { "id": "15", "level": 3, "label": "Accessories" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "15",
+    "level": 1,
+    "label": "Sport products",
+    "children": [
+      {
+        "id": "15",
+        "level": 2,
+        "label": "Climbing",
+        "children": [
+          { "id": "2-1-1", "level": 3, "label": "Climbing ropes" },
+          { "id": "2-1-2", "level": 3, "label": "Climbing harnesses" },
+          { "id": "2-1-3", "level": 3, "label": "Climbing shoes" }
+        ]
+      },
+      {
+        "id": "15",
+        "level": 2,
+        "label": "Caving",
+        "children": [
+          { "id": "15", "level": 3, "label": "Caving suits" },
+          { "id": "15", "level": 3, "label": "Headlamps" },
+          { "id": "15", "level": 3, "label": "Protective gloves" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "17",
+    "level": 1,
+    "label": "New",
+    "children": []
+  }
+]
