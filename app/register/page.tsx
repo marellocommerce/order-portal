@@ -19,7 +19,7 @@ export default function RegisterPage() {
   //   const hasCart = await getCart();
 
   //   if (isAuthorized && hasCart) {
-  //     router.push('/dashboard');
+  //     router.push('/portal');
   //   }
   // }
 

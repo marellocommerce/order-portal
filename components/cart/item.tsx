@@ -30,7 +30,7 @@ export default function Item({
   return (
     <div className="relative grid grid-cols-2 items-start gap-2 text-sm md:grid-cols-[3fr_0.75fr_0.75fr_160px_1fr_24px] md:gap-6 md:text-base">
       <div className="col-span-2 grid grid-cols-[80px_1fr] gap-2 md:col-span-1">
-        <Link href={`/dashboard/product/${item.attributes.productSku}`}>
+        <Link href={`/portal/product/${item.attributes.productSku}`}>
           {image ? (
             <img
               src={image}
@@ -42,7 +42,7 @@ export default function Item({
           )}
         </Link>
         <div className="flex flex-col">
-          <Link href={`/dashboard/product/${item.attributes.productSku}`}>
+          <Link href={`/portal/product/${item.attributes.productSku}`}>
             <h3 className="md:mt-1">{item.attributes.productName}</h3>
           </Link>
           <span className="text-xs text-gray-400">{item.attributes.productSku}</span>

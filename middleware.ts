@@ -15,7 +15,7 @@ export async function middleware(req: NextRequest) {
   // 🔹 Step 1: Fetch Marello Token if not available
   if (!marelloToken) {
     const response =
-      path === '/' ? NextResponse.redirect(new URL('/dashboard', req.url)) : NextResponse.next();
+      path === '/' ? NextResponse.redirect(new URL('/portal', req.url)) : NextResponse.next();
     try {
       const tokenResponse = await fetch(`${domain}/oauth2-token`, {
         method: 'POST',
@@ -136,7 +136,7 @@ export async function middleware(req: NextRequest) {
 
   // 🔹 Step 4: Redirect to Dashboard if Logged In and Cart Exists
   if (marelloToken && customerAuth && cart && path === '/') {
-    return NextResponse.redirect(new URL('/dashboard', req.url));
+    return NextResponse.redirect(new URL('/portal', req.url));
   }
 
   // 🔹 Step 5: Fetch Sales Channel Details if Missing

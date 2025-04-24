@@ -18,7 +18,7 @@ export default async function OrderDetails({ params }: { params: { handle: strin
       <div className="mx-auto max-w-screen-2xl">
         <div className="relative">
           <Link
-            href="/dashboard/customer/orders"
+            href="/portal/customer/orders"
             className="absolute bottom-full mb-5 ml-2 font-medium hover:underline"
           >
             <ChevronLeftIcon className="-ml-4 -mt-1 mr-2 inline-block h-4 w-4" />
@@ -86,7 +86,7 @@ export default async function OrderDetails({ params }: { params: { handle: strin
                         currencyCodeClassName="hidden @[275px]/label:inline"
                       />
                     </div>
-                    <Link className="btn btn-secondary" href={`/dashboard/product/${item?.sku}`}>
+                    <Link className="btn btn-secondary" href={`/portal/product/${item?.sku}`}>
                       Re-order
                     </Link>
                   </div>

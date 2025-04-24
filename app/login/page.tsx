@@ -31,7 +31,7 @@ export default function LoginPage() {
     const hasCart = await getCart();
 
     if (!authorization.error && hasCart) {
-      router.push('/dashboard');
+      router.push('/portal');
     }
   }
 

@@ -12,15 +12,15 @@ export default async function AccountPage({ children }: { children: ReactNode })
   const customerNavigationItems = [
     {
       label: 'My Profile',
-      href: '/dashboard/customer/info'
+      href: '/portal/customer/info'
     },
     {
       label: 'Orders',
-      href: '/dashboard/customer/orders'
+      href: '/portal/customer/orders'
     },
     {
       label: 'Shopping Lists',
-      href: '/dashboard/customer/shoppinglists'
+      href: '/portal/customer/shoppinglists'
     }
   ];
 

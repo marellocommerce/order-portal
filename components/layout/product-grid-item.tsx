@@ -60,7 +60,7 @@ export default function ProductGridItem({
             'relative inline-block aspect-square w-full border border-slate-500',
             viewMode === 'grid' ? 'mb-4' : ''
           )}
-          href={`/dashboard/product/${id}`}
+          href={`/portal/product/${id}`}
         >
           {image && image.media_url && (
             <Image
@@ -73,7 +73,7 @@ export default function ProductGridItem({
           )}
         </Link>
         <div className={clsx('', viewMode === 'grid' ? 'mb-2' : '')}>
-          <Link className="" href={`/dashboard/product/${id}`}>
+          <Link className="" href={`/portal/product/${id}`}>
             <h3 className="mr-4 line-clamp-2 flex-grow font-semibold tracking-tight">{name}</h3>
           </Link>
           <div>{id}</div>
@@ -166,7 +166,7 @@ export default function ProductGridItem({
 
         <Link
           className={clsx('btn btn-secondary w-full', viewMode === 'grid' ? '' : '')}
-          href={`/dashboard/product/${id}`}
+          href={`/portal/product/${id}`}
         >
           <span>View details</span>
         </Link>

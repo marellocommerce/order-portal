@@ -31,7 +31,7 @@ export default async function Navbar() {
         <div className="flex w-full max-w-screen-2xl justify-between px-4 py-2 2xl:px-0">
           <div className="flex">
             <Link
-              href="/dashboard"
+              href="/portal"
               className="mr-2 flex w-full items-center justify-center md:w-auto lg:mr-6"
             >
               <Image
@@ -64,7 +64,7 @@ export default async function Navbar() {
                   {categories.data.map((category: Category) => (
                     <li key={category.attributes.name}>
                       <Link
-                        href={`/dashboard/search/${category.id}`}
+                        href={`/portal/search/${category.id}`}
                         className="font-medium uppercase text-white"
                       >
                         {category.attributes.name}
@@ -79,7 +79,7 @@ export default async function Navbar() {
                         menu={categories.data.map((category) => {
                           return {
                             title: category.attributes.name,
-                            path: `/dashboard/search/${category.id}`
+                            path: `/portal/search/${category.id}`
                           };
                         })}
                       />

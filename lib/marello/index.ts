@@ -1138,6 +1138,62 @@ export async function getOrderDetails(orderId: string) {
   };
 }
 
+export async function getCustomerOrdersWidget() {
+  const token = await getAuthToken();
+
+  if (!token) {
+    return null;
+  }
+
+  const customerData = await getCustomerData();
+  const email = customerData ? JSON.parse(customerData).emailLowercase : '';
+
+  if (!email) {
+    return null;
+  }
+
+  const res = await fetch(
+    `${apiEndpoint}/marelloorders?filter[customer]=${email}&fields[marelloorders]=orderNumber,grandTotal,purchaseDate,orderStatus&include=orderStatus&page[number]=1&page[size]=5&sort=id`,
+    {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/vnd.api+json',
+        Authorization: `Bearer ${token}`
+      }
+    }
+  );
+
+  const ordersJSON = await res.json();
+
+  if (!ordersJSON.data) {
+    return null;
+  }
+
+  const orders = ordersJSON.data;
+  const ordersIncluded = ordersJSON.included;
+
+  const formattedOrders = orders.map((order: any) => {
+    const orderStatus = ordersIncluded.find(
+      (item: any) => item.id === order.relationships.orderStatus.data.id
+    );
+
+    return {
+      id: order.id,
+      orderNumber: order.attributes.orderNumber,
+      grandTotal: order.attributes.grandTotal,
+      purchaseDate: order.attributes.purchaseDate,
+      orderStatus: {
+        id: orderStatus.id,
+        ...orderStatus.attributes
+      }
+    };
+  });
+
+  const filteredOrders = formattedOrders.filter((order: any) => order.orderStatus.id !== 'shipped');
+
+  return filteredOrders;
+}
+
 // This is called from `app/api/revalidate.ts` so providers can control revalidation logic.
 export async function revalidate(req: NextRequest): Promise<NextResponse> {
   return NextResponse.json({

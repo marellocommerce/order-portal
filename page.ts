@@ -1,11 +1,11 @@
-// File: /var/www/demoportal/app/app/dashboard/product/[handle]/page.tsx
-import * as entry from 'app/dashboard/product/[handle]/page.js';
+// File: /var/www/demoportal/app/app/portal/product/[handle]/page.tsx
+import * as entry from 'app/portal/product/[handle]/page.js';
 import type {
   ResolvingMetadata,
   ResolvingViewport
 } from 'next/dist/lib/metadata/types/metadata-interface.js';
 
-type TEntry = typeof import('app/dashboard/product/[handle]/page.js');
+type TEntry = typeof import('app/portal/product/[handle]/page.js');
 
 // Check that the entry is a valid entry
 checkFields<

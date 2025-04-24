@@ -168,7 +168,7 @@ export function ProductVariants({
               ) : null}
               <QuantityStepper handleChange={handleQuantityChange} id={sku} value={quantity} />
               {sku !== parentId ? (
-                <Link href={`/dashboard/product/${sku}`} className="btn btn-secondary">
+                <Link href={`/portal/product/${sku}`} className="btn btn-secondary">
                   View
                 </Link>
               ) : null}

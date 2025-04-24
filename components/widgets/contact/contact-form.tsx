@@ -1,0 +1,109 @@
+'use client';
+
+import { FormEvent, useRef } from 'react';
+import { TicketCategory } from 'lib/marello/types';
+import { createTicket } from 'lib/marello';
+import toast from 'react-hot-toast';
+
+export default function ContactForm({
+  ticketCategories,
+  customerData
+}: {
+  ticketCategories: TicketCategory[];
+  customerData: any;
+}) {
+  const formRef = useRef<HTMLFormElement>(null);
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+
+    const customerData = {
+      namePrefix: formData.get('namePrefix') as string,
+      firstName: formData.get('firstName') as string,
+      middleName: formData.get('middleName') as string,
+      lastName: formData.get('lastName') as string,
+      nameSuffix: formData.get('nameSuffix') as string,
+      email: formData.get('email') as string,
+      subject: formData.get('subject') as string,
+      description: formData.get('description') as string
+    };
+
+    const relationshipData = {
+      ticketStatus: formData.get('ticketStatus') as string,
+      ticketSource: formData.get('ticketSource') as string,
+      ticketPriority: formData.get('ticketPriority') as string,
+      category: formData.get('category') as string
+    };
+
+    const ticketResponse = await createTicket({ customerData, relationshipData });
+
+    if (ticketResponse) {
+      if (formRef.current) {
+        formRef.current.reset();
+      }
+      toast.success('Your request has been submitted successfully. We will get back to you soon.');
+    } else {
+      toast.error('There was an error submitting your request. Please try again later.');
+    }
+  }
+
+  const { namePrefix, firstName, middleName, lastName, nameSuffix, emailLowercase } =
+    customerData || {};
+
+  return (
+    <>
+      <form className="grid " ref={formRef} onSubmit={handleSubmit}>
+        <input type="hidden" name="ticketStatus" value="open" />
+        <input type="hidden" name="ticketSource" value="web" />
+        <input type="hidden" name="ticketPriority" value="normal" />
+        <input type="hidden" name="namePrefix" value={namePrefix ? namePrefix : ''} />
+        <input type="hidden" name="firstName" value={firstName ? firstName : ''} />
+        <input type="hidden" name="middleName" value={middleName ? middleName : ''} />
+        <input type="hidden" name="lastName" value={lastName ? lastName : ''} />
+        <input type="hidden" name="nameSuffix" value={nameSuffix ? nameSuffix : ''} />
+        <input type="hidden" name="email" value={emailLowercase ? emailLowercase : ''} />
+        <div className="flex flex-col gap-y-4">
+          <div className="grid grid-cols-[142px_1fr] gap-x-2 text-end">
+            <label className="relative mr-3 leading-8" htmlFor="category">
+              Category
+              <em aria-hidden="true" className="absolute left-full ml-1 not-italic text-red-800">
+                *
+              </em>
+            </label>
+            <select name="category" id="category">
+              {ticketCategories.map((category) => (
+                <option key={category.id} value={category.id}>
+                  {category?.attributes?.name}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="grid grid-cols-[142px_1fr] gap-x-2 text-end">
+            <label className="relative mr-3 leading-8" htmlFor="subject">
+              Subject
+              <em aria-hidden="true" className="absolute left-full ml-1 not-italic text-red-800">
+                *
+              </em>
+            </label>
+            <input className="" type="text" name="subject" id="subject" required />
+          </div>
+          <div className="grid grid-cols-[142px_1fr] gap-x-2 text-end">
+            <label className="relative mr-3 leading-8" htmlFor="description">
+              Message
+              <em aria-hidden="true" className="absolute left-full ml-1 not-italic text-red-800">
+                *
+              </em>
+            </label>
+            <textarea className="" name="description" id="description" required />
+          </div>
+        </div>
+        <div className="col-span-full mt-8 flex justify-end">
+          <button className="btn btn-primary h-12 min-w-[224px]" type="submit">
+            Submit
+          </button>
+        </div>
+      </form>
+    </>
+  );
+}

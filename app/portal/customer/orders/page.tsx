@@ -65,7 +65,7 @@ export default async function OrderPage() {
                           <div>
                             <a
                               className="btn btn-secondary w-full"
-                              href={`/dashboard/customer/orders/${order.id}`}
+                              href={`/portal/customer/orders/${order.id}`}
                             >
                               View
                             </a>
@@ -119,7 +119,7 @@ export default async function OrderPage() {
                           <div>
                             <a
                               className="btn btn-secondary w-full"
-                              href={`/dashboard/customer/orders/${order.id}`}
+                              href={`/portal/customer/orders/${order.id}`}
                             >
                               View
                             </a>

@@ -7,7 +7,7 @@ export default function MegaMenu({ menu }: { menu: any[] }) {
         {menu.map((item, index) => (
           <li key={index} className=" group">
             <a
-              href={`/dashboard/search/${item.id}`}
+              href={`/portal/search/${item.id}`}
               className="block px-4 py-6 font-medium uppercase text-white group-hover:bg-gray-700"
             >
               {item.label}
@@ -20,7 +20,7 @@ export default function MegaMenu({ menu }: { menu: any[] }) {
                     {item.children.map((subItem: any, subIndex: number) => (
                       <div key={subIndex}>
                         <a
-                          href={`/dashboard/search/${subItem.id}`}
+                          href={`/portal/search/${subItem.id}`}
                           className="flex items-center gap-x-2 py-2 font-semibold text-gray-800 hover:underline"
                         >
                           {subItem.icon ? (
@@ -39,7 +39,7 @@ export default function MegaMenu({ menu }: { menu: any[] }) {
                             {subItem.children.map((subSubItem: any, subSubIndex: number) => (
                               <li key={subSubIndex}>
                                 <a
-                                  href={`/dashboard/search/${subSubItem.id}`}
+                                  href={`/portal/search/${subSubItem.id}`}
                                   className="block py-1 text-sm text-gray-600 hover:text-gray-800 hover:underline"
                                 >
                                   {subSubItem.label}

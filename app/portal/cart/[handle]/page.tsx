@@ -28,7 +28,9 @@ export default async function CartPage({ params }: { params: { handle: string } 
             <div className="mb-8 flex items-center gap-x-4">
               <h1 className="text-4xl font-thin uppercase">{label}</h1>
               {current === true ? (
-                <span className="rounded-full bg-slate-500 px-2 text-white">current</span>
+                <span className="rounded-full bg-blue-100 px-2 text-sm font-medium uppercase">
+                  current
+                </span>
               ) : (
                 <SetCurrentCartButton
                   cart={{ id: params.handle, label, current }}

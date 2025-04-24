@@ -17,7 +17,7 @@ export default async function Footer() {
   const menu = [
     {
       title: 'Contact',
-      path: '/dashboard/contact'
+      path: '/portal/contact'
     }
   ];
 

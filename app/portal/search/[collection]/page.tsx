@@ -54,7 +54,7 @@ export default async function CategoryPage({
             <Pagination
               totalPages={totalPages}
               currentPage={page ? Number(page) : 1}
-              basePath={`/dashboard/search/` + params.collection}
+              basePath={`/portal/search/` + params.collection}
             />
           ) : null}
         </>

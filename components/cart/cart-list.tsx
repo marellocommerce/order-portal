@@ -84,7 +84,7 @@ export default function CartList({ closeCart }: { closeCart: () => void }) {
 
   const handleCardClick = (cartId: string) => {
     closeCart();
-    router.push(`/dashboard/cart/${cartId}`);
+    router.push(`/portal/cart/${cartId}`);
   };
 
   return (
@@ -115,7 +115,7 @@ export default function CartList({ closeCart }: { closeCart: () => void }) {
               </div>
             </div>
             <div className="flex w-full items-center gap-x-2">
-              <Link className="btn btn-primary" href={`/dashboard/cart/${cart.id}`}>
+              <Link className="btn btn-primary" href={`/portal/cart/${cart.id}`}>
                 <span>View list</span>
               </Link>
             </div>

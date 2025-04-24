@@ -26,7 +26,7 @@ export default async function OrderPage() {
                     <span>{cart.id}</span>
                     <span>{cart.label}</span>
                     <span>{cart.current ? 'true' : 'false'}</span>
-                    <Link className="btn btn-primary" href={`/dashboard/cart/${cart.id}`}>
+                    <Link className="btn btn-primary" href={`/portal/cart/${cart.id}`}>
                       <span>View</span>
                     </Link>
                   </div>
