@@ -30,7 +30,7 @@ export default async function Customer() {
           </a>
         </li>
         <li className="hidden lg:list-item">
-          <a href="/portal/customer/info" className="uppercase">
+          <a href="/portal/customer/dashboard" className="uppercase">
             My account
           </a>
         </li>
@@ -41,7 +41,7 @@ export default async function Customer() {
         </li>
       </ul>
       <div className="flex items-center border-l-slate-800 lg:w-64 lg:border-l">
-        <a href="/portal/customer/info" className="flex p-2 lg:p-4">
+        <a href="/portal/customer/dashboard" className="flex p-2 lg:p-4">
           <UserIcon className="h-6 w-6" />
         </a>
         <div className="hidden flex-col leading-tight lg:flex">

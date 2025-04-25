@@ -11,16 +11,40 @@ export default async function AccountPage({ children }: { children: ReactNode })
 
   const customerNavigationItems = [
     {
+      label: 'Dashboard',
+      href: '/portal/customer/dashboard'
+    },
+    {
       label: 'My Profile',
       href: '/portal/customer/info'
+    },
+    {
+      label: 'Address book',
+      href: '/portal/customer/addressbook'
+    },
+    {
+      label: 'Users',
+      href: '/portal/customer/users'
+    },
+    {
+      label: 'Shopping Lists',
+      href: '/portal/customer/shoppinglists'
     },
     {
       label: 'Orders',
       href: '/portal/customer/orders'
     },
     {
-      label: 'Shopping Lists',
-      href: '/portal/customer/shoppinglists'
+      label: 'Ordered products',
+      href: '/portal/customer/ordered-products'
+    },
+    {
+      label: 'Invoices',
+      href: '/portal/customer/invoices'
+    },
+    {
+      label: 'Collections',
+      href: '/portal/customer/collections'
     }
   ];
 
@@ -33,7 +57,7 @@ export default async function AccountPage({ children }: { children: ReactNode })
             {customerNavigationItems.map((item) => (
               <li key={item.href} className="flex">
                 <Link
-                  className={`flex h-10 w-full items-center rounded px-2 text-xl ${pathname.includes(item.href) ? 'bg-slate-700 text-white' : ''}`}
+                  className={`flex h-10 w-full items-center rounded px-2 text-xl font-light ${pathname.includes(item.href) ? 'bg-slate-700 text-white' : ''}`}
                   href={item.href}
                 >
                   {item.label}

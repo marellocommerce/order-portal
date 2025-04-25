@@ -859,6 +859,31 @@ export async function getCompanyAddresses(companyId: string) {
   return formattedAddresses;
 }
 
+export async function getCompanyUsers(companyId: string) {
+  const token = await getAuthToken();
+
+  if (!token) {
+    return [];
+  }
+
+  const res = await fetch(
+    `${apiEndpoint}/marellocompanies/${companyId}?fields[marellocompanies]=customers&fields[marellocustomers]=id,firstName,lastName&include=customers`,
+    {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/vnd.api+json',
+        Authorization: `Bearer ${token}`
+      }
+    }
+  );
+
+  const companyResponse = await res.json();
+
+  const companyUsers = companyResponse?.included?.length > 0 ? companyResponse?.included : [];
+
+  return companyUsers;
+}
+
 export async function createOrder({
   items,
   shippingAddress,

@@ -8,8 +8,10 @@ export default async function OrderPage() {
   return (
     <>
       <div>
-        <h1 className="mb-4 text-3xl font-thin uppercase">Shoppinglists</h1>
-        <div className="flex flex-col gap-y-2">
+        <h1 className="mb-8 border-b border-slate-700 pb-4 text-3xl font-thin uppercase">
+          Shoppinglists
+        </h1>
+        <div className="flex flex-col gap-y-2 px-4">
           {customerCarts && customerCarts.length > 0 ? (
             <div>
               <div className="grid w-full grid-cols-[80px_1fr_120px_80px_80px] gap-x-10 gap-y-2 pb-2 text-left font-medium">

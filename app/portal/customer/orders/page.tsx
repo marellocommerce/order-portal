@@ -18,12 +18,12 @@ export default async function OrderPage() {
   return (
     <>
       <div>
-        <h1 className="mb-4 text-3xl font-thin uppercase">Orders</h1>
+        <h1 className="mb-8 border-b border-slate-700 pb-4 text-3xl font-thin uppercase">Orders</h1>
         <div className="flex flex-col gap-y-2">
           {orders && orders.length > 0 ? (
             <>
               {nonCompletedOrders && nonCompletedOrders.length > 0 && (
-                <div className="border-t border-slate-700 px-4 py-8">
+                <div className="px-4">
                   <h2 className="mb-4 text-2xl font-thin uppercase">Active</h2>
                   <div className="grid w-full grid-cols-[0.75fr_1.25fr_2.25fr_0.75fr_0.75fr_128px] gap-x-10 gap-y-2 pb-2 text-left font-medium">
                     <div>Order</div>
@@ -77,7 +77,7 @@ export default async function OrderPage() {
                 </div>
               )}
               {completedOrders && completedOrders.length > 0 && (
-                <div className="border-t border-slate-700 px-4 py-8">
+                <div className="mt-8 border-t border-slate-700 px-4 pt-8">
                   <h2 className="mb-4 text-2xl font-thin uppercase">Completed</h2>
                   <div className="grid w-full grid-cols-[0.75fr_1.25fr_2.25fr_0.75fr_0.75fr_128px] gap-x-10 gap-y-2 pb-2 text-left font-medium">
                     <div>Order</div>

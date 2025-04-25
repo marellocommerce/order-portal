@@ -20,12 +20,12 @@ export default async function Info() {
     paymentTerm
   } = companyDetails || {};
 
-  const companyAddresses = companyId ? await getCompanyAddresses(companyId) : null;
-
   return (
     <>
-      <h1 className="mb-8 text-3xl font-thin uppercase">Account information</h1>
-      <div className="flex flex-col gap-y-2">
+      <h1 className="mb-8 border-b border-slate-700 pb-4 text-3xl font-thin uppercase">
+        Account information
+      </h1>
+      <div className="flex flex-col gap-y-2 px-4">
         <h2 className="mb-2 text-xl font-semibold">Personal details</h2>
         {namePrefix && (
           <div>
@@ -45,7 +45,7 @@ export default async function Info() {
       </div>
       {companyDetails && (
         <div>
-          <div className="flex flex-col gap-y-2">
+          <div className="flex flex-col gap-y-2 px-4">
             <h2 className="mb-2 mt-8 text-xl font-semibold">Company details</h2>
             {companyName && (
               <div>
@@ -73,25 +73,6 @@ export default async function Info() {
               </div>
             )}
           </div>
-
-          {companyAddresses && (
-            <div className="flex flex-col gap-y-2">
-              <h2 className="mb-2 mt-8 text-xl font-semibold">Addresses</h2>
-              <div className="grid grid-cols-3 gap-x-4">
-                {companyAddresses.map((address: any, index: number) => (
-                  <div key={index} className="rounded-lg bg-slate-100 p-4">
-                    <div>
-                      {address.street} {address.houseNumber}
-                    </div>
-                    <div>
-                      {address.postalCode} {address.city}
-                    </div>
-                    <div>{address.country}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
         </div>
       )}
     </>

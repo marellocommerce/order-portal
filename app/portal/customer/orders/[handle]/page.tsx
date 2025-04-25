@@ -54,7 +54,7 @@ export default async function OrderDetails({ params }: { params: { handle: strin
         </div>
         {items.length > 0 && (
           <div className="mt-8 border-b border-slate-700 px-4 pb-8">
-            <h2 className="pb-4 text-3xl font-thin uppercase">Order Items</h2>
+            <h2 className="mb-8 pb-4 text-3xl font-thin uppercase">Order Items</h2>
             <div className="grid w-full grid-cols-[2fr_2fr_1fr_1fr_1fr_128px] gap-x-16 gap-y-2 text-left font-medium">
               <div>SKU</div>
               <div>Product Name</div>
