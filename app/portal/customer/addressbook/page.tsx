@@ -1,7 +1,5 @@
 import { getCustomerData, getCompanyAddresses } from 'lib/marello';
 
-export const runtime = 'edge';
-
 export default async function AddressBook() {
   const customerDataJson = await getCustomerData();
   const customerData = customerDataJson ? JSON.parse(customerDataJson) : null;
@@ -10,12 +8,12 @@ export default async function AddressBook() {
   const companyAddresses = companyId ? await getCompanyAddresses(companyId) : null;
   return (
     <>
-      <h1 className="mb-8 border-b border-slate-700 pb-4 text-3xl font-thin uppercase">
+      <h1 className="mb-8 border-b border-slate-700 pb-4 text-2xl font-thin uppercase md:text-3xl">
         Address book
       </h1>
       {companyAddresses && companyAddresses.length > 0 ? (
         <div className="flex flex-col gap-y-2 px-4">
-          <div className="grid grid-cols-3 gap-x-4">
+          <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3">
             {companyAddresses.map((address: any, index: number) => (
               <div key={index} className="rounded-lg bg-slate-100 p-4">
                 <div>

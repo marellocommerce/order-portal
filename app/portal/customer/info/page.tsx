@@ -1,6 +1,5 @@
 import { getCustomerData, getCompanyDetails, getCompanyAddresses } from 'lib/marello';
 import { notFound } from 'next/navigation';
-export const runtime = 'edge';
 
 export default async function Info() {
   const customerDataJson = await getCustomerData();
@@ -22,7 +21,7 @@ export default async function Info() {
 
   return (
     <>
-      <h1 className="mb-8 border-b border-slate-700 pb-4 text-3xl font-thin uppercase">
+      <h1 className="mb-8 border-b border-slate-700 pb-4 text-2xl font-thin uppercase md:text-3xl">
         Account information
       </h1>
       <div className="flex flex-col gap-y-2 px-4">

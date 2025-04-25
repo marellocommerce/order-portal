@@ -28,7 +28,7 @@ export default async function Navbar() {
   return (
     <nav className="relative mx-auto flex items-center justify-center">
       <div className="flex w-full flex-wrap justify-center">
-        <div className="flex w-full max-w-screen-2xl justify-between px-4 py-2 2xl:px-0">
+        <div className="flex w-full max-w-screen-2xl justify-between px-4 py-2">
           <div className="flex">
             <Link
               href="/portal"
@@ -57,7 +57,7 @@ export default async function Navbar() {
           </div>
         </div>
         <div className="flex w-full justify-center bg-slate-800">
-          <div className="flex w-full max-w-screen-2xl items-center justify-between px-4 2xl:px-0">
+          <div className="flex w-full max-w-screen-2xl items-center justify-between px-4 py-2 md:py-0">
             {categories.data.length ? (
               <>
                 {/* <ul className="hidden gap-4 text-white md:flex md:items-center">
@@ -87,6 +87,9 @@ export default async function Navbar() {
                   </Suspense>
                 </div> */}
                 <MegaMenu menu={MegaMenuData} />
+                <div className="block flex-none lg:hidden">
+                  <Suspense fallback={null}>{<MobileMenu menu={MegaMenuData} />}</Suspense>
+                </div>
               </>
             ) : null}
             <Cart />

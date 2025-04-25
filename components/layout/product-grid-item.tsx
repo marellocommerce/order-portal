@@ -21,7 +21,7 @@ export default function ProductGridItem({
   discount: number;
 }) {
   const viewModeListClasses =
-    'grid grid-cols-[160px_1fr_1fr_160px_160px] items-start h-full gap-x-6 col-span-full';
+    'flex flex-col md:grid md:grid-cols-[80px_1fr_1fr_160px_140px] lg:grid-cols-[160px_1fr_1fr_160px_160px] items-start h-full gap-x-4 lg:gap-x-6 col-span-full';
   const viewModeGridClasses = 'flex flex-col h-full';
 
   if (!product) return;
@@ -54,7 +54,7 @@ export default function ProductGridItem({
 
   return (
     <>
-      <li className={`p-4 ${viewMode === 'list' ? viewModeListClasses : viewModeGridClasses}`}>
+      <li className={`md:p-4 ${viewMode === 'list' ? viewModeListClasses : viewModeGridClasses}`}>
         <Link
           className={clsx(
             'relative inline-block aspect-square w-full border border-slate-500',
@@ -79,7 +79,9 @@ export default function ProductGridItem({
           <div>{id}</div>
           <ProductInventory inventoryData={inventoryData} />
         </div>
-        <div className={clsx('mb-2 h-12', viewMode === 'grid' ? 'mt-auto' : 'md:max-w-[320px]')}>
+        <div
+          className={clsx('mb-2 h-12 w-full', viewMode === 'grid' ? 'mt-auto' : 'md:max-w-[320px]')}
+        >
           <div className="flex items-center justify-between font-medium">
             <div>Your price</div>
             <div className="flex gap-x-2">
@@ -145,7 +147,7 @@ export default function ProductGridItem({
         <div
           className={clsx(
             'mb-2 gap-2',
-            viewMode === 'grid' ? 'grid grid-cols-[1fr_64px]' : 'flex flex-col '
+            viewMode === 'grid' ? 'grid grid-cols-[1fr_64px]' : 'flex w-full flex-col'
           )}
         >
           <QuantityStepper

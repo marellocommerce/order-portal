@@ -143,7 +143,7 @@ export default function UploadFileForm() {
     <>
       <form className="lg:pl-8 lg:pr-4" ref={formRef} onSubmit={handleSubmit}>
         <div>
-          <h2 className="mb-8 text-2xl font-thin uppercase">Upload File</h2>
+          <h2 className="mb-4 text-2xl font-thin uppercase lg:mb-8">Upload File</h2>
           <div className="flex flex-col gap-y-4">
             <input
               type="file"

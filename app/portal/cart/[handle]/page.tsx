@@ -22,7 +22,7 @@ export default async function CartPage({ params }: { params: { handle: string } 
 
   return (
     <>
-      <div className="mx-auto max-w-screen-2xl px-4 2xl:px-0">
+      <div className="mx-auto max-w-screen-2xl px-4">
         <div className="py-8 md:py-12 lg:flex-row lg:gap-8">
           <div className="">
             <div className="mb-8 flex items-center gap-x-4">

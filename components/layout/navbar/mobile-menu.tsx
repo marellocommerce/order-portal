@@ -5,16 +5,18 @@ import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { Fragment, Suspense, useEffect, useState } from 'react';
 
-import { MenuIcon, XIcon } from 'lucide-react';
+import { MenuIcon, XIcon, ChevronRightIcon, ChevronLeftIcon } from 'lucide-react';
 // import { Menu } from 'lib/marello/types';
 import Search, { SearchSkeleton } from './search';
+import { MenuItem } from 'lib/marello/types';
 
-export default function MobileMenu({ menu }: { menu: any[] }) {
+export default function MobileMenu({ menu }: { menu: MenuItem[] }) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const [isOpen, setIsOpen] = useState(false);
   const openMobileMenu = () => setIsOpen(true);
   const closeMobileMenu = () => setIsOpen(false);
+  const [menuStack, setMenuStack] = useState<MenuItem[][]>([menu]);
 
   useEffect(() => {
     const handleResize = () => {
@@ -30,12 +32,24 @@ export default function MobileMenu({ menu }: { menu: any[] }) {
     setIsOpen(false);
   }, [pathname, searchParams]);
 
+  const goToChildren = (children: MenuItem[]) => {
+    setMenuStack((prev) => [...prev, children]);
+  };
+
+  const goBack = () => {
+    if (menuStack.length > 1) {
+      setMenuStack((prev) => prev.slice(0, -1));
+    }
+  };
+
+  const currentMenu = menuStack[menuStack.length - 1] ?? [];
+
   return (
     <>
       <button
         onClick={openMobileMenu}
         aria-label="Open mobile menu"
-        className="flex h-10 w-10 items-center justify-center rounded-md border border-neutral-200 text-black transition-colors md:hidden"
+        className="flex h-10 w-10 items-center justify-center rounded-md text-black transition-colors md:hidden"
       >
         <MenuIcon className="h-6 text-white" />
       </button>
@@ -63,33 +77,46 @@ export default function MobileMenu({ menu }: { menu: any[] }) {
           >
             <Dialog.Panel className="fixed bottom-0 left-0 right-0 top-0 flex h-full w-full flex-col bg-white pb-6">
               <div className="p-4">
-                <button
-                  className="mb-4 flex h-11 w-11 items-center justify-center rounded-md border border-neutral-200 text-black transition-colors"
-                  onClick={closeMobileMenu}
-                  aria-label="Close mobile menu"
-                >
-                  <XIcon className="h-6" />
-                </button>
-                {/* Remove search until proper implementation */}
-                {/* <div className="mb-4 w-full">
-                  <Suspense fallback={<SearchSkeleton />}>
-                    <Search />
-                  </Suspense>
-                </div> */}
-                {menu.length ? (
-                  <ul className="flex w-full flex-col">
-                    {menu.map((item: any) => (
-                      <li
-                        className="py-2 text-xl text-black transition-colors hover:text-neutral-500"
-                        key={item.title}
-                      >
-                        <Link href={item.path} onClick={closeMobileMenu}>
-                          {item.title}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
+                <div className="flex">
+                  {menuStack.length > 1 && (
+                    <button
+                      onClick={goBack}
+                      className="flex items-center gap-x-2 text-left text-black hover:text-neutral-500"
+                    >
+                      <ChevronLeftIcon className="h-6 w-6" /> Back
+                    </button>
+                  )}
+                  <button
+                    className="ml-auto flex h-10 w-10 items-center justify-center text-black transition-colors"
+                    onClick={closeMobileMenu}
+                    aria-label="Close mobile menu"
+                  >
+                    <XIcon className="h-6" />
+                  </button>
+                </div>
+
+                <ul className="flex w-full flex-col">
+                  {currentMenu && currentMenu.length > 0
+                    ? currentMenu.map((item) => (
+                        <li
+                          key={`${item.label}-${item.id}`}
+                          className="flex items-center justify-between py-2 text-xl text-black transition-colors hover:text-neutral-500"
+                        >
+                          <Link href={`/portal/search/${item.id}`} onClick={closeMobileMenu}>
+                            {item.label}
+                          </Link>
+                          {item.children && item.children.length > 0 ? (
+                            <button
+                              className="flex h-10 w-10 items-center justify-center text-black transition-colors"
+                              onClick={() => goToChildren(item.children!)}
+                            >
+                              <ChevronRightIcon className="h-6 w-6" />
+                            </button>
+                          ) : null}
+                        </li>
+                      ))
+                    : null}
+                </ul>
               </div>
             </Dialog.Panel>
           </Transition.Child>

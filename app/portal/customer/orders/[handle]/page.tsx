@@ -4,8 +4,6 @@ import Link from 'next/link';
 import Price from 'components/price';
 import { ChevronLeftIcon } from 'lucide-react';
 
-export const runtime = 'edge';
-
 export default async function OrderDetails({ params }: { params: { handle: string } }) {
   const orderDetails = await getOrderDetails(params.handle);
 
@@ -25,9 +23,9 @@ export default async function OrderDetails({ params }: { params: { handle: strin
             Back to order overview
           </Link>
         </div>
-        <div className="grid grid-cols-2 gap-x-4 border-b border-slate-700 px-4 pb-8">
+        <div className="grid gap-x-4 border-b border-slate-700 px-4 pb-8 lg:grid-cols-2">
           <div>
-            <h2 className="text-3xl font-thin uppercase">Order details</h2>
+            <h2 className="text-2xl font-thin uppercase md:text-3xl">Order details</h2>
             <div className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2">
               <div className="font-medium">Order number</div>
               <div>{orderNumber}</div>
@@ -54,7 +52,7 @@ export default async function OrderDetails({ params }: { params: { handle: strin
         </div>
         {items.length > 0 && (
           <div className="mt-8 border-b border-slate-700 px-4 pb-8">
-            <h2 className="mb-8 pb-4 text-3xl font-thin uppercase">Order Items</h2>
+            <h2 className="mb-8 pb-4 text-2xl font-thin uppercase md:text-3xl">Order Items</h2>
             <div className="grid w-full grid-cols-[2fr_2fr_1fr_1fr_1fr_128px] gap-x-16 gap-y-2 text-left font-medium">
               <div>SKU</div>
               <div>Product Name</div>
@@ -96,7 +94,7 @@ export default async function OrderDetails({ params }: { params: { handle: strin
           </div>
         )}
         {totals && (
-          <div className="mt-8 pr-[208px]">
+          <div className="mt-8 lg:pr-[208px]">
             <div className="grid w-full grid-cols-[repeat(2,minmax(0,max-content))] justify-end gap-x-8 gap-y-2 text-left">
               <div className="text-right font-medium">Subtotal</div>
               <div className="text-right">

@@ -57,18 +57,18 @@ export default async function HomePage() {
               priority
             />
           </div>
-          <div className="mx-auto grid max-w-screen-2xl grid-cols-3 gap-8 py-8">
-            <div className="flex flex-col gap-y-8">
+          <div className="mx-auto grid max-w-screen-2xl gap-4 px-4 py-8 md:grid-cols-2 xl:grid-cols-3 xl:gap-8">
+            <div className="flex flex-col gap-y-4 xl:gap-y-8">
               <h1 className="text-3xl font-thin uppercase">Orders & Shipments</h1>
               <ShipmentsWidget />
               <OrdersWidget />
               <InvoicesWidget />
             </div>
-            <div className="flex flex-col gap-y-8">
+            <div className="flex flex-col gap-y-4 md:order-3 xl:order-2 xl:gap-y-8">
               <h1 className="text-3xl font-thin uppercase">Ordering</h1>
               <ShoppingListsWidget />
             </div>
-            <div className="flex flex-col gap-y-8">
+            <div className="flex flex-col gap-y-4 md:order-2 md:row-span-2 xl:order-3 xl:row-span-1 xl:gap-y-8">
               <h1 className="text-3xl font-thin uppercase">Information</h1>
               <NewProductsWidget />
               <ContactWidget />

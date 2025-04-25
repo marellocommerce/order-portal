@@ -181,3 +181,10 @@ export type Menu = {
   title: string;
   path: string;
 };
+
+export type MenuItem = {
+  id: string;
+  label: string;
+  level: number;
+  children?: MenuItem[];
+};

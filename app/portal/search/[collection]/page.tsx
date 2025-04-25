@@ -44,7 +44,7 @@ export default async function CategoryPage({
 
   return (
     <section>
-      {name ? <h1 className="mb-4 px-4 text-4xl font-thin 2xl:px-0">{name}</h1> : null}
+      {name ? <h1 className="mb-4 text-4xl font-thin">{name}</h1> : null}
       {products.length === 0 ? (
         <p className="py-3 text-lg">{`No products found in this collection`}</p>
       ) : (

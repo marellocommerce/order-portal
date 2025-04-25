@@ -1,7 +1,6 @@
 import { getCustomerData, getCustomerOrders } from 'lib/marello';
 import { notFound } from 'next/navigation';
 import Price from 'components/price';
-export const runtime = 'edge';
 
 export default async function OrderPage() {
   const customerDataJson = await getCustomerData();
@@ -18,7 +17,9 @@ export default async function OrderPage() {
   return (
     <>
       <div>
-        <h1 className="mb-8 border-b border-slate-700 pb-4 text-3xl font-thin uppercase">Orders</h1>
+        <h1 className="mb-8 border-b border-slate-700 pb-4 text-2xl font-thin uppercase md:text-3xl">
+          Orders
+        </h1>
         <div className="flex flex-col gap-y-2">
           {orders && orders.length > 0 ? (
             <>

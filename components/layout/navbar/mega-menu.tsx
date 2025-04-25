@@ -3,7 +3,7 @@
 export default function MegaMenu({ menu }: { menu: any[] }) {
   return (
     <>
-      <ul className="flex">
+      <ul className="hidden md:flex">
         {menu.map((item, index) => (
           <li key={index} className=" group">
             <a
@@ -15,7 +15,7 @@ export default function MegaMenu({ menu }: { menu: any[] }) {
 
             {item.children && item.children.length > 0 && (
               <div className="absolute left-0 top-36 z-50 hidden w-full justify-center bg-white shadow-lg group-hover:flex">
-                <ul className="w-full max-w-screen-2xl">
+                <ul className="w-full max-w-screen-2xl px-4">
                   <div className="grid grid-cols-5 gap-4 py-6">
                     {item.children.map((subItem: any, subIndex: number) => (
                       <div key={subIndex}>

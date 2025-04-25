@@ -70,7 +70,7 @@ export default async function ProductPage({ params }: { params: { handle: string
   return (
     <>
       <div className="mx-auto max-w-screen-2xl">
-        <div className="grid gap-x-6 gap-y-16 rounded-lg px-4 py-8 lg:grid-cols-12 lg:flex-row lg:py-12 2xl:px-0">
+        <div className="grid gap-x-6 gap-y-16 rounded-lg px-4 py-8 lg:grid-cols-12 lg:flex-row lg:py-12">
           <div className="h-full w-full lg:col-span-4">
             <Suspense
               fallback={
