@@ -10,7 +10,7 @@ const { COMPANY_NAME, SITE_NAME } = process.env;
 export default async function Footer() {
   const currentYear = new Date().getFullYear();
   const copyrightDate = 2023 + (currentYear > 2023 ? `-${currentYear}` : '');
-  const skeleton = 'w-full h-6 animate-pulse rounded bg-neutral-200 dark:bg-neutral-700';
+  const skeleton = 'w-full h-6 animate-pulse rounded bg-neutral-200';
   // const menu = await getMenu('next-js-frontend-footer-menu');
   const copyrightName = COMPANY_NAME || SITE_NAME || '';
 
@@ -23,7 +23,7 @@ export default async function Footer() {
 
   return (
     <footer className="bg-slate-100 text-sm">
-      <div className="mx-auto grid w-full max-w-screen-2xl grid-cols-3 flex-col gap-6 gap-x-8 px-6 py-12 text-sm md:flex-row md:gap-12 md:px-4 min-[1320px]:px-0 dark:border-neutral-700">
+      <div className="mx-auto grid w-full max-w-screen-2xl grid-cols-3 flex-col gap-6 gap-x-8 px-6 py-12 text-sm md:flex-row md:gap-12 md:px-4 min-[1320px]:px-0">
         <Suspense
           fallback={
             <div className="flex h-[188px] w-[200px] flex-col gap-2">

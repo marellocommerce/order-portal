@@ -22,7 +22,7 @@ function SubmitButton({ isListPage }: { isListPage?: boolean }) {
       aria-label="Remove shopping list"
       aria-disabled={pending}
     >
-      {pending ? <LoadingDots className="bg-black dark:bg-white" /> : <PinIcon size={16} />}
+      {pending ? <LoadingDots className="bg-black" /> : <PinIcon size={16} />}
       {isListPage ? 'Set as current' : ''}
     </button>
   );

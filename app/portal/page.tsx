@@ -6,6 +6,7 @@ import InvoicesWidget from 'components/widgets/invoices';
 import ContactWidget from 'components/widgets/contact';
 import OrdersWidget from 'components/widgets/orders';
 import NewProductsWidget from 'components/widgets/new-products';
+import { getCustomerData } from 'lib/marello';
 export const runtime = 'edge';
 
 export const metadata = {
@@ -16,11 +17,15 @@ export const metadata = {
 };
 
 export default async function HomePage() {
+  const customerDataJSON = await getCustomerData();
+  const customerData = customerDataJSON ? JSON.parse(customerDataJSON) : null;
+  const customerName = customerData?.firstName || 'Customer';
+
   return (
     <>
       <Suspense>
-        <div className="">
-          <div className="grid grid-cols-3">
+        <div className="bg-slate-50">
+          <div className="max-w-screen mx-auto grid grid-cols-3">
             <Image
               src={'/images/hero-image-1.png'}
               width={0}

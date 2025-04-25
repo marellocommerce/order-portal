@@ -24,7 +24,7 @@ function SubmitButton() {
     >
       {pending ? (
         <>
-          <LoadingDots className="bg-white dark:bg-white" />
+          <LoadingDots className="bg-white" />
           Removing
         </>
       ) : (
@@ -69,7 +69,7 @@ export function RemoveCartButton({
 
       <Transition show={isOpen}>
         <Dialog onClose={() => setIsOpen(false)} className="relative z-50">
-          <Dialog.Panel className='dark:text-white" fixed left-1/2 top-1/2 flex w-full -translate-x-1/2 -translate-y-1/2 flex-col gap-y-4 border-l border-neutral-200 bg-white p-6 text-black backdrop-blur-xl md:w-[500px] dark:border-neutral-700 dark:bg-black/80'>
+          <Dialog.Panel className="fixed left-1/2 top-1/2 flex w-full -translate-x-1/2 -translate-y-1/2 flex-col gap-y-4 border-l border-neutral-200 bg-white p-6 text-black backdrop-blur-xl md:w-[500px]">
             <form action={actionWithCartId} className="flex w-full flex-col gap-y-4">
               Are you sure you want to delete this shopping list?
               <div className="grid w-full grid-cols-2 gap-x-4">

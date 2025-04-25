@@ -35,7 +35,7 @@ export default function CartList({ closeCart }: { closeCart: () => void }) {
     return (
       <div className="flex h-full items-center justify-center transition-opacity">
         Loading shopping lists
-        <LoadingDots className="h-2 w-2 bg-black dark:bg-white" />
+        <LoadingDots className="h-2 w-2 bg-black" />
       </div>
     );
   }
