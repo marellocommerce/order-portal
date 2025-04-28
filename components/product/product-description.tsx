@@ -54,9 +54,9 @@ export function ProductDescription({
 
   return (
     <>
-      <h1 className="mb-4 text-4xl font-thin uppercase">{name}</h1>
+      <h1 className="mb-4 text-4xl font-semibold uppercase">{name}</h1>
       <div className="grid gap-x-6 md:grid-cols-2">
-        <ul className="row-span-2 flex flex-col gap-y-2 p-4 text-xl">
+        <ul className="row-span-2 mb-4 flex flex-col gap-y-2 md:mb-0 md:p-4 md:text-xl">
           {id && (
             <li className="flex justify-between">
               <span className="font-medium">SKU</span>

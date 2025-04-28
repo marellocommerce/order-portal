@@ -55,7 +55,7 @@ export default function ContactForm({ ticketCategories }: { ticketCategories: Ti
         <input type="hidden" name="ticketSource" value="web" />
         <input type="hidden" name="ticketPriority" value="normal" />
         <div className="border-l-slate-700 lg:mr-8 lg:border-r lg:pr-8">
-          <h2 className="mb-8 text-2xl font-thin uppercase">Your details</h2>
+          <h2 className="mb-8 text-2xl uppercase">Your details</h2>
           <div className="flex flex-col gap-y-4">
             <div className="grid grid-cols-[142px_1fr] gap-x-2 text-end md:grid-cols-[142px_290px]">
               <label className="mr-3 leading-8" htmlFor="namePrefix">
@@ -111,7 +111,7 @@ export default function ContactForm({ ticketCategories }: { ticketCategories: Ti
           </div>
         </div>
         <div>
-          <h2 className="mb-8 text-2xl font-thin uppercase">Message</h2>
+          <h2 className="mb-8 text-2xl uppercase">Message</h2>
           <div className="flex flex-col gap-y-4">
             <div className="grid grid-cols-[142px_1fr] gap-x-2 text-end md:grid-cols-[142px_290px]">
               <label className="relative mr-3 leading-8" htmlFor="category">

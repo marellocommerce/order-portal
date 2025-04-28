@@ -29,7 +29,7 @@ const Card = ({ items, discount }: { items: any[]; discount: number }) => {
   return (
     <div className="card backface-hidden flex w-full">
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-2xl font-thin uppercase">New products</h2>
+        <h2 className="text-2xl uppercase">New products</h2>
         <div className="flex gap-x-2">
           <button type="button" onClick={() => setSettingsOpen(!settingsOpen)}>
             <Settings2 className="h-6 w-6 stroke-1" />

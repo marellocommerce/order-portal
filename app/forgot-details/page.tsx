@@ -22,7 +22,7 @@ export default function ForgotDetailsPage() {
             className="max-h-12 w-auto"
             priority
           />
-          <h1 className="text-5xl font-thin">PORTAL</h1>
+          <h1 className="text-5xl">PORTAL</h1>
         </div>
         <div className="flex flex-col text-2xl">
           <span className="font-semibold">FAST, EASY, SELF-SERVICE</span>
@@ -45,7 +45,7 @@ export default function ForgotDetailsPage() {
           </Link>
         </div>
         <div className="flex h-full w-full flex-col ">
-          <h1 className="mb-4 pb-8 text-4xl font-thin uppercase">Forgot details</h1>
+          <h1 className="mb-4 pb-8 text-4xl uppercase">Forgot details</h1>
         </div>
       </div>
     </div>

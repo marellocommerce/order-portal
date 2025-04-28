@@ -26,6 +26,7 @@ const openSans = Open_Sans({
 
 export const metadata = {
   metadataBase: new URL(baseUrl),
+  // viewport: 'width=device-width, initial-scale=1',
   title: {
     default: SITE_NAME!,
     template: `%s | ${SITE_NAME}`

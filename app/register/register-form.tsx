@@ -52,7 +52,7 @@ export default function RegisterForm() {
         <input type="hidden" name="category" id="category" value="5" />
         <input type="hidden" name="subject" id="subject" value="New Customer Request" />
         <div className="border-l-slate-700 xl:mr-8 xl:border-r xl:pr-8">
-          <h2 className="mb-8 text-2xl font-thin uppercase">Your details</h2>
+          <h2 className="mb-8 text-2xl uppercase">Your details</h2>
           <div className="flex flex-col gap-y-4">
             <div className="grid grid-cols-[142px_1fr] gap-x-2 text-end md:grid-cols-[142px_290px]">
               <label className="relative mr-3 leading-8" htmlFor="namePrefix">
@@ -117,7 +117,7 @@ export default function RegisterForm() {
           </div>
         </div>
         <div>
-          <h2 className="mb-8 text-2xl font-thin uppercase">Company details</h2>
+          <h2 className="mb-8 text-2xl uppercase">Company details</h2>
           <div className="flex flex-col gap-y-4">
             <div className="grid grid-cols-[142px_1fr] gap-x-2 text-end md:grid-cols-[142px_290px]">
               <label className="relative mr-3 leading-8" htmlFor="description">

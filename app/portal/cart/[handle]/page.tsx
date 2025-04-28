@@ -26,7 +26,7 @@ export default async function CartPage({ params }: { params: { handle: string } 
         <div className="py-8 md:py-12 lg:flex-row lg:gap-8">
           <div className="">
             <div className="mb-8 flex items-center gap-x-4">
-              <h1 className="text-4xl font-thin uppercase">{label}</h1>
+              <h1 className="text-4xl uppercase">{label}</h1>
               {current === true ? (
                 <span className="rounded-full bg-blue-100 px-2 text-sm font-medium uppercase">
                   current

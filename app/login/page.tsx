@@ -49,7 +49,7 @@ export default function LoginPage() {
             className="max-h-8 w-auto md:max-h-12"
             priority
           />
-          <h1 className="text-2xl font-thin md:text-5xl">PORTAL</h1>
+          <h1 className="text-2xl md:text-5xl">PORTAL</h1>
         </div>
         <div className="hidden flex-col md:flex xl:text-2xl">
           <span className="font-semibold">FAST, EASY, SELF-SERVICE</span>

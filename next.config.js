@@ -10,7 +10,6 @@ module.exports = {
     }
   },
   images: {
-    domains: ['demo1.marello.com'],
     formats: ['image/avif', 'image/webp'],
     remotePatterns: [
       {

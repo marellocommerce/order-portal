@@ -15,7 +15,7 @@ body {
 
 h1,
 h2 {
-  @apply font-title;
+  @apply font-title font-semibold;
 }
 
 @supports (font: -apple-system-body) and (-webkit-appearance: none) {

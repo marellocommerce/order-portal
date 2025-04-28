@@ -96,7 +96,7 @@ export function ProductVariants({
 
   return (
     <div className="col-span-full">
-      <h2 className="mb-4 text-3xl font-thin uppercase">Variants</h2>
+      <h2 className="mb-4 text-3xl uppercase">Variants</h2>
       <div className="flex flex-col gap-4 md:gap-2">
         <div
           className={`hidden grid-cols-variant-custom-layout items-center gap-8 font-medium md:grid`}

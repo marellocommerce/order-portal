@@ -143,7 +143,7 @@ export default function UploadFileForm() {
     <>
       <form className="lg:pl-8 lg:pr-4" ref={formRef} onSubmit={handleSubmit}>
         <div>
-          <h2 className="mb-4 text-2xl font-thin uppercase lg:mb-8">Upload File</h2>
+          <h2 className="mb-4 text-2xl uppercase lg:mb-8">Upload File</h2>
           <div className="flex flex-col gap-y-4">
             <input
               type="file"
@@ -224,7 +224,7 @@ export default function UploadFileForm() {
               >
                 <XIcon className="h-5 w-5" />
               </button>
-              <h2 className="text-2xl font-thin">Accepted file structure</h2>
+              <h2 className="text-2xl">Accepted file structure</h2>
               <p className="mt-4">
                 The file should contain the following columns: sku, quantity. The first row should
                 contain the headers.

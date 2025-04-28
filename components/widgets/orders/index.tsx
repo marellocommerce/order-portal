@@ -5,5 +5,5 @@ import Card from './card';
 export default async function OrdersWidget() {
   const orders = await getCustomerOrdersWidget();
 
-  return <Card items={orders} />;
+  return <Card items={orders ? orders : []} />;
 }

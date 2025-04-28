@@ -20,9 +20,7 @@ export default async function Users() {
 
   return (
     <>
-      <h1 className="mb-8 border-b border-slate-700 pb-4 text-2xl font-thin uppercase md:text-3xl">
-        Users
-      </h1>
+      <h1 className="mb-8 border-b border-slate-700 pb-4 text-2xl uppercase md:text-3xl">Users</h1>
       {companyUsers && companyUsers.length > 0 ? (
         <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3 md:px-4">
           {companyUsers.map((user: any, index: number) => (

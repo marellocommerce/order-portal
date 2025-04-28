@@ -37,7 +37,7 @@ export default function RegisterPage() {
             className="max-h-8 w-auto md:max-h-12"
             priority
           />
-          <h1 className="text-2xl font-thin md:text-5xl">PORTAL</h1>
+          <h1 className="text-2xl md:text-5xl">PORTAL</h1>
         </div>
       </div>
       <div className="bg-white p-4 md:p-16">
@@ -51,7 +51,7 @@ export default function RegisterPage() {
           </Link>
         </div>
         <div className="flex h-full w-full flex-col ">
-          <h1 className="mb-4 border-b border-slate-700 pb-8 text-2xl font-thin uppercase md:text-4xl">
+          <h1 className="mb-4 border-b border-slate-700 pb-8 text-2xl uppercase md:text-4xl">
             New Customer Request
           </h1>
           <div>

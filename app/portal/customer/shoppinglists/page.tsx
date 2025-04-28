@@ -7,7 +7,7 @@ export default async function OrderPage() {
   return (
     <>
       <div>
-        <h1 className="mb-8 border-b border-slate-700 pb-4 text-2xl font-thin uppercase md:text-3xl">
+        <h1 className="mb-8 border-b border-slate-700 pb-4 text-2xl uppercase md:text-3xl">
           Shoppinglists
         </h1>
         <div className="flex flex-col gap-y-2 px-4">

@@ -68,7 +68,7 @@ export default function QuickOrderForm() {
         <input type="hidden" name="ticketSource" value="web" />
         <input type="hidden" name="ticketPriority" value="normal" />
         <div>
-          <h2 className="mb-4 text-2xl font-thin uppercase lg:mb-8">Order by SKU</h2>
+          <h2 className="mb-4 text-2xl uppercase lg:mb-8">Order by SKU</h2>
           <div className="flex flex-col gap-y-4">
             <div className="mb-2">
               Add the SKUs of the products you want to add to the current shopping list. Enter each

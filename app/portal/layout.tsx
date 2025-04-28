@@ -33,7 +33,7 @@ export const metadata = {
     })
 };
 
-export default async function Dashboard({ children }: { children: ReactNode }) {
+export default async function Portal({ children }: { children: ReactNode }) {
   return (
     <Suspense>
       <Navbar />
