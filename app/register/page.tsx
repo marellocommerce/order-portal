@@ -24,9 +24,9 @@ export default function RegisterPage() {
   // }
 
   return (
-    <div className="grid min-h-dvh grid-cols-[600px_auto]">
-      <div className="bg-start flex flex-col gap-y-16 bg-login-page bg-cover bg-center p-16">
-        <div className="flex items-center justify-center">
+    <div className="grid min-h-dvh xl:grid-cols-[auto_minmax(1200px,1fr)]">
+      <div className="flex flex-col gap-y-16 bg-login-page bg-cover bg-center p-4 md:p-16">
+        <div className="flex flex-wrap items-center justify-between gap-4">
           <Image
             src="/images/placeholder-logo-black.png"
             alt={'Login image'}
@@ -34,23 +34,24 @@ export default function RegisterPage() {
             height={0}
             sizes="100vw"
             // style={{ width: '100%', height: 'auto' }} // optional
-            className="max-h-12 w-auto"
+            className="max-h-8 w-auto md:max-h-12"
             priority
           />
+          <h1 className="text-2xl font-thin md:text-5xl">PORTAL</h1>
         </div>
       </div>
-      <div className="bg-white p-16">
+      <div className="bg-white p-4 md:p-16">
         <div className="relative">
           <Link
             href="/login"
-            className="absolute bottom-full mb-5 ml-2 font-medium hover:underline"
+            className="bottom-full mb-5 ml-2 block font-medium hover:underline xl:absolute"
           >
             <ChevronLeftIcon className="-ml-4 -mt-1 mr-2 inline-block h-4 w-4" />
             Back to login
           </Link>
         </div>
         <div className="flex h-full w-full flex-col ">
-          <h1 className="mb-4 border-b border-slate-700 pb-8 text-4xl font-thin uppercase">
+          <h1 className="mb-4 border-b border-slate-700 pb-8 text-2xl font-thin uppercase md:text-4xl">
             New Customer Request
           </h1>
           <div>

@@ -36,8 +36,8 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="grid min-h-dvh grid-cols-[auto_600px]">
-      <div className="bg-start flex flex-col gap-y-16 bg-login-page bg-cover p-16">
+    <div className="grid min-h-dvh xl:grid-cols-[auto_600px]">
+      <div className="flex flex-col gap-y-16 bg-login-page bg-cover bg-center p-4 md:p-16">
         <div className="flex items-center justify-between">
           <Image
             src="/images/placeholder-logo-black.png"
@@ -46,12 +46,12 @@ export default function LoginPage() {
             height={0}
             sizes="100vw"
             // style={{ width: '100%', height: 'auto' }} // optional
-            className="max-h-12 w-auto"
+            className="max-h-8 w-auto md:max-h-12"
             priority
           />
-          <h1 className="text-5xl font-thin">PORTAL</h1>
+          <h1 className="text-2xl font-thin md:text-5xl">PORTAL</h1>
         </div>
-        <div className="flex flex-col text-2xl">
+        <div className="hidden flex-col md:flex xl:text-2xl">
           <span className="font-semibold">FAST, EASY, SELF-SERVICE</span>
           <span className="font-thin">
             One centralized platform for placing orders, tracking their status, and accessing all
@@ -61,7 +61,7 @@ export default function LoginPage() {
           </span>
         </div>
       </div>
-      <div className="bg-white p-16">
+      <div className="bg-white p-4 md:p-16">
         <div className="flex items-center justify-end gap-x-4">
           <span>Don't have an account?</span>
           <a

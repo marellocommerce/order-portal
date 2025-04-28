@@ -9,8 +9,8 @@ export default function ForgotDetailsPage() {
   const router = useRouter();
 
   return (
-    <div className="grid min-h-dvh grid-cols-[auto_600px]">
-      <div className="bg-start flex flex-col gap-y-16 bg-login-page bg-cover p-16">
+    <div className="grid min-h-dvh md:grid-cols-[auto_600px]">
+      <div className="hidden flex-col gap-y-16 bg-login-page bg-cover p-16 md:flex">
         <div className="flex items-center justify-between">
           <Image
             src="/images/placeholder-logo-black.png"

@@ -45,13 +45,13 @@ export default function RegisterForm() {
 
   return (
     <>
-      <form className="grid grid-cols-2 px-4 py-8" ref={formRef} onSubmit={handleSubmit}>
+      <form className="grid gap-y-6 px-4 py-8 xl:grid-cols-2" ref={formRef} onSubmit={handleSubmit}>
         <input type="hidden" name="ticketStatus" value="open" />
         <input type="hidden" name="ticketSource" value="web" />
         <input type="hidden" name="ticketPriority" value="normal" />
         <input type="hidden" name="category" id="category" value="5" />
         <input type="hidden" name="subject" id="subject" value="New Customer Request" />
-        <div className="mr-8 border-r border-l-slate-700 pr-8">
+        <div className="border-l-slate-700 xl:mr-8 xl:border-r xl:pr-8">
           <h2 className="mb-8 text-2xl font-thin uppercase">Your details</h2>
           <div className="flex flex-col gap-y-4">
             <div className="grid grid-cols-[142px_1fr] gap-x-2 text-end md:grid-cols-[142px_290px]">

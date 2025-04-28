@@ -102,7 +102,11 @@ export default function MobileMenu({ menu }: { menu: MenuItem[] }) {
                           key={`${item.label}-${item.id}`}
                           className="flex items-center justify-between py-2 text-xl text-black transition-colors hover:text-neutral-500"
                         >
-                          <Link href={`/portal/search/${item.id}`} onClick={closeMobileMenu}>
+                          <Link
+                            className="w-full"
+                            href={`/portal/search/${item.id}`}
+                            onClick={closeMobileMenu}
+                          >
                             {item.label}
                           </Link>
                           {item.children && item.children.length > 0 ? (
