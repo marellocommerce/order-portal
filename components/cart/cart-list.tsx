@@ -47,13 +47,12 @@ export default function CartList({ closeCart }: { closeCart: () => void }) {
   const handleCreateCart = (cartId: string, cartLabel: string) => {
     setRecentlyCreatedId(cartId);
     setCarts((prevCarts) => {
-      const prevCartsWithoutCurrent = prevCarts.filter((cart) => cart.current === false);
       return [
-        ...prevCartsWithoutCurrent,
+        ...prevCarts,
         {
           id: cartId,
           label: cartLabel,
-          current: true
+          current: false
         }
       ];
     });

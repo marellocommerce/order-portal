@@ -269,6 +269,9 @@ export async function createCart(cartName: string) {
     return '';
   }
 
+  const currentCartCookie = cookies().get('cart')?.value;
+  const currentCartData = currentCartCookie ? JSON.parse(currentCartCookie) : null;
+
   const res = await fetch(`${apiEndpoint}/marelloshoppinglists`, {
     method: 'POST',
     headers: {
@@ -279,7 +282,7 @@ export async function createCart(cartName: string) {
       data: {
         type: 'marelloshoppinglists',
         attributes: {
-          current: 1,
+          current: currentCartData ? 0 : 1,
           label: cartName ? cartName : 'Shopping List'
         },
         relationships: {
@@ -299,25 +302,8 @@ export async function createCart(cartName: string) {
   }
 
   const cartRes = await res.json();
-  const currentCartCookie = cookies().get('cart')?.value;
-  const currentCartData = currentCartCookie ? JSON.parse(currentCartCookie) : null;
 
   if (cartRes?.data?.id && currentCartData) {
-    let cartId = cartRes?.data?.id;
-    let cartLabel = cartName ? cartName : 'Shopping List';
-
-    cookies().set(
-      'cart',
-      JSON.stringify({
-        cartId,
-        cartLabel
-      }),
-      {
-        maxAge: 24 * 60 * 60,
-        httpOnly: true
-      }
-    );
-
     return cartRes.data.id;
   } else if (cartRes.data?.id && !currentCartData) {
     cookies().set(
