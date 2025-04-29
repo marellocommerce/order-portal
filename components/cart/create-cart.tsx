@@ -58,8 +58,8 @@ export function CreateCart({
       <button
         type="button"
         onClick={() => setIsOpen(true)}
-        aria-label="Delete shopping list"
-        className={'btn btn-primary'}
+        aria-label="Create shopping list"
+        className={'btn btn-primary h-12'}
       >
         Create cart
       </button>

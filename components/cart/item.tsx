@@ -5,6 +5,7 @@ import type { CartItem } from 'lib/marello/types';
 import { DeleteItemButton } from 'components/cart/delete-item-button';
 import { QuantityStepper } from 'components/product/quantity-stepper';
 import { QuantityConfirm } from 'components/cart/quantity-confirm';
+import { ChevronDownIcon } from 'lucide-react';
 import Price from 'components/price';
 import Link from 'next/link';
 
@@ -21,6 +22,7 @@ export default function Item({
   handleDeleteItem: (cartItemId: string) => void;
   handleQuantityChange: (e: React.ChangeEvent<HTMLInputElement>, id: string) => void;
 }) {
+  const [showAdditionalAttributes, setShowAdditionalAttributes] = useState(false);
   const image =
     item?.productData?.image && item.productData.image.media_url
       ? item.productData.image.media_url
@@ -31,11 +33,11 @@ export default function Item({
   return (
     <div className="relative grid grid-cols-2 items-start gap-2 text-sm font-light md:grid-cols-[3fr_0.75fr_0.75fr_200px_1fr_24px] md:gap-6 md:text-base">
       <div className="col-span-2 grid grid-cols-[80px_1fr] gap-2 md:col-span-1">
-        <Link href={`/portal/product/${item.attributes.productSku}`}>
+        <Link href={`/portal/product/${item?.attributes?.productSku}`}>
           {image ? (
             <img
               src={image}
-              alt={item.attributes.productName}
+              alt={item?.attributes?.productName}
               className="h-20 w-20 border-[0.5px] border-slate-500 object-contain"
             />
           ) : (
@@ -43,19 +45,33 @@ export default function Item({
           )}
         </Link>
         <div className="flex flex-col">
-          <Link href={`/portal/product/${item.attributes.productSku}`}>
-            <h3 className="md:mt-1">{item.attributes.productName}</h3>
+          <Link href={`/portal/product/${item?.attributes?.productSku}`}>
+            <h3 className="md:mt-1">{item?.attributes?.productName}</h3>
           </Link>
-          <span className="text-sm">{item.attributes.productSku}</span>
-          {variantAttributes
-            ? variantAttributes.map((attribute: any) => {
-                return (
-                  <div key={attribute.name} className="text-xs">
-                    {attribute.name}: {attribute.value}
-                  </div>
-                );
-              })
-            : null}
+          <span className="text-sm">{item?.attributes?.productSku}</span>
+          {variantAttributes && variantAttributes.length > 0 ? (
+            <div>
+              <button
+                className="flex items-center text-sm text-blue-500"
+                type="button"
+                onClick={() => setShowAdditionalAttributes(!showAdditionalAttributes)}
+              >
+                {showAdditionalAttributes ? 'View less' : 'View more'}
+                <ChevronDownIcon
+                  className={`ml-1 h-4 w-4 transition-all ${showAdditionalAttributes ? '-rotate-180' : ''}`}
+                />
+              </button>
+              <div className={showAdditionalAttributes ? 'flex flex-col' : 'hidden'}>
+                {variantAttributes.map((attribute: any) => {
+                  return (
+                    <div key={attribute?.name} className="text-xs">
+                      {attribute?.name}: {attribute?.value}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          ) : null}
         </div>
       </div>
       <div className="col-span-2 flex justify-between sm:col-span-1 sm:col-start-1 md:col-start-auto md:leading-8">
