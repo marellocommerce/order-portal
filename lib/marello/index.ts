@@ -1058,7 +1058,7 @@ export async function getCustomerOrders(email: string) {
   }
 
   const res = await fetch(
-    `${apiEndpoint}/marelloorders?filter[customer]=${email}&fields[marelloaddresses]=street,city,postalCode,country&fields[marelloorders]=orderNumber,grandTotal,purchaseDate,shippingAddress,orderStatus&include=shippingAddress,orderStatus&page[number]=1&page[size]=10&sort=id`,
+    `${apiEndpoint}/marelloorders?filter[customer]=${email}&fields[marelloaddresses]=street,city,postalCode,country&fields[marelloorders]=orderNumber,grandTotal,purchaseDate,shippingAddress,orderStatus&include=shippingAddress,orderStatus&page[number]=1&page[size]=10&sort=-id`,
     {
       method: 'GET',
       headers: {
@@ -1195,7 +1195,7 @@ export async function getCustomerOrdersWidget() {
   }
 
   const res = await fetch(
-    `${apiEndpoint}/marelloorders?filter[customer]=${email}&fields[marelloorders]=orderNumber,grandTotal,purchaseDate,orderStatus&include=orderStatus&page[number]=1&page[size]=5&sort=id`,
+    `${apiEndpoint}/marelloorders?filter[customer]=${email}&fields[marelloorders]=orderNumber,grandTotal,purchaseDate,orderStatus&include=orderStatus&page[number]=1&page[size]=5&sort=-id`,
     {
       method: 'GET',
       headers: {
