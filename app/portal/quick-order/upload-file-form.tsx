@@ -56,7 +56,9 @@ export default function UploadFileForm() {
         complete: (result) => {
           setParsedData(result.data); // Set parsed data in state
         },
-        header: true // Optional: To treat the first row as headers
+        header: true,
+        newline: '\n',
+        transformHeader: (header) => header.trim()
       });
     } else {
       console.error('Unsupported file type');
@@ -74,6 +76,7 @@ export default function UploadFileForm() {
     const formattedData = parsedData.map((item) => {
       const itemId = item.sku || item.Sku || item.SKU;
       const quantity = item.quantity || item.Quantity || item.Quantity;
+      console.log(item);
       return {
         id: itemId ? itemId.toString() : '',
         quantity: quantity ? parseInt(quantity.toString(), 10) : 1
@@ -99,7 +102,9 @@ export default function UploadFileForm() {
         addToCartResponse?.cartItems
           .map((cartItem: CartItemSuccess) => cartItem.productId)
           .join(', ') || 'Unknown products';
-      toast.success(`Your products: ${successfulProducts} have been added successfully.`);
+      const successfulCount = addToCartResponse.cartItems.length;
+
+      toast.success(`${successfulCount} product(s) added successfully.”`);
     }
 
     if (addToCartResponse.errors.length > 0) {
@@ -107,8 +112,10 @@ export default function UploadFileForm() {
         addToCartResponse?.errors.map((error: CartItemError) => error.productId).join(', ') ||
         'Unknown error';
 
+      const failedCount = addToCartResponse.errors.length;
+
       toast.error(
-        `There was an error adding products: ${failedProducts}. Make sure they are available and try again.`
+        `There was an error adding ${failedCount} product(s). The product(s) may no longer be available, or there might be a typo.`
       );
     }
   }
