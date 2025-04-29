@@ -16,7 +16,7 @@ export default function CartItems({
 }) {
   return (
     <div className="flex flex-col gap-y-4 lg:p-4">
-      <div className="mb-1 hidden grid-cols-[3fr_0.75fr_0.75fr_160px_1fr_24px] gap-x-6 font-thin md:grid">
+      <div className="mb-1 hidden grid-cols-[3fr_0.75fr_0.75fr_200px_1fr_24px] gap-x-6 font-thin md:grid">
         <div>
           <span className="font-medium">Item</span>
         </div>
@@ -24,9 +24,9 @@ export default function CartItems({
           <span className="font-medium">Unit</span>
         </div>
         <div className="text-right">
-          <span className="font-medium">Price</span>
+          <span className="font-medium">Net Price</span>
         </div>
-        <div className="flex justify-center">
+        <div className="flex justify-center pr-10">
           <span className="font-medium">Quantity</span>
         </div>
         <div className="text-right">

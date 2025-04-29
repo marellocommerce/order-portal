@@ -21,7 +21,7 @@ function CreateCartButton() {
       }}
       aria-label="Create cart"
       aria-disabled={pending}
-      className="btn bg-emerald-500 py-3 text-white hover:bg-emerald-600"
+      className="btn bg-green-600 py-3 text-white hover:bg-green-700"
     >
       {pending ? (
         <>

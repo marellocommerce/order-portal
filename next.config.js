@@ -15,7 +15,7 @@ module.exports = {
       {
         protocol: 'https',
         hostname: 'demo1.marello.com',
-        pathname: '/media/'
+        pathname: '/media/**'
       }
     ]
   },

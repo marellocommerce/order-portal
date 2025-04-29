@@ -7,6 +7,7 @@ import {
   deleteCart,
   removeFromCart,
   updateCart,
+  editCartItem,
   getCartDetails,
   createOrder
 } from 'lib/marello';
@@ -108,6 +109,27 @@ export async function removeItem(prevState: any, formData: FormData) {
     return 'Item removed from cart';
   } catch (e) {
     return 'Error removing item from cart';
+  }
+}
+
+export async function editItemQuantity(prevState: any, formData: FormData) {
+  const cartId = formData.get('cartId') as string;
+  const lineId = formData.get('lineId') as string;
+  const quantity = formData.get('quantity') as string;
+
+  if (!cartId) {
+    return { success: false, message: 'Missing cart ID' };
+  }
+
+  if (!lineId) {
+    return { success: false, message: 'Missing item ID' };
+  }
+
+  try {
+    await editCartItem(lineId, quantity);
+    return { success: true, message: 'Item quantity updated successfully' };
+  } catch (e) {
+    return { success: false, message: 'Error updating item quantity' };
   }
 }
 

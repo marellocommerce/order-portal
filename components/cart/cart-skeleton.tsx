@@ -1,6 +1,6 @@
 export default function CartSkeleton() {
   const rowClass =
-    'animate-pulse grid grid-cols-2 md:grid-cols-[3fr_0.75fr_0.75fr_160px_1fr_24px] gap-2 md:gap-6';
+    'animate-pulse grid grid-cols-2 md:grid-cols-[3fr_0.75fr_0.75fr_200px_1fr_24px] gap-2 md:gap-6';
 
   const cellClass = 'bg-neutral-200 rounded';
 

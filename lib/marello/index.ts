@@ -546,6 +546,37 @@ export async function removeFromCart(cartItemId: string) {
   return res.ok;
 }
 
+export async function editCartItem(cartItemId: string, quantity: string) {
+  const token = await getAuthToken();
+
+  if (!token) {
+    return null;
+  }
+
+  const res = await fetch(`${apiEndpoint}/marelloshoppinglistitems/${cartItemId}`, {
+    method: 'PATCH',
+    headers: {
+      'Content-Type': 'application/vnd.api+json',
+      Authorization: `Bearer ${token}`
+    },
+    body: JSON.stringify({
+      data: {
+        type: 'marelloshoppinglistitems',
+        id: cartItemId,
+        attributes: {
+          quantity
+        }
+      }
+    })
+  });
+
+  if (!res.ok) {
+    throw new Error('Failed to update the item quantity. Please try again.');
+  }
+
+  return res.ok;
+}
+
 export async function getCategories() {
   const token = await getAuthToken();
 

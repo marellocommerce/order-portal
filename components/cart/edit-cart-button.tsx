@@ -19,7 +19,7 @@ function SubmitButton() {
       onClick={(e: React.FormEvent<HTMLButtonElement>) => {
         if (pending) e.preventDefault();
       }}
-      className="btn bg-emerald-500 py-3 text-white hover:bg-emerald-600"
+      className="btn bg-green-600 py-3 text-white hover:bg-green-700"
       aria-label="Edit shopping list"
       aria-disabled={pending}
     >
