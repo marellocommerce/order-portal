@@ -62,7 +62,7 @@ export function DeleteItemButton({
           'ease flex h-6 w-6 items-center justify-center transition-all duration-200 md:h-8'
         }
       >
-        <Trash2Icon className="hover:text-accent-3 h-4 w-4 text-slate-800" />
+        <Trash2Icon className="hover:text-accent-3 h-5 w-5 text-slate-800" />
       </button>
 
       <Transition show={isOpen}>
