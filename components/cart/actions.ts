@@ -84,8 +84,8 @@ export async function setCurrentCart(prevState: any, cart: Cart) {
 export async function addItem(prevState: any, productsToAdd: ProductToAdd[]) {
   try {
     await addToCart({ productsToAdd });
-
-    return { success: true, message: 'Item added to cart' };
+    const productCount = productsToAdd.length;
+    return { success: true, message: `${productCount} product(s) added successfully` };
   } catch (e) {
     return { success: false, message: (e as Error).message };
   }

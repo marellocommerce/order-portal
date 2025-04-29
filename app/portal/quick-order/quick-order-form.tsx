@@ -43,16 +43,20 @@ export default function QuickOrderForm() {
         addToCartResponse?.cartItems
           .map((cartItem: CartItemSuccess) => cartItem.productId)
           .join(', ') || 'Unknown products';
-      toast.success(`Your products: ${successfulProducts} have been added successfully.`);
+
+      const successfulCount = addToCartResponse.cartItems.length;
+
+      toast.success(`${successfulCount} product(s) added successfully.”`);
     }
 
     if (addToCartResponse.errors.length > 0) {
       const failedProducts =
         addToCartResponse?.errors.map((error: CartItemError) => error.productId).join(', ') ||
         'Unknown error';
+      const failedCount = addToCartResponse.errors.length;
 
       toast.error(
-        `There was an error adding products: ${failedProducts}. Make sure they are available and try again.`
+        `There was an error adding ${failedCount} product(s). The product(s) may no longer be available, or there might be a typo.`
       );
     }
   }
