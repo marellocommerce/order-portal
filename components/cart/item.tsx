@@ -31,17 +31,17 @@ export default function Item({
   const unit = item?.productData?.inventoryData?.productUnit;
   const variantAttributes = item?.productData?.variantAttributes;
   return (
-    <div className="relative grid grid-cols-2 items-start gap-2 border-slate-500 pb-4 text-sm font-light md:grid-cols-[3fr_1.5fr_200px_1fr_24px] md:gap-6 md:pb-0 md:text-base [&:not(:last-child)]:border-b">
-      <div className="col-span-2 grid grid-cols-[80px_1fr] gap-2 md:col-span-1">
+    <div className="relative grid grid-cols-[64px_1fr] items-start gap-2 border-slate-500 pb-4 text-sm font-light md:grid-cols-[3fr_1.5fr_200px_1fr_24px] md:gap-6 md:border-none md:pb-0 md:text-base [&:not(:last-child)]:border-b">
+      <div className="col-span-2 grid grid-cols-[64px_1fr] gap-2 md:col-span-1 md:grid-cols-[80px_1fr]">
         <Link href={`/portal/product/${item?.attributes?.productSku}`}>
           {image ? (
             <img
               src={image}
               alt={item?.attributes?.productName}
-              className="h-20 w-20 border-[0.5px] border-slate-500 object-contain"
+              className="h-16 w-16 border-[0.5px] border-slate-500 object-contain md:h-20 md:w-20"
             />
           ) : (
-            <div className="h-20 w-20 rounded-md bg-gray-200" />
+            <div className="h-16 w-16 rounded-md bg-gray-200 md:h-20 md:w-20" />
           )}
         </Link>
         <div className="flex flex-col pr-10 md:pr-0">
@@ -67,15 +67,14 @@ export default function Item({
             type="button"
             onClick={() => setShowAdditionalAttributes(!showAdditionalAttributes)}
           >
-            {showAdditionalAttributes ? 'View less' : 'View more'}
+            {showAdditionalAttributes ? 'Hide details' : 'Show details'}
             <ChevronDownIcon
               className={`ml-1 h-4 w-4 transition-all ${showAdditionalAttributes ? '-rotate-180' : ''}`}
             />
           </button>
         </div>
       </div>
-      <div className="col-span-2 flex justify-between pr-10 sm:col-span-1 sm:col-start-1 md:col-start-auto md:justify-end md:pr-0 md:leading-8">
-        <span className="font-medium md:hidden">Net Price</span>
+      <div className="col-span-1 col-start-2 flex justify-between sm:col-span-1 sm:col-start-1 md:col-start-auto md:justify-end md:leading-8">
         {prices ? (
           <span className="flex items-center gap-x-1">
             <Price
@@ -94,8 +93,27 @@ export default function Item({
             / {unit}
           </span>
         ) : null}
+        <div className="block md:hidden">
+          {prices && (
+            <Price
+              className="font-medium"
+              amount={(
+                Number(item.attributes.quantity) *
+                Number(
+                  prices.default
+                    ? discount > 0
+                      ? Number(prices.default) - (Number(prices.default) * discount) / 100
+                      : prices.default
+                    : 0
+                )
+              ).toFixed(2)}
+              currencyCode={'EUR'}
+              currencyCodeClassName="hidden @[275px]/label:inline"
+            />
+          )}
+        </div>
       </div>
-      <div className="col-span-2 row-start-4 flex justify-center gap-x-2 sm:col-span-1 sm:col-start-2 sm:row-span-3 sm:row-start-2 md:col-start-auto md:row-span-1 md:row-start-auto">
+      <div className="col-span-1 col-start-2 row-start-3 flex justify-center gap-x-2 sm:col-span-1 sm:col-start-2 sm:row-span-3 sm:row-start-2 md:col-start-auto md:row-span-1 md:row-start-auto">
         <QuantityStepper
           handleChange={handleQuantityChange}
           id={item.id}
@@ -103,8 +121,7 @@ export default function Item({
         />
         <QuantityConfirm item={item} cartId={cartId} />
       </div>
-      <div className="col-span-2 flex justify-between pr-10 font-medium sm:col-span-1 sm:col-start-1 md:col-start-auto md:justify-end md:pr-0 md:leading-8">
-        <span className="font-medium md:hidden">Total Price</span>
+      <div className="col-span-1 col-start-2 hidden justify-between font-medium sm:col-span-1 sm:col-start-1 md:col-start-auto md:flex md:justify-end md:leading-8">
         {prices && (
           <Price
             amount={(

@@ -9,7 +9,7 @@ import { Fragment, useEffect, useState } from 'react';
 import { useFormState, useFormStatus } from 'react-dom';
 import toast from 'react-hot-toast';
 
-function SubmitButton() {
+function SubmitButton({ item, originalItem }: { item: CartItem; originalItem: CartItem }) {
   const { pending } = useFormStatus();
 
   return (
@@ -18,7 +18,12 @@ function SubmitButton() {
       onClick={(e: React.FormEvent<HTMLButtonElement>) => {
         if (pending) e.preventDefault();
       }}
-      className="flex h-8 w-8 items-center justify-center rounded-lg bg-green-600 text-white hover:bg-green-700"
+      className={clsx('flex h-8 w-8 items-center justify-center rounded-lg text-white', {
+        'bg-green-600 hover:bg-green-700':
+          item.attributes.quantity !== originalItem.attributes.quantity,
+        'pointer-events-none bg-gray-300':
+          item.attributes.quantity === originalItem.attributes.quantity
+      })}
       aria-label="Confirm item quantity"
       aria-disabled={pending}
     >
@@ -50,18 +55,11 @@ export function QuantityConfirm({ cartId, item }: { cartId: string; item: CartIt
 
   return (
     <>
-      <form
-        action={formAction}
-        className={
-          item.attributes.quantity === originalItem.attributes.quantity
-            ? 'pointer-events-none opacity-0'
-            : ''
-        }
-      >
+      <form action={formAction}>
         <input type="hidden" name="cartId" value={cartId} />
         <input type="hidden" name="lineId" value={item.id} />
         <input type="hidden" name="quantity" value={item.attributes.quantity} />
-        <SubmitButton />
+        <SubmitButton item={item} originalItem={originalItem} />
       </form>
     </>
   );
