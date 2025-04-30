@@ -31,7 +31,7 @@ export default function Item({
   const unit = item?.productData?.inventoryData?.productUnit;
   const variantAttributes = item?.productData?.variantAttributes;
   return (
-    <div className="relative grid grid-cols-2 items-start gap-2 text-sm font-light md:grid-cols-[3fr_1.5fr_200px_1fr_24px] md:gap-6 md:text-base">
+    <div className="relative grid grid-cols-2 items-start gap-2 border-slate-500 pb-4 text-sm font-light md:grid-cols-[3fr_1.5fr_200px_1fr_24px] md:gap-6 md:pb-0 md:text-base [&:not(:last-child)]:border-b">
       <div className="col-span-2 grid grid-cols-[80px_1fr] gap-2 md:col-span-1">
         <Link href={`/portal/product/${item?.attributes?.productSku}`}>
           {image ? (
@@ -54,7 +54,7 @@ export default function Item({
               <div className={showAdditionalAttributes ? 'flex flex-col' : 'hidden'}>
                 {variantAttributes.map((attribute: any) => {
                   return (
-                    <div key={attribute?.name} className="text-xs">
+                    <div key={attribute?.name} className="text-sm">
                       {attribute?.name}: {attribute?.value}
                     </div>
                   );
