@@ -26,6 +26,14 @@ button {
   }
 }
 
+@supports (-webkit-touch-callout: none) {
+  input,
+  textarea,
+  select {
+    @apply text-base;
+  }
+}
+
 input[type='text'],
 input[type='number'],
 input[type='email'],

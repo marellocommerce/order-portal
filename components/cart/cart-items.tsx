@@ -15,7 +15,7 @@ export default function CartItems({
   handleQuantityChange: (e: React.ChangeEvent<HTMLInputElement>, id: string) => void;
 }) {
   return (
-    <div className="flex flex-col gap-y-4 lg:p-4">
+    <div className="flex flex-col gap-y-4 border-y border-slate-500 pt-4 md:border-none lg:p-4">
       <div className="mb-1 hidden grid-cols-[3fr_1.5fr_200px_1fr_24px] gap-x-6 font-thin md:grid">
         <div>
           <span className="font-medium">Item</span>
