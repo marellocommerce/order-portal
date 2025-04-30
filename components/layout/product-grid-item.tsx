@@ -29,6 +29,16 @@ export default function ProductGridItem({
   const { id, prices, image, name, inventoryData, suppliers } = product;
   const [productsToAdd, setProductsToAdd] = useState<ProductToAdd>({ id: id, quantity: 1 });
 
+  const specialPriceFromCheck = prices?.special_from
+    ? Date.now() > new Date(prices?.special_from?.date).getTime()
+    : true;
+
+  const specialPriceToCheck = prices?.special_to
+    ? Date.now() < new Date(prices?.special_to?.date).getTime()
+    : true;
+
+  const showSpecialPrice = specialPriceFromCheck && specialPriceToCheck;
+
   const handleQuantityChange = (e: React.ChangeEvent<HTMLInputElement>, id: string) => {
     const value = Number(e.target.value);
     if (value === 0) {
@@ -83,9 +93,9 @@ export default function ProductGridItem({
           className={clsx('mb-2 h-12 w-full', viewMode === 'grid' ? 'mt-auto' : 'md:max-w-[320px]')}
         >
           <div className="flex items-center justify-between font-medium">
-            <div>Your price</div>
-            <div className="flex gap-x-2">
-              {prices?.special ? (
+            <div>Net price</div>
+            <div className="flex items-center">
+              {prices?.special && showSpecialPrice ? (
                 <Price
                   className="text-sm font-normal leading-6 text-gray-400 line-through"
                   amount={
@@ -116,7 +126,7 @@ export default function ProductGridItem({
                   currencyCode={currency}
                 />
               )}
-              {prices?.special ? (
+              {prices?.special && showSpecialPrice ? (
                 <Price
                   className="ml-2"
                   amount={

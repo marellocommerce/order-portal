@@ -27,6 +27,16 @@ export function ProductDescription({
 
   const { id, attributes, prices, name, inventoryData, variantAttributes } = product;
 
+  const specialPriceFromCheck = prices?.special_from
+    ? Date.now() > new Date(prices?.special_from?.date).getTime()
+    : true;
+
+  const specialPriceToCheck = prices?.special_to
+    ? Date.now() < new Date(prices?.special_to?.date).getTime()
+    : true;
+
+  const showSpecialPrice = specialPriceFromCheck && specialPriceToCheck;
+
   const [productsToAdd, setProductsToAdd] = useState<ProductToAdd>({ id: id, quantity: 1 });
 
   const handleQuantityChange = (e: React.ChangeEvent<HTMLInputElement>, id: string) => {
@@ -102,19 +112,55 @@ export function ProductDescription({
           {prices?.default ? (
             <div className="flex justify-between text-2xl font-semibold">
               <span>Net Price</span>
-              <Price
-                amount={
-                  prices?.default
-                    ? discount > 0
-                      ? (
-                          Number(prices.default) -
-                          (Number(prices.default) * discount) / 100
-                        ).toFixed(2)
-                      : prices.default
-                    : '0'
-                }
-                currencyCode={currency}
-              />
+              <div className="flex items-center">
+                {prices?.special && showSpecialPrice ? (
+                  <Price
+                    className="text-base font-normal leading-6 text-gray-400 line-through"
+                    amount={
+                      prices?.default
+                        ? discount > 0
+                          ? (
+                              Number(prices.default) -
+                              (Number(prices.default) * discount) / 100
+                            ).toFixed(2)
+                          : prices.default
+                        : '0'
+                    }
+                    currencyCode={currency}
+                  />
+                ) : (
+                  <Price
+                    className=""
+                    amount={
+                      prices?.default
+                        ? discount > 0
+                          ? (
+                              Number(prices.default) -
+                              (Number(prices.default) * discount) / 100
+                            ).toFixed(2)
+                          : prices.default
+                        : '0'
+                    }
+                    currencyCode={currency}
+                  />
+                )}
+                {prices?.special && showSpecialPrice ? (
+                  <Price
+                    className="ml-2"
+                    amount={
+                      prices?.special
+                        ? discount > 0
+                          ? (
+                              Number(prices.special) -
+                              (Number(prices.special) * discount) / 100
+                            ).toFixed(2)
+                          : prices.special
+                        : '0'
+                    }
+                    currencyCode={currency}
+                  />
+                ) : null}
+              </div>
             </div>
           ) : null}
 

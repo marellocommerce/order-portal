@@ -27,6 +27,12 @@ export type Product = {
   prices: {
     default: string;
     special: string;
+    special_from: {
+      date: Date;
+    };
+    special_to: {
+      date: Date;
+    };
     msrp: string;
   };
   suppliers: Supplier[];
@@ -81,6 +87,10 @@ export type InventoryData = {
   backorderAllowed: boolean;
   canPreOrder: boolean;
   onDemandAllowed: boolean;
+  preOrderDateTime: {
+    date: string;
+    time: string;
+  };
   promises: [
     {
       type: string;

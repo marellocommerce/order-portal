@@ -72,7 +72,7 @@ const Card = ({ items, discount }: { items: any[]; discount: number }) => {
                     <div className="flex flex-col text-sm">
                       <div className="mb-1">{item.id}</div>
                       <div className="flex items-center gap-x-1">
-                        <span className="font-medium">Your price:</span>
+                        <span className="font-medium">Net price:</span>
                         <Price
                           className=""
                           amount={

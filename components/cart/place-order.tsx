@@ -35,7 +35,9 @@ export function PlaceOrder({ items, addresses }: { items: CartItem[]; addresses:
     return {
       id: item.id,
       sku: item.attributes.productSku,
-      quantity: item.attributes.quantity
+      quantity: item.attributes.quantity,
+      price: item.productData?.prices?.default,
+      total: Number(item.productData?.prices?.default) * item.attributes.quantity
     };
   });
 

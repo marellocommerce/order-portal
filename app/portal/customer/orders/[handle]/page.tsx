@@ -115,7 +115,7 @@ export default async function OrderDetails({ params }: { params: { handle: strin
               <div className="text-right font-medium">Shipping</div>
               <div className="text-right">
                 <Price
-                  amount={totals.shipping}
+                  amount={totals.shipping ? totals.shipping : 0}
                   currencyCode={'EUR'}
                   currencyCodeClassName="hidden @[275px]/label:inline"
                 />

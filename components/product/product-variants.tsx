@@ -111,7 +111,7 @@ export function ProductVariants({
           {hasMsrpPrice ? <div>MSRP</div> : null}
           <div>Est. Shipping</div>
           {hasUnit ? <div>Unit</div> : null}
-          {hasDefaultPrice ? <div>Your Price</div> : null}
+          {hasDefaultPrice ? <div>Net price</div> : null}
           <div className="sr-only">Quantity</div>
           <div className="sr-only">View</div>
         </div>
@@ -138,7 +138,7 @@ export function ProductVariants({
               </span>
               {attributes
                 ? attributes.map((attribute: any) => (
-                    <span className="flex justify-between capitalize" key={attribute.value}>
+                    <span className="flex justify-between" key={attribute.value}>
                       <span className="font-medium md:hidden">{attribute.name}</span>
                       {attribute.value}
                     </span>
@@ -162,7 +162,7 @@ export function ProductVariants({
               ) : null}
               {hasDefaultPrice ? (
                 <span className="flex justify-between font-medium">
-                  <span className="md:hidden">Your price</span>
+                  <span className="md:hidden">Net price</span>
                   {price ? <Price amount={priceWithDiscount} currencyCode={currency} /> : null}
                 </span>
               ) : null}

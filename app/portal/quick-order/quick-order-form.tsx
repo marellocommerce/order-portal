@@ -46,7 +46,7 @@ export default function QuickOrderForm() {
 
       const successfulCount = addToCartResponse.cartItems.length;
 
-      toast.success(`${successfulCount} product(s) added successfully.”`);
+      toast.success(`${successfulCount} product(s) added successfully.`);
     }
 
     if (addToCartResponse.errors.length > 0) {

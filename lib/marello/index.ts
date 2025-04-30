@@ -57,7 +57,7 @@ const getAuthToken = async () => {
 };
 
 export async function getCart() {
-  const cookie = await cookies().get('customer_auth');
+  const cookie = await cookies().get('cart');
 
   return cookie ? cookie.value : null;
 }
@@ -922,6 +922,7 @@ export async function createOrder({
 
   const customerData = await getCustomerData();
   const email = customerData ? JSON.parse(customerData).emailLowercase : '';
+  const discount = customerData ? JSON.parse(customerData).discountPercentage : 0;
 
   if (!email) {
     return null;
@@ -983,10 +984,16 @@ export async function createOrder({
           id: `unique-id-${item.id}`,
           attributes: {
             quantity: item.quantity,
-            price: 0,
+            price: discount
+              ? Number(item.price) - (Number(item.price) * discount) / 100
+              : item.price,
             tax: 0,
-            rowTotalInclTax: 0,
-            rowTotalExclTax: 0,
+            rowTotalInclTax: discount
+              ? Number(item.total) - (Number(item.total) * discount) / 100
+              : item.total,
+            rowTotalExclTax: discount
+              ? Number(item.total) - (Number(item.total) * discount) / 100
+              : item.total,
             itemType: 'delivery'
           },
           relationships: {

@@ -17,7 +17,8 @@ export function ProductInventory({ inventoryData }: { inventoryData: InventoryDa
       </span>
     );
 
-  const { qty, backorderAllowed, canPreOrder, onDemandAllowed, promises } = inventoryData;
+  const { qty, backorderAllowed, canPreOrder, onDemandAllowed, preOrderDateTime, promises } =
+    inventoryData;
 
   const onHandPromise = promises.find((promise) => promise.type === 'onHandPromise');
   const dropShipPromise = promises.find((promise) => promise.type === 'dropShipPromise');
@@ -35,7 +36,7 @@ export function ProductInventory({ inventoryData }: { inventoryData: InventoryDa
   const showBackOrder = backorderAllowed && backOrderPromise;
   const showPreOrder = canPreOrder && preOrderPromise;
   const showOrderOnDemand = onDemandAllowed && orderOnDemandPromise;
-  const preOrdersDatetime = preOrderPromise?.minDays;
+  const preOrdersDatetime = preOrderDateTime ? preOrderDateTime.date : null;
 
   const promiseToShow = showOnHand
     ? onHandPromise

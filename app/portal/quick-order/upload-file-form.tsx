@@ -58,7 +58,8 @@ export default function UploadFileForm() {
         },
         header: true,
         newline: '\n',
-        transformHeader: (header) => header.trim()
+        transformHeader: (header) => header.trim(),
+        transform: (value) => value.trim()
       });
     } else {
       console.error('Unsupported file type');
@@ -76,7 +77,6 @@ export default function UploadFileForm() {
     const formattedData = parsedData.map((item) => {
       const itemId = item.sku || item.Sku || item.SKU;
       const quantity = item.quantity || item.Quantity || item.Quantity;
-      console.log(item);
       return {
         id: itemId ? itemId.toString() : '',
         quantity: quantity ? parseInt(quantity.toString(), 10) : 1
@@ -104,7 +104,7 @@ export default function UploadFileForm() {
           .join(', ') || 'Unknown products';
       const successfulCount = addToCartResponse.cartItems.length;
 
-      toast.success(`${successfulCount} product(s) added successfully.”`);
+      toast.success(`${successfulCount} product(s) added successfully.`);
     }
 
     if (addToCartResponse.errors.length > 0) {
