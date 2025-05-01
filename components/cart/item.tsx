@@ -131,7 +131,9 @@ export default function Item({
               Number(
                 prices.default
                   ? discount > 0
-                    ? Number(prices.default) - (Number(prices.default) * discount) / 100
+                    ? (Number(prices.default) - (Number(prices.default) * discount) / 100).toFixed(
+                        2
+                      )
                     : prices.default
                   : 0
               )

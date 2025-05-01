@@ -48,7 +48,7 @@ export function SettingsForm() {
           </div>
         </div>
         <div className="flex flex-col gap-y-2">
-          <label htmlFor="cart-name" className="text-sm ">
+          <label htmlFor="list-amount" className="text-sm ">
             Lists to show
           </label>
           <input

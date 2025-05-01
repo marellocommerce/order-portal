@@ -36,10 +36,9 @@ export default function TopMenu({
             >
               <Image
                 src={logo ? imagePath + logo : '/images/placeholder-logo-black.png'}
-                width={0}
-                height={0}
+                width={160}
+                height={40}
                 sizes="100vw"
-                style={{ width: '100%', height: 'auto' }} // optional
                 alt="Logo"
                 className="max-h-10 w-auto"
                 priority

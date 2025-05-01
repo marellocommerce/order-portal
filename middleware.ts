@@ -46,14 +46,67 @@ export async function middleware(req: NextRequest) {
     }
   }
 
-  // 🔹 Step 2: Ensure customer is authenticated
+  // 🔹 Step 2: Fetch Sales Channel Details if Missing
+  if (!salesChannelDetails) {
+    const response = NextResponse.next();
+    try {
+      const res = await fetch(
+        `${apiEndpoint}/marellosaleschannels/${saleschannel}?include=localization`,
+        {
+          method: 'GET',
+          headers: {
+            'Content-Type': 'application/vnd.api+json',
+            Authorization: `Bearer ${marelloToken}`
+          }
+        }
+      );
+
+      if (!res.ok) {
+        throw new Error('Failed to fetch sales channel details');
+      }
+
+      const data = await res.json();
+
+      if (data.data) {
+        const localization = data.included.find(
+          (item: any) =>
+            item.type === 'localizations' &&
+            item.id === data.data.relationships.localization.data.id
+        );
+
+        response.cookies.set(
+          'sales_channel_details',
+          JSON.stringify({
+            ...data.data.attributes,
+            organization: data?.data?.relationships?.organization?.data?.id,
+            localizationId: localization?.id ? localization.id : null,
+            formattingCode: localization?.attributes?.formattingCode
+              ? localization.attributes.formattingCode
+              : null
+          }),
+          {
+            maxAge: 24 * 60 * 60,
+            httpOnly: true,
+            path: '/',
+            secure: process.env.NODE_ENV === 'production'
+          }
+        );
+      }
+      return response;
+    } catch (error) {
+      console.error('Error fetching sales channel details:', error);
+      return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
+    }
+  }
+
+  // 🔹 Step 3: Ensure customer is authenticated
   if (!customerAuth && path !== '/login' && path !== '/register' && path !== '/forgot-details') {
     return NextResponse.redirect(new URL('/login', req.url));
   }
 
-  // 🔹 Step 3: Fetch or Create Cart if Missing
+  // 🔹 Step 4: Fetch or Create Cart if Missing
   if (customerAuth && !cart) {
-    const response = NextResponse.next();
+    const response = NextResponse.redirect(new URL('/portal', req.url));
     const email = JSON.parse(customerAuth).emailLowercase;
     try {
       const res = await fetch(
@@ -135,61 +188,8 @@ export async function middleware(req: NextRequest) {
   }
 
   // 🔹 Step 4: Redirect to Dashboard if Logged In and Cart Exists
-  if (marelloToken && customerAuth && cart && path === '/') {
+  if (marelloToken && customerAuth && cart && !path.includes('/portal')) {
     return NextResponse.redirect(new URL('/portal', req.url));
-  }
-
-  // 🔹 Step 5: Fetch Sales Channel Details if Missing
-  if (!salesChannelDetails) {
-    const response = NextResponse.next();
-    try {
-      const res = await fetch(
-        `${apiEndpoint}/marellosaleschannels/${saleschannel}?include=localization`,
-        {
-          method: 'GET',
-          headers: {
-            'Content-Type': 'application/vnd.api+json',
-            Authorization: `Bearer ${marelloToken}`
-          }
-        }
-      );
-
-      if (!res.ok) {
-        throw new Error('Failed to fetch sales channel details');
-      }
-
-      const data = await res.json();
-
-      if (data.data) {
-        const localization = data.included.find(
-          (item: any) =>
-            item.type === 'localizations' &&
-            item.id === data.data.relationships.localization.data.id
-        );
-
-        response.cookies.set(
-          'sales_channel_details',
-          JSON.stringify({
-            ...data.data.attributes,
-            organization: data?.data?.relationships?.organization?.data?.id,
-            localizationId: localization?.id ? localization.id : null,
-            formattingCode: localization?.attributes?.formattingCode
-              ? localization.attributes.formattingCode
-              : null
-          }),
-          {
-            maxAge: 24 * 60 * 60,
-            httpOnly: true,
-            path: '/',
-            secure: process.env.NODE_ENV === 'production'
-          }
-        );
-      }
-      return response;
-    } catch (error) {
-      console.error('Error fetching sales channel details:', error);
-      return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
-    }
   }
 
   return response;
@@ -198,6 +198,6 @@ export async function middleware(req: NextRequest) {
 // 🔹 Step 6: Middleware Matcher (Paths to Apply Middleware)
 export const config = {
   matcher: [
-    '/((?!_next/static|_next/image|__nextjs_original-stack-frame|favicon.ico|loading|api/auth/token|images/).*)'
+    '/((?!_next/static|_next/image|__nextjs_original-stack-frame|favicon.ico|loading|api/*|images/).*)'
   ]
 };
