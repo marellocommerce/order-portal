@@ -50,28 +50,30 @@ export default function Item({
           </Link>
           <span className="text-sm">{item?.attributes?.productSku}</span>
           {variantAttributes && variantAttributes.length > 0 ? (
-            <div>
-              <div className={showAdditionalAttributes ? 'flex flex-col' : 'hidden'}>
-                {variantAttributes.map((attribute: any) => {
-                  return (
-                    <div key={attribute?.name} className="text-sm">
-                      {attribute?.name}: {attribute?.value}
-                    </div>
-                  );
-                })}
+            <>
+              <div>
+                <div className={showAdditionalAttributes ? 'flex flex-col' : 'hidden'}>
+                  {variantAttributes.map((attribute: any) => {
+                    return (
+                      <div key={attribute?.name} className="text-sm">
+                        {attribute?.name}: {attribute?.value}
+                      </div>
+                    );
+                  })}
+                </div>
               </div>
-            </div>
+              <button
+                className="flex items-center text-sm text-blue-500"
+                type="button"
+                onClick={() => setShowAdditionalAttributes(!showAdditionalAttributes)}
+              >
+                {showAdditionalAttributes ? 'Hide details' : 'Show details'}
+                <ChevronDownIcon
+                  className={`ml-1 h-4 w-4 transition-all ${showAdditionalAttributes ? '-rotate-180' : ''}`}
+                />
+              </button>
+            </>
           ) : null}
-          <button
-            className="flex items-center text-sm text-blue-500"
-            type="button"
-            onClick={() => setShowAdditionalAttributes(!showAdditionalAttributes)}
-          >
-            {showAdditionalAttributes ? 'Hide details' : 'Show details'}
-            <ChevronDownIcon
-              className={`ml-1 h-4 w-4 transition-all ${showAdditionalAttributes ? '-rotate-180' : ''}`}
-            />
-          </button>
         </div>
       </div>
       <div className="col-span-1 col-start-2 flex justify-between sm:col-span-1 sm:col-start-1 md:col-start-auto md:justify-end md:leading-8">
