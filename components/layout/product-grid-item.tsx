@@ -68,7 +68,7 @@ export default function ProductGridItem({
         <Link
           className={clsx(
             'relative inline-block aspect-square w-full border border-slate-500',
-            viewMode === 'grid' ? 'mb-4' : ''
+            viewMode === 'grid' ? 'mb-4' : 'mb-4 md:mb-0'
           )}
           href={`/portal/product/${id}`}
         >
@@ -82,7 +82,7 @@ export default function ProductGridItem({
             />
           )}
         </Link>
-        <div className={clsx('', viewMode === 'grid' ? 'mb-2' : '')}>
+        <div className={clsx('', viewMode === 'grid' ? 'mb-2' : 'mb-2 md:mb-0')}>
           <Link className="" href={`/portal/product/${id}`}>
             <h3 className="mr-4 line-clamp-2 flex-grow font-semibold tracking-tight">{name}</h3>
           </Link>
@@ -157,7 +157,9 @@ export default function ProductGridItem({
         <div
           className={clsx(
             'mb-2 gap-2',
-            viewMode === 'grid' ? 'grid grid-cols-[1fr_64px]' : 'flex w-full flex-col'
+            viewMode === 'grid'
+              ? 'grid grid-cols-[1fr_64px]'
+              : 'grid w-full grid-cols-[1fr_64px] flex-col md:flex'
           )}
         >
           <QuantityStepper

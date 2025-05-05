@@ -3,8 +3,9 @@
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { Settings2 } from 'lucide-react';
-import { SettingsForm } from 'components/widgets/shopping-lists/settings-form';
+import { SettingsForm } from 'components/widgets/invoices/settings-form';
 import Price from 'components/price';
+import clsx from 'clsx';
 
 const Card = ({ items }: { items: any[] }) => {
   const settings = {
@@ -23,8 +24,12 @@ const Card = ({ items }: { items: any[] }) => {
     }
   }, [settingsOpen]);
 
+  const handleCloseSettings = () => {
+    setSettingsOpen(false);
+  };
+
   return (
-    <div className="card backface-hidden flex w-full">
+    <div className={clsx('card flex w-full', settingsOpen ? 'gap-y-2' : '')}>
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-2xl uppercase">Invoices</h2>
         <div className="flex gap-x-2">
@@ -44,7 +49,7 @@ const Card = ({ items }: { items: any[] }) => {
           }}
         >
           <div ref={contentRef}>
-            <SettingsForm />
+            <SettingsForm settings={settings} handleCloseSettings={handleCloseSettings} />
           </div>
         </div>
       </div>

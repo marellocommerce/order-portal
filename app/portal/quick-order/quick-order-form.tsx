@@ -4,6 +4,7 @@ import { FormEvent, useRef } from 'react';
 import toast from 'react-hot-toast';
 import { addToCart } from 'lib/marello';
 import { ProductToAdd, CartItemError, CartItemSuccess } from 'lib/marello/types';
+import ProductScan from './product-scan';
 
 export default function QuickOrderForm() {
   const formRef = useRef<HTMLFormElement>(null);
@@ -68,9 +69,6 @@ export default function QuickOrderForm() {
         ref={formRef}
         onSubmit={handleSubmit}
       >
-        <input type="hidden" name="ticketStatus" value="open" />
-        <input type="hidden" name="ticketSource" value="web" />
-        <input type="hidden" name="ticketPriority" value="normal" />
         <div>
           <h2 className="mb-4 text-2xl uppercase lg:mb-8">Order by SKU</h2>
           <div className="flex flex-col gap-y-4">
@@ -85,7 +83,8 @@ export default function QuickOrderForm() {
               <textarea className="" name="sku-list" id="sku-list" required />
             </div>
           </div>
-          <div className="col-span-full mt-8 flex justify-end">
+          <div className="col-span-full mt-8 flex justify-end gap-x-4">
+            <ProductScan />
             <button className="btn btn-primary h-12 min-w-[224px]" type="submit">
               Add to Cart
             </button>

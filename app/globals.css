@@ -80,10 +80,6 @@ textarea {
   @apply flex flex-col rounded-lg border border-slate-700 bg-white p-4 shadow-md;
 }
 
-.backface-hidden {
-  backface-visibility: hidden;
-}
-
 .rotate-y-180 {
   transform: rotateY(180deg);
 }
