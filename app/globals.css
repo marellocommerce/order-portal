@@ -96,6 +96,11 @@ textarea {
   }
 }
 
+#reader > video {
+  width: 100% !important;
+  height: auto !important;
+}
+
 @keyframes highlight-flash {
   0% {
     background-color: #dbeafe; /* blue-100 */
