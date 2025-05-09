@@ -25,7 +25,13 @@ function SubmitButton({
 
   if (!availableForSale) {
     return (
-      <button aria-disabled disabled={true} className={clsx(buttonClasses)}>
+      <button
+        type="submit"
+        form="add-to-cart-form"
+        aria-disabled
+        disabled={true}
+        className={clsx(buttonClasses)}
+      >
         {label ? label : 'Add To Cart'}
       </button>
     );
@@ -80,7 +86,7 @@ export function AddToCart({
   const addProductAction = formAction.bind(null, productsToAdd);
 
   return (
-    <form action={addProductAction}>
+    <form action={addProductAction} id="add-to-cart-form">
       <SubmitButton
         availableForSale={availableForSale && productsToAdd.length > 0}
         isProductPage={isProductPage}

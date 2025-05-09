@@ -117,6 +117,13 @@ export type BalancedInventory = {
   quantity: number;
 };
 
+export type BarcodeScanProduct = {
+  id: string;
+  barcode: string;
+  name: string;
+  quantity: number;
+};
+
 export type ProductToAdd = {
   id: string;
   quantity: number;

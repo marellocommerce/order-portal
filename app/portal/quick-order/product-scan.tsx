@@ -2,8 +2,13 @@
 
 import { FormEvent, useRef, useState, useEffect, Fragment } from 'react';
 import toast from 'react-hot-toast';
-import { addToCart } from 'lib/marello';
-import { ProductToAdd, CartItemError, CartItemSuccess } from 'lib/marello/types';
+import { addToCart, getBarcodeProductExists } from 'lib/marello';
+import {
+  BarcodeScanProduct,
+  CartItemError,
+  CartItemSuccess,
+  ProductToAdd
+} from 'lib/marello/types';
 import { Html5Qrcode, Html5QrcodeScannerState } from 'html5-qrcode';
 import {
   XIcon,
@@ -15,15 +20,22 @@ import {
 import clsx from 'clsx';
 import { Dialog, Transition } from '@headlessui/react';
 import { QuantityStepper } from 'components/product/quantity-stepper';
+import LoadingDots from 'components/loading-dots';
+import { useHasCamera } from './hooks/useHasCamera';
+import { AddToCart } from 'components/cart/add-to-cart';
 
 export default function ProductScan() {
   const formRef = useRef<HTMLFormElement>(null);
+  const hasCamera = useHasCamera();
 
   const html5QrCodeRef = useRef<Html5Qrcode | null>(null);
   const [scannerOpen, setScannerOpen] = useState(false);
   const [showProductList, setShowProductList] = useState(false);
-  const [scannedProducts, setScannedProducts] = useState<ProductToAdd[]>([]);
+  const [scannedProducts, setScannedProducts] = useState<BarcodeScanProduct[]>([]);
   const [scanningPaused, setScanningPaused] = useState(false);
+  const [scannedProductId, setScannedProductId] = useState<string | null>(null);
+  const [scanProductError, setScanProductError] = useState<boolean>(false);
+  const [isSearchingProduct, setIsSearchingProduct] = useState(false);
 
   const openScanner = () => {
     setScannerOpen(true);
@@ -47,9 +59,27 @@ export default function ProductScan() {
         { facingMode: 'environment' },
         { fps: 10, qrbox: 250 },
         (decodedText, decodedResult) => {
-          handleScanProduct(decodedText);
+          const productId = decodedText;
           html5QrCode.pause(true);
           setScanningPaused(true);
+          setIsSearchingProduct(true);
+          const getBarcodeProductExistsPromise = getBarcodeProductExists(productId);
+
+          getBarcodeProductExistsPromise
+            .then((res) => {
+              setIsSearchingProduct(false);
+              if (res) {
+                setScannedProductId(productId);
+                handleScanProduct(productId, res);
+              } else {
+                setScannedProductId(productId);
+                setScanProductError(true);
+              }
+            })
+            .catch((err) => {
+              console.error('Error fetching product:', err);
+              toast.error('Error fetching product');
+            });
         },
         (errorMessage) => {
           // handle scan error if needed
@@ -79,16 +109,16 @@ export default function ProductScan() {
     }
   }, [scannerOpen]);
 
-  function handleScanProduct(id: string) {
+  function handleScanProduct(barcode: string, product: any) {
     setScannedProducts((prev) => {
-      const existingProduct = prev.find((product) => product.id === id);
+      const existingProduct = prev.find((product) => product.barcode === barcode);
 
       if (existingProduct) {
         return prev.map((product) =>
-          product.id === id ? { ...product, quantity: product.quantity + 1 } : product
+          product.barcode === barcode ? { ...product, quantity: product.quantity + 1 } : product
         );
       } else {
-        return [...prev, { id, quantity: 1 }];
+        return [...prev, { ...product, barcode, quantity: 1 }];
       }
     });
   }
@@ -98,7 +128,7 @@ export default function ProductScan() {
     if (value === 0) return;
 
     setScannedProducts((prev) =>
-      prev.map((item) => (item.id === id ? { id, quantity: value } : item))
+      prev.map((item) => (item.id === id ? { ...item, quantity: value } : item))
     );
   };
 
@@ -110,19 +140,32 @@ export default function ProductScan() {
     if (html5QrCodeRef.current && scanningPaused) {
       html5QrCodeRef.current.resume();
       setScanningPaused(false);
+      setScanProductError(false);
+      setScannedProductId(null);
     }
+  }
+
+  const formatToProductToAdd = (products: BarcodeScanProduct[]): ProductToAdd[] => {
+    return products.map((product) => ({
+      id: product.id,
+      quantity: product.quantity
+    }));
+  };
+
+  if (!hasCamera) {
+    return null;
   }
 
   return (
     <>
-      <div>
+      <div className="mt-4 flex justify-end md:hidden">
         <button
           className="btn h-12 gap-x-2 bg-green-500 text-white"
           type="button"
           onClick={openScanner}
         >
           <ScanBarcodeIcon />
-          <span className="hidden md:block">Scan QR</span>
+          <span>Scan barcodes</span>
         </button>
       </div>
       <Transition show={scannerOpen}>
@@ -130,6 +173,7 @@ export default function ProductScan() {
           onClose={() => {
             closeProductList;
             closeScanner;
+            setScanningPaused(false);
           }}
           className="relative z-50"
         >
@@ -173,21 +217,31 @@ export default function ProductScan() {
                     onClick={() => {
                       closeProductList();
                       closeScanner();
+                      setScanningPaused(false);
                     }}
                   >
                     <XIcon className="h-5 w-5" />
                   </button>
                 </div>
-                <div className={clsx('relative h-fit', showProductList ? 'hidden' : 'block')}>
+                <div
+                  className={clsx('relative h-fit min-h-12', showProductList ? 'hidden' : 'block')}
+                >
                   <div id="reader" className="h-full w-full" onClick={handleResumeScan}></div>
-                  {scanningPaused && (
-                    <p
-                      className="absolute bottom-0 left-0 flex h-full w-full items-center justify-center bg-[rgba(9,9,9,0.46)] text-center text-white"
-                      onClick={handleResumeScan}
-                    >
-                      Product added. Click to resume scanning
-                    </p>
-                  )}
+                  {scanningPaused ? (
+                    isSearchingProduct ? (
+                      <div className="absolute bottom-0 left-0 flex h-full w-full items-center justify-center bg-[rgba(9,9,9,0.46)] text-center text-white">
+                        <LoadingDots className="bg-white" /> searching product
+                      </div>
+                    ) : (
+                      <p
+                        className="absolute bottom-0 left-0 flex h-full w-full flex-col items-center justify-center bg-[rgba(9,9,9,0.46)] text-center text-white"
+                        onClick={handleResumeScan}
+                      >
+                        <span>{`${scannedProductId} ${scanProductError ? 'not found' : 'was added successfully'}.`}</span>
+                        <span className="text-sm italic">Click to resume scanning.</span>
+                      </p>
+                    )
+                  ) : null}
                   <div className="absolute bottom-4 right-4">
                     <button
                       type="button"
@@ -220,19 +274,25 @@ export default function ProductScan() {
                 </div>
                 <div className={clsx('flex-col', showProductList ? 'flex' : 'hidden')}>
                   {scannedProducts && scannedProducts.length > 0 ? (
-                    <div className="flex flex-col gap-y-2">
+                    <div className="flex flex-col gap-y-2 overflow-y-auto">
                       {scannedProducts.map((product, index) => (
                         <div
                           key={index}
-                          className="grid grid-cols-[1fr_140px_24px] items-center gap-x-2"
+                          className="relative flex grid-cols-[1fr_140px_24px] flex-col items-start gap-2 md:grid"
                         >
-                          <span className="text-lg">{product.id}</span>
+                          <div className="flex flex-col">
+                            <span className="pr-5 font-medium md:pr-0">
+                              {'Tectum - Work Safety Helmet'}
+                            </span>
+                            <span className="text-sm">{product.id}</span>
+                          </div>
                           <QuantityStepper
                             handleChange={handleQuantityChange}
                             id={product.id}
                             value={product.quantity}
                           />
                           <button
+                            className="absolute right-0 top-0 flex h-6 items-center"
                             type="button"
                             onClick={() => handleRemoveScannedProduct(product.id)}
                           >
@@ -240,6 +300,15 @@ export default function ProductScan() {
                           </button>
                         </div>
                       ))}
+                      <AddToCart
+                        productsToAdd={formatToProductToAdd(scannedProducts)}
+                        availableForSale={true}
+                        afterSubmit={() => {
+                          setScannedProducts([]);
+                          handleResumeScan();
+                          closeProductList();
+                        }}
+                      />
                     </div>
                   ) : (
                     <div className="">No scanned products.</div>

@@ -132,6 +132,37 @@ export async function getSalesChannelDetails() {
   return salesChannelDataJson;
 }
 
+export async function getBarcodeProductExists(barcode: string) {
+  const token = await getAuthToken();
+  if (!token) {
+    return null;
+  }
+
+  const res = await fetch(
+    `${apiEndpoint}/marelloproducts?filter[barcode]=${barcode}&filter[saleschannels]=${saleschannel}&fields[marelloproducts]=id,name&page[number]=1&page[size]=1&sort=id`,
+    {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/vnd.api+json',
+        Authorization: `Bearer ${token}`
+      }
+    }
+  );
+
+  const productDataJSON = await res.json();
+  const productData = productDataJSON?.data;
+  const productExists = productData && productData.length > 0;
+
+  if (!productExists) {
+    return null;
+  }
+
+  return {
+    id: productData[0].id,
+    name: productData[0]?.attributes?.denormalizedDefaultName
+  };
+}
+
 export async function getCartsForCustomer() {
   const token = await getAuthToken();
 
