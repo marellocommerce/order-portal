@@ -154,10 +154,10 @@ export async function middleware(req: NextRequest) {
           },
           body: JSON.stringify({
             data: {
-              type: 'shoppinglists',
+              type: 'marelloshoppinglists',
               attributes: { current: 1, label: 'Shopping List' },
               relationships: {
-                customer: { data: { type: 'customers', id: email } }
+                customer: { data: { type: 'marellocustomers', id: email } }
               }
             }
           })
