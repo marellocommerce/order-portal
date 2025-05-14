@@ -19,7 +19,7 @@ const FooterMenuItem = ({ item }: { item: any }) => {
       <Link
         href={item.path}
         className={clsx(
-          'block p-2 text-lg underline-offset-4 hover:text-black hover:underline md:inline-block md:text-sm',
+          'block underline-offset-4 hover:text-black hover:underline md:inline-block md:text-sm',
           {
             'text-black': active
           }
@@ -31,12 +31,13 @@ const FooterMenuItem = ({ item }: { item: any }) => {
   );
 };
 
-export default function FooterMenu({ menu }: { menu: any[] }) {
+export default function FooterMenu({ menu, title }: { menu: any[]; title: string }) {
   if (!menu.length) return null;
 
   return (
-    <nav>
-      <ul>
+    <nav className="rounded-lg bg-white p-4">
+      {title && <h3 className="mb-4 text-xl font-medium">{title}</h3>}
+      <ul className="list-inside list-disc">
         {menu.map((item: Menu) => {
           return <FooterMenuItem key={item.title} item={item} />;
         })}

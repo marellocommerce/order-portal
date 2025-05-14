@@ -16,14 +16,22 @@ export default async function Footer() {
 
   const menu = [
     {
-      title: 'Contact',
+      title: 'My Orders',
+      path: '/portal/customer/orders'
+    },
+    {
+      title: 'My Account information',
+      path: '/portal/customer/info'
+    },
+    {
+      title: 'Contact Us',
       path: '/portal/contact'
     }
   ];
 
   return (
     <footer className="bg-slate-100 text-sm">
-      <div className="mx-auto grid w-full max-w-screen-2xl grid-cols-3 flex-col gap-6 gap-x-8 px-6 py-12 text-sm md:flex-row md:gap-12 md:px-4 min-[1320px]:px-0">
+      <div className="mx-auto grid w-full max-w-screen-2xl flex-col gap-6 gap-x-8 px-4 py-12 text-sm md:grid-cols-3 md:flex-row">
         <Suspense
           fallback={
             <div className="flex h-[188px] w-[200px] flex-col gap-2">
@@ -36,7 +44,7 @@ export default async function Footer() {
             </div>
           }
         >
-          <FooterMenu menu={menu} />
+          <FooterMenu menu={menu} title={'Quick Links'} />
         </Suspense>
       </div>
       <div className="bg-white py-4">
