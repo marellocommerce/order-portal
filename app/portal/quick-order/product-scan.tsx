@@ -281,9 +281,7 @@ export default function ProductScan() {
                           className="relative flex grid-cols-[1fr_140px_24px] flex-col items-start gap-2 md:grid"
                         >
                           <div className="flex flex-col">
-                            <span className="pr-5 font-medium md:pr-0">
-                              {'Tectum - Work Safety Helmet'}
-                            </span>
+                            <span className="pr-5 font-medium md:pr-0">{product.name}</span>
                             <span className="text-sm">{product.id}</span>
                           </div>
                           <QuantityStepper

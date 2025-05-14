@@ -139,7 +139,7 @@ export async function getBarcodeProductExists(barcode: string) {
   }
 
   const res = await fetch(
-    `${apiEndpoint}/marelloproducts?filter[barcode]=${barcode}&filter[saleschannels]=${saleschannel}&fields[marelloproducts]=id,name&page[number]=1&page[size]=1&sort=id`,
+    `${apiEndpoint}/marelloproducts?filter[barcode]=${barcode}&filter[saleschannels]=${saleschannel}&fields[marelloproducts]=id,denormalizedDefaultName&page[number]=1&page[size]=1&sort=id`,
     {
       method: 'GET',
       headers: {
