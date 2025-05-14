@@ -19,7 +19,7 @@ const FooterMenuItem = ({ item }: { item: any }) => {
       <Link
         href={item.path}
         className={clsx(
-          'block underline-offset-4 hover:text-black hover:underline md:inline-block md:text-sm',
+          'inline-block underline-offset-4 hover:text-black hover:underline md:text-sm',
           {
             'text-black': active
           }

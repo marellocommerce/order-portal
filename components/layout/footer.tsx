@@ -4,6 +4,7 @@ import FooterMenu from 'components/layout/footer-menu';
 import LogoSquare from 'components/logo-square';
 // import { getMenu } from 'lib/marello';
 import { Suspense } from 'react';
+import SalesRepresentative from './sales-representative';
 
 const { COMPANY_NAME, SITE_NAME } = process.env;
 
@@ -29,6 +30,33 @@ export default async function Footer() {
     }
   ];
 
+  const infoMenu = [
+    {
+      title: 'About',
+      path: '/'
+    },
+    {
+      title: 'Customer Service',
+      path: '/'
+    },
+    {
+      title: 'Privacy Policy',
+      path: '/'
+    },
+    {
+      title: 'Orders and Returns',
+      path: '/'
+    }
+  ];
+
+  const salesRep = {
+    name: 'Samantha Ridge',
+    role: 'Product Specialist',
+    phone: '+1 (555) 123-4567',
+    email: 'samantha.ridge@acme.com',
+    image: '/images/salesrepresentative.png'
+  };
+
   return (
     <footer className="bg-slate-100 text-sm">
       <div className="mx-auto grid w-full max-w-screen-2xl flex-col gap-6 gap-x-8 px-4 py-12 text-sm md:grid-cols-3 md:flex-row">
@@ -45,6 +73,8 @@ export default async function Footer() {
           }
         >
           <FooterMenu menu={menu} title={'Quick Links'} />
+          <FooterMenu menu={infoMenu} title={'Information'} />
+          <SalesRepresentative salesRep={salesRep} />
         </Suspense>
       </div>
       <div className="bg-white py-4">
