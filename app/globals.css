@@ -80,6 +80,20 @@ textarea {
   @apply flex flex-col rounded-lg border border-slate-700 bg-white p-4 shadow-md;
 }
 
+@media (min-width: 768px) {
+  .md\:btn {
+    @apply btn;
+  }
+
+  .md\:btn-primary {
+    @apply btn-primary;
+  }
+
+  .md\:btn-secondary {
+    @apply btn-secondary;
+  }
+}
+
 .rotate-y-180 {
   transform: rotateY(180deg);
 }
