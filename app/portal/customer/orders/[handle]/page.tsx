@@ -17,16 +17,16 @@ export default async function OrderDetails({ params }: { params: { handle: strin
         <div className="relative">
           <Link
             href="/portal/customer/orders"
-            className="absolute bottom-full mb-5 ml-2 font-medium hover:underline"
+            className="absolute bottom-full mb-2 ml-2 font-medium hover:underline md:mb-5"
           >
             <ChevronLeftIcon className="-ml-4 -mt-1 mr-2 inline-block h-4 w-4" />
             Back to order overview
           </Link>
         </div>
-        <div className="grid gap-x-4 border-b border-slate-700 px-4 pb-8 lg:grid-cols-2">
+        <div className="grid gap-x-4 border-b border-slate-700 pb-4 md:px-4 md:pb-8 lg:grid-cols-2">
           <div>
             <h2 className="text-2xl uppercase md:text-3xl">Order details</h2>
-            <div className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2">
+            <div className="mt-4 grid grid-cols-2 gap-x-4 gap-y-1 md:gap-y-2">
               <div className="font-medium">Order number</div>
               <div>{orderNumber}</div>
               <div className="font-medium">Order date</div>
@@ -51,33 +51,46 @@ export default async function OrderDetails({ params }: { params: { handle: strin
           </div>
         </div>
         {items.length > 0 && (
-          <div className="mt-8 border-b border-slate-700 px-4 pb-8">
-            <h2 className="mb-8 pb-4 text-2xl uppercase md:text-3xl">Order Items</h2>
-            <div className="grid w-full grid-cols-[2fr_2fr_1fr_1fr_1fr_128px] gap-x-16 gap-y-2 text-left font-medium">
-              <div>SKU</div>
-              <div>Product Name</div>
-              <div>Quantity</div>
-              <div className="text-right">Price / Unit</div>
-              <div className="text-right">Total</div>
-              <div className="sr-only">Re-order</div>
+          <div className="mt-4 border-b border-slate-700 pb-8 md:mt-8 md:px-4">
+            <h2 className="mb-4 text-2xl uppercase md:mb-8 md:pb-4 md:text-3xl">Order Items</h2>
+            <div className="flex flex-col gap-y-4 md:gap-y-2">
+              <div className="hidden w-full grid-cols-[2fr_2fr_1fr_1fr_1fr_128px] gap-x-16 text-left font-medium md:grid">
+                <div>SKU</div>
+                <div>Product Name</div>
+                <div>Quantity</div>
+                <div className="text-right">Price / Unit</div>
+                <div className="text-right">Total</div>
+                <div className="sr-only">Re-order</div>
+              </div>
 
               {items.map((item: any) => (
                 <>
                   <div
                     key={item.id}
-                    className="col-span-6 grid grid-cols-[2fr_2fr_1fr_1fr_1fr_128px] items-center gap-x-16 gap-y-2 font-light"
+                    className="grid items-center gap-x-16 gap-y-1 font-light md:grid-cols-[2fr_2fr_1fr_1fr_1fr_128px] md:gap-y-2"
                   >
-                    <div>{item.sku}</div>
-                    <div>{item.name}</div>
-                    <div>{item.quantity}</div>
-                    <div className="text-right">
+                    <div className="flex justify-between">
+                      <span className="font-medium md:hidden">SKU</span>
+                      {item.sku}
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="font-medium md:hidden">Product Name</span>
+                      {item.name}
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="font-medium md:hidden">Quantity</span>
+                      {item.quantity}
+                    </div>
+                    <div className="flex justify-between text-right md:justify-end">
+                      <span className="font-medium md:hidden">Price / Unit</span>
                       <Price
                         amount={item?.price}
                         currencyCode={'EUR'}
                         currencyCodeClassName="hidden @[275px]/label:inline"
                       />
                     </div>
-                    <div className="text-right font-medium">
+                    <div className="flex justify-between text-right font-medium md:justify-end">
+                      <span className="font-medium md:hidden">Total</span>
                       <Price
                         amount={item?.rowTotalInclTax}
                         currencyCode={'EUR'}

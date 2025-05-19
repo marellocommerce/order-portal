@@ -24,7 +24,7 @@ export default async function Info() {
       <h1 className="mb-8 border-b border-slate-700 pb-4 text-2xl uppercase md:text-3xl">
         Account information
       </h1>
-      <div className="flex flex-col gap-y-2 px-4">
+      <div className="flex flex-col gap-y-2 md:px-4">
         <h2 className="mb-2 text-xl font-semibold">Personal details</h2>
         {namePrefix && (
           <div>
@@ -44,8 +44,8 @@ export default async function Info() {
       </div>
       {companyDetails && (
         <div>
-          <div className="flex flex-col gap-y-2 px-4">
-            <h2 className="mb-2 mt-8 text-xl font-semibold">Company details</h2>
+          <div className="flex flex-col gap-y-2 md:px-4">
+            <h2 className="mb-2 mt-4 text-xl font-semibold md:mt-8">Company details</h2>
             {companyName && (
               <div>
                 <span className="font-medium">Name: </span> {companyName}

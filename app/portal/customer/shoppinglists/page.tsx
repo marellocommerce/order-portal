@@ -7,26 +7,35 @@ export default async function OrderPage() {
   return (
     <>
       <div>
-        <h1 className="mb-8 border-b border-slate-700 pb-4 text-2xl uppercase md:text-3xl">
+        <h1 className="mb-4 border-b border-slate-700 pb-4 text-2xl uppercase md:mb-8 md:text-3xl">
           Shoppinglists
         </h1>
-        <div className="flex flex-col gap-y-2 px-4">
+        <div className="flex flex-col gap-y-2 md:px-4">
           {customerCarts && customerCarts.length > 0 ? (
             <div>
-              <div className="grid w-full grid-cols-[80px_1fr_120px_80px] gap-x-10 gap-y-2 pb-2 text-left font-medium">
+              <div className="hidden w-full grid-cols-[80px_1fr_120px_80px] gap-x-10 gap-y-2 pb-2 text-left font-medium md:grid">
                 <div>ID</div>
                 <div>Label</div>
                 <div>Current</div>
               </div>
-              <div className="flex flex-col gap-y-2">
+              <div className="flex flex-col gap-y-4 md:gap-y-2">
                 {customerCarts.map((cart: any) => (
                   <div
                     key={cart.id}
-                    className="col-span-6 grid grid-cols-[80px_1fr_120px_80px] items-center gap-x-10 gap-y-2 font-light"
+                    className="grid items-center gap-x-10 gap-y-1 font-light md:grid-cols-[80px_1fr_120px_80px] md:gap-y-2"
                   >
-                    <span>{cart.id}</span>
-                    <span>{cart.label}</span>
-                    <span>{cart.current ? 'true' : 'false'}</span>
+                    <span className="flex justify-between">
+                      <span className="font-medium md:hidden">ID</span>
+                      {cart.id}
+                    </span>
+                    <span className="flex justify-between">
+                      <span className="font-medium md:hidden">Label</span>
+                      {cart.label}
+                    </span>
+                    <span className="flex justify-between">
+                      <span className="font-medium md:hidden">Current</span>
+                      {cart.current ? 'true' : 'false'}
+                    </span>
                     <Link className="btn btn-primary" href={`/portal/cart/${cart.id}`}>
                       <span>View</span>
                     </Link>

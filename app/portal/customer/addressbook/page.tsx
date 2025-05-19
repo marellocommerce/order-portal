@@ -12,7 +12,7 @@ export default async function AddressBook() {
         Address book
       </h1>
       {companyAddresses && companyAddresses.length > 0 ? (
-        <div className="flex flex-col gap-y-2 px-4">
+        <div className="flex flex-col gap-y-2 md:px-4">
           <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3">
             {companyAddresses.map((address: any, index: number) => (
               <div key={index} className="rounded-lg bg-slate-100 p-4">
