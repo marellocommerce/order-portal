@@ -71,7 +71,7 @@ export default function QuickOrderForm() {
           on a separate line. Optional add a quantity seperated by a comma (sku_number,234)
         </div>
         <form ref={formRef} onSubmit={handleSubmit}>
-          <div className="grid grid-cols-[142px_1fr] gap-x-2 text-end lg:grid-cols-[142px_290px]">
+          <div className="grid grid-cols-[142px_1fr] gap-x-2 text-end">
             <label className="relative mr-3 leading-8" htmlFor="sku-list">
               Add SKUs
             </label>

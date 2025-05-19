@@ -15,7 +15,11 @@ export async function middleware(req: NextRequest) {
   // 🔹 Step 1: Fetch Marello Token if not available
   if (!marelloToken) {
     const response =
-      path === '/' ? NextResponse.redirect(new URL('/portal', req.url)) : NextResponse.next();
+      path === '/'
+        ? customerAuth
+          ? NextResponse.redirect(new URL('/portal', req.url))
+          : NextResponse.redirect(new URL('/login', req.url))
+        : NextResponse.next();
     try {
       const tokenResponse = await fetch(`${domain}/oauth2-token`, {
         method: 'POST',

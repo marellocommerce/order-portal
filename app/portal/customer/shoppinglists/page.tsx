@@ -1,5 +1,6 @@
 import { getCartsForCustomer } from 'lib/marello';
 import Link from 'next/link';
+import { CheckIcon } from 'lucide-react';
 
 export default async function OrderPage() {
   const customerCarts = await getCartsForCustomer();
@@ -34,7 +35,7 @@ export default async function OrderPage() {
                     </span>
                     <span className="flex justify-between">
                       <span className="font-medium md:hidden">Current</span>
-                      {cart.current ? 'true' : 'false'}
+                      {cart.current ? <CheckIcon className="h-6 w-6 text-green-500" /> : null}
                     </span>
                     <Link className="btn btn-primary" href={`/portal/cart/${cart.id}`}>
                       <span>View</span>
