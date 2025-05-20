@@ -21,7 +21,7 @@ export default function Invoices({
         <div className="hidden grid-cols-[1fr_1fr_1fr_1fr_0.75fr_0.75fr_0.75fr_128px] gap-x-6 font-medium md:grid">
           <div>Invoice number</div>
           <div>Order Number</div>
-          <div>Invoiced at</div>
+          <div>Invoice date</div>
           <div>Invoice due</div>
           <div className="text-right">Total</div>
           <div className="text-right">Total paid</div>
@@ -35,6 +35,10 @@ export default function Invoices({
           const invoiceTotalPaid = invoice?.attributes?.totalPaid;
           const invoiceTotalDue = invoice?.attributes?.totalDue;
           const orderId = invoice?.relationships?.order?.data?.id;
+          const today = new Date();
+
+          invoiceDueDate.setHours(0, 0, 0, 0);
+          today.setHours(0, 0, 0, 0);
 
           return (
             <div
@@ -55,7 +59,7 @@ export default function Invoices({
                 </Link>
               </div>
               <div className="flex justify-between">
-                <span className="font-medium md:hidden">Invoiced at</span>
+                <span className="font-medium md:hidden">Invoice date</span>
                 {invoiceDate.toLocaleDateString('en-US', {
                   month: 'short',
                   day: 'numeric',
@@ -66,7 +70,7 @@ export default function Invoices({
                 <span className="font-medium md:hidden">Invoice due</span>
                 <span
                   className={clsx('', {
-                    'text-red-500': invoiceTotalDue > 0 && !completed
+                    'text-red-500': invoiceDueDate < today && !completed
                   })}
                 >
                   {invoiceDueDate.toLocaleDateString('en-US', {

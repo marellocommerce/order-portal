@@ -1,5 +1,6 @@
 import OrdersWidget from 'components/widgets/orders';
 import ShoppingListsWidget from 'components/widgets/shopping-lists';
+import InvoicesWidget from 'components/widgets/invoices';
 
 export default async function Dashboard() {
   return (
@@ -8,8 +9,13 @@ export default async function Dashboard() {
         Dashboard
       </h1>
       <div className="grid items-start gap-8 md:grid-cols-2">
-        <OrdersWidget />
-        <ShoppingListsWidget />
+        <div className="flex flex-col gap-y-4 md:gap-y-8">
+          <OrdersWidget />
+          <InvoicesWidget />
+        </div>
+        <div className="flex flex-col gap-y-4 md:gap-y-8">
+          <ShoppingListsWidget />
+        </div>
       </div>
     </>
   );

@@ -1245,7 +1245,7 @@ export async function getCustomerOrdersWidget() {
 
   const ordersJSON = await res.json();
 
-  if (!ordersJSON.data) {
+  if (!ordersJSON.data || ordersJSON.data.length === 0) {
     return null;
   }
 
@@ -1301,7 +1301,7 @@ export const getInvoices = async () => {
 
   const invoicesJSON = await res.json();
 
-  if (!invoicesJSON.data) {
+  if (!invoicesJSON.data || invoicesJSON.data.length === 0) {
     return null;
   }
 
@@ -1384,6 +1384,55 @@ export async function getInvoiceDetails(invoiceId: string) {
     },
     items: formattedInvoiceItems
   };
+}
+
+export async function getInvoicesWidget() {
+  const token = await getAuthToken();
+
+  if (!token) {
+    return null;
+  }
+
+  const customerData = await getCustomerData();
+  const companyId = customerData ? JSON.parse(customerData).companyId : '';
+
+  if (!companyId) {
+    return null;
+  }
+
+  const res = await fetch(
+    `${apiEndpoint}/marelloinvoices?filter[company]=${companyId}&fields[marelloinvoices]=invoiceNumber,invoiceDueDate,invoicedAt,grandTotal,totalDue&page[number]=1&page[size]=10&sort=-id`,
+    {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/vnd.api+json',
+        Authorization: `Bearer ${token}`
+      }
+    }
+  );
+
+  const invoicesJSON = await res.json();
+
+  if (!invoicesJSON.data || invoicesJSON.data.length === 0) {
+    return null;
+  }
+
+  const invoices = invoicesJSON.data;
+
+  const formattedInvoices = invoices.map((invoice: any) => {
+    return {
+      id: invoice.id,
+      invoiceNumber: invoice.attributes.invoiceNumber,
+      grandTotal: invoice.attributes.grandTotal,
+      invoicedAt: invoice.attributes.invoicedAt,
+      dueDate: invoice.attributes.invoiceDueDate,
+      totalDue: invoice.attributes.totalDue
+    };
+  });
+
+  const filteredInvoices = formattedInvoices.filter((invoice: any) => Number(invoice.totalDue) > 0);
+
+  return filteredInvoices;
 }
 
 // This is called from `app/api/revalidate.ts` so providers can control revalidation logic.

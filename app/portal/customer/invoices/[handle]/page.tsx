@@ -13,6 +13,11 @@ export default async function InvoiceDetails({ params }: { params: { handle: str
   const { invoiceNumber, orderId, invoicedAtDate, dueDate, items, totals, shippingAddress } =
     invoiceDetails;
 
+  const today = new Date();
+  const dueDateObj = new Date(dueDate);
+  dueDateObj.setHours(0, 0, 0, 0);
+  today.setHours(0, 0, 0, 0);
+
   return (
     <>
       <div className="mx-auto max-w-screen-2xl">
@@ -40,7 +45,7 @@ export default async function InvoiceDetails({ params }: { params: { handle: str
                   {orderId}
                 </Link>
               </div>
-              <div className="font-medium">Invoiced at</div>
+              <div className="font-medium">Invoice date</div>
               <div>
                 {new Date(invoicedAtDate).toLocaleDateString('en-US', {
                   month: 'short',
@@ -51,7 +56,7 @@ export default async function InvoiceDetails({ params }: { params: { handle: str
               <div className="font-medium">Due date</div>
               <div
                 className={clsx('', {
-                  'text-red-500': new Date(dueDate) < new Date() && Number(totals.totalDue) > 0
+                  'text-red-500': dueDateObj < today && Number(totals.totalDue) > 0
                 })}
               >
                 {new Date(dueDate).toLocaleDateString('en-US', {
