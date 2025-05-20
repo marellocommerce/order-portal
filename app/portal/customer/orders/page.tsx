@@ -12,7 +12,7 @@ export default async function OrderPage() {
   const { emailLowercase } = customerData;
   const orders = await getCustomerOrders(emailLowercase);
 
-  const nonCompletedOrders = orders.filter((order: any) => order.orderStatus.id !== 'shipped');
+  const activeOrders = orders.filter((order: any) => order.orderStatus.id !== 'shipped');
   const completedOrders = orders.filter((order: any) => order.orderStatus.id === 'shipped');
 
   return (
@@ -24,11 +24,15 @@ export default async function OrderPage() {
         <div className="flex flex-col gap-y-2">
           {orders && orders.length > 0 ? (
             <>
-              {nonCompletedOrders && nonCompletedOrders.length > 0 && (
-                <Orders orders={nonCompletedOrders} />
+              {activeOrders && activeOrders.length > 0 && (
+                <Orders orders={activeOrders} completed={false} />
               )}
               {completedOrders && completedOrders.length > 0 && (
-                <Orders orders={completedOrders} completed={true} />
+                <Orders
+                  orders={completedOrders}
+                  completed={true}
+                  hasActiveOrders={activeOrders && activeOrders.length > 0}
+                />
               )}
             </>
           ) : (

@@ -53,39 +53,45 @@ const Card = ({ items }: { items: any[] }) => {
           </div>
         </div>
       </div>
-      <div className="flex flex-col gap-y-2">
-        {items && items.length
-          ? items.map((item, index) => (
-              <div key={index} className="grid grid-cols-[1fr_64px]">
-                <div className="flex flex-col gap-y-1">
-                  <div className="flex items-center gap-x-1 font-medium">
-                    <span>{item.orderNumber}</span>-
-                    <Price currencyCode="EUR" amount={item.grandTotal} />
+      {items && items.length > 0 ? (
+        <div className="flex flex-col gap-y-2">
+          {items && items.length
+            ? items.map((item, index) => (
+                <div key={index} className="grid grid-cols-[1fr_64px]">
+                  <div className="flex flex-col gap-y-1">
+                    <div className="flex items-center gap-x-1 font-medium">
+                      <span>{item.orderNumber}</span>-
+                      <Price currencyCode="EUR" amount={item.grandTotal} />
+                    </div>
+                    <span className="text-sm">
+                      {new Date(item.purchaseDate).toLocaleString('en-US', {
+                        month: 'short',
+                        day: 'numeric',
+                        year: 'numeric',
+                        hour: 'numeric',
+                        minute: '2-digit',
+                        hour12: true
+                      })}
+                    </span>
+                    <span className="text-sm">{item.orderStatus.name}</span>
                   </div>
-                  <span className="text-sm">
-                    {new Date(item.purchaseDate).toLocaleString('en-US', {
-                      month: 'short',
-                      day: 'numeric',
-                      year: 'numeric',
-                      hour: 'numeric',
-                      minute: '2-digit',
-                      hour12: true
-                    })}
-                  </span>
-                  <span className="text-sm">{item.orderStatus.name}</span>
+                  <div>
+                    <Link
+                      href={`/portal/customer/orders/${item.id}`}
+                      className="btn-small btn-secondary"
+                    >
+                      View
+                    </Link>
+                  </div>
                 </div>
-                <div>
-                  <Link
-                    href={`/portal/customer/orders/${item.id}`}
-                    className="btn-small btn-secondary"
-                  >
-                    View
-                  </Link>
-                </div>
-              </div>
-            ))
-          : null}
-      </div>
+              ))
+            : null}
+        </div>
+      ) : (
+        <div className="text-center">
+          <p>No active orders found.</p>
+        </div>
+      )}
     </div>
   );
 };

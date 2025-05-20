@@ -2,11 +2,19 @@ import Price from 'components/price';
 import clsx from 'clsx';
 import { ChevronRightIcon } from 'lucide-react';
 
-export default function Orders({ orders, completed }: { orders: any[]; completed?: boolean }) {
+export default function Orders({
+  orders,
+  completed,
+  hasActiveOrders
+}: {
+  orders: any[];
+  completed?: boolean;
+  hasActiveOrders?: boolean;
+}) {
   return (
     <div
       className={clsx('md:px-4', {
-        'mt-4 border-t border-slate-700 pt-4 md:mt-8 md:pt-8': completed
+        'mt-4 border-t border-slate-700 pt-4 md:mt-8 md:pt-8': completed && hasActiveOrders
       })}
     >
       <h2 className="mb-4 text-2xl uppercase">{completed ? 'Completed' : 'Active'}</h2>

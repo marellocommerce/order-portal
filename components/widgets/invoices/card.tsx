@@ -53,56 +53,62 @@ const Card = ({ items }: { items: any[] }) => {
           </div>
         </div>
       </div>
-      <div className="flex flex-col gap-y-2">
-        {items.map((item, index) => {
-          const dueDate = new Date(item.dueDate);
-          const today = new Date();
+      {items && items.length > 0 ? (
+        <div className="flex flex-col gap-y-2">
+          {items.map((item, index) => {
+            const dueDate = new Date(item.dueDate);
+            const today = new Date();
 
-          dueDate.setHours(0, 0, 0, 0);
-          today.setHours(0, 0, 0, 0);
+            dueDate.setHours(0, 0, 0, 0);
+            today.setHours(0, 0, 0, 0);
 
-          return (
-            <div key={index} className="grid grid-cols-[1fr_64px] gap-x-4">
-              <div className="flex flex-col gap-y-1">
-                <div className="flex items-center gap-x-1 font-medium">
-                  <span>{item.invoiceNumber}</span> -{' '}
-                  <Price currencyCode="EUR" amount={item.grandTotal} />
+            return (
+              <div key={index} className="grid grid-cols-[1fr_64px] gap-x-4">
+                <div className="flex flex-col gap-y-1">
+                  <div className="flex items-center gap-x-1 font-medium">
+                    <span>{item.invoiceNumber}</span> -{' '}
+                    <Price currencyCode="EUR" amount={item.grandTotal} />
+                  </div>
+                  <div className="grid grid-cols-2 gap-y-1 text-sm md:w-2/3">
+                    <span className="font-medium">Invoice date</span>
+                    <span>
+                      {new Date(item.invoicedAt).toLocaleString('en-US', {
+                        month: 'short',
+                        day: 'numeric',
+                        year: 'numeric'
+                      })}
+                    </span>
+                    <span className="font-medium">Due date</span>
+                    <span
+                      className={clsx('', {
+                        'text-red-500': dueDate < today
+                      })}
+                    >
+                      {new Date(item.dueDate).toLocaleString('en-US', {
+                        month: 'short',
+                        day: 'numeric',
+                        year: 'numeric'
+                      })}
+                    </span>
+                  </div>
                 </div>
-                <div className="grid grid-cols-2 gap-y-1 text-sm md:w-2/3">
-                  <span className="font-medium">Invoice date</span>
-                  <span>
-                    {new Date(item.invoicedAt).toLocaleString('en-US', {
-                      month: 'short',
-                      day: 'numeric',
-                      year: 'numeric'
-                    })}
-                  </span>
-                  <span className="font-medium">Due date</span>
-                  <span
-                    className={clsx('', {
-                      'text-red-500': dueDate < today
-                    })}
+                <div>
+                  <Link
+                    href={`/portal/customer/invoices/${item.id}`}
+                    className="btn-small btn-secondary"
                   >
-                    {new Date(item.dueDate).toLocaleString('en-US', {
-                      month: 'short',
-                      day: 'numeric',
-                      year: 'numeric'
-                    })}
-                  </span>
+                    View
+                  </Link>
                 </div>
               </div>
-              <div>
-                <Link
-                  href={`/portal/customer/invoices/${item.id}`}
-                  className="btn-small btn-secondary"
-                >
-                  View
-                </Link>
-              </div>
-            </div>
-          );
-        })}
-      </div>
+            );
+          })}
+        </div>
+      ) : (
+        <div className="flex flex-col gap-y-2">
+          <p className="text-sm">No open invoices</p>
+        </div>
+      )}
     </div>
   );
 };

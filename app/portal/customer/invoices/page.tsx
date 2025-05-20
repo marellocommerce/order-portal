@@ -29,7 +29,11 @@ export default async function InvoicesPage() {
       ) : null}
 
       {completedInvoices && completedInvoices.length > 0 ? (
-        <Invoices invoices={completedInvoices} completed={true} />
+        <Invoices
+          invoices={completedInvoices}
+          completed={true}
+          hasOpenInvoices={openInvoices && openInvoices.length > 0}
+        />
       ) : null}
     </>
   );

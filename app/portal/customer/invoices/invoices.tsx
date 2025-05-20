@@ -5,15 +5,17 @@ import { ChevronRightIcon } from 'lucide-react';
 
 export default function Invoices({
   invoices,
-  completed
+  completed,
+  hasOpenInvoices
 }: {
   invoices: any[];
   completed?: boolean;
+  hasOpenInvoices?: boolean;
 }) {
   return (
     <div
       className={clsx('md:px-4', {
-        'mt-4 border-t border-slate-700 pt-4 md:mt-8 md:pt-8': completed
+        'mt-4 border-t border-slate-700 pt-4 md:mt-8 md:pt-8': completed && hasOpenInvoices
       })}
     >
       <h2 className="mb-4 text-2xl uppercase">{completed ? 'Completed' : 'Open'}</h2>
