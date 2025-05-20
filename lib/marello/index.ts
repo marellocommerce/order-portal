@@ -959,6 +959,14 @@ export async function createOrder({
     return null;
   }
 
+  //add totals of each item
+  const total = items.reduce((acc: number, item: any) => {
+    const totalPrice = discount
+      ? Number(item.total) - (Number(item.total) * discount) / 100
+      : item.total;
+    return acc + totalPrice;
+  }, 0);
+
   const res = await fetch(`${apiEndpoint}/marelloorders`, {
     method: 'POST',
     headers: {
@@ -972,7 +980,9 @@ export async function createOrder({
           poNumber: poNumber,
           orderNote: orderNote,
           paymentMethod: 'mastercard',
-          shippingMethod: 'manual_shipping_3'
+          shippingMethod: 'manual_shipping_3',
+          subtotal: total,
+          grandTotal: total
         },
         relationships: {
           billingAddress: {

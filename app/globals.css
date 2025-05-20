@@ -61,11 +61,11 @@ textarea {
 }
 
 .btn {
-  @apply flex min-h-8 items-center justify-center rounded-lg px-4 font-medium leading-none disabled:cursor-not-allowed disabled:opacity-75;
+  @apply flex min-h-8 items-center justify-center rounded-lg px-4 font-medium leading-none disabled:cursor-not-allowed disabled:opacity-50;
 }
 
 .btn-small {
-  @apply flex min-h-6 items-center justify-center rounded px-4 text-sm leading-none disabled:cursor-not-allowed disabled:opacity-75;
+  @apply flex min-h-6 items-center justify-center rounded px-4 text-sm leading-none disabled:cursor-not-allowed disabled:opacity-50;
 }
 
 .btn-primary {

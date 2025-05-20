@@ -142,9 +142,9 @@ export async function createNewOrder(prevState: any, formData: FormData) {
 
   try {
     await createOrder({ items, shippingAddress, shippingDate, poNumber, orderNote });
-    return 'Item removed from cart';
+    return { success: true, message: 'Order created successfully' };
   } catch (e) {
-    return 'Error removing item from cart';
+    return { success: false, message: 'Error creating order' };
   }
 }
 

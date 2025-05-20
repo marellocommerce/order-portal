@@ -6,7 +6,8 @@ import { createNewOrder } from 'components/cart/actions';
 import { useSearchParams } from 'next/navigation';
 import { useFormState, useFormStatus } from 'react-dom';
 import { CartItem } from 'lib/marello/types';
-import { useRef } from 'react';
+import { useRef, useEffect } from 'react';
+import toast from 'react-hot-toast';
 
 function PlaceOrderButton({ items }: { items: CartItem[] }) {
   const { pending } = useFormStatus();
@@ -28,7 +29,7 @@ function PlaceOrderButton({ items }: { items: CartItem[] }) {
 }
 
 export function PlaceOrder({ items, addresses }: { items: CartItem[]; addresses: any }) {
-  const [message, formAction] = useFormState(createNewOrder, null);
+  const [state, formAction] = useFormState(createNewOrder, null);
   const searchParams = useSearchParams();
   const formRef = useRef<HTMLFormElement>(null); // Create a ref for the form
   const formattedItems = items.map((item: CartItem) => {
@@ -40,6 +41,17 @@ export function PlaceOrder({ items, addresses }: { items: CartItem[]; addresses:
       total: Number(item.productData?.prices?.default) * item.attributes.quantity
     };
   });
+
+  useEffect(() => {
+    if (state?.success && state?.message) {
+      if (formRef.current) {
+        formRef.current.reset();
+      }
+      toast.success(state.message);
+    } else if (!state?.success && state?.message) {
+      toast.error(state?.message);
+    }
+  }, [state]);
 
   const createCartAction = async (formData: FormData) => {
     await formAction(formData);
@@ -54,7 +66,7 @@ export function PlaceOrder({ items, addresses }: { items: CartItem[]; addresses:
       <input type="hidden" name="items" value={JSON.stringify(formattedItems)}></input>
       <div>
         <span className="mb-1 block font-medium">Shipping address</span>
-        <select name="shipping-address" className="h-10">
+        <select name="shipping-address" className="h-10" required>
           <option value="">Select shipping address</option>
           {addresses.map((address: any) => (
             <option key={address.id} value={address.id}>
@@ -76,9 +88,6 @@ export function PlaceOrder({ items, addresses }: { items: CartItem[]; addresses:
         <textarea name="order-note" placeholder="Leave a note for your vendor"></textarea>
       </div>
       <PlaceOrderButton items={items} />
-      <p aria-live="polite" className="sr-only" role="status">
-        {message}
-      </p>
     </form>
   );
 }
