@@ -1162,7 +1162,7 @@ export async function getOrderDetails(orderId: string) {
 
   const orderJSON = await res.json();
 
-  if (!orderJSON.data) {
+  if (!orderJSON.data || orderJSON.data.length === 0) {
     return null;
   }
 
@@ -1272,6 +1272,118 @@ export async function getCustomerOrdersWidget() {
   const filteredOrders = formattedOrders.filter((order: any) => order.orderStatus.id !== 'shipped');
 
   return filteredOrders;
+}
+
+export const getInvoices = async () => {
+  const token = await getAuthToken();
+
+  if (!token) {
+    return null;
+  }
+
+  const customerData = await getCustomerData();
+  const companyId = customerData ? JSON.parse(customerData).companyId : '';
+
+  if (!companyId) {
+    return null;
+  }
+
+  const res = await fetch(
+    `${apiEndpoint}/marelloinvoices?filter[company]=${companyId}&page[number]=1&page[size]=10&sort=-id`,
+    {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/vnd.api+json',
+        Authorization: `Bearer ${token}`
+      }
+    }
+  );
+
+  const invoicesJSON = await res.json();
+
+  if (!invoicesJSON.data) {
+    return null;
+  }
+
+  return invoicesJSON.data;
+};
+
+export async function getInvoiceDetails(invoiceId: string) {
+  const token = await getAuthToken();
+
+  if (!token) {
+    return null;
+  }
+
+  const res = await fetch(
+    `${apiEndpoint}/marelloinvoices/${invoiceId}?include=items,shippingAddress,billingAddress`,
+    {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/vnd.api+json',
+        'X-include': 'noHateoas',
+        Authorization: `Bearer ${token}`
+      }
+    }
+  );
+
+  const invoiceJSON = await res.json();
+
+  if (!invoiceJSON.data || invoiceJSON.data.length === 0) {
+    return null;
+  }
+
+  const invoice = invoiceJSON.data;
+  const invoiceIncluded = invoiceJSON.included;
+
+  const shippingAddress = invoiceIncluded.find(
+    (item: any) => item.id === invoice.relationships.shippingAddress.data.id
+  );
+  const billingAddress = invoiceIncluded.find(
+    (item: any) => item.id === invoice.relationships.billingAddress.data.id
+  );
+
+  const formattedInvoiceItems = invoiceIncluded
+    .filter((item: any) => item.type === 'marelloinvoiceitems')
+    .map((item: any) => {
+      return {
+        id: item.id,
+        name: item.attributes.productName,
+        sku: item.attributes.productSku,
+        quantity: item.attributes.quantity,
+        price: item.attributes.price,
+        tax: item.attributes.tax,
+        rowTotalInclTax: item.attributes.rowTotalInclTax,
+        rowTotalExclTax: item.attributes.rowTotalExclTax
+      };
+    });
+
+  const orderId = invoice?.relationships?.order?.data?.id;
+
+  return {
+    id: invoice.id,
+    invoiceNumber: invoice.attributes.invoiceNumber,
+    orderId: orderId,
+    totals: {
+      grandTotal: invoice.attributes.grandTotal,
+      subtotal: invoice.attributes.subtotal,
+      totalTax: invoice.attributes.totalTax,
+      shipping: invoice.attributes.shippingAmountInclTax,
+      totalPaid: invoice.attributes.totalPaid,
+      totalDue: invoice.attributes.totalDue
+    },
+    invoicedAtDate: invoice.attributes.invoicedAt,
+    dueDate: invoice.attributes.invoiceDueDate,
+    shippingAddress: {
+      ...shippingAddress.attributes,
+      country: shippingAddress.relationships.country.data.id
+    },
+    billingAddress: {
+      ...billingAddress.attributes,
+      country: billingAddress.relationships.country.data.id
+    },
+    items: formattedInvoiceItems
+  };
 }
 
 // This is called from `app/api/revalidate.ts` so providers can control revalidation logic.

@@ -6,7 +6,7 @@ export default function Orders({ orders, completed }: { orders: any[]; completed
   return (
     <div
       className={clsx('md:px-4', {
-        'mt-8 border-t border-slate-700 pt-8': completed
+        'mt-4 border-t border-slate-700 pt-4 md:mt-8 md:pt-8': completed
       })}
     >
       <h2 className="mb-4 text-2xl uppercase">{completed ? 'Completed' : 'Active'}</h2>
