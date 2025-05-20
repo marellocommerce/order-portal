@@ -39,6 +39,34 @@ export default function ProductGridItem({
 
   const showSpecialPrice = specialPriceFromCheck && specialPriceToCheck;
 
+  let isProductSalable = false;
+
+  if (inventoryData) {
+    const { qty, backorderAllowed, canPreOrder, onDemandAllowed, promises } = inventoryData;
+
+    const onHandPromise = promises.find((promise) => promise.type === 'onHandPromise');
+    const dropShipPromise = promises.find((promise) => promise.type === 'dropShipPromise');
+    const backOrderPromise = promises.find((promise) => promise.type === 'backOrderPromise');
+    const preOrderPromise = promises.find((promise) => promise.type === 'preOrderPromise');
+    const orderOnDemandPromise = promises.find(
+      (promise) => promise.type === 'orderOnDemandPromise'
+    );
+
+    const isOnHand = qty > 0;
+    const showOnHand = isOnHand && onHandPromise;
+    const canBeDropShipped = false;
+
+    const showDropShip = canBeDropShipped && dropShipPromise;
+    const showBackOrder = backorderAllowed && backOrderPromise;
+    const showPreOrder = canPreOrder && preOrderPromise;
+    const showOrderOnDemand = onDemandAllowed && orderOnDemandPromise;
+
+    isProductSalable =
+      showOnHand || showDropShip || showBackOrder || showPreOrder || showOrderOnDemand
+        ? true
+        : false;
+  }
+
   const handleQuantityChange = (e: React.ChangeEvent<HTMLInputElement>, id: string) => {
     const value = Number(e.target.value);
     if (value === 0) {
@@ -169,11 +197,12 @@ export default function ProductGridItem({
             handleChange={handleQuantityChange}
             id={id}
             value={productsToAdd.quantity}
+            availableForSale={isProductSalable}
           />
 
           <Suspense fallback={null}>
             <AddToCart
-              availableForSale={true}
+              availableForSale={isProductSalable}
               productsToAdd={[productsToAdd]}
               afterSubmit={resetQuantities}
               label={'Add'}

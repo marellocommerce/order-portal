@@ -29,9 +29,7 @@ export function ProductInventory({ inventoryData }: { inventoryData: InventoryDa
   const isOnHand = qty > 0;
   const showOnHand = isOnHand && onHandPromise;
   const canBeDropShipped = false;
-  // suppliers &&
-  // suppliers.length > 0 &&
-  // suppliers.some((supplier) => supplier.attributes.canDropship === true);
+
   const showDropShip = canBeDropShipped && dropShipPromise;
   const showBackOrder = backorderAllowed && backOrderPromise;
   const showPreOrder = canPreOrder && preOrderPromise;

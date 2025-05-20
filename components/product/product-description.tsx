@@ -35,6 +35,34 @@ export function ProductDescription({
     ? Date.now() < new Date(prices?.special_to?.date).getTime()
     : true;
 
+  let isProductSalable = false;
+
+  if (inventoryData) {
+    const { qty, backorderAllowed, canPreOrder, onDemandAllowed, promises } = inventoryData;
+
+    const onHandPromise = promises.find((promise) => promise.type === 'onHandPromise');
+    const dropShipPromise = promises.find((promise) => promise.type === 'dropShipPromise');
+    const backOrderPromise = promises.find((promise) => promise.type === 'backOrderPromise');
+    const preOrderPromise = promises.find((promise) => promise.type === 'preOrderPromise');
+    const orderOnDemandPromise = promises.find(
+      (promise) => promise.type === 'orderOnDemandPromise'
+    );
+
+    const isOnHand = qty > 0;
+    const showOnHand = isOnHand && onHandPromise;
+    const canBeDropShipped = false;
+
+    const showDropShip = canBeDropShipped && dropShipPromise;
+    const showBackOrder = backorderAllowed && backOrderPromise;
+    const showPreOrder = canPreOrder && preOrderPromise;
+    const showOrderOnDemand = onDemandAllowed && orderOnDemandPromise;
+
+    isProductSalable =
+      showOnHand || showDropShip || showBackOrder || showPreOrder || showOrderOnDemand
+        ? true
+        : false;
+  }
+
   const showSpecialPrice = specialPriceFromCheck && specialPriceToCheck;
 
   const [productsToAdd, setProductsToAdd] = useState<ProductToAdd>({ id: id, quantity: 1 });
@@ -167,6 +195,7 @@ export function ProductDescription({
           <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-1 xl:grid-cols-2">
             <QuantityStepper
               handleChange={handleQuantityChange}
+              availableForSale={isProductSalable}
               id={id}
               value={productsToAdd.quantity}
               isProductPage={true}
@@ -174,7 +203,7 @@ export function ProductDescription({
 
             <Suspense fallback={null}>
               <AddToCart
-                availableForSale={true}
+                availableForSale={isProductSalable}
                 productsToAdd={[productsToAdd]}
                 isProductPage={true}
                 afterSubmit={resetQuantities}

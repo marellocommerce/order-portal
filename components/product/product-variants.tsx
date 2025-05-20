@@ -126,6 +126,36 @@ export function ProductVariants({
 
           const productUnit = inventoryData?.productUnit;
 
+          let isProductSalable = false;
+
+          if (inventoryData) {
+            const { qty, backorderAllowed, canPreOrder, onDemandAllowed, promises } = inventoryData;
+
+            const onHandPromise = promises.find((promise) => promise.type === 'onHandPromise');
+            const dropShipPromise = promises.find((promise) => promise.type === 'dropShipPromise');
+            const backOrderPromise = promises.find(
+              (promise) => promise.type === 'backOrderPromise'
+            );
+            const preOrderPromise = promises.find((promise) => promise.type === 'preOrderPromise');
+            const orderOnDemandPromise = promises.find(
+              (promise) => promise.type === 'orderOnDemandPromise'
+            );
+
+            const isOnHand = qty > 0;
+            const showOnHand = isOnHand && onHandPromise;
+            const canBeDropShipped = false;
+
+            const showDropShip = canBeDropShipped && dropShipPromise;
+            const showBackOrder = backorderAllowed && backOrderPromise;
+            const showPreOrder = canPreOrder && preOrderPromise;
+            const showOrderOnDemand = onDemandAllowed && orderOnDemandPromise;
+
+            isProductSalable =
+              showOnHand || showDropShip || showBackOrder || showPreOrder || showOrderOnDemand
+                ? true
+                : false;
+          }
+
           return (
             <div
               key={sku}
@@ -166,7 +196,12 @@ export function ProductVariants({
                   {price ? <Price amount={priceWithDiscount} currencyCode={currency} /> : null}
                 </span>
               ) : null}
-              <QuantityStepper handleChange={handleQuantityChange} id={sku} value={quantity} />
+              <QuantityStepper
+                handleChange={handleQuantityChange}
+                id={sku}
+                value={quantity}
+                availableForSale={isProductSalable}
+              />
               {sku !== parentId ? (
                 <Link href={`/portal/product/${sku}`} className="btn btn-secondary">
                   View
