@@ -104,7 +104,7 @@ export default function MobileMenu({ menu }: { menu: MenuItem[] }) {
                         >
                           <Link
                             className="w-full"
-                            href={`/portal/search/${item.id}`}
+                            href={`/portal/catalog/${item.id}`}
                             onClick={closeMobileMenu}
                           >
                             {item.label}

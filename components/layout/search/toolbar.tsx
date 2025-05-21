@@ -5,16 +5,21 @@ import { Suspense } from 'react';
 export default function Toolbar({
   viewMode,
   setViewMode,
-  productCount
+  productCount,
+  totalCount
 }: {
   viewMode: string;
   setViewMode: (mode: string) => void;
   productCount: number;
+  totalCount?: number;
 }) {
   return (
     <Suspense>
       <div className="flex items-center border-b border-slate-500 px-0 py-2 md:p-4">
-        <span className="font-semibold uppercase">{productCount} products</span>
+        <p className="">
+          {'Showing'} <span className="font-bold">{productCount}</span> {'out of'}{' '}
+          <span className="font-bold">{totalCount}</span> {'products'}
+        </p>
         <div className="ml-auto flex gap-x-4">
           <button type="button" className="" onClick={() => setViewMode('grid')}>
             <LayoutGridIcon

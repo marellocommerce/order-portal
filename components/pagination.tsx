@@ -39,7 +39,7 @@ export default function Pagination({ currentPage, totalPages, basePath }: Pagina
     <nav aria-label="Pagination" className="flex items-center justify-center space-x-1">
       <PaginationLink
         disabled={currentPage === 1}
-        href={`${basePath}?page=${currentPage - 1}`}
+        href={`${basePath}${basePath.includes('search') ? '&' : '?'}page=${currentPage - 1}`}
         label="Prev"
       />
 
@@ -47,7 +47,7 @@ export default function Pagination({ currentPage, totalPages, basePath }: Pagina
         typeof page === 'number' ? (
           <PaginationLink
             key={i}
-            href={`${basePath}?page=${page}`}
+            href={`${basePath}${basePath.includes('search') ? '&' : '?'}page=${page}`}
             label={page.toString()}
             active={page === currentPage}
           />
@@ -60,7 +60,7 @@ export default function Pagination({ currentPage, totalPages, basePath }: Pagina
 
       <PaginationLink
         disabled={currentPage === totalPages}
-        href={`${basePath}?page=${currentPage + 1}`}
+        href={`${basePath}${basePath.includes('search') ? '&' : '?'}page=${currentPage + 1}`}
         label="Next"
       />
     </nav>

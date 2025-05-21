@@ -45,12 +45,6 @@ export default function TopMenu({
               />
             </Link>
           </div>
-          {/* Disable search until proper implementation */}
-          {/* <div className="hidden justify-center md:flex md:w-1/3">
-            <Suspense fallback={<SearchSkeleton />}>
-              <Search />
-            </Suspense>
-          </div> */}
           <div className="flex justify-end gap-x-4">
             <Customer customerData={customerData} />
           </div>

@@ -49,12 +49,17 @@ export default async function CategoryPage({
         <p className="py-3 text-lg">{`No products found in this collection`}</p>
       ) : (
         <>
-          <ProductGrid products={products} currency={currency} discount={discountPercentage} />
+          <ProductGrid
+            products={products}
+            currency={currency}
+            discount={discountPercentage}
+            totalCount={totalCount}
+          />
           {totalPages > 1 ? (
             <Pagination
               totalPages={totalPages}
               currentPage={page ? Number(page) : 1}
-              basePath={`/portal/search/` + params.collection}
+              basePath={`/portal/catalog/` + params.collection}
             />
           ) : null}
         </>

@@ -11,6 +11,8 @@ import MegaMenu from './mega-menu';
 import MegaMenuData from './mega-menu.json';
 import Cart from 'components/cart';
 import { Categories } from 'lib/marello/types';
+import Search from './search';
+import { SearchSkeleton } from './search';
 
 export default function BottomMenu({ categories, cart }: { categories: Categories; cart: any }) {
   const pathName = usePathname();
@@ -25,14 +27,14 @@ export default function BottomMenu({ categories, cart }: { categories: Categorie
           !isCustomerPortal ? 'sticky top-0 shadow-sm' : 'relative'
         )}
       >
-        <div className="flex w-full max-w-screen-2xl items-center justify-between px-4 py-2 md:py-0">
+        <div className="flex w-full max-w-screen-2xl flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-2 md:py-0">
           {categories.data.length ? (
             <>
               {/* <ul className="hidden gap-4 text-white md:flex md:items-center">
                 {categories.data.map((category: Category) => (
                   <li key={category.attributes.name}>
                     <Link
-                      href={`/portal/search/${category.id}`}
+                      href={`/portal/catalog/${category.id}`}
                       className="font-medium uppercase text-white"
                     >
                       {category.attributes.name}
@@ -47,7 +49,7 @@ export default function BottomMenu({ categories, cart }: { categories: Categorie
                       menu={categories.data.map((category) => {
                         return {
                           title: category.attributes.name,
-                          path: `/portal/search/${category.id}`
+                          path: `/portal/catalog/${category.id}`
                         };
                       })}
                     />
@@ -60,6 +62,11 @@ export default function BottomMenu({ categories, cart }: { categories: Categorie
               </div>
             </>
           ) : null}
+          {/* <div className="hidden justify-end gap-x-4 ml-auto md:flex md:w-1/4"> */}
+          <Suspense fallback={<SearchSkeleton />}>
+            <Search />
+          </Suspense>
+          {/* </div> */}
           <Cart cart={cart} />
         </div>
       </div>

@@ -202,6 +202,6 @@ export async function middleware(req: NextRequest) {
 // 🔹 Step 6: Middleware Matcher (Paths to Apply Middleware)
 export const config = {
   matcher: [
-    '/((?!_next/static|_next/image|__nextjs_original-stack-frame|favicon.ico|loading|api/*|images/).*)'
+    '/((?!_next/static|_next/image|__nextjs_original-stack-frame|favicon.ico|icon.ico|loading|api/*|images/|.well-known/).*)'
   ]
 };

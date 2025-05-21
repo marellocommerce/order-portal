@@ -734,6 +734,102 @@ export async function getCollectionProducts({
   };
 }
 
+export async function getSearchProducts({
+  query,
+  page = '1',
+  pageSize = '10'
+}: {
+  query?: string;
+  page?: string | number;
+  pageSize?: string | number;
+}) {
+  const token = await getAuthToken();
+
+  if (!token || !query) {
+    return {
+      products: [],
+      totalCount: 0
+    };
+  }
+
+  const salesChannelData = await getSalesChannelDetails();
+  const organization = salesChannelData?.organization;
+
+  const res = await fetch(
+    `${apiEndpoint}/rest/latest/search/advanced?query=select (text.barcode, text.sku) from (marello_product) where names like "${query}" or text sku like "${query}" or text barcode like "${query}"`,
+    {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/vnd.api+json',
+        Authorization: `Bearer ${token}`
+      }
+    }
+  );
+
+  if (!res.ok) {
+    return {
+      products: [],
+      totalCount: 0
+    };
+  }
+
+  const searchData = await res.json();
+
+  if (!searchData.data || searchData.data.length === 0) {
+    return {
+      products: [],
+      totalCount: 0
+    };
+  }
+
+  const totalCount = searchData?.count;
+
+  const productList = searchData.data.map((product: any) => {
+    return product?.selected_data?.sku;
+  });
+
+  const productRes = await fetch(
+    `${apiEndpoint}/marellofrontendproducts?filter[id]=${productList}&filter[organization]=${organization}&filter[saleschannels]=${saleschannel}&fields[marellofrontendproducts]=frontendData&page[number]=${page}&page[size]=${pageSize}&sort=id`,
+    {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/vnd.api+json',
+        Authorization: `Bearer ${token}`
+      }
+    }
+  );
+
+  if (!productRes.ok) {
+    return {
+      products: [],
+      totalCount: 0
+    };
+  }
+
+  const productData = await productRes.json();
+  if (!productData.data) {
+    return {
+      products: [],
+      totalCount: 0
+    };
+  }
+
+  // add domain to image_url
+  productData.data.forEach((product: any) => {
+    if (product.attributes.frontendData.image.media_url) {
+      product.attributes.frontendData.image.media_url = `${domain}${product.attributes.frontendData.image.media_url}`;
+    }
+  });
+
+  return {
+    products: productData.data.map((product: any) => ({
+      id: product.id,
+      ...product.attributes.frontendData
+    })),
+    totalCount: totalCount ? parseInt(totalCount) : 0
+  };
+}
+
 export async function getProducts(handle: string) {
   const token = await getAuthToken();
   if (!token) {
