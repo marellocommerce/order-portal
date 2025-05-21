@@ -756,7 +756,7 @@ export async function getSearchProducts({
   const organization = salesChannelData?.organization;
 
   const res = await fetch(
-    `${apiEndpoint}/rest/latest/search/advanced?query=select (text.barcode, text.sku) from (marello_product) where names like "${query}" or text sku like "${query}" or text barcode like "${query}"`,
+    `${apiEndpoint}/rest/latest/search/advanced?query=select text.sku from (marello_product) where names like "${query}" or text sku like "${query}" or text barcode like "${query}"`,
     {
       method: 'GET',
       headers: {

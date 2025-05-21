@@ -1,7 +1,7 @@
 'use client';
 
-import { useState } from 'react';
-import { SearchIcon } from 'lucide-react';
+import { useState, useRef } from 'react';
+import { SearchIcon, CircleXIcon } from 'lucide-react';
 import { createUrl } from 'lib/utils';
 import { useRouter, useSearchParams } from 'next/navigation';
 import clsx from 'clsx';
@@ -10,6 +10,7 @@ export default function Search() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [searchOpen, setSearchOpen] = useState(false);
+  const searchRef = useRef<HTMLInputElement>(null);
 
   const toggleSearch = () => {
     setSearchOpen(!searchOpen);
@@ -34,6 +35,12 @@ export default function Search() {
     router.push(createUrl('/portal/search', newParams));
   }
 
+  function clearSearchInput() {
+    if (searchRef.current) {
+      searchRef.current.value = '';
+    }
+  }
+
   return (
     <>
       <form
@@ -47,14 +54,17 @@ export default function Search() {
           key={searchParams?.get('q')}
           type="text"
           name="search"
+          ref={searchRef}
           placeholder="Search for products..."
           minLength={3}
           defaultValue={searchParams?.get('q') || ''}
           className="w-full rounded-lg border bg-white px-4 py-2 text-sm text-black placeholder:text-neutral-500"
         />
-        <div className="absolute right-0 top-0 mr-3 flex h-full items-center">
-          <SearchIcon className="h-4" />
-        </div>
+        <button type="button" onClick={clearSearchInput}>
+          <div className="absolute right-0 top-0 mr-3 flex h-full items-center">
+            <CircleXIcon className="h-4" />
+          </div>
+        </button>
       </form>
       <button
         className={clsx('', {
