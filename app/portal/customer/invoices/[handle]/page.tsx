@@ -1,15 +1,20 @@
 import { notFound } from 'next/navigation';
-import { getInvoiceDetails } from 'lib/marello';
+import { getInvoiceDetails, getSalesChannelDetails } from 'lib/marello';
 import Link from 'next/link';
 import Price from 'components/price';
 import { ChevronLeftIcon } from 'lucide-react';
 import clsx from 'clsx';
+import { getServerIntl } from 'utils/getServerIntl';
 
 export default async function InvoiceDetails({ params }: { params: { handle: string } }) {
   const invoiceDetails = await getInvoiceDetails(params.handle);
 
   if (!invoiceDetails) return notFound();
+  const salesChannelData = await getSalesChannelDetails();
+  const localeRaw = salesChannelData?.locale || 'en';
+  const locale = localeRaw.split('_')[0];
 
+  const intl = await getServerIntl(locale);
   const { invoiceNumber, orderId, invoicedAtDate, dueDate, items, totals, shippingAddress } =
     invoiceDetails;
 
@@ -27,16 +32,34 @@ export default async function InvoiceDetails({ params }: { params: { handle: str
             className="absolute bottom-full mb-2 ml-2 font-medium hover:underline md:mb-5"
           >
             <ChevronLeftIcon className="-ml-4 -mt-1 mr-2 inline-block h-4 w-4" />
-            Back to invoice overview
+            {intl.formatMessage({
+              id: 'customer.invoice.back',
+              defaultMessage: 'Back to invoice overview'
+            })}
           </Link>
         </div>
         <div className="grid gap-x-4 border-b border-slate-700 pb-4 md:px-4 md:pb-8 lg:grid-cols-2">
           <div>
-            <h2 className="text-2xl uppercase md:text-3xl">Invoice details</h2>
+            <h2 className="text-2xl uppercase md:text-3xl">
+              {intl.formatMessage({
+                id: 'customer.invoice.title',
+                defaultMessage: 'Invoice Details'
+              })}
+            </h2>
             <div className="mt-4 grid grid-cols-2 gap-x-4 gap-y-1 md:gap-y-2">
-              <div className="font-medium">Invoice number</div>
+              <div className="font-medium">
+                {intl.formatMessage({
+                  id: 'customer.invoice.number.label',
+                  defaultMessage: 'Invoice Number'
+                })}
+              </div>
               <div>{invoiceNumber}</div>
-              <div className="font-medium">Order number</div>
+              <div className="font-medium">
+                {intl.formatMessage({
+                  id: 'customer.invoice.orderNumber.label',
+                  defaultMessage: 'Order Number'
+                })}
+              </div>
               <div>
                 <Link
                   className="text-blue-500 hover:underline"
@@ -45,7 +68,12 @@ export default async function InvoiceDetails({ params }: { params: { handle: str
                   {orderId}
                 </Link>
               </div>
-              <div className="font-medium">Invoice date</div>
+              <div className="font-medium">
+                {intl.formatMessage({
+                  id: 'customer.invoice.date.label',
+                  defaultMessage: 'Invoice Date'
+                })}
+              </div>
               <div>
                 {new Date(invoicedAtDate).toLocaleDateString('en-US', {
                   month: 'short',
@@ -53,7 +81,12 @@ export default async function InvoiceDetails({ params }: { params: { handle: str
                   year: 'numeric'
                 })}
               </div>
-              <div className="font-medium">Due date</div>
+              <div className="font-medium">
+                {intl.formatMessage({
+                  id: 'customer.invoice.dueDate.label',
+                  defaultMessage: 'Due Date'
+                })}
+              </div>
               <div
                 className={clsx('', {
                   'text-red-500': dueDateObj < today && Number(totals.totalDue) > 0
@@ -65,7 +98,12 @@ export default async function InvoiceDetails({ params }: { params: { handle: str
                   year: 'numeric'
                 })}
               </div>
-              <div className="font-medium">Invoice Address</div>
+              <div className="font-medium">
+                {intl.formatMessage({
+                  id: 'customer.invoice.shippingAddress.label',
+                  defaultMessage: 'Invoice Date'
+                })}
+              </div>
               <div>
                 {shippingAddress.street}, {shippingAddress.postalCode} {shippingAddress.city},{' '}
                 {shippingAddress.country}
@@ -75,14 +113,44 @@ export default async function InvoiceDetails({ params }: { params: { handle: str
         </div>
         {items.length > 0 && (
           <div className="mt-4 border-b border-slate-700 pb-8 md:mt-8 md:px-4">
-            <h2 className="mb-4 text-2xl uppercase md:text-3xl">Invoice Items</h2>
+            <h2 className="mb-4 text-2xl uppercase md:text-3xl">
+              {intl.formatMessage({
+                id: 'customer.invoice.items.title',
+                defaultMessage: 'Invoice Items'
+              })}
+            </h2>
             <div className="flex flex-col gap-y-4 md:gap-y-2">
               <div className="hidden w-full grid-cols-[2fr_2fr_1fr_1fr_1fr] gap-x-16 text-left font-medium md:grid">
-                <div>SKU</div>
-                <div>Product Name</div>
-                <div>Quantity</div>
-                <div className="text-right">Price / Unit</div>
-                <div className="text-right">Total</div>
+                <div>
+                  {intl.formatMessage({
+                    id: 'customer.invoice.items.sku',
+                    defaultMessage: 'SKU'
+                  })}
+                </div>
+                <div>
+                  {intl.formatMessage({
+                    id: 'customer.invoice.items.name',
+                    defaultMessage: 'Product Name'
+                  })}
+                </div>
+                <div>
+                  {intl.formatMessage({
+                    id: 'quantity',
+                    defaultMessage: 'Quantity'
+                  })}
+                </div>
+                <div className="text-right">
+                  {intl.formatMessage({
+                    id: 'pricing.perUnit.label',
+                    defaultMessage: 'Price / Unit'
+                  })}
+                </div>
+                <div className="text-right">
+                  {intl.formatMessage({
+                    id: 'pricing.total.label',
+                    defaultMessage: 'Total'
+                  })}
+                </div>
               </div>
 
               {items.map((item: any) => (
@@ -92,19 +160,39 @@ export default async function InvoiceDetails({ params }: { params: { handle: str
                     className="grid items-center gap-x-16 gap-y-1 font-light md:grid-cols-[2fr_2fr_1fr_1fr_1fr] md:gap-y-2"
                   >
                     <div className="flex justify-between">
-                      <span className="font-medium md:hidden">SKU</span>
+                      <span className="font-medium md:hidden">
+                        {intl.formatMessage({
+                          id: 'customer.invoice.items.sku',
+                          defaultMessage: 'SKU'
+                        })}
+                      </span>
                       {item.sku}
                     </div>
                     <div className="flex justify-between">
-                      <span className="font-medium md:hidden">Product Name</span>
+                      <span className="font-medium md:hidden">
+                        {intl.formatMessage({
+                          id: 'customer.invoice.items.name',
+                          defaultMessage: 'Product Name'
+                        })}
+                      </span>
                       {item.name}
                     </div>
                     <div className="flex justify-between">
-                      <span className="font-medium md:hidden">Quantity</span>
+                      <span className="font-medium md:hidden">
+                        {intl.formatMessage({
+                          id: 'quantity',
+                          defaultMessage: 'Quantity'
+                        })}
+                      </span>
                       {item.quantity}
                     </div>
                     <div className="flex justify-between text-right md:justify-end">
-                      <span className="font-medium md:hidden">Price / Unit</span>
+                      <span className="font-medium md:hidden">
+                        {intl.formatMessage({
+                          id: 'pricing.perUnit.label',
+                          defaultMessage: 'Price / Unit'
+                        })}
+                      </span>
                       <Price
                         amount={item?.price}
                         currencyCode={'EUR'}
@@ -112,7 +200,12 @@ export default async function InvoiceDetails({ params }: { params: { handle: str
                       />
                     </div>
                     <div className="flex justify-between text-right font-medium md:justify-end">
-                      <span className="font-medium md:hidden">Total</span>
+                      <span className="font-medium md:hidden">
+                        {intl.formatMessage({
+                          id: 'pricing.total.label',
+                          defaultMessage: 'Total'
+                        })}
+                      </span>
                       <Price
                         amount={item?.rowTotalInclTax}
                         currencyCode={'EUR'}
@@ -128,7 +221,12 @@ export default async function InvoiceDetails({ params }: { params: { handle: str
         {totals && (
           <div className="mt-8 lg:pr-4">
             <div className="grid w-full grid-cols-[repeat(2,minmax(0,max-content))] justify-end gap-x-8 gap-y-2 text-left">
-              <div className="text-right font-medium">Subtotal</div>
+              <div className="text-right font-medium">
+                {intl.formatMessage({
+                  id: 'pricing.subtotal.label',
+                  defaultMessage: 'Subtotal'
+                })}
+              </div>
               <div className="text-right">
                 <Price
                   amount={totals.subtotal}
@@ -136,7 +234,12 @@ export default async function InvoiceDetails({ params }: { params: { handle: str
                   currencyCodeClassName="hidden @[275px]/label:inline"
                 />
               </div>
-              <div className="text-right font-medium">Tax</div>
+              <div className="text-right font-medium">
+                {intl.formatMessage({
+                  id: 'pricing.tax.label',
+                  defaultMessage: 'Tax'
+                })}
+              </div>
               <div className="text-right">
                 <Price
                   amount={totals.totalTax}
@@ -144,7 +247,12 @@ export default async function InvoiceDetails({ params }: { params: { handle: str
                   currencyCodeClassName="hidden @[275px]/label:inline"
                 />
               </div>
-              <div className="text-right font-medium">Shipping</div>
+              <div className="text-right font-medium">
+                {intl.formatMessage({
+                  id: 'pricing.shipping.label',
+                  defaultMessage: 'Shipping'
+                })}
+              </div>
               <div className="text-right">
                 <Price
                   amount={totals.shipping ? totals.shipping : 0}
@@ -152,7 +260,12 @@ export default async function InvoiceDetails({ params }: { params: { handle: str
                   currencyCodeClassName="hidden @[275px]/label:inline"
                 />
               </div>
-              <div className="text-right text-xl font-medium">Grand Total</div>
+              <div className="text-right text-xl font-medium">
+                {intl.formatMessage({
+                  id: 'pricing.grandTotal.label',
+                  defaultMessage: 'Grand Total'
+                })}
+              </div>
               <div className="text-right text-xl font-medium">
                 <Price
                   amount={totals.grandTotal}
@@ -160,7 +273,12 @@ export default async function InvoiceDetails({ params }: { params: { handle: str
                   currencyCodeClassName="hidden @[275px]/label:inline"
                 />
               </div>
-              <div className="text-right font-medium">Total paid</div>
+              <div className="text-right font-medium">
+                {intl.formatMessage({
+                  id: 'pricing.totalPaid.label',
+                  defaultMessage: 'Total Paid'
+                })}
+              </div>
               <div className="text-right">
                 <Price
                   amount={totals.totalPaid ? totals.totalPaid : 0}
@@ -168,7 +286,12 @@ export default async function InvoiceDetails({ params }: { params: { handle: str
                   currencyCodeClassName="hidden @[275px]/label:inline"
                 />
               </div>
-              <div className="text-right font-medium">Total due</div>
+              <div className="text-right font-medium">
+                {intl.formatMessage({
+                  id: 'pricing.totalDue.label',
+                  defaultMessage: 'Total Due'
+                })}
+              </div>
               <div
                 className={clsx('text-right', {
                   'text-red-500': new Date(dueDate) < new Date() && Number(totals.totalDue) > 0

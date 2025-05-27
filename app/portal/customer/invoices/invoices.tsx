@@ -1,7 +1,10 @@
+'use client';
+
 import Price from 'components/price';
 import clsx from 'clsx';
 import Link from 'next/link';
 import { ChevronRightIcon } from 'lucide-react';
+import { useIntl } from 'react-intl';
 
 export default function Invoices({
   invoices,
@@ -12,23 +15,56 @@ export default function Invoices({
   completed?: boolean;
   hasOpenInvoices?: boolean;
 }) {
+  const intl = useIntl();
   return (
     <div
       className={clsx('md:px-4', {
         'mt-4 border-t border-slate-700 pt-4 md:mt-8 md:pt-8': completed && hasOpenInvoices
       })}
     >
-      <h2 className="mb-4 text-2xl uppercase">{completed ? 'Completed' : 'Open'}</h2>
+      <h2 className="mb-4 text-2xl uppercase">
+        {completed
+          ? intl.formatMessage({ id: 'customer.invoices.completed', defaultMessage: 'Completed' })
+          : intl.formatMessage({ id: 'customer.invoices.open', defaultMessage: 'Open' })}
+      </h2>
       <div className="flex w-full flex-col gap-y-4 md:gap-y-2">
         <div className="hidden grid-cols-[1fr_1fr_1fr_1fr_0.75fr_0.75fr_0.75fr_128px] gap-x-6 font-medium md:grid">
-          <div>Invoice number</div>
-          <div>Order Number</div>
-          <div>Invoice date</div>
-          <div>Invoice due</div>
-          <div className="text-right">Total</div>
-          <div className="text-right">Total paid</div>
-          <div className="text-right">Total due</div>
-          <div className="sr-only">View</div>
+          <div>
+            {intl.formatMessage({
+              id: 'customer.invoices.items.number',
+              defaultMessage: 'Invoice Number'
+            })}
+          </div>
+          <div>
+            {intl.formatMessage({
+              id: 'customer.invoices.items.orderNumber',
+              defaultMessage: 'Order Number'
+            })}
+          </div>
+          <div>
+            {intl.formatMessage({
+              id: 'customer.invoices.items.date',
+              defaultMessage: 'Invoice Date'
+            })}
+          </div>
+          <div>
+            {intl.formatMessage({
+              id: 'customer.invoices.items.dueDate',
+              defaultMessage: 'Due Date'
+            })}
+          </div>
+          <div className="text-right">
+            {intl.formatMessage({ id: 'pricing.total.label', defaultMessage: 'Total' })}
+          </div>
+          <div className="text-right">
+            {intl.formatMessage({ id: 'pricing.paid.label', defaultMessage: 'Paid' })}
+          </div>
+          <div className="text-right">
+            {intl.formatMessage({ id: 'pricing.due.label', defaultMessage: 'Due' })}
+          </div>
+          <div className="sr-only">
+            {intl.formatMessage({ id: 'customer.invoices.items.view', defaultMessage: 'View' })}
+          </div>
         </div>
         {invoices.map((invoice: any) => {
           const invoiceDate = new Date(invoice?.attributes?.invoicedAt);
@@ -48,11 +84,21 @@ export default function Invoices({
               className="relative grid items-center gap-x-6 gap-y-1 pr-8 md:grid-cols-[1fr_1fr_1fr_1fr_0.75fr_0.75fr_0.75fr_128px] md:pr-0"
             >
               <div className="flex justify-between">
-                <span className="font-medium md:hidden">Invoice number</span>
+                <span className="font-medium md:hidden">
+                  {intl.formatMessage({
+                    id: 'customer.invoices.items.number',
+                    defaultMessage: 'Invoice Number'
+                  })}
+                </span>
                 {invoice?.attributes?.invoiceNumber}
               </div>
               <div className="flex justify-between">
-                <span className="font-medium md:hidden">Order number</span>
+                <span className="font-medium md:hidden">
+                  {intl.formatMessage({
+                    id: 'customer.invoices.items.orderNumber',
+                    defaultMessage: 'Order Number'
+                  })}
+                </span>
                 <Link
                   className="text-blue-500 hover:underline"
                   href={`/portal/customer/orders/${orderId}`}
@@ -61,7 +107,12 @@ export default function Invoices({
                 </Link>
               </div>
               <div className="flex justify-between">
-                <span className="font-medium md:hidden">Invoice date</span>
+                <span className="font-medium md:hidden">
+                  {intl.formatMessage({
+                    id: 'customer.invoices.items.date',
+                    defaultMessage: 'Invoice Date'
+                  })}
+                </span>
                 {invoiceDate.toLocaleDateString('en-US', {
                   month: 'short',
                   day: 'numeric',
@@ -69,7 +120,12 @@ export default function Invoices({
                 })}
               </div>
               <div className="flex justify-between">
-                <span className="font-medium md:hidden">Invoice due</span>
+                <span className="font-medium md:hidden">
+                  {intl.formatMessage({
+                    id: 'customer.invoices.items.dueDate',
+                    defaultMessage: 'Due Date'
+                  })}
+                </span>
                 <span
                   className={clsx('', {
                     'text-red-500': invoiceDueDate < today && !completed
@@ -83,19 +139,25 @@ export default function Invoices({
                 </span>
               </div>
               <div className="flex justify-between md:justify-end">
-                <span className="font-medium md:hidden">Total</span>
+                <span className="font-medium md:hidden">
+                  {intl.formatMessage({ id: 'pricing.total.label', defaultMessage: 'Total' })}
+                </span>
                 {invoiceTotal && (
                   <Price amount={invoiceTotal} currencyCode="EUR" className="text-right" />
                 )}
               </div>
               <div className="flex justify-between md:justify-end">
-                <span className="font-medium md:hidden">Total paid</span>
+                <span className="font-medium md:hidden">
+                  {intl.formatMessage({ id: 'pricing.paid.label', defaultMessage: 'Paid' })}
+                </span>
                 {invoiceTotalPaid && (
                   <Price amount={invoiceTotalPaid} currencyCode="EUR" className="text-right" />
                 )}
               </div>
               <div className="flex justify-between md:justify-end">
-                <span className="font-medium md:hidden">Total due</span>
+                <span className="font-medium md:hidden">
+                  {intl.formatMessage({ id: 'pricing.due.label', defaultMessage: 'Due' })}
+                </span>
                 <span
                   className={clsx('', {
                     'text-red-500': invoiceTotalDue > 0 && !completed
@@ -115,7 +177,12 @@ export default function Invoices({
                 href={`/portal/customer/invoices/${invoice.id}`}
               >
                 <ChevronRightIcon className="h-6 w-6 md:hidden" />
-                <span className="hidden md:block">View</span>
+                <span className="hidden md:block">
+                  {intl.formatMessage({
+                    id: 'customer.invoices.items.view',
+                    defaultMessage: 'View'
+                  })}
+                </span>
               </Link>
             </div>
           );

@@ -8,6 +8,7 @@ import { QuantityConfirm } from 'components/cart/quantity-confirm';
 import { ChevronDownIcon } from 'lucide-react';
 import Price from 'components/price';
 import Link from 'next/link';
+import { useIntl } from 'react-intl';
 
 export default function Item({
   item,
@@ -30,6 +31,8 @@ export default function Item({
   const prices = item?.productData?.prices;
   const unit = item?.productData?.inventoryData?.productUnit;
   const variantAttributes = item?.productData?.variantAttributes;
+  const intl = useIntl();
+
   return (
     <div className="relative grid grid-cols-[64px_1fr] items-start gap-2 border-slate-500 pb-4 text-sm font-light md:grid-cols-[3fr_1.5fr_200px_1fr_24px] md:gap-6 md:border-none md:pb-0 md:text-base [&:not(:last-child)]:border-b">
       <div className="col-span-2 grid grid-cols-[64px_1fr] gap-2 md:col-span-1 md:grid-cols-[80px_1fr]">
@@ -67,7 +70,15 @@ export default function Item({
                 type="button"
                 onClick={() => setShowAdditionalAttributes(!showAdditionalAttributes)}
               >
-                {showAdditionalAttributes ? 'Hide details' : 'Show details'}
+                {showAdditionalAttributes
+                  ? intl.formatMessage({
+                      id: 'shoppingList.item.hideDetails',
+                      defaultMessage: 'Hide details'
+                    })
+                  : intl.formatMessage({
+                      id: 'shoppingList.item.showDetails',
+                      defaultMessage: 'Show details'
+                    })}
                 <ChevronDownIcon
                   className={`ml-1 h-4 w-4 transition-all ${showAdditionalAttributes ? '-rotate-180' : ''}`}
                 />

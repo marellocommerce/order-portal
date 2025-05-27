@@ -9,6 +9,7 @@ import { Fragment, useEffect, useRef, useState } from 'react';
 import { Dialog, Transition } from '@headlessui/react';
 import LoadingDots from 'components/loading-dots';
 import toast from 'react-hot-toast';
+import { useIntl } from 'react-intl';
 
 function CreateCartButton() {
   const { pending } = useFormStatus();
@@ -44,6 +45,7 @@ export function CreateCart({
   const searchParams = useSearchParams();
   const formRef = useRef<HTMLFormElement>(null); // Create a ref for the form
   const [isOpen, setIsOpen] = useState(false);
+  const intl = useIntl();
 
   useEffect(() => {
     if (state && state.success) {
@@ -58,10 +60,16 @@ export function CreateCart({
       <button
         type="button"
         onClick={() => setIsOpen(true)}
-        aria-label="Create shopping list"
+        aria-label={intl.formatMessage({
+          id: 'shoppingList.create.label',
+          defaultMessage: 'Create Shopping List'
+        })}
         className={'btn btn-primary h-12'}
       >
-        Create cart
+        {intl.formatMessage({
+          id: 'shoppingList.create.label',
+          defaultMessage: 'Create Shopping List'
+        })}
       </button>
       <Transition show={isOpen}>
         <Dialog onClose={() => setIsOpen(false)} className="relative z-50">

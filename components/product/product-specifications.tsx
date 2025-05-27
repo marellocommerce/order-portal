@@ -1,7 +1,17 @@
+'use client';
+
+import { useIntl } from 'react-intl';
+
 export function ProductSpecifications() {
+  const intl = useIntl();
   return (
     <div className="lg:col-span-6">
-      <h2 className="mb-4 text-3xl uppercase">Specifications</h2>
+      <h2 className="mb-4 text-3xl uppercase">
+        {intl.formatMessage({
+          id: 'product.specifications.title',
+          defaultMessage: 'Specifications'
+        })}
+      </h2>
       <ul className="flex flex-col gap-y-2 rounded-lg bg-slate-100 p-4">
         <li className="flex justify-between leading-8 md:grid md:grid-cols-[1fr_4fr]">
           <span className="font-medium">Certification</span>

@@ -6,16 +6,17 @@ import { Settings2 } from 'lucide-react';
 import { SettingsForm } from 'components/widgets/invoices/settings-form';
 import Price from 'components/price';
 import clsx from 'clsx';
+import { useIntl } from 'react-intl';
 
 const Card = ({ items }: { items: any[] }) => {
   const settings = {
-    amountToShow: items.length > 10 ? 10 : items.length
+    amountToShow: items?.length > 10 ? 10 : items?.length
   };
   const [settingsState, setSettingsState] = useState(settings);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const contentRef = useRef<HTMLDivElement | null>(null);
   const [height, setHeight] = useState(0);
-
+  const intl = useIntl();
   useEffect(() => {
     if (settingsOpen && contentRef.current) {
       setHeight(contentRef.current.scrollHeight);
@@ -31,13 +32,21 @@ const Card = ({ items }: { items: any[] }) => {
   return (
     <div className={clsx('card flex w-full', settingsOpen ? 'gap-y-2' : '')}>
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-2xl uppercase">Open Invoices</h2>
+        <h2 className="text-2xl uppercase">
+          {intl.formatMessage({
+            id: 'widgets.invoices.title',
+            defaultMessage: 'Open invoices'
+          })}
+        </h2>
         <div className="flex gap-x-2">
           <button type="button" onClick={() => setSettingsOpen(!settingsOpen)}>
             <Settings2 className="h-6 w-6 stroke-1" />
           </button>
           <Link href={'/portal/customer/invoices'} className="btn-small btn-secondary">
-            View all
+            {intl.formatMessage({
+              id: 'widgets.viewAll',
+              defaultMessage: 'View all'
+            })}
           </Link>
         </div>
         <div
@@ -70,7 +79,12 @@ const Card = ({ items }: { items: any[] }) => {
                     <Price currencyCode="EUR" amount={item.grandTotal} />
                   </div>
                   <div className="grid grid-cols-2 gap-y-1 text-sm md:w-2/3">
-                    <span className="font-medium">Invoice date</span>
+                    <span className="font-medium">
+                      {intl.formatMessage({
+                        id: 'widgets.invoices.items.invoiceDate',
+                        defaultMessage: 'Invoice date'
+                      })}
+                    </span>
                     <span>
                       {new Date(item.invoicedAt).toLocaleString('en-US', {
                         month: 'short',
@@ -78,7 +92,12 @@ const Card = ({ items }: { items: any[] }) => {
                         year: 'numeric'
                       })}
                     </span>
-                    <span className="font-medium">Due date</span>
+                    <span className="font-medium">
+                      {intl.formatMessage({
+                        id: 'widgets.invoices.items.dueDate',
+                        defaultMessage: 'Due date'
+                      })}
+                    </span>
                     <span
                       className={clsx('', {
                         'text-red-500': dueDate < today
@@ -97,7 +116,10 @@ const Card = ({ items }: { items: any[] }) => {
                     href={`/portal/customer/invoices/${item.id}`}
                     className="btn-small btn-secondary"
                   >
-                    View
+                    {intl.formatMessage({
+                      id: 'widgets.items.view',
+                      defaultMessage: 'View'
+                    })}
                   </Link>
                 </div>
               </div>

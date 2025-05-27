@@ -1,0 +1,421 @@
+{
+  "shoppingList": {
+    "title": "Shopping lists",
+    "create": {
+      "label": "Create Shopping List"
+    },
+    "current": {
+      "label": "Current"
+    },
+    "form": {
+      "shippingAddress": {
+        "label": "Shipping Address",
+        "placeholder": "Select a shipping address"
+      },
+      "shippingDate": {
+        "label": "Shipping Date",
+        "placeholder": "dd-mm-yyyy"
+      },
+      "poNumber": {
+        "label": "PO Number",
+        "placeholder": "Enter your PO number"
+      },
+      "orderNote": {
+        "label": "Order Note",
+        "placeholder": "Leave a note for your vendor"
+      },
+      "placeOrderButton": {
+        "label": "Place Order"
+      }
+    },
+    "item": {
+      "showDetails": "Show details",
+      "hideDetails": "Hide details"
+    }
+  },
+  "customer": {
+    "contact": "Contact",
+    "quickOrder": "Quick order",
+    "form": {
+      "button": {
+        "text": "Submit"
+      }
+    },
+    "account": {
+      "title": "Account Information",
+      "details": {
+        "title": "Personal details"
+      },
+      "company": {
+        "title": "Company details",
+        "number": {
+          "label": "Company Number"
+        },
+        "taxNumber": {
+          "label": "Tax number"
+        },
+        "discount": {
+          "label": "Discount"
+        },
+        "paymentTerm": {
+          "label": "Payment Term",
+          "value": "{paymentTerm} days"
+        }
+      }
+    },
+    "addressbook": {
+      "title": "Address Book",
+      "notFound": "No addresses found."
+    },
+    "collections": {
+      "title": "Collections"
+    },
+    "myAccount": {
+      "title": "My Account"
+    },
+    "invoices": {
+      "title": "Invoices",
+      "notFound": "No invoices found.",
+      "open": "Open",
+      "completed": "Completed",
+      "items": {
+        "number": "Invoice Number",
+        "orderNumber": "Order Number",
+        "date": "Invoice Date",
+        "dueDate": "Due Date",
+        "view": "View"
+      }
+    },
+    "invoice": {
+      "title": "Invoice Details",
+      "notFound": "Invoice not found.",
+      "back": "Back to invoice overview",
+      "items": {
+        "title": "Invoice Items",
+        "name": "Product Name",
+        "sku": "SKU"
+      },
+      "number": {
+        "label": "Invoice Number"
+      },
+      "orderNumber": {
+        "label": "Order Number"
+      },
+      "shippingAddress": {
+        "label": "Shipping Address"
+      },
+      "date": {
+        "label": "Invoice Date"
+      },
+      "dueDate": {
+        "label": "Due Date"
+      }
+    },
+    "menu": {
+      "dashboard": {
+        "label": "Dashboard"
+      },
+      "profile": {
+        "label": "My Profile"
+      },
+      "addressBook": {
+        "label": "Address Book"
+      },
+      "users": {
+        "label": "Users"
+      },
+      "shoppingLists": {
+        "label": "Shopping Lists"
+      },
+      "orders": {
+        "label": "Orders"
+      },
+      "orderedProducts": {
+        "label": "Ordered Products"
+      },
+      "invoices": {
+        "label": "Invoices"
+      },
+      "collections": {
+        "label": "Collections"
+      }
+    },
+    "orders": {
+      "title": "Orders",
+      "notFound": "No orders found.",
+      "active": "Active",
+      "completed": "Completed",
+      "items": {
+        "id": "Order ID",
+        "date": "Order Date",
+        "status": "Status",
+        "shippingAddress": "Shipping Address",
+        "total": "Total",
+        "view": "View"
+      }
+    },
+    "order": {
+      "title": "Order Details",
+      "notFound": "Order not found.",
+      "back": "Back to order overview",
+      "items": {
+        "title": "Order Items",
+        "name": "Product Name",
+        "sku": "SKU",
+        "status": "Status",
+        "total": "Total",
+        "reorder": "Re-order"
+      },
+      "number": {
+        "label": "Order Number"
+      },
+      "shippingAddress": {
+        "label": "Shipping Address"
+      },
+      "date": {
+        "label": "Order Date"
+      },
+      "status": {
+        "label": "Status"
+      }
+    },
+    "orderedProducts": {
+      "title": "Ordered Products"
+    },
+    "shoppinglists": {
+      "title": "Shopping Lists",
+      "notFound": "No shopping lists found.",
+      "items": {
+        "id": "ID",
+        "label": "Label",
+        "current": "Current",
+        "view": "View"
+      }
+    },
+    "signOut": {
+      "label": "Sign out"
+    },
+    "users": {
+      "title": "Users",
+      "notFound": "No users found."
+    }
+  },
+  "pricing": {
+    "perUnit": {
+      "label": "Price / Unit"
+    },
+    "netPrice": {
+      "label": "Net Price"
+    },
+    "totalPrice": {
+      "label": "Total Price"
+    },
+    "subtotal": {
+      "label": "Subtotal"
+    },
+    "tax": {
+      "label": "Tax"
+    },
+    "total": {
+      "label": "Total"
+    },
+    "shipping": {
+      "label": "Shipping"
+    },
+    "grandTotal": {
+      "label": "Grand Total"
+    },
+    "paid": {
+      "label": "Paid"
+    },
+    "due": {
+      "label": "Due"
+    },
+    "totalPaid": {
+      "label": "Total Paid"
+    },
+    "totalDue": {
+      "label": "Total Due"
+    },
+    "msrp": {
+      "label": "MSRP"
+    }
+  },
+  "product": {
+    "name": "Product Name",
+    "sku": "SKU",
+    "description": "Description",
+    "addToCart": {
+      "label": "Add to Cart"
+    },
+    "addToWishlist": {
+      "label": "Add to Wishlist"
+    },
+    "assets": {
+      "title": "Assets",
+      "items": {
+        "name": "Name",
+        "type": "Type",
+        "view": "View",
+        "download": "Download"
+      }
+    },
+    "details": {
+      "title": "Product Details",
+      "notFound": "Product not found."
+    },
+    "inventory": {
+      "shipping": "Shipping",
+      "estimatedShipping": "Est. Shipping"
+    },
+    "specifications": {
+      "title": "Specifications"
+    },
+    "toolbar": {
+      "productCount": "Showing <b>{count}</b> out of <b>{total}</b> products"
+    },
+    "unit": {
+      "label": "Unit"
+    },
+    "variants": {
+      "title": "Variants"
+    },
+    "view": {
+      "label": "View"
+    },
+    "viewDetails": {
+      "label": "View details"
+    }
+  },
+  "quantity": "Quantity",
+  "homepage": {
+    "widgets": {
+      "ordersAndShipments": {
+        "title": "Orders & Shipments"
+      },
+      "ordering": {
+        "title": "Ordering"
+      },
+      "information": {
+        "title": "Information"
+      }
+    }
+  },
+  "search": {
+    "title": "Search",
+    "placeholder": "Search for products..."
+  },
+  "contact": {
+    "title": "Contact us"
+  },
+  "login": {
+    "portal": {
+      "title": "Portal",
+      "subtitle": "Fast, easy, self-service",
+      "description": "One centralized platform for placing orders, tracking their status, and accessing all your essential documents - tracking numbers, recent orders, ordered products, invoices - and a complete library of product resources like descriptions, photos, videos, technical notices, and more."
+    },
+    "register": {
+      "text": "Don't have an account?",
+      "button": "Register"
+    },
+    "form": {
+      "username": {
+        "label": "Username",
+        "placeholder": "Username"
+      },
+      "password": {
+        "label": "Password",
+        "placeholder": "Password"
+      },
+      "button": "Log in"
+    },
+    "forgotDetails": "Forgot your username or password? Click <link>here</link>."
+  },
+  "details": {
+    "title": "Your details"
+  },
+  "name": {
+    "label": "Name",
+    "placeholder": "Enter your name"
+  },
+  "namePrefix": {
+    "label": "Name Prefix",
+    "placeholder": "Enter your name prefix"
+  },
+  "firstName": {
+    "label": "First Name",
+    "placeholder": "Enter your first name"
+  },
+  "middleName": {
+    "label": "Middle Name",
+    "placeholder": "Enter your middle name"
+  },
+  "lastName": {
+    "label": "Last Name",
+    "placeholder": "Enter your last name"
+  },
+  "nameSuffix": {
+    "label": "Name Suffix",
+    "placeholder": "Enter your name suffix"
+  },
+  "email": {
+    "label": "Email",
+    "placeholder": "Enter your email address"
+  },
+  "phone": {
+    "label": "Phone",
+    "placeholder": "Enter your phone number"
+  },
+  "category": {
+    "label": "Category",
+    "placeholder": "Select a category"
+  },
+  "subject": {
+    "label": "Subject",
+    "placeholder": "Enter the subject"
+  },
+  "message": {
+    "title": "Message"
+  },
+  "description": {
+    "label": "Message",
+    "placeholder": "Enter your message"
+  },
+  "submit": {
+    "label": "Submit"
+  },
+  "widgets": {
+    "viewAll": "View all",
+    "items": {
+      "view": "View"
+    },
+    "contact": {
+      "title": "Contact us"
+    },
+    "invoices": {
+      "title": "Open invoices",
+      "noInvoices": "No open invoices found.",
+      "items": {
+        "invoiceDate": "Invoice date",
+        "dueDate": "Due date"
+      }
+    },
+    "newProducts": {
+      "title": "New products"
+    },
+    "orders": {
+      "title": "Active orders",
+      "noOrders": "No active orders found."
+    },
+    "shipments": {
+      "title": "Shipments",
+      "noShipments": "No shipments found.",
+      "shipped": {
+        "label": "Shipped: "
+      }
+    },
+    "shoppingLists": {
+      "title": "Shopping lists"
+    }
+  }
+}

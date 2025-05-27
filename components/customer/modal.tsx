@@ -4,13 +4,80 @@ import { Dialog, Transition } from '@headlessui/react';
 import { Fragment, useState } from 'react';
 import CloseMenu from './close-menu';
 import OpenMenu from './open-menu';
-import Menu from 'components/customer/menu.json';
 import LogoutButton from 'components/layout/navbar/customer/logout-button';
+import { useIntl } from 'react-intl';
 
 export default function CustomerModal({ customer }: { customer: any }) {
   const [isOpen, setIsOpen] = useState(false);
   const openCustomerMenu = () => setIsOpen(true);
   const closeCustomerMenu = () => setIsOpen(false);
+  const intl = useIntl();
+
+  const menu = [
+    {
+      label: intl.formatMessage({
+        id: 'customer.menu.dashboard.label',
+        defaultMessage: 'Dashboard'
+      }),
+      href: '/portal/customer/dashboard'
+    },
+    {
+      label: intl.formatMessage({
+        id: 'customer.menu.profile.label',
+        defaultMessage: 'My Profile'
+      }),
+      href: '/portal/customer/info'
+    },
+    {
+      label: intl.formatMessage({
+        id: 'customer.menu.addressBook.label',
+        defaultMessage: 'Address book'
+      }),
+      href: '/portal/customer/addressbook'
+    },
+    {
+      label: intl.formatMessage({
+        id: 'customer.menu.users.label',
+        defaultMessage: 'Users'
+      }),
+      href: '/portal/customer/users'
+    },
+    {
+      label: intl.formatMessage({
+        id: 'customer.menu.shoppingLists.label',
+        defaultMessage: 'Shopping Lists'
+      }),
+      href: '/portal/customer/shoppinglists'
+    },
+    {
+      label: intl.formatMessage({
+        id: 'customer.menu.orders.label',
+        defaultMessage: 'Orders'
+      }),
+      href: '/portal/customer/orders'
+    },
+    {
+      label: intl.formatMessage({
+        id: 'customer.menu.orderedProducts.label',
+        defaultMessage: 'Ordered products'
+      }),
+      href: '/portal/customer/ordered-products'
+    },
+    {
+      label: intl.formatMessage({
+        id: 'customer.menu.invoices.label',
+        defaultMessage: 'Invoices'
+      }),
+      href: '/portal/customer/invoices'
+    },
+    {
+      label: intl.formatMessage({
+        id: 'customer.menu.collections.label',
+        defaultMessage: 'Collections'
+      }),
+      href: '/portal/customer/collections'
+    }
+  ];
 
   return (
     <>
@@ -44,13 +111,18 @@ export default function CustomerModal({ customer }: { customer: any }) {
             >
               <Dialog.Panel className="fixed bottom-0 right-0 top-0 flex h-full w-full flex-col gap-y-4 border-l border-neutral-200 bg-white p-6 text-black backdrop-blur-xl md:w-[460px]">
                 <div className="flex items-center justify-between">
-                  <h2 className="text-lg font-semibold leading-6">My account</h2>
+                  <h2 className="text-lg font-semibold leading-6">
+                    {intl.formatMessage({
+                      id: 'customer.myAccount.title',
+                      defaultMessage: 'My Account'
+                    })}
+                  </h2>
                   <button aria-label="Close cart" onClick={closeCustomerMenu}>
                     <CloseMenu />
                   </button>
                 </div>
                 <ul className="flex h-full flex-col">
-                  {Menu.map((item) => (
+                  {menu.map((item) => (
                     <li key={item.href} className="flex">
                       <a
                         className={`flex h-10 w-full items-center rounded text-lg font-light`}

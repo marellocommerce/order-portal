@@ -8,6 +8,7 @@ import Price from 'components/price';
 import Image from 'next/image';
 import clsx from 'clsx';
 import { ProductInventory } from 'components/product/product-inventory';
+import { useIntl } from 'react-intl';
 
 const Card = ({ items, discount }: { items: any[]; discount: number }) => {
   const settings = {
@@ -17,6 +18,7 @@ const Card = ({ items, discount }: { items: any[]; discount: number }) => {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const contentRef = useRef<HTMLDivElement | null>(null);
   const [height, setHeight] = useState(0);
+  const intl = useIntl();
 
   useEffect(() => {
     if (settingsOpen && contentRef.current) {
@@ -33,7 +35,12 @@ const Card = ({ items, discount }: { items: any[]; discount: number }) => {
   return (
     <div className={clsx('card flex w-full', settingsOpen ? 'gap-y-2' : '')}>
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-2xl uppercase">New products</h2>
+        <h2 className="text-2xl uppercase">
+          {intl.formatMessage({
+            id: 'widgets.newProducts.title',
+            defaultMessage: 'New products'
+          })}
+        </h2>
         <div className="flex gap-x-2">
           <button type="button" onClick={() => setSettingsOpen(!settingsOpen)}>
             <Settings2 className="h-6 w-6 stroke-1" />
@@ -76,7 +83,13 @@ const Card = ({ items, discount }: { items: any[]; discount: number }) => {
                     <div className="flex flex-col text-sm">
                       <div className="mb-1">{item.id}</div>
                       <div className="flex items-center gap-x-1">
-                        <span className="font-medium">Net price:</span>
+                        <span className="font-medium">
+                          {intl.formatMessage({
+                            id: 'pricing.netPrice.label',
+                            defaultMessage: 'Net Price'
+                          })}
+                          :
+                        </span>
                         <Price
                           className=""
                           amount={
@@ -95,7 +108,10 @@ const Card = ({ items, discount }: { items: any[]; discount: number }) => {
                     </div>
                   </div>
                   <Link href={`/portal/product/${item.id}`} className="btn-small btn-secondary">
-                    View
+                    {intl.formatMessage({
+                      id: 'widgets.items.view',
+                      defaultMessage: 'View'
+                    })}
                   </Link>
                 </div>
               );

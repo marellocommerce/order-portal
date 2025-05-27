@@ -1,6 +1,6 @@
 'use client';
 
-import { PlusIcon } from 'lucide-react';
+import { ShoppingCartIcon } from 'lucide-react';
 import clsx from 'clsx';
 import { useEffect, useState } from 'react';
 import { addItem } from 'components/cart/actions';
@@ -10,18 +10,20 @@ import { ProductToAdd } from 'lib/marello/types';
 import { useSearchParams } from 'next/navigation';
 import { useFormState, useFormStatus } from 'react-dom';
 import toast from 'react-hot-toast';
+import { useIntl } from 'react-intl';
 
 function SubmitButton({
   availableForSale,
   isProductPage,
-  label
+  short
 }: {
   availableForSale: boolean;
   isProductPage?: boolean;
-  label?: string;
+  short?: boolean;
 }) {
   const { pending } = useFormStatus();
   const buttonClasses = `relative flex w-full items-center justify-center btn btn-primary ${isProductPage ? 'h-12' : ''}`;
+  const intl = useIntl();
 
   if (!availableForSale) {
     return (
@@ -32,7 +34,11 @@ function SubmitButton({
         disabled={true}
         className={clsx(buttonClasses)}
       >
-        {label ? label : 'Add To Cart'}
+        {short ? (
+          <ShoppingCartIcon className="h-4 w-4" />
+        ) : (
+          intl.formatMessage({ id: 'product.addToCart.label', defaultMessage: 'Add to Cart' })
+        )}
       </button>
     );
   }
@@ -42,12 +48,19 @@ function SubmitButton({
       onClick={(e: React.FormEvent<HTMLButtonElement>) => {
         if (pending) e.preventDefault();
       }}
-      aria-label="Add to cart"
+      aria-label={intl.formatMessage({
+        id: 'product.addToCart.label',
+        defaultMessage: 'Add to Cart'
+      })}
       aria-disabled={pending}
       disabled={pending}
       className={buttonClasses}
     >
-      {label ? label : 'Add To Cart'}
+      {short ? (
+        <ShoppingCartIcon className="h-4 w-4" />
+      ) : (
+        intl.formatMessage({ id: 'product.addToCart.label', defaultMessage: 'Add to Cart' })
+      )}
     </button>
   );
 }
@@ -57,13 +70,13 @@ export function AddToCart({
   availableForSale,
   afterSubmit,
   isProductPage,
-  label
+  short
 }: {
   productsToAdd: ProductToAdd[];
   availableForSale: boolean;
   afterSubmit?: () => void;
   isProductPage?: boolean;
-  label?: string;
+  short?: boolean;
 }) {
   const [state, formAction] = useFormState(addItem, null);
   const { pending } = useFormStatus();
@@ -90,7 +103,7 @@ export function AddToCart({
       <SubmitButton
         availableForSale={availableForSale && productsToAdd.length > 0}
         isProductPage={isProductPage}
-        label={label}
+        short={short}
       />
     </form>
   );

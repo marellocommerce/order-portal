@@ -9,6 +9,7 @@ import { VariantSelector } from './variant-selector';
 import { QuantityStepper } from './quantity-stepper';
 import { ProductInventory } from './product-inventory';
 import clsx from 'clsx';
+import { useIntl } from 'react-intl';
 
 export function ProductDescription({
   product,
@@ -26,6 +27,7 @@ export function ProductDescription({
   if (!product) return null;
 
   const { id, attributes, prices, name, inventoryData, variantAttributes } = product;
+  const intl = useIntl();
 
   const specialPriceFromCheck = prices?.special_from
     ? Date.now() > new Date(prices?.special_from?.date).getTime()
@@ -111,7 +113,13 @@ export function ProductDescription({
             : null}
           {prices?.msrp && (
             <li className="flex justify-between">
-              <span className="font-medium">MSRP</span>
+              <span className="font-medium">
+                {intl.formatMessage({
+                  id: 'pricing.msrp.label',
+                  defaultMessage: 'MSRP'
+                })}
+                :
+              </span>
               <Price amount={prices?.msrp} currencyCode={currency} />
             </li>
           )}
@@ -133,13 +141,23 @@ export function ProductDescription({
 
         <div className="flex flex-col gap-y-4 rounded-lg bg-slate-100 p-4">
           <div className="flex justify-between text-xl">
-            <span className="font-semibold">Shipping</span>
+            <span className="font-semibold">
+              {intl.formatMessage({
+                id: 'product.inventory.shipping.label',
+                defaultMessage: 'Shipping'
+              })}
+            </span>
             <ProductInventory inventoryData={inventoryData} />
           </div>
 
           {prices?.default ? (
             <div className="flex justify-between text-2xl font-semibold">
-              <span>Net Price</span>
+              <span>
+                {intl.formatMessage({
+                  id: 'pricing.netPrice.label',
+                  defaultMessage: 'Net Price'
+                })}
+              </span>
               <div className="flex items-center">
                 {prices?.special && showSpecialPrice ? (
                   <Price

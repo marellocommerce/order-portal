@@ -6,6 +6,7 @@ import CloseCart from './close-cart';
 import OpenCart from './open-cart';
 import CartList from './cart-list';
 import { getCartsForCustomer } from 'lib/marello';
+import { useIntl } from 'react-intl';
 
 export default function CartModal({ cart }: { cart: string }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -18,6 +19,7 @@ export default function CartModal({ cart }: { cart: string }) {
   }
 
   const { cartLabel } = cartData;
+  const intl = useIntl();
 
   return (
     <>
@@ -51,7 +53,12 @@ export default function CartModal({ cart }: { cart: string }) {
             >
               <Dialog.Panel className="fixed bottom-0 right-0 top-0 flex h-full w-full flex-col gap-y-4 border-l border-neutral-200 bg-white p-6 text-black backdrop-blur-xl md:w-[460px]">
                 <div className="flex items-center justify-between">
-                  <h2 className="text-lg font-semibold leading-6">Shopping lists</h2>
+                  <h2 className="text-lg font-semibold leading-6">
+                    {intl.formatMessage({
+                      id: 'shoppingList.title',
+                      defaultMessage: 'Shopping lists'
+                    })}
+                  </h2>
                   <button aria-label="Close cart" onClick={closeCart}>
                     <CloseCart />
                   </button>

@@ -1,4 +1,5 @@
-import { getCustomerData, getCompanyUsers } from 'lib/marello';
+import { getCustomerData, getCompanyUsers, getSalesChannelDetails } from 'lib/marello';
+import { getServerIntl } from 'utils/getServerIntl';
 import clsx from 'clsx';
 
 export default async function Users() {
@@ -6,6 +7,11 @@ export default async function Users() {
   const customerData = customerDataJson ? JSON.parse(customerDataJson) : null;
   const companyId = customerData?.companyId;
   const currentUser = customerData?.emailLowercase;
+  const salesChannelData = await getSalesChannelDetails();
+  const localeRaw = salesChannelData?.locale || 'en';
+  const locale = localeRaw.split('_')[0];
+
+  const intl = await getServerIntl(locale);
 
   const companyUsers = companyId ? await getCompanyUsers(companyId) : null;
 
@@ -20,7 +26,12 @@ export default async function Users() {
 
   return (
     <>
-      <h1 className="mb-8 border-b border-slate-700 pb-4 text-2xl uppercase md:text-3xl">Users</h1>
+      <h1 className="mb-8 border-b border-slate-700 pb-4 text-2xl uppercase md:text-3xl">
+        {intl.formatMessage({
+          id: 'customer.users.title',
+          defaultMessage: 'Users'
+        })}
+      </h1>
       {companyUsers && companyUsers.length > 0 ? (
         <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3 md:px-4">
           {companyUsers.map((user: any, index: number) => (
@@ -40,7 +51,12 @@ export default async function Users() {
         </div>
       ) : (
         <div>
-          <p className="text-center">No users found.</p>
+          <p className="text-center">
+            {intl.formatMessage({
+              id: 'customer.users.notFound',
+              defaultMessage: 'No users found.'
+            })}
+          </p>
         </div>
       )}
     </>

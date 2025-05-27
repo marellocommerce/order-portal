@@ -1,3 +1,5 @@
+'use client';
+
 import Grid from 'components/grid';
 import { Product, ProductToAdd } from 'lib/marello/types';
 import Link from 'next/link';
@@ -8,6 +10,7 @@ import { useState, Suspense } from 'react';
 import { ProductInventory } from 'components/product/product-inventory';
 import { QuantityStepper } from 'components/product/quantity-stepper';
 import { AddToCart } from 'components/cart/add-to-cart';
+import { useIntl } from 'react-intl';
 
 export default function ProductGridItem({
   product,
@@ -25,6 +28,8 @@ export default function ProductGridItem({
   const viewModeGridClasses = 'flex flex-col h-full';
 
   if (!product) return;
+
+  const intl = useIntl();
 
   const { id, prices, image, name, inventoryData, suppliers } = product;
   const [productsToAdd, setProductsToAdd] = useState<ProductToAdd>({ id: id, quantity: 1 });
@@ -124,7 +129,12 @@ export default function ProductGridItem({
           )}
         >
           <div className="flex items-center justify-between font-medium">
-            <div>Net price</div>
+            <div>
+              {intl.formatMessage({
+                id: 'pricing.netPrice.label',
+                defaultMessage: 'Net Price'
+              })}
+            </div>
             <div className="flex items-center">
               {prices?.special && showSpecialPrice ? (
                 <Price
@@ -177,7 +187,12 @@ export default function ProductGridItem({
           </div>
           {prices?.msrp && (
             <div className="flex items-center justify-between">
-              <div>MSRP</div>
+              <div>
+                {intl.formatMessage({
+                  id: 'pricing.msrp.label',
+                  defaultMessage: 'MSRP'
+                })}
+              </div>
               <div className="flex gap-x-2">
                 <Price className="" amount={prices.msrp} currencyCode={currency} />
               </div>
@@ -205,7 +220,7 @@ export default function ProductGridItem({
               availableForSale={isProductSalable}
               productsToAdd={[productsToAdd]}
               afterSubmit={resetQuantities}
-              label={'Add'}
+              short={true}
             />
           </Suspense>
         </div>
@@ -217,7 +232,12 @@ export default function ProductGridItem({
           )}
           href={`/portal/product/${id}`}
         >
-          <span>View details</span>
+          <span>
+            {intl.formatMessage({
+              id: 'product.viewDetails.label',
+              defaultMessage: 'View details'
+            })}
+          </span>
         </Link>
       </li>
     </>

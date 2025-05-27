@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Settings2 } from 'lucide-react';
 import { SettingsForm } from 'components/widgets/shopping-lists/settings-form';
 import clsx from 'clsx';
+import { useIntl } from 'react-intl';
 
 const Card = ({ items }: { items: any[] }) => {
   const settings = {
@@ -14,6 +15,7 @@ const Card = ({ items }: { items: any[] }) => {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const contentRef = useRef<HTMLDivElement | null>(null);
   const [height, setHeight] = useState(0);
+  const intl = useIntl();
 
   useEffect(() => {
     if (settingsOpen && contentRef.current) {
@@ -30,13 +32,21 @@ const Card = ({ items }: { items: any[] }) => {
   return (
     <div className={clsx('card flex w-full', settingsOpen ? 'gap-y-2' : '')}>
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-2xl uppercase">Shopping lists</h2>
+        <h2 className="text-2xl uppercase">
+          {intl.formatMessage({
+            id: 'widgets.shoppingLists.title',
+            defaultMessage: 'Shopping lists'
+          })}
+        </h2>
         <div className="flex gap-x-2">
           <button type="button" onClick={() => setSettingsOpen(!settingsOpen)}>
             <Settings2 className="h-6 w-6 stroke-1" />
           </button>
           <Link href={`/portal/customer/shoppinglists`} className="btn-small btn-secondary">
-            View all
+            {intl.formatMessage({
+              id: 'widgets.viewAll',
+              defaultMessage: 'View all'
+            })}
           </Link>
         </div>
         <div
@@ -70,7 +80,10 @@ const Card = ({ items }: { items: any[] }) => {
             </div>
             <div>
               <Link href={`/portal/cart/${item.id}`} className="btn-small btn-secondary text-sm">
-                View
+                {intl.formatMessage({
+                  id: 'widgets.items.view',
+                  defaultMessage: 'View'
+                })}
               </Link>
             </div>
           </div>

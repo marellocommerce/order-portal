@@ -50,7 +50,7 @@ module.exports = {
         'highlight-flash-success': 'highlight-flash-success 1.5s ease-in-out infinite'
       },
       gridTemplateColumns: {
-        'variant-custom-layout': 'repeat(var(--grid-columns), minmax(0, 1fr)) 156px 70px'
+        'variant-custom-layout': 'repeat(var(--grid-columns), minmax(0, 1fr)) 156px 112px'
       }
     }
   },

@@ -10,6 +10,7 @@ import { VariantSelector } from './variant-selector';
 import { QuantityStepper } from './quantity-stepper';
 import { ProductInventory } from './product-inventory';
 import Link from 'next/link';
+import { useIntl } from 'react-intl';
 
 export function ProductVariants({
   parentId,
@@ -26,6 +27,7 @@ export function ProductVariants({
     return null;
   }
 
+  const intl = useIntl();
   // Variants always have a SKU and Est. shipping
   let gridColumns = 2;
 
@@ -59,7 +61,7 @@ export function ProductVariants({
     gridColumns++;
   }
 
-  const gridClass = `grid items-center gap-2 md:gap-8`;
+  const gridClass = `grid items-center gap-2 md:gap-6`;
 
   const [productsToAdd, setProductsToAdd] = useState<ProductToAdd[]>([]);
 
@@ -96,7 +98,12 @@ export function ProductVariants({
 
   return (
     <div className="col-span-full">
-      <h2 className="mb-4 text-3xl uppercase">Variants</h2>
+      <h2 className="mb-4 text-3xl uppercase">
+        {intl.formatMessage({
+          id: 'product.variants.title',
+          defaultMessage: 'Variants'
+        })}
+      </h2>
       <div className="flex flex-col gap-4 md:gap-2">
         <div
           className={`hidden grid-cols-variant-custom-layout items-center gap-8 font-medium md:grid`}
@@ -108,12 +115,43 @@ export function ProductVariants({
                 <div key={attribute.name}>{attribute.name}</div>
               ))
             : null}
-          {hasMsrpPrice ? <div>MSRP</div> : null}
-          <div>Est. Shipping</div>
-          {hasUnit ? <div>Unit</div> : null}
-          {hasDefaultPrice ? <div>Net price</div> : null}
-          <div className="sr-only">Quantity</div>
-          <div className="sr-only">View</div>
+          {hasMsrpPrice ? (
+            <div>
+              {intl.formatMessage({
+                id: 'pricing.msrp.label',
+                defaultMessage: 'MSRP'
+              })}
+            </div>
+          ) : null}
+          <div>
+            {intl.formatMessage({
+              id: 'product.inventory.estimatedShipping.label',
+              defaultMessage: 'Shipping'
+            })}
+          </div>
+          {hasUnit ? (
+            <div>{intl.formatMessage({ id: 'product.unit.label', defaultMessage: 'Unit' })}</div>
+          ) : null}
+          {hasDefaultPrice ? (
+            <div>
+              {intl.formatMessage({
+                id: 'pricing.netPrice.label',
+                defaultMessage: 'Net Price'
+              })}
+            </div>
+          ) : null}
+          <div className="sr-only">
+            {intl.formatMessage({
+              id: 'quantity',
+              defaultMessage: 'Quantity'
+            })}
+          </div>
+          <div className="sr-only">
+            {intl.formatMessage({
+              id: 'product.view.label',
+              defaultMessage: 'View'
+            })}
+          </div>
         </div>
         {orderedVariants.map((variant: Product) => {
           const { sku, prices, inventoryData, attributes } = variant;
@@ -176,7 +214,12 @@ export function ProductVariants({
                 : null}
               {hasMsrpPrice ? (
                 <span className="flex justify-between">
-                  <span className="font-medium md:hidden">MSRP</span>
+                  <span className="font-medium md:hidden">
+                    {intl.formatMessage({
+                      id: 'pricing.msrp.label',
+                      defaultMessage: 'MSRP'
+                    })}
+                  </span>
                   {msrpPrice ? <Price amount={msrpPrice} currencyCode={currency} /> : null}
                 </span>
               ) : null}
@@ -192,7 +235,12 @@ export function ProductVariants({
               ) : null}
               {hasDefaultPrice ? (
                 <span className="flex justify-between font-medium">
-                  <span className="md:hidden">Net price</span>
+                  <span className="md:hidden">
+                    {intl.formatMessage({
+                      id: 'pricing.netPrice.label',
+                      defaultMessage: 'Net Price'
+                    })}
+                  </span>
                   {price ? <Price amount={priceWithDiscount} currencyCode={currency} /> : null}
                 </span>
               ) : null}
@@ -204,14 +252,17 @@ export function ProductVariants({
               />
               {sku !== parentId ? (
                 <Link href={`/portal/product/${sku}`} className="btn btn-secondary">
-                  View
+                  {intl.formatMessage({
+                    id: 'product.view.label',
+                    defaultMessage: 'View'
+                  })}
                 </Link>
               ) : null}
             </div>
           );
         })}
       </div>
-      <div className="mt-4 grid-cols-[1fr_156px] justify-end pt-4 md:grid md:pr-[102px]">
+      <div className="mt-4 grid-cols-[1fr_156px] justify-end pt-4 md:grid md:pr-[136px]">
         <span></span>
         <AddToCart
           availableForSale={true}

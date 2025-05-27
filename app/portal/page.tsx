@@ -6,7 +6,8 @@ import InvoicesWidget from 'components/widgets/invoices';
 import ContactWidget from 'components/widgets/contact';
 import OrdersWidget from 'components/widgets/orders';
 import NewProductsWidget from 'components/widgets/new-products';
-import { getCustomerData } from 'lib/marello';
+import { getSalesChannelDetails } from 'lib/marello';
+import { getServerIntl } from 'utils/getServerIntl';
 export const runtime = 'edge';
 
 export const metadata = {
@@ -17,10 +18,11 @@ export const metadata = {
 };
 
 export default async function HomePage() {
-  const customerDataJSON = await getCustomerData();
-  const customerData = customerDataJSON ? JSON.parse(customerDataJSON) : null;
-  const customerName = customerData?.firstName || 'Customer';
+  const salesChannelData = await getSalesChannelDetails();
+  const localeRaw = salesChannelData?.locale || 'en';
+  const locale = localeRaw.split('_')[0];
 
+  const intl = await getServerIntl(locale);
   return (
     <>
       <Suspense>
@@ -59,17 +61,32 @@ export default async function HomePage() {
           </div>
           <div className="mx-auto grid max-w-screen-2xl gap-4 px-4 py-8 md:grid-cols-2 xl:grid-cols-3 xl:gap-8">
             <div className="flex flex-col gap-y-4 xl:gap-y-8">
-              <h1 className="text-3xl uppercase">Orders & Shipments</h1>
+              <h1 className="text-3xl uppercase">
+                {intl.formatMessage({
+                  id: 'homepage.widgets.ordersAndShipments.title',
+                  defaultMessage: 'Orders & Shipments'
+                })}
+              </h1>
               <ShipmentsWidget />
               <OrdersWidget />
               <InvoicesWidget />
             </div>
             <div className="flex flex-col gap-y-4 md:order-3 xl:order-2 xl:gap-y-8">
-              <h1 className="text-3xl uppercase">Ordering</h1>
+              <h1 className="text-3xl uppercase">
+                {intl.formatMessage({
+                  id: 'homepage.widgets.ordering.title',
+                  defaultMessage: 'Ordering'
+                })}
+              </h1>
               <ShoppingListsWidget />
             </div>
             <div className="flex flex-col gap-y-4 md:order-2 md:row-span-2 xl:order-3 xl:row-span-1 xl:gap-y-8">
-              <h1 className="text-3xl uppercase">Information</h1>
+              <h1 className="text-3xl uppercase">
+                {intl.formatMessage({
+                  id: 'homepage.widgets.information.title',
+                  defaultMessage: 'Information'
+                })}
+              </h1>
               <NewProductsWidget />
               <ContactWidget />
             </div>

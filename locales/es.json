@@ -1,0 +1,421 @@
+{
+  "shoppingList": {
+    "title": "Listas de compras",
+    "create": {
+      "label": "Crear lista de compras"
+    },
+    "current": {
+      "label": "Actual"
+    },
+    "form": {
+      "shippingAddress": {
+        "label": "Dirección de envío",
+        "placeholder": "Seleccione una dirección de envío"
+      },
+      "shippingDate": {
+        "label": "Fecha de envío",
+        "placeholder": "dd-mm-aaaa"
+      },
+      "poNumber": {
+        "label": "Número de pedido",
+        "placeholder": "Introduzca su número de pedido"
+      },
+      "orderNote": {
+        "label": "Nota del pedido",
+        "placeholder": "Deje una nota para su proveedor"
+      },
+      "placeOrderButton": {
+        "label": "Realizar pedido"
+      }
+    },
+    "item": {
+      "showDetails": "Mostrar detalles",
+      "hideDetails": "Ocultar detalles"
+    }
+  },
+  "customer": {
+    "contact": "Contacto",
+    "quickOrder": "Pedido rápido",
+    "form": {
+      "button": {
+        "text": "Enviar"
+      }
+    },
+    "account": {
+      "title": "Información de la cuenta",
+      "details": {
+        "title": "Datos personales"
+      },
+      "company": {
+        "title": "Datos de la empresa",
+        "number": {
+          "label": "Número de empresa"
+        },
+        "taxNumber": {
+          "label": "Número fiscal"
+        },
+        "discount": {
+          "label": "Descuento"
+        },
+        "paymentTerm": {
+          "label": "Plazo de pago",
+          "value": "{paymentTerm} días"
+        }
+      }
+    },
+    "addressbook": {
+      "title": "Libreta de direcciones",
+      "notFound": "No se encontraron direcciones."
+    },
+    "collections": {
+      "title": "Colecciones"
+    },
+    "myAccount": {
+      "title": "Mi cuenta"
+    },
+    "invoices": {
+      "title": "Facturas",
+      "notFound": "No se encontraron facturas.",
+      "open": "Abiertas",
+      "completed": "Completadas",
+      "items": {
+        "number": "Número de factura",
+        "orderNumber": "Número de pedido",
+        "date": "Fecha de factura",
+        "dueDate": "Fecha de vencimiento",
+        "view": "Ver"
+      }
+    },
+    "invoice": {
+      "title": "Detalles de la factura",
+      "notFound": "Factura no encontrada.",
+      "back": "Volver al resumen de facturas",
+      "items": {
+        "title": "Artículos de la factura",
+        "name": "Nombre del producto",
+        "sku": "SKU"
+      },
+      "number": {
+        "label": "Número de factura"
+      },
+      "orderNumber": {
+        "label": "Número de pedido"
+      },
+      "shippingAddress": {
+        "label": "Dirección de envío"
+      },
+      "date": {
+        "label": "Fecha de factura"
+      },
+      "dueDate": {
+        "label": "Fecha de vencimiento"
+      }
+    },
+    "menu": {
+      "dashboard": {
+        "label": "Panel"
+      },
+      "profile": {
+        "label": "Mi perfil"
+      },
+      "addressBook": {
+        "label": "Libreta de direcciones"
+      },
+      "users": {
+        "label": "Usuarios"
+      },
+      "shoppingLists": {
+        "label": "Listas de compras"
+      },
+      "orders": {
+        "label": "Pedidos"
+      },
+      "orderedProducts": {
+        "label": "Productos pedidos"
+      },
+      "invoices": {
+        "label": "Facturas"
+      },
+      "collections": {
+        "label": "Colecciones"
+      }
+    },
+    "orders": {
+      "title": "Pedidos",
+      "notFound": "No se encontraron pedidos.",
+      "active": "Activos",
+      "completed": "Completados",
+      "items": {
+        "id": "ID del pedido",
+        "date": "Fecha del pedido",
+        "status": "Estado",
+        "shippingAddress": "Dirección de envío",
+        "total": "Total",
+        "view": "Ver"
+      }
+    },
+    "order": {
+      "title": "Detalles del pedido",
+      "notFound": "Pedido no encontrado.",
+      "back": "Volver al resumen de pedidos",
+      "items": {
+        "title": "Artículos del pedido",
+        "name": "Nombre del producto",
+        "sku": "SKU",
+        "status": "Estado",
+        "total": "Total",
+        "reorder": "Reordenar"
+      },
+      "number": {
+        "label": "Número de pedido"
+      },
+      "shippingAddress": {
+        "label": "Dirección de envío"
+      },
+      "date": {
+        "label": "Fecha del pedido"
+      },
+      "status": {
+        "label": "Estado"
+      }
+    },
+    "orderedProducts": {
+      "title": "Productos pedidos"
+    },
+    "shoppinglists": {
+      "title": "Listas de compras",
+      "notFound": "No se encontraron listas de compras.",
+      "items": {
+        "id": "ID",
+        "label": "Etiqueta",
+        "current": "Actual",
+        "view": "Ver"
+      }
+    },
+    "signOut": {
+      "label": "Cerrar sesión"
+    },
+    "users": {
+      "title": "Usuarios",
+      "notFound": "No se encontraron usuarios."
+    }
+  },
+  "pricing": {
+    "perUnit": {
+      "label": "Precio / Unidad"
+    },
+    "netPrice": {
+      "label": "Precio neto"
+    },
+    "totalPrice": {
+      "label": "Precio total"
+    },
+    "subtotal": {
+      "label": "Subtotal"
+    },
+    "tax": {
+      "label": "Impuesto"
+    },
+    "total": {
+      "label": "Total"
+    },
+    "shipping": {
+      "label": "Envío"
+    },
+    "grandTotal": {
+      "label": "Gran total"
+    },
+    "paid": {
+      "label": "Pagado"
+    },
+    "due": {
+      "label": "Pendiente"
+    },
+    "totalPaid": {
+      "label": "Total pagado"
+    },
+    "totalDue": {
+      "label": "Total pendiente"
+    },
+    "msrp": {
+      "label": "PVP"
+    }
+  },
+  "product": {
+    "name": "Nombre del producto",
+    "sku": "SKU",
+    "description": "Descripción",
+    "addToCart": {
+      "label": "Agregar"
+    },
+    "addToWishlist": {
+      "label": "Añadir a la lista de deseos"
+    },
+    "assets": {
+      "title": "Recursos",
+      "items": {
+        "name": "Nombre",
+        "type": "Tipo",
+        "view": "Ver",
+        "download": "Descargar"
+      }
+    },
+    "details": {
+      "title": "Detalles del producto",
+      "notFound": "Producto no encontrado."
+    },
+    "inventory": {
+      "shipping": "Envío",
+      "estimatedShipping": "Envío estimado"
+    },
+    "specifications": {
+      "title": "Especificaciones"
+    },
+    "toolbar": {
+      "productCount": "Mostrando <b>{count}</b> de <b>{total}</b> productos"
+    },
+    "unit": {
+      "label": "Unidad"
+    },
+    "variants": {
+      "title": "Variantes"
+    },
+    "view": {
+      "label": "Ver"
+    },
+    "viewDetails": {
+      "label": "Ver detalles"
+    }
+  },
+  "quantity": "Cantidad",
+  "homepage": {
+    "widgets": {
+      "ordersAndShipments": {
+        "title": "Pedidos y envíos"
+      },
+      "ordering": {
+        "title": "Pedidos"
+      },
+      "information": {
+        "title": "Información"
+      }
+    }
+  },
+  "search": {
+    "title": "Buscar",
+    "placeholder": "Buscar productos..."
+  },
+  "contact": {
+    "title": "Contáctenos"
+  },
+  "login": {
+    "portal": {
+      "title": "Portal",
+      "subtitle": "Rápido, fácil, autoservicio",
+      "description": "Una plataforma centralizada para realizar pedidos, rastrear su estado y acceder a todos sus documentos esenciales: números de seguimiento, pedidos recientes, productos pedidos, facturas y una biblioteca completa de recursos de productos como descripciones, fotos, videos, avisos técnicos y más."
+    },
+    "register": {
+      "text": "¿No tienes una cuenta?",
+      "button": "Registrarse"
+    },
+    "form": {
+      "username": {
+        "label": "Nombre de usuario",
+        "placeholder": "Nombre de usuario"
+      },
+      "password": {
+        "label": "Contraseña",
+        "placeholder": "Contraseña"
+      },
+      "button": "Iniciar sesión"
+    },
+    "forgotDetails": "¿Olvidaste tu nombre de usuario o contraseña? Haz clic <link>aquí</link>."
+  },
+  "details": {
+    "title": "Tus detalles"
+  },
+  "name": {
+    "label": "Nombre",
+    "placeholder": "Introduce tu nombre"
+  },
+  "namePrefix": {
+    "label": "Prefijo del nombre",
+    "placeholder": "Introduce tu prefijo del nombre"
+  },
+  "firstName": {
+    "label": "Nombre de pila",
+    "placeholder": "Introduce tu nombre de pila"
+  },
+  "middleName": {
+    "label": "Segundo nombre",
+    "placeholder": "Introduce tu segundo nombre"
+  },
+  "lastName": {
+    "label": "Apellido",
+    "placeholder": "Introduce tu apellido"
+  },
+  "nameSuffix": {
+    "label": "Sufijo del nombre",
+    "placeholder": "Introduce tu sufijo del nombre"
+  },
+  "email": {
+    "label": "Correo electrónico",
+    "placeholder": "Introduce tu dirección de correo electrónico"
+  },
+  "phone": {
+    "label": "Teléfono",
+    "placeholder": "Introduce tu número de teléfono"
+  },
+  "category": {
+    "label": "Categoría",
+    "placeholder": "Selecciona una categoría"
+  },
+  "subject": {
+    "label": "Asunto",
+    "placeholder": "Introduce el asunto"
+  },
+  "message": {
+    "title": "Mensaje"
+  },
+  "description": {
+    "label": "Mensaje",
+    "placeholder": "Introduce tu mensaje"
+  },
+  "submit": {
+    "label": "Enviar"
+  },
+  "widgets": {
+    "viewAll": "Ver todo",
+    "items": {
+      "view": "Ver"
+    },
+    "contact": {
+      "title": "Contáctenos"
+    },
+    "invoices": {
+      "title": "Facturas abiertas",
+      "noInvoices": "No se encontraron facturas abiertas.",
+      "items": {
+        "invoiceDate": "Fecha de factura",
+        "dueDate": "Fecha de vencimiento"
+      }
+    },
+    "newProducts": {
+      "title": "Nuevos productos"
+    },
+    "orders": {
+      "title": "Pedidos activos",
+      "noOrders": "No se encontraron pedidos activos."
+    },
+    "shipments": {
+      "title": "Envíos",
+      "noShipments": "No se encontraron envíos.",
+      "shipped": {
+        "label": "Enviado: "
+      }
+    },
+    "shoppingLists": {
+      "title": "Listas de compras"
+    }
+  }
+}

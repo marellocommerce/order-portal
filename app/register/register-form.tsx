@@ -55,7 +55,7 @@ export default function RegisterForm() {
           <h2 className="mb-8 text-2xl uppercase">Your details</h2>
           <div className="flex flex-col gap-y-4">
             <div className="grid grid-cols-[142px_1fr] gap-x-2 text-end md:grid-cols-[142px_290px]">
-              <label className="relative mr-3 leading-8" htmlFor="namePrefix">
+              <label className="relative mr-3 leading-8" htmlFor="company">
                 Company
                 <em aria-hidden="true" className="absolute left-full ml-1 not-italic text-red-800">
                   *

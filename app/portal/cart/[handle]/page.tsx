@@ -1,9 +1,15 @@
 import { Suspense } from 'react';
-import { getCartDetails, getCustomerData, getCompanyAddresses } from 'lib/marello';
+import {
+  getCartDetails,
+  getCustomerData,
+  getCompanyAddresses,
+  getSalesChannelDetails
+} from 'lib/marello';
 import { notFound } from 'next/navigation';
 import CartItemsSection from 'components/cart/cart-items-section';
 import { SetCurrentCartButton } from 'components/cart/set-current-cart-button';
 import CartSkeleton from 'components/cart/cart-skeleton';
+import { getServerIntl } from 'utils/getServerIntl';
 
 export const runtime = 'edge';
 
@@ -11,6 +17,12 @@ export default async function CartPage({ params }: { params: { handle: string } 
   const cartDetails = await getCartDetails(params.handle);
 
   if (!cartDetails) return notFound();
+
+  const salesChannelData = await getSalesChannelDetails();
+  const localeRaw = salesChannelData?.locale || 'en';
+  const locale = localeRaw.split('_')[0];
+
+  const intl = await getServerIntl(locale);
 
   const customerDataJSON = await getCustomerData();
   const customerData = customerDataJSON ? JSON.parse(customerDataJSON) : null;
@@ -29,7 +41,10 @@ export default async function CartPage({ params }: { params: { handle: string } 
               <h1 className="text-4xl uppercase">{label}</h1>
               {current === true ? (
                 <span className="rounded-full bg-blue-100 px-2 py-1 text-sm font-medium uppercase">
-                  current
+                  {intl.formatMessage({
+                    id: 'shoppingList.current.label',
+                    defaultMessage: 'Current'
+                  })}
                 </span>
               ) : (
                 <SetCurrentCartButton

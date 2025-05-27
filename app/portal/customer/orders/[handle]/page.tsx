@@ -1,13 +1,20 @@
 import { notFound } from 'next/navigation';
-import { getOrderDetails } from 'lib/marello';
+import { getOrderDetails, getSalesChannelDetails } from 'lib/marello';
 import Link from 'next/link';
 import Price from 'components/price';
 import { ChevronLeftIcon } from 'lucide-react';
+import { getServerIntl } from 'utils/getServerIntl';
 
 export default async function OrderDetails({ params }: { params: { handle: string } }) {
   const orderDetails = await getOrderDetails(params.handle);
 
   if (!orderDetails) return notFound();
+
+  const salesChannelData = await getSalesChannelDetails();
+  const localeRaw = salesChannelData?.locale || 'en';
+  const locale = localeRaw.split('_')[0];
+
+  const intl = await getServerIntl(locale);
 
   const { orderNumber, purchaseDate, orderStatus, items, totals, shippingAddress } = orderDetails;
 
@@ -20,16 +27,31 @@ export default async function OrderDetails({ params }: { params: { handle: strin
             className="absolute bottom-full mb-2 ml-2 font-medium hover:underline md:mb-5"
           >
             <ChevronLeftIcon className="-ml-4 -mt-1 mr-2 inline-block h-4 w-4" />
-            Back to order overview
+            {intl.formatMessage({
+              id: 'customer.order.back',
+              defaultMessage: 'Back to order overview'
+            })}
           </Link>
         </div>
         <div className="grid gap-x-4 border-b border-slate-700 pb-4 md:px-4 md:pb-8 lg:grid-cols-2">
           <div>
-            <h2 className="text-2xl uppercase md:text-3xl">Order details</h2>
+            <h2 className="text-2xl uppercase md:text-3xl">
+              {intl.formatMessage({ id: 'customer.order.title', defaultMessage: 'Order Details' })}
+            </h2>
             <div className="mt-4 grid grid-cols-2 gap-x-4 gap-y-1 md:gap-y-2">
-              <div className="font-medium">Order number</div>
+              <div className="font-medium">
+                {intl.formatMessage({
+                  id: 'customer.order.number.label',
+                  defaultMessage: 'Order Number'
+                })}
+              </div>
               <div>{orderNumber}</div>
-              <div className="font-medium">Order date</div>
+              <div className="font-medium">
+                {intl.formatMessage({
+                  id: 'customer.order.date.label',
+                  defaultMessage: 'Order Date'
+                })}
+              </div>
               <div>
                 {new Date(purchaseDate).toLocaleString('en-US', {
                   month: 'short',
@@ -40,49 +62,108 @@ export default async function OrderDetails({ params }: { params: { handle: strin
                   hour12: true
                 })}
               </div>
-              <div className="font-medium">Shipping Address</div>
+              <div className="font-medium">
+                {intl.formatMessage({
+                  id: 'customer.order.shippingAddress.label',
+                  defaultMessage: 'Shipping Address'
+                })}
+              </div>
               <div>
                 {shippingAddress.street}, {shippingAddress.postalCode} {shippingAddress.city},{' '}
                 {shippingAddress.country}
               </div>
-              <div className="font-medium">Status</div>
+              <div className="font-medium">
+                {intl.formatMessage({
+                  id: 'customer.order.status.label',
+                  defaultMessage: 'Status'
+                })}
+              </div>
               <div>{orderStatus.name}</div>
             </div>
           </div>
         </div>
         {items.length > 0 && (
           <div className="mt-4 border-b border-slate-700 pb-8 md:mt-8 md:px-4">
-            <h2 className="mb-4 text-2xl uppercase md:text-3xl">Order Items</h2>
+            <h2 className="mb-4 text-2xl uppercase md:text-3xl">
+              {intl.formatMessage({
+                id: 'customer.order.items.title',
+                defaultMessage: 'Order Items'
+              })}
+            </h2>
             <div className="flex flex-col gap-y-4 md:gap-y-2">
-              <div className="hidden w-full grid-cols-[2fr_2fr_1fr_1fr_1fr_128px] gap-x-16 text-left font-medium md:grid">
-                <div>SKU</div>
-                <div>Product Name</div>
-                <div>Quantity</div>
-                <div className="text-right">Price / Unit</div>
-                <div className="text-right">Total</div>
-                <div className="sr-only">Re-order</div>
+              <div className="hidden w-full grid-cols-[1fr_2fr_1fr_1fr_1fr_128px] gap-x-16 text-left font-medium md:grid">
+                <div>
+                  {intl.formatMessage({ id: 'customer.order.items.sku', defaultMessage: 'SKU' })}
+                </div>
+                <div>
+                  {intl.formatMessage({
+                    id: 'customer.order.items.name',
+                    defaultMessage: 'Product Name'
+                  })}
+                </div>
+                <div>
+                  {intl.formatMessage({
+                    id: 'quantity',
+                    defaultMessage: 'Quantity'
+                  })}
+                </div>
+                <div className="text-right">
+                  {intl.formatMessage({
+                    id: 'pricing.perUnit.label',
+                    defaultMessage: 'Price / Unit'
+                  })}
+                </div>
+                <div className="text-right">
+                  {intl.formatMessage({ id: 'pricing.total.label', defaultMessage: 'Total' })}
+                </div>
+                <div className="sr-only">
+                  {intl.formatMessage({
+                    id: 'customer.order.items.reorder',
+                    defaultMessage: 'Re-order'
+                  })}
+                </div>
               </div>
 
               {items.map((item: any) => (
                 <>
                   <div
                     key={item.id}
-                    className="grid items-center gap-x-16 gap-y-1 font-light md:grid-cols-[2fr_2fr_1fr_1fr_1fr_128px] md:gap-y-2"
+                    className="grid items-center gap-x-16 gap-y-1 font-light md:grid-cols-[1fr_2fr_1fr_1fr_1fr_128px] md:gap-y-2"
                   >
                     <div className="flex justify-between">
-                      <span className="font-medium md:hidden">SKU</span>
+                      <span className="font-medium md:hidden">
+                        {intl.formatMessage({
+                          id: 'customer.order.items.sku',
+                          defaultMessage: 'SKU'
+                        })}
+                      </span>
                       {item.sku}
                     </div>
                     <div className="flex justify-between">
-                      <span className="font-medium md:hidden">Product Name</span>
+                      <span className="font-medium md:hidden">
+                        {intl.formatMessage({
+                          id: 'customer.order.items.name',
+                          defaultMessage: 'Product Name'
+                        })}
+                      </span>
                       {item.name}
                     </div>
                     <div className="flex justify-between">
-                      <span className="font-medium md:hidden">Quantity</span>
+                      <span className="font-medium md:hidden">
+                        {intl.formatMessage({
+                          id: 'quantity',
+                          defaultMessage: 'Quantity'
+                        })}
+                      </span>
                       {item.quantity}
                     </div>
                     <div className="flex justify-between text-right md:justify-end">
-                      <span className="font-medium md:hidden">Price / Unit</span>
+                      <span className="font-medium md:hidden">
+                        {intl.formatMessage({
+                          id: 'pricing.perUnit.label',
+                          defaultMessage: 'Price / Unit'
+                        })}
+                      </span>
                       <Price
                         amount={item?.price}
                         currencyCode={'EUR'}
@@ -90,7 +171,9 @@ export default async function OrderDetails({ params }: { params: { handle: strin
                       />
                     </div>
                     <div className="flex justify-between text-right font-medium md:justify-end">
-                      <span className="font-medium md:hidden">Total</span>
+                      <span className="font-medium md:hidden">
+                        {intl.formatMessage({ id: 'pricing.total.label', defaultMessage: 'Total' })}
+                      </span>
                       <Price
                         amount={item?.rowTotalInclTax}
                         currencyCode={'EUR'}
@@ -98,7 +181,10 @@ export default async function OrderDetails({ params }: { params: { handle: strin
                       />
                     </div>
                     <Link className="btn btn-secondary" href={`/portal/product/${item?.sku}`}>
-                      Re-order
+                      {intl.formatMessage({
+                        id: 'customer.order.items.reorder',
+                        defaultMessage: 'Re-order'
+                      })}
                     </Link>
                   </div>
                 </>
@@ -109,7 +195,9 @@ export default async function OrderDetails({ params }: { params: { handle: strin
         {totals && (
           <div className="mt-8 lg:pr-[208px]">
             <div className="grid w-full grid-cols-[repeat(2,minmax(0,max-content))] justify-end gap-x-8 gap-y-2 text-left">
-              <div className="text-right font-medium">Subtotal</div>
+              <div className="text-right font-medium">
+                {intl.formatMessage({ id: 'pricing.subtotal.label', defaultMessage: 'Subtotal' })}
+              </div>
               <div className="text-right">
                 <Price
                   amount={totals.subtotal}
@@ -117,7 +205,9 @@ export default async function OrderDetails({ params }: { params: { handle: strin
                   currencyCodeClassName="hidden @[275px]/label:inline"
                 />
               </div>
-              <div className="text-right font-medium">Tax</div>
+              <div className="text-right font-medium">
+                {intl.formatMessage({ id: 'pricing.tax.label', defaultMessage: 'Tax' })}
+              </div>
               <div className="text-right">
                 <Price
                   amount={totals.totalTax}
@@ -125,7 +215,9 @@ export default async function OrderDetails({ params }: { params: { handle: strin
                   currencyCodeClassName="hidden @[275px]/label:inline"
                 />
               </div>
-              <div className="text-right font-medium">Shipping</div>
+              <div className="text-right font-medium">
+                {intl.formatMessage({ id: 'pricing.shipping.label', defaultMessage: 'Shipping' })}
+              </div>
               <div className="text-right">
                 <Price
                   amount={totals.shipping ? totals.shipping : 0}
@@ -133,7 +225,12 @@ export default async function OrderDetails({ params }: { params: { handle: strin
                   currencyCodeClassName="hidden @[275px]/label:inline"
                 />
               </div>
-              <div className="text-right text-xl font-medium">Grand Total</div>
+              <div className="text-right text-xl font-medium">
+                {intl.formatMessage({
+                  id: 'pricing.grandTotal.label',
+                  defaultMessage: 'Grand Total'
+                })}
+              </div>
               <div className="text-right text-xl font-medium">
                 <Price
                   amount={totals.grandTotal}

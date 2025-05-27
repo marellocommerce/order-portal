@@ -4,6 +4,7 @@ import { FormEvent, useRef } from 'react';
 import { TicketCategory } from 'lib/marello/types';
 import { createTicket } from 'lib/marello';
 import toast from 'react-hot-toast';
+import { useIntl } from 'react-intl';
 
 export default function ContactForm({
   ticketCategories,
@@ -13,6 +14,7 @@ export default function ContactForm({
   customerData: any;
 }) {
   const formRef = useRef<HTMLFormElement>(null);
+  const intl = useIntl();
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -66,7 +68,10 @@ export default function ContactForm({
         <div className="flex flex-col gap-y-4">
           <div className="grid grid-cols-[142px_1fr] gap-x-2 text-end">
             <label className="relative mr-3 leading-8" htmlFor="category">
-              Category
+              {intl.formatMessage({
+                id: 'category.label',
+                defaultMessage: 'Category'
+              })}
               <em aria-hidden="true" className="absolute left-full ml-1 not-italic text-red-800">
                 *
               </em>
@@ -81,26 +86,54 @@ export default function ContactForm({
           </div>
           <div className="grid grid-cols-[142px_1fr] gap-x-2 text-end">
             <label className="relative mr-3 leading-8" htmlFor="subject">
-              Subject
+              {intl.formatMessage({
+                id: 'subject.label',
+                defaultMessage: 'Subject'
+              })}
               <em aria-hidden="true" className="absolute left-full ml-1 not-italic text-red-800">
                 *
               </em>
             </label>
-            <input className="" type="text" name="subject" id="subject" required />
+            <input
+              className=""
+              type="text"
+              name="subject"
+              id="subject"
+              placeholder={intl.formatMessage({
+                id: 'subject.placeholder',
+                defaultMessage: 'Enter the subject'
+              })}
+              required
+            />
           </div>
           <div className="grid grid-cols-[142px_1fr] gap-x-2 text-end">
             <label className="relative mr-3 leading-8" htmlFor="description">
-              Message
+              {intl.formatMessage({
+                id: 'description.label',
+                defaultMessage: 'Message'
+              })}
               <em aria-hidden="true" className="absolute left-full ml-1 not-italic text-red-800">
                 *
               </em>
             </label>
-            <textarea className="" name="description" id="description" required />
+            <textarea
+              className=""
+              name="description"
+              id="description"
+              placeholder={intl.formatMessage({
+                id: 'description.placeholder',
+                defaultMessage: 'Enter your message'
+              })}
+              required
+            />
           </div>
         </div>
         <div className="col-span-full mt-8 flex justify-end">
           <button className="btn btn-primary h-12 min-w-[224px]" type="submit">
-            Submit
+            {intl.formatMessage({
+              id: 'submit.label',
+              defaultMessage: 'Submit'
+            })}
           </button>
         </div>
       </form>

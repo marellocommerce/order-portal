@@ -1,0 +1,424 @@
+{
+  "shoppingList": {
+    "title": "Bestellijsten",
+    "create": {
+      "label": "Bestellijst aanmaken"
+    },
+    "current": {
+      "label": "Huidige"
+    },
+    "form": {
+      "shippingAddress": {
+        "label": "Verzendadres",
+        "placeholder": "Selecteer een verzendadres"
+      },
+      "shippingDate": {
+        "label": "Verzenddatum",
+        "placeholder": "dd-mm-jjjj"
+      },
+      "poNumber": {
+        "label": "Inkoopnummer",
+        "placeholder": "Voer uw inkoopnummer in"
+      },
+      "orderNote": {
+        "label": "Bestelnotitie",
+        "placeholder": "Laat een notitie achter voor uw leverancier"
+      },
+      "placeOrderButton": {
+        "label": "Bestelling plaatsen"
+      }
+    },
+    "item": {
+      "showDetails": "Toon details",
+      "hideDetails": "Verberg details"
+    }
+  },
+  "customer": {
+    "contact": "Contact",
+    "quickOrder": "Snel bestellen",
+    "form": {
+      "button": {
+        "text": "Verzenden"
+      }
+    },
+    "account": {
+      "title": "Account Informatie",
+      "details": {
+        "title": "Persoonlijke gegevens"
+      },
+      "company": {
+        "title": "Bedrijfsgegevens",
+        "number": {
+          "label": "Bedrijfsnummer"
+        },
+        "taxNumber": {
+          "label": "Belastingnummer"
+        },
+        "discount": {
+          "label": "Korting"
+        },
+        "paymentTerm": {
+          "label": "Betaaltermijn",
+          "value": "{paymentTerm} dagen"
+        }
+      }
+    },
+    "addressbook": {
+      "title": "Adresboek",
+      "notFound": "Geen adressen gevonden."
+    },
+    "collections": {
+      "title": "Collecties"
+    },
+    "myAccount": {
+      "title": "Mijn Account"
+    },
+    "invoices": {
+      "title": "Facturen",
+      "notFound": "Geen facturen gevonden.",
+      "open": "Open",
+      "completed": "Afgerond",
+      "items": {
+        "number": "Factuurnummer",
+        "orderNumber": "Bestelnummer",
+        "date": "Factuurdatum",
+        "dueDate": "Vervaldatum",
+        "view": "Bekijk"
+      }
+    },
+    "invoice": {
+      "title": "Factuurgegevens",
+      "notFound": "Factuur niet gevonden.",
+      "back": "Terug naar factuuroverzicht",
+      "items": {
+        "title": "Factuur artikelen",
+        "name": "Product Naam",
+        "sku": "SKU"
+      },
+      "number": {
+        "label": "Factuurnummer"
+      },
+      "orderNumber": {
+        "label": "Bestelnummer"
+      },
+      "shippingAddress": {
+        "label": "Verzendadres"
+      },
+      "date": {
+        "label": "Factuurdatum"
+      },
+      "dueDate": {
+        "label": "Vervaldatum"
+      }
+    },
+    "menu": {
+      "dashboard": {
+        "label": "Dashboard"
+      },
+      "profile": {
+        "label": "Mijn Profiel"
+      },
+      "addressBook": {
+        "label": "Adresboek"
+      },
+      "users": {
+        "label": "Gebruikers"
+      },
+      "shoppingLists": {
+        "label": "Bestellijsten"
+      },
+      "orders": {
+        "label": "Bestellingen"
+      },
+      "orderedProducts": {
+        "label": "Bestelde Producten"
+      },
+      "invoices": {
+        "label": "Facturen"
+      },
+      "collections": {
+        "label": "Collecties"
+      }
+    },
+    "orders": {
+      "title": "Bestellingen",
+      "notFound": "Geen bestellingen gevonden.",
+      "active": "Actief",
+      "completed": "Afgerond",
+      "items": {
+        "id": "Bestelnummer",
+        "date": "Besteldatum",
+        "status": "Status",
+        "shippingAddress": "Verzendadres",
+        "total": "Totaal",
+        "view": "Bekijk"
+      }
+    },
+    "order": {
+      "title": "Bestelgegevens",
+      "notFound": "Bestelling niet gevonden.",
+      "back": "Terug naar bestellingsoverzicht",
+      "items": {
+        "title": "Bestelde Artikelen",
+        "name": "Productnaam",
+        "sku": "SKU",
+        "status": "Status",
+        "reorder": "Herbestellen"
+      },
+      "number": {
+        "label": "Bestelnummer"
+      },
+      "shippingAddress": {
+        "label": "Verzendadres"
+      },
+      "date": {
+        "label": "Besteldatum"
+      },
+      "status": {
+        "label": "Status"
+      }
+    },
+    "orderedProducts": {
+      "title": "Bestelde Producten"
+    },
+    "shoppinglists": {
+      "title": "Bestellijsten",
+      "notFound": "Geen bestellijsten gevonden.",
+      "items": {
+        "id": "ID",
+        "label": "Label",
+        "current": "Huidige",
+        "view": "Bekijk"
+      }
+    },
+    "signOut": {
+      "label": "Log uit"
+    },
+    "users": {
+      "title": "Gebruikers",
+      "notFound": "Geen gebruikers gevonden."
+    }
+  },
+  "pricing": {
+    "perUnit": {
+      "label": "Prijs / Eenheid"
+    },
+    "netPrice": {
+      "label": "Nettoprijs"
+    },
+    "totalPrice": {
+      "label": "Totaalprijs"
+    },
+    "subtotal": {
+      "label": "Subtotaal"
+    },
+    "tax": {
+      "label": "BTW"
+    },
+    "total": {
+      "label": "Totaal"
+    },
+    "shipping": {
+      "label": "Verzending"
+    },
+    "grandTotal": {
+      "label": "Eindtotaal"
+    },
+    "paid": {
+      "label": "Betaald"
+    },
+    "due": {
+      "label": "Verschuldigd"
+    },
+    "totalPaid": {
+      "label": "Totaal Betaald"
+    },
+    "totalDue": {
+      "label": "Totaal Verschuldigd"
+    },
+    "msrp": {
+      "label": "Adviesprijs"
+    }
+  },
+  "product": {
+    "name": "Product Naam",
+    "sku": "SKU",
+    "description": "Beschrijving",
+    "addToCart": {
+      "label": "Voeg toe"
+    },
+    "addToWishlist": {
+      "label": "Add to Wishlist"
+    },
+    "assets": {
+      "title": "Bestanden",
+      "items": {
+        "name": "Naam",
+        "type": "Type",
+        "view": "Bekijk",
+        "download": "Download"
+      }
+    },
+    "details": {
+      "title": "Product Details",
+      "notFound": "Product not found."
+    },
+    "inventory": {
+      "shipping": {
+        "label": "Verzending"
+      },
+      "estimatedShipping": {
+        "label": "Gesch. Verzending"
+      }
+    },
+    "specifications": {
+      "title": "Specificaties"
+    },
+    "toolbar": {
+      "productCount": "<b>{count}</b> van de <b>{total}</b> producten aan het tonen"
+    },
+    "unit": {
+      "label": "Eenheid"
+    },
+    "variants": {
+      "title": "Varianten"
+    },
+    "view": {
+      "label": "Bekijk"
+    },
+    "viewDetails": {
+      "label": "Bekijk details"
+    }
+  },
+  "quantity": "Aantal",
+  "homepage": {
+    "widgets": {
+      "ordersAndShipments": {
+        "title": "Bestellingen & Zendingen"
+      },
+      "ordering": {
+        "title": "Bestellen"
+      },
+      "information": {
+        "title": "Informatie"
+      }
+    }
+  },
+  "search": {
+    "title": "Zoeken",
+    "placeholder": "Zoek naar producten..."
+  },
+  "contact": {
+    "title": "Neem contact op"
+  },
+  "login": {
+    "portal": {
+      "title": "Portaal",
+      "subtitle": "Snel, eenvoudig, selfservice",
+      "description": "Eén gecentraliseerd platform voor het plaatsen van bestellingen, het volgen van de status, en toegang tot al je essentiële documenten – trackingnummers, recente bestellingen, bestelde producten, facturen – en een complete bibliotheek met productinformatie zoals beschrijvingen, foto’s, video’s, technische documenten en meer."
+    },
+    "register": {
+      "text": "Heb je nog geen account?",
+      "button": "Registreren"
+    },
+    "form": {
+      "username": {
+        "label": "Gebruikersnaam",
+        "placeholder": "Gebruikersnaam"
+      },
+      "password": {
+        "label": "Wachtwoord",
+        "placeholder": "Wachtwoord"
+      },
+      "button": "Inloggen"
+    },
+    "forgotDetails": "Gebruikersnaam of wachtwoord vergeten? Klik <link>hier</link>."
+  },
+  "details": {
+    "title": "Uw gegevens"
+  },
+  "name": {
+    "label": "Naam",
+    "placeholder": "Voer uw naam in"
+  },
+  "namePrefix": {
+    "label": "Voorvoegsel",
+    "placeholder": "Voer uw voorvoegsel in"
+  },
+  "firstName": {
+    "label": "Voornaam",
+    "placeholder": "Voer uw voornaam in"
+  },
+  "middleName": {
+    "label": "Tussenvoegsel",
+    "placeholder": "Voer uw tussenvoegsel in"
+  },
+  "lastName": {
+    "label": "Achternaam",
+    "placeholder": "Voer uw achternaam in"
+  },
+  "nameSuffix": {
+    "label": "Achtervoegsel",
+    "placeholder": "Voer uw achtervoegsel in"
+  },
+  "email": {
+    "label": "E-mailadres",
+    "placeholder": "Voer uw e-mailadres in"
+  },
+  "phone": {
+    "label": "Telefoonnummer",
+    "placeholder": "Voer uw telefoonnummer in"
+  },
+  "category": {
+    "label": "Categorie",
+    "placeholder": "Selecteer een categorie"
+  },
+  "subject": {
+    "label": "Onderwerp",
+    "placeholder": "Voer het onderwerp in"
+  },
+  "message": {
+    "title": "Bericht"
+  },
+  "description": {
+    "label": "Bericht",
+    "placeholder": "Voer uw bericht in"
+  },
+  "submit": {
+    "label": "Verzenden"
+  },
+  "widgets": {
+    "viewAll": "Bekijk alles",
+    "items": {
+      "view": "Bekijk"
+    },
+    "contact": {
+      "title": "Neem contact op"
+    },
+    "invoices": {
+      "title": "Open facturen",
+      "noInvoices": "Geen facturen gevonden",
+      "items": {
+        "invoiceDate": "Factuur datum",
+        "dueDate": "Verval datum"
+      }
+    },
+    "newProducts": {
+      "title": "Nieuwe producten"
+    },
+    "orders": {
+      "title": "Actieve bestellingen",
+      "noOrders": "Geen bestellingen gevonden"
+    },
+    "shipments": {
+      "title": "Zendingen",
+      "noShipments": "Geen zendingen gevonden",
+      "shipped": {
+        "label": "Verzonden: "
+      }
+    },
+    "shoppingLists": {
+      "title": "Bestellijsten"
+    }
+  }
+}

@@ -2,9 +2,11 @@
 
 import { useRouter } from 'next/navigation';
 import { LogOutIcon } from 'lucide-react';
+import { useIntl } from 'react-intl';
 
 export default function LogoutButton() {
   const router = useRouter();
+  const intl = useIntl();
 
   const handleLogout = async () => {
     try {
@@ -20,7 +22,10 @@ export default function LogoutButton() {
   return (
     <button onClick={handleLogout} className="flex items-center gap-x-2 font-medium text-red-500">
       <LogOutIcon className="h-5 w-5" />
-      Sign out
+      {intl.formatMessage({
+        id: 'customer.signOut.label',
+        defaultMessage: 'Sign out'
+      })}
     </button>
   );
 }
