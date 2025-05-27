@@ -68,13 +68,32 @@ export async function getCustomerData() {
   return cookie ? cookie.value : null;
 }
 
-export async function authorizeUser(email: string) {
+export async function authorizeUser(email: string, password: string) {
   const token = await getAuthToken();
 
   if (!token) {
     return { error: true, status: 401 };
   }
-  const res = await fetch(
+  //First check if user password is correct
+  const res = await fetch(`${apiEndpoint}/marelloapicustomers`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/vnd.api+json',
+      Authorization: `Bearer ${token}`
+    },
+    body: JSON.stringify({
+      meta: {
+        user: email,
+        password: password
+      }
+    })
+  });
+
+  if (!res.ok) {
+    return { error: true, status: 403 };
+  }
+
+  const userRes = await fetch(
     `${apiEndpoint}/marellocustomers/${email}?fields[marellocompanies]=name,discountPercentage&include=company`,
     {
       method: 'GET',
@@ -85,9 +104,9 @@ export async function authorizeUser(email: string) {
     }
   );
 
-  const data = await res.json();
+  const data = await userRes.json();
 
-  if (res.ok) {
+  if (userRes.ok) {
     const customerData = data?.data?.attributes;
     const customerEmail = data?.data?.id.toLowerCase();
     const companyData = data?.included?.find((item: any) => item.type === 'marellocompanies');

@@ -16,13 +16,14 @@ export default function LoginPage() {
 
     const formData = new FormData(event.currentTarget);
     const email = formData.get('email');
+    const password = formData.get('password');
 
-    const authorization = await authorizeUser(email as string);
+    const authorization = await authorizeUser(email as string, password as string);
 
     if (authorization.error) {
       if (authorization.status === 401) {
         toast.error('Something went wrong, please try again');
-      } else if (authorization.status === 404) {
+      } else if (authorization.status === 403) {
         setLoginNotFound(true);
         toast.error('Invalid username or password');
       }
