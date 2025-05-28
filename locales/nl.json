@@ -35,7 +35,6 @@
   },
   "customer": {
     "contact": "Contact",
-    "quickOrder": "Snel bestellen",
     "form": {
       "button": {
         "text": "Verzenden"
@@ -88,6 +87,7 @@
     },
     "invoice": {
       "title": "Factuurgegevens",
+      "metaTitle": "Factuur #{invoiceNumber}",
       "notFound": "Factuur niet gevonden.",
       "back": "Terug naar factuuroverzicht",
       "items": {
@@ -156,6 +156,7 @@
     },
     "order": {
       "title": "Bestelgegevens",
+      "metaTitle": "Bestelling #{orderNumber}",
       "notFound": "Bestelling niet gevonden.",
       "back": "Terug naar bestellingsoverzicht",
       "items": {
@@ -292,6 +293,7 @@
   },
   "quantity": "Aantal",
   "homepage": {
+    "title": "Home",
     "widgets": {
       "ordersAndShipments": {
         "title": "Bestellingen & Zendingen"
@@ -306,10 +308,16 @@
   },
   "search": {
     "title": "Zoeken",
-    "placeholder": "Zoek naar producten..."
+    "metaTitle": "Zoekresultaten voor \"{query}\"",
+    "placeholder": "Zoek naar producten...",
+    "results": {
+      "title": "{count} resultaten gevonden voor <b>\"{query}\"</b>",
+      "notFound": "Geen resultaten gevonden voor \"{query}\"."
+    }
   },
   "contact": {
-    "title": "Neem contact op"
+    "title": "Neem contact op",
+    "metaTitle": "Contact"
   },
   "login": {
     "portal": {
@@ -383,6 +391,44 @@
   "description": {
     "label": "Bericht",
     "placeholder": "Voer uw bericht in"
+  },
+  "quickOrder": {
+    "title": "Snel bestellen",
+    "orderBySku": "Bestel op SKU",
+    "orderBySkuDescription": "Voeg de SKU's toe van de producten die je aan de huidige bestellijst wilt toevoegen. Zet elke SKU op een aparte regel. Optioneel: voeg een hoeveelheid toe, gescheiden door een komma (sku_nummer,234)",
+    "addSkusLabel": "Voeg SKU's toe",
+    "uploadFile": "Bestand uploaden",
+    "uploadInstructions": "Sleep een <b>.CSV, .XLS of .ODS</b> bestand of",
+    "uploadFileButton": "Bestand uploaden",
+    "uploadedFile": "<b>Geüpload bestand:</b> {fileName}",
+    "noFileSelected": "Geen bestand geselecteerd",
+    "fileStructureHelp": "Welke bestandsstructuur is toegestaan",
+    "acceptedFileStructure": "Geaccepteerde bestandsstructuur",
+    "acceptedFileStructureDescription": "Het bestand moet een lijst van producten bevatten, met de volgende kolommen: sku, aantal. De eerste rij moet de headers bevatten.",
+    "fileStructureExample": "We hebben voorbeeldbestanden onder voor je klaargezet:",
+    "exampleFile": {
+      "csv": "CSV Bestand",
+      "xls": "XLS Bestand",
+      "ods": "ODS Bestand",
+      "download": "Download"
+    },
+    "scan": {
+      "title": "Scanner",
+      "button": "Scan barcodes",
+      "back": "Terug naar scanner",
+      "searching": "product aan het zoeken",
+      "resume": "Klik om verder te gaan met scannen",
+      "noProducts": "Nog geen producten gescand"
+    },
+    "error": {
+      "noSku": "Voer minimaal één SKU in. Zorg ervoor dat u elke SKU op een aparte regel invoert en dat het formaat correct is.",
+      "invalidFileStructure": "Ongeldige bestandsstructuur. Controleer de bestandsstructuur en probeer het opnieuw.",
+      "fetch": "Error bij het ophalen van product.",
+      "addedProducts": "Er is een fout opgetreden bij het toevoegen van {count} product(en). Het product is mogelijk niet meer beschikbaar of er is een typefout gemaakt."
+    },
+    "success": {
+      "addedProducts": "{count} product(s) added successfully"
+    }
   },
   "submit": {
     "label": "Verzenden"

@@ -1,10 +1,5 @@
 import { Suspense } from 'react';
-import {
-  getCartDetails,
-  getCustomerData,
-  getCompanyAddresses,
-  getSalesChannelDetails
-} from 'lib/marello';
+import { getCartDetails, getCustomerData, getCompanyAddresses, getLocale } from 'lib/marello';
 import { notFound } from 'next/navigation';
 import CartItemsSection from 'components/cart/cart-items-section';
 import { SetCurrentCartButton } from 'components/cart/set-current-cart-button';
@@ -18,9 +13,7 @@ export default async function CartPage({ params }: { params: { handle: string } 
 
   if (!cartDetails) return notFound();
 
-  const salesChannelData = await getSalesChannelDetails();
-  const localeRaw = salesChannelData?.locale || 'en';
-  const locale = localeRaw.split('_')[0];
+  const locale = await getLocale();
 
   const intl = await getServerIntl(locale);
 

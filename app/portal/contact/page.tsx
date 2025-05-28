@@ -1,14 +1,22 @@
 import { getTicketCategories } from 'lib/marello';
 import ContactForm from './contact-form';
 import { TicketCategory } from 'lib/marello/types';
-import { getSalesChannelDetails } from 'lib/marello';
+import { getLocale } from 'lib/marello';
 import { getServerIntl } from 'utils/getServerIntl';
+import type { Metadata } from 'next';
+
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+  const intl = await getServerIntl(locale);
+
+  return {
+    title: intl.formatMessage({ id: 'contact.metaTitle', defaultMessage: 'Contact' })
+  };
+}
 
 export default async function Contact() {
   const ticketCategories: TicketCategory[] = await getTicketCategories();
-  const salesChannelData = await getSalesChannelDetails();
-  const localeRaw = salesChannelData?.locale || 'en';
-  const locale = localeRaw.split('_')[0];
+  const locale = await getLocale();
 
   const intl = await getServerIntl(locale);
   return (

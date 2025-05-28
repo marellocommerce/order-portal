@@ -6,16 +6,10 @@ import './globals.css';
 import { request } from 'http';
 import { Toaster } from 'react-hot-toast';
 import clsx from 'clsx';
-import { getSalesChannelDetails } from 'lib/marello';
+import { getLocale, getSalesChannelDetails } from 'lib/marello';
 import IntlProviderWrapper from 'components/IntlProviderWrapper';
 import { getMessages } from 'utils/i18n';
-
-const { TWITTER_CREATOR, TWITTER_SITE, SITE_NAME } = process.env;
-const baseUrl = process.env.NEXT_PUBLIC_VERCEL_URL
-  ? `https://${process.env.NEXT_PUBLIC_VERCEL_URL}`
-  : 'http://localhost:3000';
-const twitterCreator = TWITTER_CREATOR ? ensureStartsWith(TWITTER_CREATOR, '@') : undefined;
-const twitterSite = TWITTER_SITE ? ensureStartsWith(TWITTER_SITE, 'https://') : undefined;
+import type { Metadata } from 'next';
 
 const montserrat = Montserrat({
   subsets: ['latin'],
@@ -27,31 +21,43 @@ const openSans = Open_Sans({
   variable: '--font-open-sans'
 });
 
-export const metadata = {
-  metadataBase: new URL(baseUrl),
-  viewport: 'width=device-width, initial-scale=1',
-  title: {
-    default: SITE_NAME!,
-    template: `%s | ${SITE_NAME}`
-  },
-  robots: {
-    follow: true,
-    index: true
-  },
-  ...(twitterCreator &&
-    twitterSite && {
-      twitter: {
-        card: 'summary_large_image',
-        creator: twitterCreator,
-        site: twitterSite
-      }
-    })
+export const viewport = {
+  width: 'device-width',
+  initialScale: 1
 };
 
+export async function generateMetadata(): Promise<Metadata> {
+  const { name } = await getSalesChannelDetails();
+  const { TWITTER_CREATOR, TWITTER_SITE, SITE_NAME } = process.env;
+  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL
+    ? `https://${process.env.NEXT_PUBLIC_BASE_URL}`
+    : 'http://localhost:3000';
+  const twitterCreator = TWITTER_CREATOR ? ensureStartsWith(TWITTER_CREATOR, '@') : undefined;
+  const twitterSite = TWITTER_SITE ? ensureStartsWith(TWITTER_SITE, 'https://') : undefined;
+
+  return {
+    metadataBase: new URL(baseUrl),
+    title: {
+      default: name!,
+      template: `%s | ${name}`
+    },
+    robots: {
+      follow: true,
+      index: true
+    },
+    ...(twitterCreator &&
+      twitterSite && {
+        twitter: {
+          card: 'summary_large_image',
+          creator: twitterCreator,
+          site: twitterSite
+        }
+      })
+  };
+}
+
 export default async function RootLayout({ children }: { children: ReactNode }) {
-  const salesChannelData = await getSalesChannelDetails();
-  const localeRaw = salesChannelData?.locale || 'en';
-  const locale = localeRaw.split('_')[0];
+  const locale = await getLocale();
   const messages = getMessages(locale);
 
   return (

@@ -1,8 +1,18 @@
-import { getCustomerData, getCustomerOrders, getSalesChannelDetails } from 'lib/marello';
+import { getCustomerData, getCustomerOrders, getLocale } from 'lib/marello';
 import { notFound } from 'next/navigation';
 import Price from 'components/price';
 import Orders from './orders';
 import { getServerIntl } from 'utils/getServerIntl';
+import type { Metadata } from 'next';
+
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+  const intl = await getServerIntl(locale);
+
+  return {
+    title: intl.formatMessage({ id: 'customer.menu.orders.label', defaultMessage: 'Orders' })
+  };
+}
 
 export default async function OrderPage() {
   const customerDataJson = await getCustomerData();
@@ -12,9 +22,7 @@ export default async function OrderPage() {
 
   const { emailLowercase } = customerData;
   const orders = await getCustomerOrders(emailLowercase);
-  const salesChannelData = await getSalesChannelDetails();
-  const localeRaw = salesChannelData?.locale || 'en';
-  const locale = localeRaw.split('_')[0];
+  const locale = await getLocale();
 
   const intl = await getServerIntl(locale);
 

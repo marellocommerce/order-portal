@@ -1,4 +1,4 @@
-import { getCustomerData, getCompanyUsers, getSalesChannelDetails } from 'lib/marello';
+import { getCustomerData, getCompanyUsers, getLocale } from 'lib/marello';
 import { getServerIntl } from 'utils/getServerIntl';
 import clsx from 'clsx';
 
@@ -7,9 +7,7 @@ export default async function Users() {
   const customerData = customerDataJson ? JSON.parse(customerDataJson) : null;
   const companyId = customerData?.companyId;
   const currentUser = customerData?.emailLowercase;
-  const salesChannelData = await getSalesChannelDetails();
-  const localeRaw = salesChannelData?.locale || 'en';
-  const locale = localeRaw.split('_')[0];
+  const locale = await getLocale();
 
   const intl = await getServerIntl(locale);
 

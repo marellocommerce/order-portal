@@ -23,10 +23,12 @@ import { QuantityStepper } from 'components/product/quantity-stepper';
 import LoadingDots from 'components/loading-dots';
 import { useHasCamera } from './hooks/useHasCamera';
 import { AddToCart } from 'components/cart/add-to-cart';
+import { useIntl } from 'react-intl';
 
 export default function ProductScan() {
   const formRef = useRef<HTMLFormElement>(null);
   const hasCamera = useHasCamera();
+  const intl = useIntl();
 
   const html5QrCodeRef = useRef<Html5Qrcode | null>(null);
   const [scannerOpen, setScannerOpen] = useState(false);
@@ -78,7 +80,15 @@ export default function ProductScan() {
             })
             .catch((err) => {
               console.error('Error fetching product:', err);
-              toast.error('Error fetching product');
+              toast.error(
+                intl.formatMessage(
+                  {
+                    id: 'quickOrder.error.fetch',
+                    defaultMessage: 'Error fetching product.'
+                  },
+                  { barcode: productId }
+                )
+              );
             });
         },
         (errorMessage) => {
@@ -165,7 +175,12 @@ export default function ProductScan() {
           onClick={openScanner}
         >
           <ScanBarcodeIcon />
-          <span>Scan barcodes</span>
+          <span>
+            {intl.formatMessage({
+              id: 'quickOrder.scan.button',
+              defaultMessage: 'Scan barcodes'
+            })}
+          </span>
         </button>
       </div>
       <Transition show={scannerOpen}>
@@ -207,10 +222,18 @@ export default function ProductScan() {
                       onClick={closeProductList}
                     >
                       <ChevronLeftIcon className="h-6 w-6" />
-                      Back to scanner
+                      {intl.formatMessage({
+                        id: 'quickOrder.scan.back',
+                        defaultMessage: 'Back to scanner'
+                      })}
                     </button>
                   ) : (
-                    <h2>Scanner</h2>
+                    <h2>
+                      {intl.formatMessage({
+                        id: 'quickOrder.scan.title',
+                        defaultMessage: 'Scanner'
+                      })}
+                    </h2>
                   )}
                   <button
                     aria-label="Close cart"
@@ -230,7 +253,11 @@ export default function ProductScan() {
                   {scanningPaused ? (
                     isSearchingProduct ? (
                       <div className="absolute bottom-0 left-0 flex h-full w-full items-center justify-center bg-[rgba(9,9,9,0.46)] text-center text-white">
-                        <LoadingDots className="bg-white" /> searching product
+                        <LoadingDots className="bg-white" />{' '}
+                        {intl.formatMessage({
+                          id: 'quickOrder.scan.searching',
+                          defaultMessage: 'searching product'
+                        })}
                       </div>
                     ) : (
                       <p
@@ -238,7 +265,12 @@ export default function ProductScan() {
                         onClick={handleResumeScan}
                       >
                         <span>{`${scannedProductId} ${scanProductError ? 'not found' : 'was added successfully'}.`}</span>
-                        <span className="text-sm italic">Click to resume scanning.</span>
+                        <span className="text-sm italic">
+                          {intl.formatMessage({
+                            id: 'quickOrder.scan.resume',
+                            defaultMessage: 'Click to resume scanning'
+                          })}
+                        </span>
                       </p>
                     )
                   ) : null}
@@ -309,7 +341,12 @@ export default function ProductScan() {
                       />
                     </div>
                   ) : (
-                    <div className="">No scanned products.</div>
+                    <div className="">
+                      {intl.formatMessage({
+                        id: 'quickOrder.scan.noProducts',
+                        defaultMessage: 'No products scanned yet'
+                      })}
+                    </div>
                   )}
                 </div>
               </div>

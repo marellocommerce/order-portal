@@ -16,43 +16,21 @@ import Link from 'next/link';
 
 export const runtime = 'edge';
 
-// export async function generateMetadata({
-//   params
-// }: {
-//   params: { handle: string };
-// }): Promise<Metadata> {
-//   const product = await getProduct(params.handle);
+export async function generateMetadata({
+  params
+}: {
+  params: { handle: string };
+}): Promise<Metadata> {
+  const product = await getProducts(params.handle);
 
-//   if (!product) return notFound();
+  if (!product) return notFound();
 
-//   const { url, width, height, altText: alt } = product.featuredImage || {};
-//   const indexable = !product.tags.includes(HIDDEN_PRODUCT_TAG);
+  const { name } = product || {};
 
-//   return {
-//     title: product.seo.title || product.title,
-//     description: product.seo.description || product.description,
-//     robots: {
-//       index: indexable,
-//       follow: indexable,
-//       googleBot: {
-//         index: indexable,
-//         follow: indexable
-//       }
-//     },
-//     openGraph: url
-//       ? {
-//           images: [
-//             {
-//               url,
-//               width,
-//               height,
-//               alt
-//             }
-//           ]
-//         }
-//       : null
-//   };
-// }
+  return {
+    title: name || ''
+  };
+}
 
 export default async function ProductPage({ params }: { params: { handle: string } }) {
   const productData = await getProducts(params.handle);

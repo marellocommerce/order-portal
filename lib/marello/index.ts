@@ -68,6 +68,17 @@ export async function getCustomerData() {
   return cookie ? cookie.value : null;
 }
 
+export async function getLocale() {
+  const cookie = await cookies().get('NEXT_LOCALE');
+
+  if (cookie) {
+    return cookie.value;
+  }
+
+  // Default to 'en' if no locale is set
+  return 'en';
+}
+
 export async function authorizeUser(email: string, password: string) {
   const token = await getAuthToken();
 
@@ -94,7 +105,7 @@ export async function authorizeUser(email: string, password: string) {
   }
 
   const userRes = await fetch(
-    `${apiEndpoint}/marellocustomers/${email}?fields[marellocompanies]=name,discountPercentage&include=company`,
+    `${apiEndpoint}/marellocustomers/${email}?fields[marellocompanies]=name,discountPercentage&include=company,localization`,
     {
       method: 'GET',
       headers: {
@@ -110,10 +121,17 @@ export async function authorizeUser(email: string, password: string) {
     const customerData = data?.data?.attributes;
     const customerEmail = data?.data?.id.toLowerCase();
     const companyData = data?.included?.find((item: any) => item.type === 'marellocompanies');
+    const localeData = data?.included?.find((item: any) => item.type === 'localizations');
+    const locale = localeData ? localeData.attributes.formattingCode : 'en';
 
     const companyName = companyData ? companyData?.attributes?.name : '';
     const companyId = companyData ? companyData.id : '';
     const customerDiscount = companyData ? companyData.attributes?.discountPercentage : 0;
+
+    cookies().set('NEXT_LOCALE', locale, {
+      maxAge: 24 * 60 * 60,
+      httpOnly: true
+    });
 
     cookies().set(
       'customer_auth',

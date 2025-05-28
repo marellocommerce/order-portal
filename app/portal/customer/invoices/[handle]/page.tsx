@@ -1,18 +1,39 @@
 import { notFound } from 'next/navigation';
-import { getInvoiceDetails, getSalesChannelDetails } from 'lib/marello';
+import { getInvoiceDetails, getLocale } from 'lib/marello';
 import Link from 'next/link';
 import Price from 'components/price';
 import { ChevronLeftIcon } from 'lucide-react';
 import clsx from 'clsx';
 import { getServerIntl } from 'utils/getServerIntl';
+import type { Metadata } from 'next';
+
+export async function generateMetadata({
+  params
+}: {
+  params: { handle: string };
+}): Promise<Metadata> {
+  const invoiceDetails = await getInvoiceDetails(params.handle);
+
+  if (!invoiceDetails) return notFound();
+
+  const locale = await getLocale();
+  const intl = await getServerIntl(locale);
+
+  return {
+    title: intl.formatMessage(
+      { id: 'customer.invoice.metaTitle', defaultMessage: 'Invoice #{invoiceNumber}' },
+      {
+        invoiceNumber: invoiceDetails.invoiceNumber
+      }
+    )
+  };
+}
 
 export default async function InvoiceDetails({ params }: { params: { handle: string } }) {
   const invoiceDetails = await getInvoiceDetails(params.handle);
 
   if (!invoiceDetails) return notFound();
-  const salesChannelData = await getSalesChannelDetails();
-  const localeRaw = salesChannelData?.locale || 'en';
-  const locale = localeRaw.split('_')[0];
+  const locale = await getLocale();
 
   const intl = await getServerIntl(locale);
   const { invoiceNumber, orderId, invoicedAtDate, dueDate, items, totals, shippingAddress } =

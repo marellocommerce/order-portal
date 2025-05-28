@@ -16,6 +16,24 @@ export const runtime = 'edge';
 
 const pageSize = 20;
 
+export async function generateMetadata({
+  params
+}: {
+  params: { collection: string };
+}): Promise<Metadata> {
+  const categoryDetails = await getCategoryDetails({ collection: params.collection });
+
+  if (!categoryDetails) {
+    return notFound();
+  }
+
+  const { name } = categoryDetails.attributes;
+
+  return {
+    title: name || ''
+  };
+}
+
 export default async function CategoryPage({
   params,
   searchParams

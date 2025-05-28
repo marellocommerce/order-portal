@@ -35,7 +35,6 @@
   },
   "customer": {
     "contact": "Contact",
-    "quickOrder": "Quick order",
     "form": {
       "button": {
         "text": "Submit"
@@ -88,6 +87,7 @@
     },
     "invoice": {
       "title": "Invoice Details",
+      "metaTitle": "Invoice #{invoiceNumber}",
       "notFound": "Invoice not found.",
       "back": "Back to invoice overview",
       "items": {
@@ -156,6 +156,7 @@
     },
     "order": {
       "title": "Order Details",
+      "metaTitle": "Order #{orderNumber}",
       "notFound": "Order not found.",
       "back": "Back to order overview",
       "items": {
@@ -163,7 +164,6 @@
         "name": "Product Name",
         "sku": "SKU",
         "status": "Status",
-        "total": "Total",
         "reorder": "Re-order"
       },
       "number": {
@@ -265,8 +265,12 @@
       "notFound": "Product not found."
     },
     "inventory": {
-      "shipping": "Shipping",
-      "estimatedShipping": "Est. Shipping"
+      "shipping": {
+        "label": "Shipping"
+      },
+      "estimatedShipping": {
+        "label": "Est. Shipping"
+      }
     },
     "specifications": {
       "title": "Specifications"
@@ -289,6 +293,7 @@
   },
   "quantity": "Quantity",
   "homepage": {
+    "title": "Home",
     "widgets": {
       "ordersAndShipments": {
         "title": "Orders & Shipments"
@@ -303,10 +308,16 @@
   },
   "search": {
     "title": "Search",
-    "placeholder": "Search for products..."
+    "metaTitle": "Search results for \"{query}\"",
+    "placeholder": "Search for products...",
+    "results": {
+      "title": "Found {count} result(s) for <b>\"{query}\"</b>",
+      "notFound": "No results found for \"{query}\"."
+    }
   },
   "contact": {
-    "title": "Contact us"
+    "title": "Contact us",
+    "metaTitle": "Contact"
   },
   "login": {
     "portal": {
@@ -380,6 +391,44 @@
   "description": {
     "label": "Message",
     "placeholder": "Enter your message"
+  },
+  "quickOrder": {
+    "title": "Quick Order",
+    "orderBySku": "Order by SKU",
+    "orderBySkuDescription": "Add the SKUs of the products you want to add to the current shopping list. Enter each SKU on a separate line. Optional add a quantity seperated by a comma (sku_number,234)",
+    "addSkusLabel": "Add SKUs",
+    "uploadFile": "Upload file",
+    "uploadInstructions": "Drag & drop a <b>.CSV, .XLS or .ODS</b> file or",
+    "uploadFileButton": "Upload file",
+    "uploadedFile": "<b>Uploaded File:</b> {fileName}",
+    "noFileSelected": "No file selected",
+    "fileStructureHelp": "What file structure is accepted",
+    "acceptedFileStructure": "Accepted file structure",
+    "acceptedFileStructureDescription": "The file should contain the following columns: sku, quantity. The first row should contain the headers.",
+    "fileStructureExample": "We have prepared some example files below:",
+    "exampleFile": {
+      "csv": "CSV File",
+      "xls": "XLS File",
+      "ods": "ODS File",
+      "download": "Download"
+    },
+    "scan": {
+      "title": "Scanner",
+      "button": "Scan barcodes",
+      "back": "Back to scanner",
+      "searching": "searching product",
+      "resume": "Click to resume scanning",
+      "noProducts": "No products scanned yet"
+    },
+    "error": {
+      "noSku": "Please enter at least one SKU. Make sure to enter each SKU on a separate line and the format is correct.",
+      "invalidFileStructure": "Invalid file structure. Please check the file structure and try again.",
+      "fetch": "Error fetching product.",
+      "addedProducts": "There was an error adding {count} product(s). The product(s) may no longer be available, or there might be a typo."
+    },
+    "success": {
+      "addedProducts": "{count} product(s) added successfully"
+    }
   },
   "submit": {
     "label": "Submit"

@@ -6,21 +6,26 @@ import InvoicesWidget from 'components/widgets/invoices';
 import ContactWidget from 'components/widgets/contact';
 import OrdersWidget from 'components/widgets/orders';
 import NewProductsWidget from 'components/widgets/new-products';
-import { getSalesChannelDetails } from 'lib/marello';
+import { getLocale } from 'lib/marello';
 import { getServerIntl } from 'utils/getServerIntl';
+import type { Metadata } from 'next';
 export const runtime = 'edge';
 
-export const metadata = {
-  description: 'High-performance order portal built with Next.js, Vercel, and Marello.',
-  openGraph: {
-    type: 'website'
-  }
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+  const intl = await getServerIntl(locale);
+
+  return {
+    title: intl.formatMessage({ id: 'homepage.title', defaultMessage: 'Home' }),
+    description: 'High-performance order portal built on Marello.',
+    openGraph: {
+      type: 'website'
+    }
+  };
+}
 
 export default async function HomePage() {
-  const salesChannelData = await getSalesChannelDetails();
-  const localeRaw = salesChannelData?.locale || 'en';
-  const locale = localeRaw.split('_')[0];
+  const locale = await getLocale();
 
   const intl = await getServerIntl(locale);
   return (

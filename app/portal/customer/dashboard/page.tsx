@@ -2,6 +2,10 @@ import OrdersWidget from 'components/widgets/orders';
 import ShoppingListsWidget from 'components/widgets/shopping-lists';
 import InvoicesWidget from 'components/widgets/invoices';
 
+export const metadata = {
+  title: 'Dashboard'
+};
+
 export default async function Dashboard() {
   return (
     <>

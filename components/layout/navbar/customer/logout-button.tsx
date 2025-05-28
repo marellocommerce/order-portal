@@ -13,7 +13,7 @@ export default function LogoutButton() {
       await fetch('/api/auth/logout', { method: 'POST' });
 
       // Redirect to login after logout
-      router.push('/login');
+      window.location.href = '/login';
     } catch (error) {
       console.error('Logout failed:', error);
     }

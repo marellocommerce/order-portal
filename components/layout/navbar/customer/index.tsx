@@ -17,7 +17,7 @@ export default async function Customer({ customerData }: { customerData: any }) 
         <li>
           <a href="/portal/quick-order" className="uppercase">
             <span className="hidden lg:block">
-              {intl.formatMessage({ id: 'customer.quickOrder', defaultMessage: 'Quick order' })}
+              {intl.formatMessage({ id: 'quickOrder.title', defaultMessage: 'Quick Order' })}
             </span>
             <RocketIcon className="h-6 w-6 lg:hidden" />
           </a>

@@ -16,5 +16,11 @@ export async function POST() {
     maxAge: 0 // Expires immediately
   });
 
+  // Remove customer 'locale' cookie by setting maxAge to 0
+  response.cookies.set('NEXT_LOCALE', '', {
+    path: '/',
+    maxAge: 0 // Expires immediately
+  });
+
   return response;
 }

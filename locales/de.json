@@ -35,7 +35,6 @@
   },
   "customer": {
     "contact": "Kontakt",
-    "quickOrder": "Schnellbestellung",
     "form": {
       "button": {
         "text": "Absenden"
@@ -88,6 +87,7 @@
     },
     "invoice": {
       "title": "Rechnungsdetails",
+      "metaTitle": "Rechnung #{invoiceNumber}",
       "notFound": "Rechnung nicht gefunden.",
       "back": "Zurück zur Rechnungsübersicht",
       "items": {
@@ -156,6 +156,7 @@
     },
     "order": {
       "title": "Bestelldetails",
+      "metaTitle": "Bestellung #{orderNumber}",
       "notFound": "Bestellung nicht gefunden.",
       "back": "Zurück zur Bestellübersicht",
       "items": {
@@ -163,7 +164,6 @@
         "name": "Produktname",
         "sku": "Artikelnummer",
         "status": "Status",
-        "total": "Gesamt",
         "reorder": "Nachbestellen"
       },
       "number": {
@@ -265,8 +265,12 @@
       "notFound": "Produkt nicht gefunden."
     },
     "inventory": {
-      "shipping": "Versand",
-      "estimatedShipping": "Geschätzter Versand"
+      "shipping": {
+        "label": "Versand"
+      },
+      "estimatedShipping": {
+        "label": "Geschätzter Versand"
+      }
     },
     "specifications": {
       "title": "Spezifikationen"
@@ -289,6 +293,7 @@
   },
   "quantity": "Menge",
   "homepage": {
+    "title": "Home",
     "widgets": {
       "ordersAndShipments": {
         "title": "Bestellungen & Sendungen"
@@ -303,7 +308,12 @@
   },
   "search": {
     "title": "Suche",
-    "placeholder": "Suche nach Produkten..."
+    "metaTitle": "Suchergebnisse für \"{query}\"",
+    "placeholder": "Suche nach Produkten...",
+    "results": {
+      "title": "{count} Ergebnis(se) gefunden für <b>\"{query}\"</b>",
+      "notFound": "Keine Ergebnisse gefunden für \"{query}\"."
+    }
   },
   "contact": {
     "title": "Kontaktieren Sie uns"
@@ -381,6 +391,44 @@
     "label": "Nachricht",
     "placeholder": "Geben Sie Ihre Nachricht ein"
   },
+  "quickOrder": {
+    "title": "Schnellbestellung",
+    "orderBySku": "Nach SKU bestellen",
+    "orderBySkuDescription": "Fügen Sie die SKUs der Produkte hinzu, die Sie zur aktuellen Einkaufsliste hinzufügen möchten. Geben Sie jede SKU in eine eigene Zeile ein. Optional eine Menge durch ein Komma getrennt hinzufügen (sku_nummer,234)",
+    "addSkusLabel": "SKUs hinzufügen",
+    "uploadFile": "Datei hochladen",
+    "uploadInstructions": "Ziehen Sie eine <b>.CSV-, .XLS- oder .ODS</b>-Datei hierher oder",
+    "uploadFileButton": "Datei hochladen",
+    "uploadedFile": "<b>Hochgeladene Datei:</b> {fileName}",
+    "noFileSelected": "Keine Datei ausgewählt",
+    "fileStructureHelp": "Welche Dateistruktur wird akzeptiert",
+    "acceptedFileStructure": "Akzeptierte Dateistruktur",
+    "acceptedFileStructureDescription": "Die Datei sollte die folgenden Spalten enthalten: sku, quantity. Die erste Zeile sollte die Überschriften enthalten.",
+    "fileStructureExample": "Wir haben unten einige Beispieldateien vorbereitet:",
+    "exampleFile": {
+      "csv": "CSV-Datei",
+      "xls": "XLS-Datei",
+      "ods": "ODS-Datei",
+      "download": "Herunterladen"
+    },
+    "scan": {
+      "title": "Scanner",
+      "button": "Barcodes scannen",
+      "back": "Zurück zum Scanner",
+      "searching": "Produkt wird gesucht",
+      "resume": "Klicken Sie, um das Scannen fortzusetzen",
+      "noProducts": "Noch keine Produkte gescannt"
+    },
+    "error": {
+      "noSku": "Bitte geben Sie mindestens eine SKU ein. Stellen Sie sicher, dass jede SKU in einer separaten Zeile steht und das Format korrekt ist.",
+      "invalidFileStructure": "Ungültige Dateistruktur. Bitte überprüfen Sie die Struktur und versuchen Sie es erneut.",
+      "fetch": "Fehler beim Abrufen des Produkts.",
+      "addedProducts": "Beim Hinzufügen von {count} Produkt(en) ist ein Fehler aufgetreten. Die Produkte sind möglicherweise nicht mehr verfügbar oder es liegt ein Tippfehler vor."
+    },
+    "success": {
+      "addedProducts": "{count} Produkt(e) erfolgreich hinzugefügt"
+    }
+  },
   "submit": {
     "label": "Absenden"
   },
@@ -390,7 +438,8 @@
       "view": "Ansehen"
     },
     "contact": {
-      "title": "Kontaktieren Sie uns"
+      "title": "Kontaktieren Sie uns",
+      "metaTitle": "Kontakt"
     },
     "invoices": {
       "title": "Offene Rechnungen",

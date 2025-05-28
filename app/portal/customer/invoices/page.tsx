@@ -1,13 +1,21 @@
-import { getInvoices, getSalesChannelDetails } from 'lib/marello';
+import { getInvoices, getLocale } from 'lib/marello';
 import Price from 'components/price';
 import Invoices from './invoices';
 import { getServerIntl } from 'utils/getServerIntl';
+import type { Metadata } from 'next';
+
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+  const intl = await getServerIntl(locale);
+
+  return {
+    title: intl.formatMessage({ id: 'customer.menu.invoices.label', defaultMessage: 'Invoices' })
+  };
+}
 
 export default async function InvoicesPage() {
   const invoices = await getInvoices();
-  const salesChannelData = await getSalesChannelDetails();
-  const localeRaw = salesChannelData?.locale || 'en';
-  const locale = localeRaw.split('_')[0];
+  const locale = await getLocale();
   const intl = await getServerIntl(locale);
 
   if (!invoices) {

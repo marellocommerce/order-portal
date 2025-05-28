@@ -1,18 +1,39 @@
 import { notFound } from 'next/navigation';
-import { getOrderDetails, getSalesChannelDetails } from 'lib/marello';
+import { getOrderDetails, getLocale } from 'lib/marello';
 import Link from 'next/link';
 import Price from 'components/price';
 import { ChevronLeftIcon } from 'lucide-react';
 import { getServerIntl } from 'utils/getServerIntl';
+import type { Metadata } from 'next';
+
+export async function generateMetadata({
+  params
+}: {
+  params: { handle: string };
+}): Promise<Metadata> {
+  const orderDetails = await getOrderDetails(params.handle);
+
+  if (!orderDetails) return notFound();
+
+  const locale = await getLocale();
+  const intl = await getServerIntl(locale);
+
+  return {
+    title: intl.formatMessage(
+      { id: 'customer.order.metaTitle', defaultMessage: 'Order #{orderNumber}' },
+      {
+        orderNumber: orderDetails.orderNumber
+      }
+    )
+  };
+}
 
 export default async function OrderDetails({ params }: { params: { handle: string } }) {
   const orderDetails = await getOrderDetails(params.handle);
 
   if (!orderDetails) return notFound();
 
-  const salesChannelData = await getSalesChannelDetails();
-  const localeRaw = salesChannelData?.locale || 'en';
-  const locale = localeRaw.split('_')[0];
+  const locale = await getLocale();
 
   const intl = await getServerIntl(locale);
 
@@ -125,69 +146,67 @@ export default async function OrderDetails({ params }: { params: { handle: strin
               </div>
 
               {items.map((item: any) => (
-                <>
-                  <div
-                    key={item.id}
-                    className="grid items-center gap-x-16 gap-y-1 font-light md:grid-cols-[1fr_2fr_1fr_1fr_1fr_128px] md:gap-y-2"
-                  >
-                    <div className="flex justify-between">
-                      <span className="font-medium md:hidden">
-                        {intl.formatMessage({
-                          id: 'customer.order.items.sku',
-                          defaultMessage: 'SKU'
-                        })}
-                      </span>
-                      {item.sku}
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="font-medium md:hidden">
-                        {intl.formatMessage({
-                          id: 'customer.order.items.name',
-                          defaultMessage: 'Product Name'
-                        })}
-                      </span>
-                      {item.name}
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="font-medium md:hidden">
-                        {intl.formatMessage({
-                          id: 'quantity',
-                          defaultMessage: 'Quantity'
-                        })}
-                      </span>
-                      {item.quantity}
-                    </div>
-                    <div className="flex justify-between text-right md:justify-end">
-                      <span className="font-medium md:hidden">
-                        {intl.formatMessage({
-                          id: 'pricing.perUnit.label',
-                          defaultMessage: 'Price / Unit'
-                        })}
-                      </span>
-                      <Price
-                        amount={item?.price}
-                        currencyCode={'EUR'}
-                        currencyCodeClassName="hidden @[275px]/label:inline"
-                      />
-                    </div>
-                    <div className="flex justify-between text-right font-medium md:justify-end">
-                      <span className="font-medium md:hidden">
-                        {intl.formatMessage({ id: 'pricing.total.label', defaultMessage: 'Total' })}
-                      </span>
-                      <Price
-                        amount={item?.rowTotalInclTax}
-                        currencyCode={'EUR'}
-                        currencyCodeClassName="hidden @[275px]/label:inline"
-                      />
-                    </div>
-                    <Link className="btn btn-secondary" href={`/portal/product/${item?.sku}`}>
+                <div
+                  key={item.id}
+                  className="grid items-center gap-x-16 gap-y-1 font-light md:grid-cols-[1fr_2fr_1fr_1fr_1fr_128px] md:gap-y-2"
+                >
+                  <div className="flex justify-between">
+                    <span className="font-medium md:hidden">
                       {intl.formatMessage({
-                        id: 'customer.order.items.reorder',
-                        defaultMessage: 'Re-order'
+                        id: 'customer.order.items.sku',
+                        defaultMessage: 'SKU'
                       })}
-                    </Link>
+                    </span>
+                    {item.sku}
                   </div>
-                </>
+                  <div className="flex justify-between">
+                    <span className="font-medium md:hidden">
+                      {intl.formatMessage({
+                        id: 'customer.order.items.name',
+                        defaultMessage: 'Product Name'
+                      })}
+                    </span>
+                    {item.name}
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="font-medium md:hidden">
+                      {intl.formatMessage({
+                        id: 'quantity',
+                        defaultMessage: 'Quantity'
+                      })}
+                    </span>
+                    {item.quantity}
+                  </div>
+                  <div className="flex justify-between text-right md:justify-end">
+                    <span className="font-medium md:hidden">
+                      {intl.formatMessage({
+                        id: 'pricing.perUnit.label',
+                        defaultMessage: 'Price / Unit'
+                      })}
+                    </span>
+                    <Price
+                      amount={item?.price}
+                      currencyCode={'EUR'}
+                      currencyCodeClassName="hidden @[275px]/label:inline"
+                    />
+                  </div>
+                  <div className="flex justify-between text-right font-medium md:justify-end">
+                    <span className="font-medium md:hidden">
+                      {intl.formatMessage({ id: 'pricing.total.label', defaultMessage: 'Total' })}
+                    </span>
+                    <Price
+                      amount={item?.rowTotalInclTax}
+                      currencyCode={'EUR'}
+                      currencyCodeClassName="hidden @[275px]/label:inline"
+                    />
+                  </div>
+                  <Link className="btn btn-secondary" href={`/portal/product/${item?.sku}`}>
+                    {intl.formatMessage({
+                      id: 'customer.order.items.reorder',
+                      defaultMessage: 'Re-order'
+                    })}
+                  </Link>
+                </div>
               ))}
             </div>
           </div>

@@ -1,13 +1,24 @@
-import { getCustomerData, getCompanyAddresses, getSalesChannelDetails } from 'lib/marello';
+import { getCustomerData, getCompanyAddresses, getLocale } from 'lib/marello';
 import { getServerIntl } from 'utils/getServerIntl';
+import type { Metadata } from 'next';
+
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+  const intl = await getServerIntl(locale);
+
+  return {
+    title: intl.formatMessage({
+      id: 'customer.menu.addressBook.label',
+      defaultMessage: 'Address Book'
+    })
+  };
+}
 
 export default async function AddressBook() {
   const customerDataJson = await getCustomerData();
   const customerData = customerDataJson ? JSON.parse(customerDataJson) : null;
   const companyId = customerData?.companyId;
-  const salesChannelData = await getSalesChannelDetails();
-  const localeRaw = salesChannelData?.locale || 'en';
-  const locale = localeRaw.split('_')[0];
+  const locale = await getLocale();
 
   const intl = await getServerIntl(locale);
 

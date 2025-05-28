@@ -1,28 +1,13 @@
-'use client';
-
-import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import RegisterForm from './register-form';
 import { ChevronLeftIcon } from 'lucide-react';
 import Link from 'next/link';
 
+export const metadata = {
+  title: 'Register'
+};
+
 export default function RegisterPage() {
-  const router = useRouter();
-
-  // async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-  //   event.preventDefault();
-
-  //   const formData = new FormData(event.currentTarget);
-  //   const email = formData.get('email');
-
-  //   const isAuthorized = await authorizeUser(email as string);
-  //   const hasCart = await getCart();
-
-  //   if (isAuthorized && hasCart) {
-  //     router.push('/portal');
-  //   }
-  // }
-
   return (
     <div className="grid min-h-dvh xl:grid-cols-[auto_minmax(1200px,1fr)]">
       <div className="flex flex-col gap-y-16 bg-login-page bg-cover bg-center p-4 md:p-16">

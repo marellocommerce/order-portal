@@ -9,6 +9,7 @@ import Papa from 'papaparse';
 import clsx from 'clsx';
 import { FileUpIcon, FileDownIcon, InfoIcon, XIcon } from 'lucide-react';
 import { Dialog, Transition } from '@headlessui/react';
+import { useIntl } from 'react-intl';
 
 export default function UploadFileForm() {
   const formRef = useRef<HTMLFormElement>(null);
@@ -17,6 +18,7 @@ export default function UploadFileForm() {
   const [fileName, setFileName] = useState<string>('');
   const [isDragging, setIsDragging] = useState(false);
   const [infoDialogOpen, setInfoDialogOpen] = useState(false);
+  const intl = useIntl();
 
   // Handle file parsing when a file is selected
   const handleFileChange = (file: File) => {
@@ -70,7 +72,12 @@ export default function UploadFileForm() {
     event.preventDefault();
 
     if (parsedData.length === 0) {
-      toast.error('Please upload a valid file.');
+      toast.error(
+        intl.formatMessage({
+          id: 'quickOrder.error.invalidFileStructure',
+          defaultMessage: 'Invalid file structure. Please check the file structure and try again.'
+        })
+      );
       return;
     }
 
@@ -85,7 +92,10 @@ export default function UploadFileForm() {
 
     if (formattedData.length === 0) {
       toast.error(
-        'Please enter at least one SKU. Make sure to enter each SKU on a separate line and the format is correct.'
+        intl.formatMessage({
+          id: 'quickOrder.error.invalidFileStructure',
+          defaultMessage: 'Invalid file structure. Please check the file structure and try again.'
+        })
       );
       return;
     }
@@ -104,7 +114,17 @@ export default function UploadFileForm() {
           .join(', ') || 'Unknown products';
       const successfulCount = addToCartResponse.cartItems.length;
 
-      toast.success(`${successfulCount} product(s) added successfully.`);
+      toast.success(
+        intl.formatMessage(
+          {
+            id: 'quickOrder.success.addedProducts',
+            defaultMessage: '{count} product(s) added successfully.'
+          },
+          {
+            count: successfulCount
+          }
+        )
+      );
     }
 
     if (addToCartResponse.errors.length > 0) {
@@ -115,7 +135,16 @@ export default function UploadFileForm() {
       const failedCount = addToCartResponse.errors.length;
 
       toast.error(
-        `There was an error adding ${failedCount} product(s). The product(s) may no longer be available, or there might be a typo.`
+        intl.formatMessage(
+          {
+            id: 'quickOrder.error.addedProducts',
+            defaultMessage:
+              'There was an error adding {count} product(s). The product(s) may no longer be available, or there might be a typo.'
+          },
+          {
+            count: failedCount
+          }
+        )
       );
     }
   }
@@ -150,7 +179,12 @@ export default function UploadFileForm() {
     <>
       <form className="lg:pl-8 lg:pr-4" ref={formRef} onSubmit={handleSubmit}>
         <div>
-          <h2 className="mb-4 text-2xl uppercase lg:mb-8">Upload File</h2>
+          <h2 className="mb-4 text-2xl uppercase lg:mb-8">
+            {intl.formatMessage({
+              id: 'quickOrder.uploadFile',
+              defaultMessage: 'Upload File'
+            })}
+          </h2>
           <div className="flex flex-col gap-y-4">
             <input
               type="file"
@@ -175,25 +209,54 @@ export default function UploadFileForm() {
               onDrop={handleDrop}
             >
               <span className="">
-                Drag & drop a <span className="font-semibold">.CSV, .XLS or .ODS</span> file or{' '}
+                {intl.formatMessage(
+                  {
+                    id: 'quickOrder.uploadInstructions',
+                    defaultMessage: 'Drag & drop a <b>.CSV, .XLS OR .ODS</b> file or'
+                  },
+                  {
+                    b: (chunks: any) => <span className="font-semibold">{chunks}</span>
+                  }
+                )}
               </span>
               <button
                 className="btn btn-primary h-12 min-w-[224px] gap-x-2"
                 type="button"
                 onClick={handleCustomFileClick}
               >
-                <FileUpIcon className="h-6 w-6 text-white" /> Upload file
+                <FileUpIcon className="h-6 w-6 text-white" />
+                {intl.formatMessage({
+                  id: 'quickOrder.uploadFileButton',
+                  defaultMessage: 'Upload File'
+                })}
               </button>
               <div>
-                <strong>Uploaded File:</strong> {fileName ? fileName : 'No file selected'}
+                {intl.formatMessage(
+                  {
+                    id: 'quickOrder.uploadedFile',
+                    defaultMessage: '<b>Uploaded File:</b> {fileName}'
+                  },
+                  {
+                    b: (chunks: any) => <strong className="font-medium">{chunks}</strong>,
+                    fileName:
+                      fileName ||
+                      intl.formatMessage({
+                        id: 'quickOrder.noFileSelected',
+                        defaultMessage: 'No file selected'
+                      })
+                  }
+                )}
               </div>
               <button
-                className="flex items-center gap-x-2 font-semibold"
+                className="flex items-center gap-x-2 font-medium"
                 type="button"
                 onClick={() => setInfoDialogOpen(true)}
               >
                 <InfoIcon className="h-5 w-5" />
-                What file structure is accepted
+                {intl.formatMessage({
+                  id: 'quickOrder.fileStructureHelp',
+                  defaultMessage: 'What file structure is accepted'
+                })}
               </button>
             </div>
           </div>
@@ -203,7 +266,10 @@ export default function UploadFileForm() {
               type="submit"
               disabled={!fileName}
             >
-              Submit
+              {intl.formatMessage({
+                id: 'submit.label',
+                defaultMessage: 'Submit'
+              })}
             </button>
           </div>
         </div>
@@ -231,44 +297,81 @@ export default function UploadFileForm() {
               >
                 <XIcon className="h-5 w-5" />
               </button>
-              <h2 className="text-2xl">Accepted file structure</h2>
+              <h2 className="text-2xl">
+                {intl.formatMessage({
+                  id: 'quickOrder.acceptedFileStructure',
+                  defaultMessage: 'Accepted file structure'
+                })}
+              </h2>
               <p className="mt-4">
-                The file should contain the following columns: sku, quantity. The first row should
-                contain the headers.
+                {intl.formatMessage({
+                  id: 'quickOrder.acceptedFileStructureDescription',
+                  defaultMessage:
+                    'The file should contain the following columns: sku, quantity. The first row should contain the headers.'
+                })}
               </p>
-              <p className="pt-4">We have prepared some example files below:</p>
+              <p className="pt-4">
+                {intl.formatMessage({
+                  id: 'quickOrder.fileStructureExample',
+                  defaultMessage: 'We have prepared some example files below::'
+                })}
+              </p>
               <div className="mt-4 grid grid-cols-3 gap-x-4">
                 <div className="flex flex-col items-center gap-y-2">
-                  <h3 className="font-semibold">CSV File</h3>
+                  <h3 className="font-semibold">
+                    {intl.formatMessage({
+                      id: 'quickOrder.exampleFile.csv',
+                      defaultMessage: 'CSV File'
+                    })}
+                  </h3>
                   <a
                     className="btn btn-primary w-full gap-x-2"
                     href={'/example-files/csv-example.csv'}
                     download
                   >
                     <FileDownIcon className="h-5 w-5 text-white" />
-                    Download
+                    {intl.formatMessage({
+                      id: 'quickOrder.exampleFile.download',
+                      defaultMessage: 'Download'
+                    })}
                   </a>
                 </div>
                 <div className="flex flex-col items-center gap-y-2">
-                  <h3 className="font-semibold">Excel File</h3>
+                  <h3 className="font-semibold">
+                    {intl.formatMessage({
+                      id: 'quickOrder.exampleFile.xls',
+                      defaultMessage: 'XLS File'
+                    })}
+                  </h3>
                   <a
                     className="btn btn-primary w-full gap-x-2"
                     href={'/example-files/xlsx-example.xlsx'}
                     download
                   >
                     <FileDownIcon className="h-5 w-5 text-white" />
-                    Download
+                    {intl.formatMessage({
+                      id: 'quickOrder.exampleFile.download',
+                      defaultMessage: 'Download'
+                    })}
                   </a>
                 </div>
                 <div className="flex flex-col items-center gap-y-2">
-                  <h3 className="font-semibold">OpenOffice File</h3>
+                  <h3 className="font-semibold">
+                    {intl.formatMessage({
+                      id: 'quickOrder.exampleFile.ods',
+                      defaultMessage: 'ODS File'
+                    })}
+                  </h3>
                   <a
                     className="btn btn-primary w-full gap-x-2"
                     href={'/example-files/ods-example.ods'}
                     download
                   >
                     <FileDownIcon className="h-5 w-5 text-white" />
-                    Download
+                    {intl.formatMessage({
+                      id: 'quickOrder.exampleFile.download',
+                      defaultMessage: 'Download'
+                    })}
                   </a>
                 </div>
               </div>

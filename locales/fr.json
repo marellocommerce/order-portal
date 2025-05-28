@@ -35,7 +35,6 @@
   },
   "customer": {
     "contact": "Contact",
-    "quickOrder": "Commande rapide",
     "form": {
       "button": {
         "text": "Envoyer"
@@ -88,6 +87,7 @@
     },
     "invoice": {
       "title": "Détails de la facture",
+      "metaTitle": "Facture #{invoiceNumber}",
       "notFound": "Facture non trouvée.",
       "back": "Retour à l’aperçu des factures",
       "items": {
@@ -156,6 +156,7 @@
     },
     "order": {
       "title": "Détails de la commande",
+      "metaTitle": "Commande #{orderNumber}",
       "notFound": "Commande non trouvée.",
       "back": "Retour à l’aperçu des commandes",
       "items": {
@@ -163,7 +164,6 @@
         "name": "Nom du produit",
         "sku": "SKU",
         "status": "Statut",
-        "total": "Total",
         "reorder": "Commander à nouveau"
       },
       "number": {
@@ -265,8 +265,12 @@
       "notFound": "Produit non trouvé."
     },
     "inventory": {
-      "shipping": "Expédition",
-      "estimatedShipping": "Expédition estimée"
+      "shipping": {
+        "label": "Expédition"
+      },
+      "estimatedShipping": {
+        "label": "Expédition estimée"
+      }
     },
     "specifications": {
       "title": "Spécifications"
@@ -289,6 +293,7 @@
   },
   "quantity": "Quantité",
   "homepage": {
+    "title": "Home",
     "widgets": {
       "ordersAndShipments": {
         "title": "Commandes & Expéditions"
@@ -303,10 +308,16 @@
   },
   "search": {
     "title": "Recherche",
-    "placeholder": "Rechercher des produits..."
+    "metaTitle": "Résultats de la recherche pour \"{query}\"",
+    "placeholder": "Rechercher des produits...",
+    "results": {
+      "title": "{count} résultat(s) trouvé(s) pour <b>\"{query}\"</b>",
+      "notFound": "Aucun résultat trouvé pour \"{query}\"."
+    }
   },
   "contact": {
-    "title": "Contactez-nous"
+    "title": "Contactez-nous",
+    "metaTitle": "Contact"
   },
   "login": {
     "portal": {
@@ -380,6 +391,44 @@
   "description": {
     "label": "Message",
     "placeholder": "Entrez votre message"
+  },
+  "quickOrder": {
+    "title": "Commande rapide",
+    "orderBySku": "Commander par SKU",
+    "orderBySkuDescription": "Ajoutez les SKU des produits que vous souhaitez ajouter à la liste de courses actuelle. Entrez chaque SKU sur une ligne séparée. Vous pouvez ajouter une quantité séparée par une virgule (sku_numero,234)",
+    "addSkusLabel": "Ajouter des SKU",
+    "uploadFile": "Téléverser un fichier",
+    "uploadInstructions": "Glissez-déposez un fichier <b>.CSV, .XLS ou .ODS</b> ou",
+    "uploadFileButton": "Téléverser le fichier",
+    "uploadedFile": "<b>Fichier téléversé :</b> {fileName}",
+    "noFileSelected": "Aucun fichier sélectionné",
+    "fileStructureHelp": "Quelle structure de fichier est acceptée",
+    "acceptedFileStructure": "Structure de fichier acceptée",
+    "acceptedFileStructureDescription": "Le fichier doit contenir les colonnes suivantes : sku, quantity. La première ligne doit contenir les en-têtes.",
+    "fileStructureExample": "Nous avons préparé quelques fichiers d'exemple ci-dessous :",
+    "exampleFile": {
+      "csv": "Fichier CSV",
+      "xls": "Fichier XLS",
+      "ods": "Fichier ODS",
+      "download": "Télécharger"
+    },
+    "scan": {
+      "title": "Scanner",
+      "button": "Scanner des codes-barres",
+      "back": "Retour au scanner",
+      "searching": "Recherche du produit",
+      "resume": "Cliquez pour reprendre le scan",
+      "noProducts": "Aucun produit scanné pour le moment"
+    },
+    "error": {
+      "noSku": "Veuillez entrer au moins un SKU. Assurez-vous que chaque SKU soit sur une ligne séparée et que le format soit correct.",
+      "invalidFileStructure": "Structure de fichier invalide. Veuillez vérifier la structure et réessayer.",
+      "fetch": "Erreur lors de la récupération du produit.",
+      "addedProducts": "Une erreur est survenue lors de l’ajout de {count} produit(s). Les produits ne sont peut-être plus disponibles, ou une faute de frappe est possible."
+    },
+    "success": {
+      "addedProducts": "{count} produit(s) ajouté(s) avec succès"
+    }
   },
   "submit": {
     "label": "Soumettre"

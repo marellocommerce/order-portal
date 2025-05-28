@@ -1,13 +1,12 @@
-'use client';
-
-import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ChevronLeftIcon } from 'lucide-react';
 
-export default function ForgotDetailsPage() {
-  const router = useRouter();
+export const metadata = {
+  title: 'Forgot Details'
+};
 
+export default function ForgotDetailsPage() {
   return (
     <div className="grid min-h-dvh md:grid-cols-[auto_600px]">
       <div className="hidden flex-col gap-y-16 bg-login-page bg-cover p-16 md:flex">

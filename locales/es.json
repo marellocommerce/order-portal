@@ -35,7 +35,6 @@
   },
   "customer": {
     "contact": "Contacto",
-    "quickOrder": "Pedido rápido",
     "form": {
       "button": {
         "text": "Enviar"
@@ -88,6 +87,7 @@
     },
     "invoice": {
       "title": "Detalles de la factura",
+      "metaTitle": "Factura #{invoiceNumber}",
       "notFound": "Factura no encontrada.",
       "back": "Volver al resumen de facturas",
       "items": {
@@ -156,6 +156,7 @@
     },
     "order": {
       "title": "Detalles del pedido",
+      "metaTitle": "Pedido #{orderNumber}",
       "notFound": "Pedido no encontrado.",
       "back": "Volver al resumen de pedidos",
       "items": {
@@ -163,7 +164,6 @@
         "name": "Nombre del producto",
         "sku": "SKU",
         "status": "Estado",
-        "total": "Total",
         "reorder": "Reordenar"
       },
       "number": {
@@ -265,8 +265,12 @@
       "notFound": "Producto no encontrado."
     },
     "inventory": {
-      "shipping": "Envío",
-      "estimatedShipping": "Envío estimado"
+      "shipping": {
+        "label": "Envío"
+      },
+      "estimatedShipping": {
+        "label": "Envío estimado"
+      }
     },
     "specifications": {
       "title": "Especificaciones"
@@ -289,6 +293,7 @@
   },
   "quantity": "Cantidad",
   "homepage": {
+    "title": "Home",
     "widgets": {
       "ordersAndShipments": {
         "title": "Pedidos y envíos"
@@ -303,10 +308,16 @@
   },
   "search": {
     "title": "Buscar",
-    "placeholder": "Buscar productos..."
+    "metaTitle": "Resultados de búsqueda para \"{query}\"",
+    "placeholder": "Buscar productos...",
+    "results": {
+      "title": "Se encontraron {count} resultado(s) para <b>\"{query}\"</b>",
+      "notFound": "No se encontraron resultados para \"{query}\"."
+    }
   },
   "contact": {
-    "title": "Contáctenos"
+    "title": "Contáctenos",
+    "metaTitle": "Contacto"
   },
   "login": {
     "portal": {
@@ -380,6 +391,44 @@
   "description": {
     "label": "Mensaje",
     "placeholder": "Introduce tu mensaje"
+  },
+  "quickOrder": {
+    "title": "Pedido rápido",
+    "orderBySku": "Ordenar por SKU",
+    "orderBySkuDescription": "Agrega los SKU de los productos que deseas añadir a la lista de compras actual. Introduce cada SKU en una línea separada. Opcionalmente añade una cantidad separada por una coma (sku_numero,234)",
+    "addSkusLabel": "Agregar SKU",
+    "uploadFile": "Subir archivo",
+    "uploadInstructions": "Arrastra y suelta un archivo <b>.CSV, .XLS o .ODS</b> o",
+    "uploadFileButton": "Subir archivo",
+    "uploadedFile": "<b>Archivo subido:</b> {fileName}",
+    "noFileSelected": "Ningún archivo seleccionado",
+    "fileStructureHelp": "Qué estructura de archivo se acepta",
+    "acceptedFileStructure": "Estructura de archivo aceptada",
+    "acceptedFileStructureDescription": "El archivo debe contener las siguientes columnas: sku, quantity. La primera fila debe contener los encabezados.",
+    "fileStructureExample": "Hemos preparado algunos archivos de ejemplo a continuación:",
+    "exampleFile": {
+      "csv": "Archivo CSV",
+      "xls": "Archivo XLS",
+      "ods": "Archivo ODS",
+      "download": "Descargar"
+    },
+    "scan": {
+      "title": "Escáner",
+      "button": "Escanear códigos de barras",
+      "back": "Volver al escáner",
+      "searching": "buscando producto",
+      "resume": "Haz clic para reanudar el escaneo",
+      "noProducts": "Aún no se han escaneado productos"
+    },
+    "error": {
+      "noSku": "Por favor, introduce al menos un SKU. Asegúrate de que cada SKU esté en una línea separada y que el formato sea correcto.",
+      "invalidFileStructure": "Estructura de archivo no válida. Verifica la estructura del archivo e inténtalo de nuevo.",
+      "fetch": "Error al obtener el producto.",
+      "addedProducts": "Hubo un error al añadir {count} producto(s). Es posible que ya no estén disponibles o haya un error tipográfico."
+    },
+    "success": {
+      "addedProducts": "{count} producto(s) añadidos correctamente"
+    }
   },
   "submit": {
     "label": "Enviar"

@@ -1,19 +1,37 @@
 import Grid from 'components/grid';
 import ProductGrid from 'components/layout/product-grid';
 import { defaultSort, sorting } from 'lib/constants';
-import { getSearchProducts, getSalesChannelDetails, getCustomerData } from 'lib/marello';
+import { getSearchProducts, getSalesChannelDetails, getCustomerData, getLocale } from 'lib/marello';
 import Pagination from 'components/pagination';
+import { Metadata } from 'next';
+import { getServerIntl } from 'utils/getServerIntl';
 
 export const runtime = 'edge';
 
-export const metadata = {
-  title: 'Search',
-  description: 'Search for products in the store.'
-};
+export async function generateMetadata({
+  searchParams
+}: {
+  searchParams?: { [key: string]: string | string[] | undefined };
+}): Promise<Metadata> {
+  const locale = await getLocale();
+  const intl = await getServerIntl(locale);
+  const { q: searchValue } = searchParams as { [key: string]: string };
+
+  const title = searchValue
+    ? intl.formatMessage(
+        { id: 'search.metaTitle', defaultMessage: 'Search results for "{query}"' },
+        { query: searchValue }
+      )
+    : intl.formatMessage({ id: 'search.title', defaultMessage: 'Search' });
+
+  return {
+    title: title
+  };
+}
 
 const pageSize = 20;
 
-export default async function CatalogPage({
+export default async function SearchPage({
   searchParams
 }: {
   searchParams?: { [key: string]: string | string[] | undefined };
@@ -21,9 +39,14 @@ export default async function CatalogPage({
   const { sort, q: searchValue, page } = searchParams as { [key: string]: string };
   const { sortKey, reverse } = sorting.find((item) => item.slug === sort) || defaultSort;
   const searchData = await getSearchProducts({ query: searchValue, page, pageSize });
+  const locale = await getLocale();
+  const intl = await getServerIntl(locale);
 
   if (!searchData) {
-    return 'No products found';
+    return intl.formatMessage(
+      { id: 'search.results.notFound', defaultMessage: 'No results found for "{query}".' },
+      { query: searchValue || '' }
+    );
   }
 
   const { products, totalCount } = searchData;
@@ -35,15 +58,29 @@ export default async function CatalogPage({
 
   const totalPages = Math.ceil(totalCount / pageSize);
 
-  const resultsText = products.length > 1 ? 'results' : 'result';
   return (
     <>
       {searchValue ? (
         <p className="mb-4 text-2xl">
           {products.length === 0
-            ? 'There are no products that match '
-            : `Found ${totalCount} ${resultsText} for `}
-          <span className="font-bold">&quot;{searchValue}&quot;</span>
+            ? intl.formatMessage(
+                {
+                  id: 'search.results.notFound',
+                  defaultMessage: 'No results found for "{query}".'
+                },
+                { query: searchValue || '' }
+              )
+            : intl.formatMessage(
+                {
+                  id: 'search.results.title',
+                  defaultMessage: 'Found {count} result(s) for <b>"{query}"</b>'
+                },
+                {
+                  count: products.length,
+                  query: searchValue || '',
+                  b: (chunks: any) => <strong className="font-bold">{chunks}</strong>
+                }
+              )}
         </p>
       ) : null}
       {products.length > 0 ? (

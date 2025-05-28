@@ -5,9 +5,11 @@ import toast from 'react-hot-toast';
 import { addToCart } from 'lib/marello';
 import { ProductToAdd, CartItemError, CartItemSuccess } from 'lib/marello/types';
 import ProductScan from './product-scan';
+import { useIntl } from 'react-intl';
 
 export default function QuickOrderForm() {
   const formRef = useRef<HTMLFormElement>(null);
+  const intl = useIntl();
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -28,7 +30,11 @@ export default function QuickOrderForm() {
 
     if (skuList.length === 0) {
       toast.error(
-        'Please enter at least one SKU. Make sure to enter each SKU on a separate line and the format is correct.'
+        intl.formatMessage({
+          id: 'quickOrder.error.noSkus',
+          defaultMessage:
+            'Please enter at least one SKU. Make sure to enter each SKU on a separate line and the format is correct.'
+        })
       );
       return;
     }
@@ -47,7 +53,17 @@ export default function QuickOrderForm() {
 
       const successfulCount = addToCartResponse.cartItems.length;
 
-      toast.success(`${successfulCount} product(s) added successfully.`);
+      toast.success(
+        intl.formatMessage(
+          {
+            id: 'quickOrder.success.addedProducts',
+            defaultMessage: '{count} product(s) added successfully.'
+          },
+          {
+            count: successfulCount
+          }
+        )
+      );
     }
 
     if (addToCartResponse.errors.length > 0) {
@@ -57,7 +73,16 @@ export default function QuickOrderForm() {
       const failedCount = addToCartResponse.errors.length;
 
       toast.error(
-        `There was an error adding ${failedCount} product(s). The product(s) may no longer be available, or there might be a typo.`
+        intl.formatMessage(
+          {
+            id: 'quickOrder.error.addedProducts',
+            defaultMessage:
+              'There was an error adding {count} product(s). The product(s) may no longer be available, or there might be a typo.'
+          },
+          {
+            count: failedCount
+          }
+        )
       );
     }
   }
@@ -65,21 +90,36 @@ export default function QuickOrderForm() {
   return (
     <>
       <div className="flex flex-col border-slate-700 lg:border-r lg:pl-4 lg:pr-8">
-        <h2 className="mb-4 text-2xl uppercase lg:mb-8">Order by SKU</h2>
+        <h2 className="mb-4 text-2xl uppercase lg:mb-8">
+          {intl.formatMessage({
+            id: 'quickOrder.orderBySku',
+            defaultMessage: 'Order by SKU'
+          })}
+        </h2>
         <div className="mb-6">
-          Add the SKUs of the products you want to add to the current shopping list. Enter each SKU
-          on a separate line. Optional add a quantity seperated by a comma (sku_number,234)
+          {intl.formatMessage({
+            id: 'quickOrder.orderBySkuDescription',
+            defaultMessage:
+              'Add the SKUs of the products you want to add to the current shopping list. Enter each SKU on a separate line. Optional add a quantity seperated by a comma (sku_number,234)'
+          })}
         </div>
         <form ref={formRef} onSubmit={handleSubmit}>
           <div className="grid grid-cols-[142px_1fr] gap-x-2 text-end">
             <label className="relative mr-3 leading-8" htmlFor="sku-list">
-              Add SKUs
+              {intl.formatMessage({
+                id: 'quickOrder.addSkusLabel',
+                defaultMessage: 'Add SKUs'
+              })}
+              :
             </label>
             <textarea className="" name="sku-list" id="sku-list" required />
           </div>
           <div className="col-span-full mt-8 flex justify-end gap-x-4">
             <button className="btn btn-primary h-12 min-w-[224px]" type="submit">
-              Add to Cart
+              {intl.formatMessage({
+                id: 'product.addToCart.label',
+                defaultMessage: 'Add to Cart'
+              })}
             </button>
           </div>
         </form>
