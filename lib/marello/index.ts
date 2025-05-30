@@ -122,7 +122,8 @@ export async function authorizeUser(email: string, password: string) {
     const customerEmail = data?.data?.id.toLowerCase();
     const companyData = data?.included?.find((item: any) => item.type === 'marellocompanies');
     const localeData = data?.included?.find((item: any) => item.type === 'localizations');
-    const locale = localeData ? localeData.attributes.formattingCode : 'en';
+    const localeRaw = localeData ? localeData.attributes.formattingCode : 'en';
+    const locale = localeRaw.split('_')[0]; // Extract the language code (e.g., 'en' from 'en_US')
 
     const companyName = companyData ? companyData?.attributes?.name : '';
     const companyId = companyData ? companyData.id : '';
