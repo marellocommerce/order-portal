@@ -14,6 +14,7 @@ import {
   CartItemError
 } from './types';
 import { cookies } from 'next/headers';
+import { title } from 'process';
 
 const domain = process.env.MARELLO_STORE_DOMAIN;
 const apiEndpoint = `${domain}/api`;
@@ -1230,6 +1231,86 @@ export async function getCompanyDetails(companyId: string) {
   }
 
   return null;
+}
+
+export async function getSalesRepresentative(companyId: string) {
+  if (!companyId) {
+    return null;
+  }
+
+  const token = await getAuthToken();
+
+  if (!token) {
+    return null;
+  }
+
+  const res = await fetch(
+    `${apiEndpoint}/marellocompanies/${companyId}?fields[marellocompanies]=salesRepresentative,fallbackSalesRepresentative&include=salesRepresentative,salesRepresentative.avatar,fallbackSalesRepresentative,fallbackSalesRepresentative.avatar`,
+    {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/vnd.api+json',
+        Authorization: `Bearer ${token}`
+      }
+    }
+  );
+
+  const companyData = await res.json();
+
+  if (!companyData?.data) {
+    return null;
+  }
+
+  const salesRepresentative = companyData.included.find(
+    (item: any) =>
+      item.type === 'users' &&
+      item.id === companyData.data.relationships.salesRepresentative.data.id
+  );
+
+  const salesRepresentativeImage = salesRepresentative?.relationships?.avatar?.data
+    ? companyData.included.find(
+        (item: any) =>
+          item.type === 'files' && item.id === salesRepresentative.relationships.avatar.data.id
+      )
+    : null;
+
+  const fallbackSalesRepresentative = companyData.included.find(
+    (item: any) =>
+      item.type === 'users' &&
+      item.id === companyData.data.relationships.fallbackSalesRepresentative.data.id
+  );
+
+  const fallbackSalesRepresentativeImage = fallbackSalesRepresentative?.relationships?.avatar?.data
+    ? companyData.included.find(
+        (item: any) =>
+          item.type === 'files' &&
+          item.id === fallbackSalesRepresentative.relationships.avatar.data.id
+      )
+    : null;
+
+  return salesRepresentative
+    ? {
+        id: salesRepresentative.id,
+        firstName: salesRepresentative.attributes.firstName,
+        lastName: salesRepresentative.attributes.lastName,
+        email: salesRepresentative.attributes.email,
+        phone: salesRepresentative.attributes.phone,
+        title: salesRepresentative.attributes.title,
+        image: salesRepresentativeImage ? salesRepresentativeImage?.attributes?.content : null
+      }
+    : fallbackSalesRepresentative
+      ? {
+          id: fallbackSalesRepresentative.id,
+          firstName: fallbackSalesRepresentative.attributes.firstName,
+          lastName: fallbackSalesRepresentative.attributes.lastName,
+          email: fallbackSalesRepresentative.attributes.email,
+          phone: fallbackSalesRepresentative.attributes.phone,
+          title: fallbackSalesRepresentative.attributes.title,
+          image: fallbackSalesRepresentativeImage
+            ? fallbackSalesRepresentativeImage?.attributes?.content
+            : null
+        }
+      : null;
 }
 
 export async function getCustomerOrders(email: string) {
