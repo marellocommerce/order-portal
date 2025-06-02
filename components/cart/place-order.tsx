@@ -78,7 +78,20 @@ export function PlaceOrder({ items, addresses }: { items: CartItem[]; addresses:
             defaultMessage: 'Shipping Address'
           })}
         </span>
-        <select name="shipping-address" className="h-10" required>
+        <select
+          name="shipping-address"
+          className="h-10"
+          onInvalid={(e) =>
+            (e.target as HTMLInputElement).setCustomValidity(
+              intl.formatMessage({
+                id: 'shoppingList.form.shippingAddress.warning',
+                defaultMessage: 'Please select a shipping address'
+              })
+            )
+          }
+          onInput={(e) => (e.target as HTMLInputElement).setCustomValidity('')}
+          required
+        >
           <option value="">
             {intl.formatMessage({
               id: 'shoppingList.form.shippingAddress.placeholder',

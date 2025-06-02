@@ -10,7 +10,8 @@
     "form": {
       "shippingAddress": {
         "label": "Adresse de livraison",
-        "placeholder": "Sélectionnez une adresse de livraison"
+        "placeholder": "Sélectionnez une adresse de livraison",
+        "warning": "Veuillez sélectionner une adresse de livraison"
       },
       "shippingDate": {
         "label": "Date de livraison",
