@@ -125,6 +125,9 @@
       "users": {
         "label": "Usuarios"
       },
+      "tickets": {
+        "label": "Tickets"
+      },
       "shoppingLists": {
         "label": "Listas de compras"
       },
@@ -195,6 +198,52 @@
     },
     "signOut": {
       "label": "Cerrar sesión"
+    },
+    "tickets": {
+      "title": "Tickets",
+      "notFound": "No se encontraron tickets.",
+      "open": "Abierto",
+      "completed": "Completado",
+      "items": {
+        "id": "ID",
+        "subject": "Asunto",
+        "category": "Categoría",
+        "priority": "Prioridad",
+        "status": "Estado",
+        "createdAt": "Creado el",
+        "updatedAt": "Actualizado el",
+        "view": "Ver"
+      }
+    },
+    "ticket": {
+      "title": "Detalles del ticket",
+      "metaTitle": "Ticket #{ticketId}",
+      "notFound": "Ticket no encontrado.",
+      "back": "Volver al resumen de tickets",
+      "id": {
+        "label": "ID"
+      },
+      "subject": {
+        "label": "Asunto"
+      },
+      "category": {
+        "label": "Categoría"
+      },
+      "description": {
+        "label": "Descripción"
+      },
+      "priority": {
+        "label": "Prioridad"
+      },
+      "status": {
+        "label": "Estado"
+      },
+      "createdAt": {
+        "label": "Creado el"
+      },
+      "updatedAt": {
+        "label": "Actualizado el"
+      }
     },
     "users": {
       "title": "Usuarios",
@@ -466,6 +515,10 @@
     },
     "shoppingLists": {
       "title": "Listas de compras"
+    },
+    "tickets": {
+      "title": "Tickets abiertos",
+      "noTickets": "No se encontraron tickets."
     }
   }
 }

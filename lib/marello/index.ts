@@ -908,6 +908,207 @@ export async function getProducts(handle: string) {
   return { id: productData.data[0]?.id, ...productData.data[0]?.attributes?.frontendData };
 }
 
+export async function getCustomerTickets() {
+  const token = await getAuthToken();
+
+  if (!token) {
+    return [];
+  }
+
+  const customerData = await getCustomerData();
+  const email = customerData ? JSON.parse(customerData).emailLowercase : '';
+  const salesChannelData = await getSalesChannelDetails();
+  const organization = salesChannelData?.organization;
+  if (!email) {
+    return [];
+  }
+
+  const res = await fetch(
+    `${apiEndpoint}/marellotickets?filter[customer]=${email}&filter[organization]=${organization}&fields[marellotickets]=subject,ticketStatus,ticketPriority,createdAt,updatedAt,category&include=ticketStatus,ticketPriority,category&page[number]=1&sort=-id`,
+    {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/vnd.api+json',
+        Authorization: `Bearer ${token}`
+      }
+    }
+  );
+
+  if (!res.ok) {
+    return [];
+  }
+  const ticketsResponse = await res.json();
+  const ticketsData = ticketsResponse?.data || [];
+  const ticketStatusData = ticketsResponse?.included?.filter(
+    (item: any) => item.type === 'marelloticketstatuses'
+  );
+
+  const ticketPriorityData = ticketsResponse?.included?.filter(
+    (item: any) => item.type === 'marelloticketpriorities'
+  );
+
+  const ticketCategoryData = ticketsResponse?.included?.filter(
+    (item: any) => item.type === 'marelloticketcategories'
+  );
+
+  const tickets = ticketsData.map((ticket: any) => {
+    return {
+      id: ticket.id,
+      category: ticketCategoryData
+        ? ticketCategoryData.find(
+            (category: any) => category.id === ticket.relationships.category.data.id
+          )?.attributes.name
+        : '',
+      subject: ticket.attributes.subject,
+      open:
+        ticket?.relationships?.ticketStatus?.data?.id === 'open' ||
+        ticket?.relationships?.ticketStatus?.data?.id === 'in_progress',
+      status: ticketStatusData
+        ? ticketStatusData.find(
+            (status: any) => status.id === ticket.relationships.ticketStatus.data.id
+          )?.attributes.name
+        : '',
+      priority: ticketPriorityData
+        ? ticketPriorityData.find(
+            (priority: any) => priority.id === ticket.relationships.ticketPriority.data.id
+          )?.attributes.name
+        : '',
+      createdAt: ticket.attributes.createdAt,
+      updatedAt: ticket.attributes.updatedAt
+    };
+  });
+
+  return tickets;
+}
+
+export async function getTicketDetails(ticketId: string) {
+  const token = await getAuthToken();
+  if (!token) {
+    return null;
+  }
+
+  const customerData = await getCustomerData();
+  const email = customerData ? JSON.parse(customerData).emailLowercase : '';
+  const salesChannelData = await getSalesChannelDetails();
+  const organization = salesChannelData?.organization;
+
+  const res = await fetch(
+    `${apiEndpoint}/marellotickets?filter[customer]=${email}&filter[id]=${ticketId}&filter[organization]=${organization}&fields[marellotickets]=subject,description,ticketStatus,ticketPriority,category,createdAt,updatedAt&include=ticketStatus,ticketPriority,category`,
+    {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/vnd.api+json',
+        Authorization: `Bearer ${token}`
+      }
+    }
+  );
+  if (!res.ok) {
+    return null;
+  }
+  const ticketResponse = await res.json();
+  const ticketData = ticketResponse?.data[0];
+  if (!ticketData) {
+    return null;
+  }
+  const ticketStatusData = ticketResponse?.included?.filter(
+    (item: any) => item.type === 'marelloticketstatuses'
+  );
+  const ticketPriorityData = ticketResponse?.included?.filter(
+    (item: any) => item.type === 'marelloticketpriorities'
+  );
+  const ticketCategoryData = ticketResponse?.included?.filter(
+    (item: any) => item.type === 'marelloticketcategories'
+  );
+
+  const ticketDetails = {
+    id: ticketData.id,
+    subject: ticketData.attributes.subject,
+    description: ticketData.attributes.description,
+    createdAt: ticketData.attributes.createdAt,
+    updatedAt: ticketData.attributes.updatedAt,
+    status: ticketStatusData
+      ? ticketStatusData.find(
+          (status: any) => status.id === ticketData.relationships.ticketStatus.data.id
+        )?.attributes.name
+      : '',
+    priority: ticketPriorityData
+      ? ticketPriorityData.find(
+          (priority: any) => priority.id === ticketData.relationships.ticketPriority.data.id
+        )?.attributes.name
+      : '',
+    category: ticketCategoryData
+      ? ticketCategoryData.find(
+          (category: any) => category.id === ticketData.relationships.category.data.id
+        )?.attributes.name
+      : ''
+  };
+
+  return ticketDetails;
+}
+
+export async function getCustomerTicketsWidget() {
+  const token = await getAuthToken();
+
+  if (!token) {
+    return [];
+  }
+
+  const customerData = await getCustomerData();
+  const email = customerData ? JSON.parse(customerData).emailLowercase : '';
+  const salesChannelData = await getSalesChannelDetails();
+  const organization = salesChannelData?.organization;
+  if (!email) {
+    return [];
+  }
+
+  const res = await fetch(
+    `${apiEndpoint}/marellotickets?filter[customer]=${email}&filter[organization]=${organization}&filter[ticketStatus]=open,in_progress&fields[marellotickets]=subject,ticketStatus,ticketPriority,createdAt&include=ticketStatus,ticketPriority&page[number]=1&page[size]=5&sort=-id`,
+    {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/vnd.api+json',
+        Authorization: `Bearer ${token}`
+      }
+    }
+  );
+
+  if (!res.ok) {
+    return [];
+  }
+
+  const ticketsResponse = await res.json();
+
+  const ticketsData = ticketsResponse?.data || [];
+
+  const ticketStatusData = ticketsResponse?.included?.filter(
+    (item: any) => item.type === 'marelloticketstatuses'
+  );
+
+  const ticketPriorityData = ticketsResponse?.included?.filter(
+    (item: any) => item.type === 'marelloticketpriorities'
+  );
+
+  const tickets = ticketsData.map((ticket: any) => {
+    return {
+      id: ticket.id,
+      subject: ticket.attributes.subject,
+      status: ticketStatusData
+        ? ticketStatusData.find(
+            (status: any) => status.id === ticket.relationships.ticketStatus.data.id
+          )?.attributes.name
+        : '',
+      priority: ticketPriorityData
+        ? ticketPriorityData.find(
+            (priority: any) => priority.id === ticket.relationships.ticketPriority.data.id
+          )?.attributes.name
+        : '',
+      createdAt: ticket.attributes.createdAt
+    };
+  });
+
+  return tickets;
+}
+
 export async function getTicketCategories() {
   const token = await getAuthToken();
 
@@ -942,6 +1143,9 @@ export async function createTicket({
   if (!token) {
     return null;
   }
+
+  const salesChannelDetails = await getSalesChannelDetails();
+  const organization = salesChannelDetails?.organization;
 
   const ticketCategoryData = {
     category: {
@@ -993,7 +1197,13 @@ export async function createTicket({
           ...ticketCategoryData,
           ...ticketStatusData,
           ...ticketPriorityData,
-          ...ticketSourceData
+          ...ticketSourceData,
+          organization: {
+            data: {
+              type: 'organizations',
+              id: organization
+            }
+          }
         }
       }
     })

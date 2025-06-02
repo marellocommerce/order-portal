@@ -125,6 +125,9 @@
       "users": {
         "label": "Utilisateurs"
       },
+      "tickets": {
+        "label": "Tickets"
+      },
       "shoppingLists": {
         "label": "Listes de courses"
       },
@@ -195,6 +198,52 @@
     },
     "signOut": {
       "label": "Se déconnecter"
+    },
+    "tickets": {
+      "title": "Tickets",
+      "notFound": "Aucun ticket trouvé.",
+      "open": "Ouvert",
+      "completed": "Terminé",
+      "items": {
+        "id": "ID",
+        "subject": "Sujet",
+        "category": "Catégorie",
+        "priority": "Priorité",
+        "status": "Statut",
+        "createdAt": "Créé le",
+        "updatedAt": "Mis à jour le",
+        "view": "Voir"
+      }
+    },
+    "ticket": {
+      "title": "Détails du ticket",
+      "metaTitle": "Ticket #{ticketId}",
+      "notFound": "Ticket non trouvé.",
+      "back": "Retour à l’aperçu des tickets",
+      "id": {
+        "label": "ID"
+      },
+      "subject": {
+        "label": "Sujet"
+      },
+      "category": {
+        "label": "Catégorie"
+      },
+      "description": {
+        "label": "Description"
+      },
+      "priority": {
+        "label": "Priorité"
+      },
+      "status": {
+        "label": "Statut"
+      },
+      "createdAt": {
+        "label": "Créé le"
+      },
+      "updatedAt": {
+        "label": "Mis à jour le"
+      }
     },
     "users": {
       "title": "Utilisateurs",
@@ -466,6 +515,10 @@
     },
     "shoppingLists": {
       "title": "Listes de courses"
+    },
+    "tickets": {
+      "title": "Tickets ouverts",
+      "noTickets": "Aucun ticket trouvé."
     }
   }
 }

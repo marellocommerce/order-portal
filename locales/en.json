@@ -125,6 +125,9 @@
       "users": {
         "label": "Users"
       },
+      "tickets": {
+        "label": "Tickets"
+      },
       "shoppingLists": {
         "label": "Shopping Lists"
       },
@@ -195,6 +198,52 @@
     },
     "signOut": {
       "label": "Sign out"
+    },
+    "tickets": {
+      "title": "Tickets",
+      "notFound": "No tickets found.",
+      "open": "Open",
+      "completed": "Completed",
+      "items": {
+        "id": "ID",
+        "subject": "Subject",
+        "category": "Category",
+        "priority": "Priority",
+        "status": "Status",
+        "createdAt": "Created At",
+        "updatedAt": "Updated At",
+        "view": "View"
+      }
+    },
+    "ticket": {
+      "title": "Ticket Details",
+      "metaTitle": "Ticket #{ticketId}",
+      "notFound": "Ticket not found.",
+      "back": "Back to ticket overview",
+      "id": {
+        "label": "ID"
+      },
+      "subject": {
+        "label": "Subject"
+      },
+      "category": {
+        "label": "Category"
+      },
+      "description": {
+        "label": "Description"
+      },
+      "priority": {
+        "label": "Priority"
+      },
+      "status": {
+        "label": "Status"
+      },
+      "createdAt": {
+        "label": "Created At"
+      },
+      "updatedAt": {
+        "label": "Updated At"
+      }
     },
     "users": {
       "title": "Users",
@@ -466,6 +515,10 @@
     },
     "shoppingLists": {
       "title": "Shopping lists"
+    },
+    "tickets": {
+      "title": "Open Tickets",
+      "noTickets": "No tickets found."
     }
   }
 }

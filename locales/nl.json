@@ -125,6 +125,9 @@
       "users": {
         "label": "Gebruikers"
       },
+      "tickets": {
+        "label": "Tickets"
+      },
       "shoppingLists": {
         "label": "Bestellijsten"
       },
@@ -195,6 +198,52 @@
     },
     "signOut": {
       "label": "Log uit"
+    },
+    "tickets": {
+      "title": "Tickets",
+      "notFound": "Geen tickets gevonden.",
+      "open": "Open",
+      "completed": "Afgerond",
+      "items": {
+        "id": "ID",
+        "subject": "Onderwerp",
+        "category": "Categorie",
+        "priority": "Prioriteit",
+        "status": "Status",
+        "createdAt": "Aangemaakt op",
+        "updatedAt": "Bijgewerkt op",
+        "view": "Bekijken"
+      }
+    },
+    "ticket": {
+      "title": "Ticketdetails",
+      "metaTitle": "Ticket #{ticketId}",
+      "notFound": "Ticket niet gevonden.",
+      "back": "Terug naar ticketoverzicht",
+      "id": {
+        "label": "ID"
+      },
+      "subject": {
+        "label": "Onderwerp"
+      },
+      "description": {
+        "label": "Beschrijving"
+      },
+      "category": {
+        "label": "Categorie"
+      },
+      "priority": {
+        "label": "Prioriteit"
+      },
+      "status": {
+        "label": "Status"
+      },
+      "createdAt": {
+        "label": "Aangemaakt op"
+      },
+      "updatedAt": {
+        "label": "Bijgewerkt op"
+      }
     },
     "users": {
       "title": "Gebruikers",
@@ -466,6 +515,10 @@
     },
     "shoppingLists": {
       "title": "Bestellijsten"
+    },
+    "tickets": {
+      "title": "Openstaande tickets",
+      "noTickets": "Geen tickets gevonden."
     }
   }
 }

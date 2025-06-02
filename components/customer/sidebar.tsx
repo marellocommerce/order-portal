@@ -38,6 +38,13 @@ export default function CustomerSidebar() {
     },
     {
       label: intl.formatMessage({
+        id: 'customer.menu.tickets.label',
+        defaultMessage: 'Tickets'
+      }),
+      href: '/portal/customer/tickets'
+    },
+    {
+      label: intl.formatMessage({
         id: 'customer.menu.shoppingLists.label',
         defaultMessage: 'Shopping Lists'
       }),
