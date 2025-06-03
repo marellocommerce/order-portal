@@ -235,7 +235,9 @@ export async function getCartsForCustomer() {
   const carts: Cart[] = cartsRes.data.map((cart: any) => ({
     id: cart.id,
     label: cart.attributes.label,
-    current: cart.attributes.current
+    current: cart.attributes.current,
+    totalItems: cart.attributes.totalItems,
+    totalQuantity: cart.attributes.totalQuantity
   }));
 
   return carts;

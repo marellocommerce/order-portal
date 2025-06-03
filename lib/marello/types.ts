@@ -157,6 +157,8 @@ export type Cart = {
   id: string;
   label: string;
   current: boolean;
+  totalItems: number;
+  totalQuantity: number;
 };
 
 export type CartItem = {

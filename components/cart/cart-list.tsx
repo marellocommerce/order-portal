@@ -10,6 +10,7 @@ import LoadingDots from 'components/loading-dots';
 import { CreateCart } from './create-cart';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import { useIntl } from 'react-intl';
 
 export default function CartList({ closeCart }: { closeCart: () => void }) {
   const [carts, setCarts] = useState<Cart[]>([]);
@@ -17,7 +18,7 @@ export default function CartList({ closeCart }: { closeCart: () => void }) {
   const [recentlyUpdatedId, setRecentlyUpdatedId] = useState<string | null>(null);
   const [recentlyCreatedId, setRecentlyCreatedId] = useState<string | null>(null);
   const router = useRouter();
-
+  const intl = useIntl();
   useEffect(() => {
     setIsFetchingCarts(true);
     async function fetchCarts() {
@@ -52,7 +53,9 @@ export default function CartList({ closeCart }: { closeCart: () => void }) {
         {
           id: cartId,
           label: cartLabel,
-          current: false
+          current: false,
+          totalQuantity: 0, // Assuming new cart starts with 0 items
+          totalItems: 0 // Assuming new cart starts with 0 items
         }
       ];
     });
@@ -114,9 +117,15 @@ export default function CartList({ closeCart }: { closeCart: () => void }) {
               </div>
             </div>
             <div className="flex w-full items-center gap-x-2">
-              <Link className="btn btn-primary" href={`/portal/cart/${cart.id}`}>
-                <span>View list</span>
-              </Link>
+              <span>
+                {intl.formatMessage(
+                  {
+                    id: 'shoppingList.totalItems',
+                    defaultMessage: `{count, plural, =0 {0 Items} one {# Item} other {# Items}}`
+                  },
+                  { count: cart.totalQuantity }
+                )}
+              </span>
             </div>
           </div>
         ))}

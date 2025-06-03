@@ -18,15 +18,15 @@ export default function CartModal({ cart }: { cart: string }) {
     return null;
   }
 
-  const { cartLabel } = cartData;
+  const { cartLabel, totalQuantity } = cartData;
   const intl = useIntl();
-
+  console.log('CartModal rendered with cart:', cartData);
   return (
     <>
       <div>
         <div className="flex items-center border-l-white lg:w-64 lg:border-l">
           <button className="max-w-64 lg:p-4 lg:py-2" aria-label="Open cart" onClick={openCart}>
-            <OpenCart cartLabel={cartLabel} />
+            <OpenCart cartLabel={cartLabel} quantity={totalQuantity} />
           </button>
         </div>
         <Transition show={isOpen}>

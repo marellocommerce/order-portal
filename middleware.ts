@@ -132,18 +132,26 @@ export async function middleware(req: NextRequest) {
 
       if (data.data?.length > 0) {
         const carts = (
-          data.data as Array<{ id: string; attributes: { label: string; current: boolean } }>
+          data.data as Array<{
+            id: string;
+            attributes: { label: string; current: boolean; totalQuantity: number };
+          }>
         ).map((cart) => ({
           id: cart.id,
           label: cart.attributes.label,
-          current: cart.attributes.current
+          current: cart.attributes.current,
+          totalQuantity: cart.attributes.totalQuantity || 0
         }));
 
         const currentCart = carts.find((cart) => cart.current) || carts[0];
 
         response.cookies.set(
           'cart',
-          JSON.stringify({ cartId: currentCart?.id, cartLabel: currentCart?.label }),
+          JSON.stringify({
+            cartId: currentCart?.id,
+            cartLabel: currentCart?.label,
+            totalQuantity: currentCart?.totalQuantity
+          }),
           { maxAge: 24 * 60 * 60, httpOnly: true }
         );
 
@@ -178,7 +186,8 @@ export async function middleware(req: NextRequest) {
           'cart',
           JSON.stringify({
             cartId: newCart.id,
-            cartLabel: 'Shopping List'
+            cartLabel: 'Shopping List',
+            totalQuantity: 0
           }),
           { maxAge: 24 * 60 * 60, httpOnly: true }
         );

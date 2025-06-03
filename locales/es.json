@@ -366,8 +366,9 @@
     }
   },
   "contact": {
-    "title": "Contáctenos",
-    "metaTitle": "Contacto"
+    "explanation": "¿Tiene alguna pregunta, comentario o solicitud? Contáctenos mediante el formulario.",
+    "title": "Crear un ticket",
+    "metaTitle": "Ticket"
   },
   "login": {
     "portal": {
@@ -489,7 +490,7 @@
       "view": "Ver"
     },
     "contact": {
-      "title": "Contáctenos"
+      "title": "Crear un ticket"
     },
     "invoices": {
       "title": "Facturas abiertas",

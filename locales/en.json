@@ -366,8 +366,9 @@
     }
   },
   "contact": {
-    "title": "Contact us",
-    "metaTitle": "Contact"
+    "explanation": "Do you have a question, comment or request? Please contact us using the form.",
+    "title": "Create a Ticket",
+    "metaTitle": "Ticket"
   },
   "login": {
     "portal": {
@@ -489,7 +490,7 @@
       "view": "View"
     },
     "contact": {
-      "title": "Contact us"
+      "title": "Create a Ticket"
     },
     "invoices": {
       "title": "Open invoices",

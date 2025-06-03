@@ -1,5 +1,8 @@
+'use client';
+
 import { ShoppingCartIcon } from 'lucide-react';
 import clsx from 'clsx';
+import { useIntl } from 'react-intl';
 
 export default function OpenCart({
   className,
@@ -10,15 +13,23 @@ export default function OpenCart({
   quantity?: number;
   cartLabel?: string;
 }) {
+  const intl = useIntl();
   return (
     <div className="relative flex items-center justify-center gap-x-4">
       <ShoppingCartIcon className={clsx('h-6 shrink-0 text-white ', className)} />
 
-      {cartLabel ? <span className="truncate text-start text-white">{cartLabel}</span> : null}
-
-      {quantity ? (
-        <div className="absolute right-0 top-0 -mr-2 -mt-2 h-4 w-4 rounded bg-blue-600 text-[11px] font-medium text-white">
-          {quantity}
+      {cartLabel ? (
+        <div className="grid gap-x-1 text-start text-white">
+          <span className="truncate">{cartLabel}</span>
+          <span className="shrink-0 text-sm leading-4">
+            {intl.formatMessage(
+              {
+                id: 'shoppingList.totalItems',
+                defaultMessage: `{count, plural, =0 {0 Items} one {# Item} other {# Items}}`
+              },
+              { count: quantity || 0 }
+            )}
+          </span>
         </div>
       ) : null}
     </div>

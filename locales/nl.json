@@ -366,8 +366,9 @@
     }
   },
   "contact": {
-    "title": "Neem contact op",
-    "metaTitle": "Contact"
+    "explanation": "Heb je een vraag, opmerking of verzoek? Neem contact met ons op via het formulier.",
+    "title": "Maak ticket aan",
+    "metaTitle": "Ticket"
   },
   "login": {
     "portal": {
@@ -489,7 +490,7 @@
       "view": "Bekijk"
     },
     "contact": {
-      "title": "Neem contact op"
+      "title": "Maak ticket aan"
     },
     "invoices": {
       "title": "Open facturen",

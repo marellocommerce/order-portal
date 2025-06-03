@@ -1,4 +1,4 @@
-import { getTicketCategories } from 'lib/marello';
+import { getTicketCategories, getCustomerData } from 'lib/marello';
 import ContactForm from './contact-form';
 import { TicketCategory } from 'lib/marello/types';
 import { getLocale } from 'lib/marello';
@@ -16,6 +16,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function Contact() {
   const ticketCategories: TicketCategory[] = await getTicketCategories();
+  const customerDataJSON = await getCustomerData();
+  const customerData = customerDataJSON ? JSON.parse(customerDataJSON) : null;
   const locale = await getLocale();
 
   const intl = await getServerIntl(locale);
@@ -27,7 +29,7 @@ export default async function Contact() {
           defaultMessage: 'Contact us'
         })}
       </h1>
-      <ContactForm ticketCategories={ticketCategories} />
+      <ContactForm ticketCategories={ticketCategories} customerData={customerData} />
     </div>
   );
 }
