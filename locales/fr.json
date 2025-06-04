@@ -32,7 +32,8 @@
     "item": {
       "showDetails": "Afficher les détails",
       "hideDetails": "Masquer les détails"
-    }
+    },
+    "totalItems": "{count, plural, =0 {0 Items} one {# Item} other {# Items}}"
   },
   "customer": {
     "contact": "Contact",
@@ -370,6 +371,11 @@
     "title": "Creér un ticket",
     "metaTitle": "Ticket"
   },
+  "language": {
+    "label": "Langue",
+    "select": "Sélectionnez la langue",
+    "changed": "La langue a été modifiée avec succès"
+  },
   "login": {
     "portal": {
       "title": "Portail",
@@ -431,6 +437,9 @@
   "category": {
     "label": "Catégorie",
     "placeholder": "Sélectionnez une catégorie"
+  },
+  "save": {
+    "label": "Enregistrer"
   },
   "subject": {
     "label": "Sujet",

@@ -20,7 +20,7 @@ export default function CartModal({ cart }: { cart: string }) {
 
   const { cartLabel, totalQuantity } = cartData;
   const intl = useIntl();
-  console.log('CartModal rendered with cart:', cartData);
+
   return (
     <>
       <div>

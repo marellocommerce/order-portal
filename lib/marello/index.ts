@@ -69,6 +69,125 @@ export async function getCustomerData() {
   return cookie ? cookie.value : null;
 }
 
+export async function getCustomerDetails(email: string) {
+  const token = await getAuthToken();
+
+  if (!token) {
+    return null;
+  }
+
+  const res = await fetch(
+    `${apiEndpoint}/marellocustomers/${email}?fields[marellocustomers]=namePrefix,firstName,lastName,emailLowercase,company,localization&include=localization`,
+    {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/vnd.api+json',
+        Authorization: `Bearer ${token}`
+      }
+    }
+  );
+
+  if (!res.ok) {
+    return null;
+  }
+
+  const data = await res.json();
+
+  if (!data || !data.data) {
+    return null;
+  }
+
+  const customerData = data.data.attributes;
+  const localeData = data.included?.find((item: any) => item.type === 'localizations');
+  return {
+    ...customerData,
+    companyId: data?.data?.relationships?.company?.data?.id || '',
+    localization: localeData ? localeData.attributes.formattingCode : ''
+  };
+}
+
+export const editCustomerLanguage = async (langId: string, langCode: string) => {
+  const token = await getAuthToken();
+
+  if (!token) {
+    return null;
+  }
+
+  const customerData = await getCustomerData();
+  const email = customerData ? JSON.parse(customerData).emailLowercase : '';
+
+  if (!email) {
+    return null;
+  }
+
+  const res = await fetch(`${apiEndpoint}/marellocustomers/${email}`, {
+    method: 'PATCH',
+    headers: {
+      'Content-Type': 'application/vnd.api+json',
+      Authorization: `Bearer ${token}`
+    },
+    body: JSON.stringify({
+      data: {
+        type: 'marellocustomers',
+        id: email,
+        attributes: {
+          localization: langId
+        },
+        relationships: {
+          localization: {
+            data: {
+              type: 'localizations',
+              id: langId
+            }
+          }
+        }
+      }
+    })
+  });
+
+  if (!res.ok) {
+    throw new Error('Failed to update customer language');
+  }
+
+  const formattedLocale = langCode.split('_')[0] ?? ''; // Extract the language code (e.g., 'en' from 'en_US')
+
+  cookies().set('NEXT_LOCALE', formattedLocale, {
+    maxAge: 24 * 60 * 60,
+    httpOnly: true
+  });
+};
+
+export async function getLocalizations() {
+  const token = await getAuthToken();
+
+  if (!token) {
+    return [];
+  }
+
+  const res = await fetch(`${apiEndpoint}/localizations`, {
+    method: 'GET',
+    headers: {
+      'Content-Type': 'application/vnd.api+json',
+      Authorization: `Bearer ${token}`
+    }
+  });
+
+  if (!res.ok) {
+    return [];
+  }
+
+  const data = await res.json();
+
+  return (
+    data?.data?.map((localization: any) => {
+      return {
+        id: localization.id,
+        ...localization.attributes
+      };
+    }) || []
+  );
+}
+
 export async function getLocale() {
   const cookie = await cookies().get('NEXT_LOCALE');
 

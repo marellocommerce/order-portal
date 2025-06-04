@@ -23,7 +23,7 @@ export default async function CartPage({ params }: { params: { handle: string } 
 
   const addresses = companyId ? await getCompanyAddresses(companyId) : null;
 
-  const { label, current, items } = cartDetails;
+  const { label, current, items, totalQuantity, totalItems } = cartDetails;
 
   return (
     <>
@@ -41,7 +41,7 @@ export default async function CartPage({ params }: { params: { handle: string } 
                 </span>
               ) : (
                 <SetCurrentCartButton
-                  cart={{ id: params.handle, label, current }}
+                  cart={{ id: params.handle, label, current, totalQuantity, totalItems }}
                   isListPage={true}
                 />
               )}

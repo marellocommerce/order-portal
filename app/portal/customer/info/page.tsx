@@ -1,7 +1,14 @@
-import { getCustomerData, getCompanyDetails, getLocale } from 'lib/marello';
+import {
+  getCustomerData,
+  getCompanyDetails,
+  getCustomerDetails,
+  getLocale,
+  getLocalizations
+} from 'lib/marello';
 import { notFound } from 'next/navigation';
 import { getServerIntl } from 'utils/getServerIntl';
 import type { Metadata } from 'next';
+import { LocaleSwitch } from 'components/customer/locale-switch';
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
@@ -21,7 +28,13 @@ export default async function Info() {
 
   const intl = await getServerIntl(locale);
 
-  const { namePrefix, firstName, lastName, emailLowercase, companyId } = customerData;
+  const { emailLowercase } = customerData;
+
+  const customerDetails = emailLowercase ? await getCustomerDetails(emailLowercase) : null;
+
+  const { namePrefix, firstName, lastName, companyId, localization } = customerDetails || {};
+
+  const localizations = await getLocalizations();
 
   const companyDetails = companyId ? await getCompanyDetails(companyId) : null;
 
@@ -82,6 +95,18 @@ export default async function Info() {
               :
             </span>{' '}
             {emailLowercase}
+          </div>
+        )}
+        {localization && (
+          <div className="flex items-center gap-x-1">
+            <span className="font-medium">
+              {intl.formatMessage({
+                id: 'language.label',
+                defaultMessage: 'Language'
+              })}
+              :
+            </span>{' '}
+            <LocaleSwitch locales={localizations} currentLocale={localization} />
           </div>
         )}
       </div>
