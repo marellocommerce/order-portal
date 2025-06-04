@@ -1,8 +1,61 @@
 {
   "shoppingList": {
     "title": "Shopping lists",
-    "create": {
-      "label": "Create Shopping List"
+    "actions": {
+      "create": {
+        "label": "Create Shopping List",
+        "modal": {
+          "title": "Create a new shopping list",
+          "name": {
+            "label": "Name",
+            "placeholder": "Enter a name for your shopping list"
+          },
+          "loading": {
+            "label": "Creating"
+          },
+          "cancel": {
+            "label": "Cancel"
+          },
+          "create": {
+            "label": "Create"
+          }
+        }
+      },
+      "edit": {
+        "label": "Edit Shopping List",
+        "modal": {
+          "title": "Edit shopping list",
+          "name": {
+            "label": "Name",
+            "placeholder": "Enter a name for your shopping list"
+          },
+          "loading": {
+            "label": "Saving"
+          },
+          "cancel": {
+            "label": "Cancel"
+          },
+          "save": {
+            "label": "Save"
+          }
+        }
+      },
+      "remove": {
+        "label": "Remove Shopping List",
+        "modal": {
+          "title": "Remove shopping list",
+          "message": "Are you sure you want to remove this shopping list?",
+          "loading": {
+            "label": "Removing"
+          },
+          "cancel": {
+            "label": "Cancel"
+          },
+          "remove": {
+            "label": "Remove"
+          }
+        }
+      }
     },
     "current": {
       "label": "Current"
@@ -192,6 +245,12 @@
       "notFound": "No shopping lists found.",
       "items": {
         "id": "ID",
+        "name": "Name",
+        "items": "Items",
+        "products": "Products",
+        "total": "Total",
+        "createdAt": "Created At",
+        "updatedAt": "Updated At",
         "label": "Label",
         "current": "Current",
         "view": "View"

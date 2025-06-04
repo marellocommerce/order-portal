@@ -224,12 +224,22 @@ export function ProductVariants({
                 </span>
               ) : null}
               <div className="flex justify-between">
-                <span className="font-medium md:hidden">Est. shipping</span>
+                <span className="font-medium md:hidden">
+                  {intl.formatMessage({
+                    id: 'product.inventory.estimatedShipping.label',
+                    defaultMessage: 'Est. Shipping'
+                  })}
+                </span>
                 <ProductInventory inventoryData={inventoryData} />
               </div>
               {productUnit ? (
                 <span className="flex justify-between">
-                  <span className="font-medium md:hidden">Unit</span>
+                  <span className="font-medium md:hidden">
+                    {intl.formatMessage({
+                      id: 'product.unit.label',
+                      defaultMessage: 'Unit'
+                    })}
+                  </span>
                   {productUnit}
                 </span>
               ) : null}

@@ -1,8 +1,61 @@
 {
   "shoppingList": {
     "title": "Bestellijsten",
-    "create": {
-      "label": "Bestellijst aanmaken"
+    "actions": {
+      "create": {
+        "label": "Boodschappenlijst maken",
+        "modal": {
+          "title": "Nieuwe boodschappenlijst maken",
+          "name": {
+            "label": "Naam",
+            "placeholder": "Voer een naam in voor je boodschappenlijst"
+          },
+          "loading": {
+            "label": "Bezig met maken"
+          },
+          "cancel": {
+            "label": "Annuleren"
+          },
+          "create": {
+            "label": "Maken"
+          }
+        }
+      },
+      "edit": {
+        "label": "Boodschappenlijst bewerken",
+        "modal": {
+          "title": "Boodschappenlijst bewerken",
+          "name": {
+            "label": "Naam",
+            "placeholder": "Voer een naam in voor je boodschappenlijst"
+          },
+          "loading": {
+            "label": "Bezig met opslaan"
+          },
+          "cancel": {
+            "label": "Annuleren"
+          },
+          "save": {
+            "label": "Opslaan"
+          }
+        }
+      },
+      "remove": {
+        "label": "Boodschappenlijst verwijderen",
+        "modal": {
+          "title": "Boodschappenlijst verwijderen",
+          "message": "Weet je zeker dat je deze boodschappenlijst wilt verwijderen?",
+          "loading": {
+            "label": "Bezig met verwijderen"
+          },
+          "cancel": {
+            "label": "Annuleren"
+          },
+          "remove": {
+            "label": "Verwijderen"
+          }
+        }
+      }
     },
     "current": {
       "label": "Huidige"
@@ -192,6 +245,12 @@
       "notFound": "Geen bestellijsten gevonden.",
       "items": {
         "id": "ID",
+        "name": "Naam",
+        "items": "Artikelen",
+        "products": "Producten",
+        "total": "Totaal",
+        "createdAt": "Aangemaakt op",
+        "updatedAt": "Bijgewerkt op",
         "label": "Label",
         "current": "Huidige",
         "view": "Bekijk"

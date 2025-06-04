@@ -1,8 +1,61 @@
 {
   "shoppingList": {
     "title": "Listes de courses",
-    "create": {
-      "label": "Créer une liste de courses"
+    "actions": {
+      "create": {
+        "label": "Créer une liste de courses",
+        "modal": {
+          "title": "Créer une nouvelle liste de courses",
+          "name": {
+            "label": "Nom",
+            "placeholder": "Entrez un nom pour votre liste de courses"
+          },
+          "loading": {
+            "label": "Création"
+          },
+          "cancel": {
+            "label": "Annuler"
+          },
+          "create": {
+            "label": "Créer"
+          }
+        }
+      },
+      "edit": {
+        "label": "Modifier la liste de courses",
+        "modal": {
+          "title": "Modifier la liste de courses",
+          "name": {
+            "label": "Nom",
+            "placeholder": "Entrez un nom pour votre liste de courses"
+          },
+          "loading": {
+            "label": "Enregistrement"
+          },
+          "cancel": {
+            "label": "Annuler"
+          },
+          "save": {
+            "label": "Enregistrer"
+          }
+        }
+      },
+      "remove": {
+        "label": "Supprimer la liste de courses",
+        "modal": {
+          "title": "Supprimer la liste de courses",
+          "message": "Êtes-vous sûr de vouloir supprimer cette liste de courses ?",
+          "loading": {
+            "label": "Suppression"
+          },
+          "cancel": {
+            "label": "Annuler"
+          },
+          "remove": {
+            "label": "Supprimer"
+          }
+        }
+      }
     },
     "current": {
       "label": "Actuelle"
@@ -192,6 +245,12 @@
       "notFound": "Aucune liste de courses trouvée.",
       "items": {
         "id": "ID",
+        "name": "Nom",
+        "items": "Articles",
+        "products": "Produits",
+        "total": "Total",
+        "createdAt": "Créé le",
+        "updatedAt": "Mis à jour le",
         "label": "Libellé",
         "current": "Actuelle",
         "view": "Voir"

@@ -1,8 +1,61 @@
 {
   "shoppingList": {
     "title": "Listas de compras",
-    "create": {
-      "label": "Crear lista de compras"
+    "actions": {
+      "create": {
+        "label": "Crear lista de compras",
+        "modal": {
+          "title": "Crear una nueva lista de compras",
+          "name": {
+            "label": "Nombre",
+            "placeholder": "Introduce un nombre para tu lista de compras"
+          },
+          "loading": {
+            "label": "Creando"
+          },
+          "cancel": {
+            "label": "Cancelar"
+          },
+          "create": {
+            "label": "Crear"
+          }
+        }
+      },
+      "edit": {
+        "label": "Editar lista de compras",
+        "modal": {
+          "title": "Editar lista de compras",
+          "name": {
+            "label": "Nombre",
+            "placeholder": "Introduce un nombre para tu lista de compras"
+          },
+          "loading": {
+            "label": "Guardando"
+          },
+          "cancel": {
+            "label": "Cancelar"
+          },
+          "save": {
+            "label": "Guardar"
+          }
+        }
+      },
+      "remove": {
+        "label": "Eliminar lista de compras",
+        "modal": {
+          "title": "Eliminar lista de compras",
+          "message": "¿Estás seguro de que deseas eliminar esta lista de compras?",
+          "loading": {
+            "label": "Eliminando"
+          },
+          "cancel": {
+            "label": "Cancelar"
+          },
+          "remove": {
+            "label": "Eliminar"
+          }
+        }
+      }
     },
     "current": {
       "label": "Actual"
@@ -192,6 +245,12 @@
       "notFound": "No se encontraron listas de compras.",
       "items": {
         "id": "ID",
+        "name": "Nombre",
+        "items": "Artículos",
+        "products": "Productos",
+        "total": "Total",
+        "createdAt": "Creado el",
+        "updatedAt": "Actualizado el",
         "label": "Etiqueta",
         "current": "Actual",
         "view": "Ver"

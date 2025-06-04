@@ -1,8 +1,61 @@
 {
   "shoppingList": {
     "title": "Einkaufslisten",
-    "create": {
-      "label": "Einkaufsliste erstellen"
+    "actions": {
+      "create": {
+        "label": "Einkaufsliste erstellen",
+        "modal": {
+          "title": "Neue Einkaufsliste erstellen",
+          "name": {
+            "label": "Name",
+            "placeholder": "Geben Sie einen Namen für Ihre Einkaufsliste ein"
+          },
+          "loading": {
+            "label": "Erstellen"
+          },
+          "cancel": {
+            "label": "Abbrechen"
+          },
+          "create": {
+            "label": "Erstellen"
+          }
+        }
+      },
+      "edit": {
+        "label": "Einkaufsliste bearbeiten",
+        "modal": {
+          "title": "Einkaufsliste bearbeiten",
+          "name": {
+            "label": "Name",
+            "placeholder": "Geben Sie einen Namen für Ihre Einkaufsliste ein"
+          },
+          "loading": {
+            "label": "Speichern"
+          },
+          "cancel": {
+            "label": "Abbrechen"
+          },
+          "save": {
+            "label": "Speichern"
+          }
+        }
+      },
+      "remove": {
+        "label": "Einkaufsliste entfernen",
+        "modal": {
+          "title": "Einkaufsliste entfernen",
+          "message": "Sind Sie sicher, dass Sie diese Einkaufsliste entfernen möchten?",
+          "loading": {
+            "label": "Entfernen"
+          },
+          "cancel": {
+            "label": "Abbrechen"
+          },
+          "remove": {
+            "label": "Entfernen"
+          }
+        }
+      }
     },
     "current": {
       "label": "Aktuell"
@@ -192,6 +245,12 @@
       "notFound": "Keine Einkaufslisten gefunden.",
       "items": {
         "id": "ID",
+        "name": "Name",
+        "items": "Artikel",
+        "products": "Produkte",
+        "total": "Gesamt",
+        "createdAt": "Erstellt am",
+        "updatedAt": "Aktualisiert am",
         "label": "Bezeichnung",
         "current": "Aktuell",
         "view": "Ansehen"

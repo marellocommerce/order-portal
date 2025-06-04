@@ -13,6 +13,7 @@ import { useIntl } from 'react-intl';
 
 function CreateCartButton() {
   const { pending } = useFormStatus();
+  const intl = useIntl();
 
   return (
     <button
@@ -27,10 +28,16 @@ function CreateCartButton() {
       {pending ? (
         <>
           <LoadingDots className="bg-white" />
-          Creating
+          {intl.formatMessage({
+            id: 'shoppingList.actions.create.modal.loading.label',
+            defaultMessage: 'Creating'
+          })}
         </>
       ) : (
-        <>Create</>
+        intl.formatMessage({
+          id: 'shoppingList.actions.create.modal.create.label',
+          defaultMessage: 'Create'
+        })
       )}
     </button>
   );
@@ -56,21 +63,20 @@ export function CreateCart({
   }, [state]);
 
   return (
-    <>
-      <button
-        type="button"
-        onClick={() => setIsOpen(true)}
-        aria-label={intl.formatMessage({
-          id: 'shoppingList.create.label',
-          defaultMessage: 'Create Shopping List'
-        })}
-        className={'btn btn-primary h-12'}
-      >
-        {intl.formatMessage({
-          id: 'shoppingList.create.label',
-          defaultMessage: 'Create Shopping List'
-        })}
-      </button>
+    <button
+      type="button"
+      onClick={() => setIsOpen(true)}
+      aria-label={intl.formatMessage({
+        id: 'shoppingList.actions.create.label',
+        defaultMessage: 'Create Shopping List'
+      })}
+      className={'btn btn-primary h-12'}
+    >
+      {intl.formatMessage({
+        id: 'shoppingList.actions.create.label',
+        defaultMessage: 'Create Shopping List'
+      })}
+
       <Transition show={isOpen}>
         <Dialog onClose={() => setIsOpen(false)} className="relative z-50">
           <Transition.Child
@@ -86,16 +92,34 @@ export function CreateCart({
           </Transition.Child>
           <Dialog.Panel className="fixed left-1/2 top-1/2 flex w-full -translate-x-1/2 -translate-y-1/2 flex-col gap-y-4 border-l border-neutral-200 bg-white p-6 text-black backdrop-blur-xl md:w-[500px]">
             <form ref={formRef} action={formAction} className="flex flex-col gap-y-2">
-              <h3 className="font-semibold">Create a new shopping list</h3>
+              <h3 className="font-semibold">
+                {intl.formatMessage({
+                  id: 'shoppingList.actions.create.modal.title',
+                  defaultMessage: 'Create a new shopping list'
+                })}
+              </h3>
               <div className="grid grid-cols-2 gap-4">
-                <input className="col-span-full" type="text" name="cart-name" placeholder="Name" />
+                <input
+                  className="col-span-full"
+                  type="text"
+                  name="cart-name"
+                  placeholder={intl.formatMessage({
+                    id: 'shoppingList.actions.create.modal.name.placeholder',
+                    defaultMessage: 'Enter a name for your shopping list'
+                  })}
+                  required
+                  autoFocus
+                />
                 <button
                   type="button"
                   onClick={() => setIsOpen(false)}
                   aria-label="Cancel"
                   className="btn bg-red-500 py-3 text-white hover:bg-red-600"
                 >
-                  Cancel
+                  {intl.formatMessage({
+                    id: 'shoppingList.actions.create.modal.cancel.label',
+                    defaultMessage: 'Cancel'
+                  })}
                 </button>
                 <CreateCartButton />
               </div>
@@ -103,6 +127,6 @@ export function CreateCart({
           </Dialog.Panel>
         </Dialog>
       </Transition>
-    </>
+    </button>
   );
 }
