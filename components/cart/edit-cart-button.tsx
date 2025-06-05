@@ -54,7 +54,7 @@ export function EditCartButton({
 }) {
   const [isOpen, setIsOpen] = useState(false);
   const [state, formAction] = useFormState(editCart, null);
-  const { label } = cart;
+  const { label, totalQuantity } = cart;
   const intl = useIntl();
 
   useEffect(() => {
@@ -105,6 +105,7 @@ export function EditCartButton({
               <div className="grid w-full grid-cols-2 gap-4">
                 <input type="hidden" name="cart-id" value={cart.id} />
                 <input type="hidden" name="cart-label" value={cart.label} />
+                <input type="hidden" name="cart-total-quantity" value={totalQuantity.toString()} />
                 <input type="hidden" name="cart-current" value={cart.current.toString()} />
                 <input
                   type="text"

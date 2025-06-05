@@ -556,13 +556,18 @@ export async function deleteCart(cartId: string) {
   return true;
 }
 
-export async function updateCart(id: string, label: string, current: boolean) {
+export async function updateCart(
+  id: string,
+  label: string,
+  current: boolean,
+  totalQuantity: string
+) {
   const token = await getAuthToken();
 
   if (!token) {
     return null;
   }
-
+  console.log(totalQuantity);
   const res = await fetch(`${apiEndpoint}/marelloshoppinglists/${id}`, {
     method: 'PATCH',
     headers: {
@@ -575,7 +580,8 @@ export async function updateCart(id: string, label: string, current: boolean) {
         id: id,
         attributes: {
           current: current,
-          label: label
+          label: label,
+          totalQuantity: totalQuantity
         }
       }
     })
@@ -592,12 +598,16 @@ export async function updateCart(id: string, label: string, current: boolean) {
   if (cartResp?.data && currentCartData) {
     let cartId = current ? cartResp.data.id : currentCartData.cartId;
     let cartLabel = current ? cartResp?.data?.attributes.label : currentCartData.cartLabel;
+    let cartTotalQuantity = current
+      ? cartResp?.data?.attributes.totalQuantity
+      : currentCartData.totalQuantity;
 
     cookies().set(
       'cart',
       JSON.stringify({
         cartId,
-        cartLabel
+        cartLabel,
+        totalQuantity: cartTotalQuantity
       }),
       {
         maxAge: 24 * 60 * 60,

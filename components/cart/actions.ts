@@ -48,7 +48,7 @@ export async function editCart(prevState: any, formData: FormData) {
   const id = formData.get('cart-id') as string;
   const label = formData.get('cart-label') as string;
   const current = formData.get('cart-current') === 'true';
-
+  const totalQuantity = formData.get('cart-total-quantity') as string;
   const cartName = formData.get('cart-new-label') as string;
 
   if (!cartName) {
@@ -60,7 +60,7 @@ export async function editCart(prevState: any, formData: FormData) {
   }
 
   try {
-    await updateCart(id, cartName, current);
+    await updateCart(id, cartName, current, totalQuantity);
     return { success: true, message: 'Cart successfully updated', label: cartName };
   } catch (e) {
     return { success: false, message: 'Error updating cart', label: '' };
@@ -68,14 +68,14 @@ export async function editCart(prevState: any, formData: FormData) {
 }
 
 export async function setCurrentCart(prevState: any, cart: Cart) {
-  const { id, label } = cart;
+  const { id, label, totalQuantity } = cart;
 
   if (!id) {
     return { success: false, message: 'Missing cart ID' };
   }
 
   try {
-    const cart = await updateCart(id, label, true);
+    const cart = await updateCart(id, label, true, totalQuantity.toString());
     return { success: true, message: 'Cart set as current' };
   } catch (e) {
     return { success: false, message: 'Error setting current cart' };
