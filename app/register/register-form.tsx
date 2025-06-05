@@ -45,16 +45,20 @@ export default function RegisterForm() {
 
   return (
     <>
-      <form className="grid gap-y-6 px-4 py-8 xl:grid-cols-2" ref={formRef} onSubmit={handleSubmit}>
+      <form
+        className="grid gap-y-6 py-4 md:px-4 md:py-8 xl:grid-cols-2"
+        ref={formRef}
+        onSubmit={handleSubmit}
+      >
         <input type="hidden" name="ticketStatus" value="open" />
         <input type="hidden" name="ticketSource" value="web" />
         <input type="hidden" name="ticketPriority" value="normal" />
         <input type="hidden" name="category" id="category" value="5" />
         <input type="hidden" name="subject" id="subject" value="New Customer Request" />
         <div className="border-l-slate-700 xl:mr-8 xl:border-r xl:pr-8">
-          <h2 className="mb-8 text-2xl uppercase">Your details</h2>
-          <div className="flex flex-col gap-y-4">
-            <div className="grid grid-cols-[142px_1fr] gap-x-2 text-end md:grid-cols-[142px_290px]">
+          <h2 className="mb-4 text-2xl uppercase md:mb-8">Your details</h2>
+          <div className="flex flex-col gap-y-2 md:gap-y-4">
+            <div className="flex flex-col items-start gap-x-2 text-start md:grid md:grid-cols-[142px_290px] md:text-end">
               <label className="relative mr-3 leading-8" htmlFor="company">
                 Company
                 <em aria-hidden="true" className="absolute left-full ml-1 not-italic text-red-800">
@@ -63,13 +67,13 @@ export default function RegisterForm() {
               </label>
               <input className="" type="text" name="company" id="company" required />
             </div>
-            <div className="grid grid-cols-[142px_1fr] gap-x-2 text-end md:grid-cols-[142px_290px]">
+            <div className="flex flex-col items-start gap-x-2 text-start md:grid md:grid-cols-[142px_290px] md:text-end">
               <label className="mr-3 leading-8" htmlFor="namePrefix">
                 Name Prefix
               </label>
               <input className="" type="text" name="namePrefix" id="namePrefix" />
             </div>
-            <div className="grid grid-cols-[142px_1fr] gap-x-2 text-end md:grid-cols-[142px_290px]">
+            <div className="flex flex-col items-start gap-x-2 text-start md:grid md:grid-cols-[142px_290px] md:text-end">
               <label className="relative mr-3 leading-8" htmlFor="firstName">
                 First Name
                 <em aria-hidden="true" className="absolute left-full ml-1 not-italic text-red-800">
@@ -78,13 +82,13 @@ export default function RegisterForm() {
               </label>
               <input className="" type="text" name="firstName" id="firstName" required />
             </div>
-            <div className="grid grid-cols-[142px_1fr] gap-x-2 text-end md:grid-cols-[142px_290px]">
+            <div className="flex flex-col items-start gap-x-2 text-start md:grid md:grid-cols-[142px_290px] md:text-end">
               <label className="mr-3 leading-8" htmlFor="middleName">
                 Middle Name
               </label>
               <input className="" type="text" name="middleName" id="middleName" />
             </div>
-            <div className="grid grid-cols-[142px_1fr] gap-x-2 text-end md:grid-cols-[142px_290px]">
+            <div className="flex flex-col items-start gap-x-2 text-start md:grid md:grid-cols-[142px_290px] md:text-end">
               <label className="relative mr-3 leading-8" htmlFor="lastName">
                 Last Name
                 <em aria-hidden="true" className="absolute left-full ml-1 not-italic text-red-800">
@@ -93,13 +97,13 @@ export default function RegisterForm() {
               </label>
               <input className="" type="text" name="lastName" id="lastName" required />
             </div>
-            <div className="grid grid-cols-[142px_1fr] gap-x-2 text-end md:grid-cols-[142px_290px]">
+            <div className="flex flex-col items-start gap-x-2 text-start md:grid md:grid-cols-[142px_290px] md:text-end">
               <label className="mr-3 leading-8" htmlFor="nameSuffix">
                 Name Suffix
               </label>
               <input className="" type="text" name="nameSuffix" id="nameSuffix" />
             </div>
-            <div className="grid grid-cols-[142px_1fr] gap-x-2 text-end md:grid-cols-[142px_290px]">
+            <div className="flex flex-col items-start gap-x-2 text-start md:grid md:grid-cols-[142px_290px] md:text-end">
               <label className="relative mr-3 leading-8" htmlFor="email">
                 Email
                 <em aria-hidden="true" className="absolute left-full ml-1 not-italic text-red-800">
@@ -108,7 +112,7 @@ export default function RegisterForm() {
               </label>
               <input className="" type="email" name="email" id="email" required />
             </div>
-            <div className="grid grid-cols-[142px_1fr] gap-x-2 text-end md:grid-cols-[142px_290px]">
+            <div className="flex flex-col items-start gap-x-2 text-start md:grid md:grid-cols-[142px_290px] md:text-end">
               <label className="mr-3 leading-8" htmlFor="phone">
                 Phone
               </label>
@@ -117,9 +121,9 @@ export default function RegisterForm() {
           </div>
         </div>
         <div>
-          <h2 className="mb-8 text-2xl uppercase">Company details</h2>
-          <div className="flex flex-col gap-y-4">
-            <div className="grid grid-cols-[142px_1fr] gap-x-2 text-end md:grid-cols-[142px_290px]">
+          <h2 className="mb-4 text-2xl uppercase md:mb-8">Company details</h2>
+          <div className="flex flex-col gap-y-2 md:gap-y-4">
+            <div className="flex flex-col items-start gap-x-2 text-start md:grid md:grid-cols-[142px_290px] md:text-end">
               <label className="relative mr-3 leading-8" htmlFor="description">
                 Details
                 <em aria-hidden="true" className="absolute left-full ml-1 not-italic text-red-800">

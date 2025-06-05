@@ -65,9 +65,9 @@ export default function ContactForm({
         <input type="hidden" name="lastName" value={lastName ? lastName : ''} />
         <input type="hidden" name="nameSuffix" value={nameSuffix ? nameSuffix : ''} />
         <input type="hidden" name="email" value={emailLowercase ? emailLowercase : ''} />
-        <div className="flex flex-col gap-y-4">
-          <div className="grid grid-cols-[142px_1fr] gap-x-2 text-end">
-            <label className="relative mr-3 leading-8" htmlFor="category">
+        <div className="flex flex-col gap-y-2 md:gap-y-4">
+          <div className="flex grid-cols-[142px_1fr] flex-col items-start gap-x-2 text-start md:grid md:text-end">
+            <label className="relative w-auto leading-8 md:mr-3" htmlFor="category">
               {intl.formatMessage({
                 id: 'category.label',
                 defaultMessage: 'Category'
@@ -84,7 +84,7 @@ export default function ContactForm({
               ))}
             </select>
           </div>
-          <div className="grid grid-cols-[142px_1fr] gap-x-2 text-end">
+          <div className="flex grid-cols-[142px_1fr] flex-col items-start gap-x-2 text-start md:grid md:text-end">
             <label className="relative mr-3 leading-8" htmlFor="subject">
               {intl.formatMessage({
                 id: 'subject.label',
@@ -106,7 +106,7 @@ export default function ContactForm({
               required
             />
           </div>
-          <div className="grid grid-cols-[142px_1fr] gap-x-2 text-end">
+          <div className="flex grid-cols-[142px_1fr] flex-col items-start gap-x-2 text-start md:grid md:text-end">
             <label className="relative mr-3 leading-8" htmlFor="description">
               {intl.formatMessage({
                 id: 'description.label',
