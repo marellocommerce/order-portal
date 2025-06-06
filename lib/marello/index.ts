@@ -567,7 +567,7 @@ export async function updateCart(
   if (!token) {
     return null;
   }
-  console.log(totalQuantity);
+
   const res = await fetch(`${apiEndpoint}/marelloshoppinglists/${id}`, {
     method: 'PATCH',
     headers: {
@@ -601,7 +601,7 @@ export async function updateCart(
     let cartTotalQuantity = current
       ? cartResp?.data?.attributes.totalQuantity
       : currentCartData.totalQuantity;
-
+    console.log(cartResp);
     cookies().set(
       'cart',
       JSON.stringify({

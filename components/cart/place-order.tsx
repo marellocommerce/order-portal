@@ -116,6 +116,7 @@ export function PlaceOrder({ items, addresses }: { items: CartItem[]; addresses:
           className="h-10"
           type="date"
           name="shipping-date"
+          min={new Date().toISOString().split('T')[0]} // Set minimum date to today
           placeholder={intl.formatMessage({
             id: 'shoppingList.form.shippingDate.placeholder',
             defaultMessage: 'dd/mm/yyyy'
