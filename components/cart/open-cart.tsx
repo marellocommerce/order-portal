@@ -20,8 +20,10 @@ export default function OpenCart({
 
       {cartLabel ? (
         <div className="grid gap-x-1 text-start text-white">
-          <span className="truncate">{cartLabel}</span>
-          <span className="shrink-0 text-sm leading-4">
+          <span className="truncate text-sm leading-4 md:text-base md:leading-normal">
+            {cartLabel}
+          </span>
+          <span className="shrink-0 text-xs md:text-sm md:leading-4">
             {intl.formatMessage(
               {
                 id: 'shoppingList.totalItems',

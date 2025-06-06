@@ -2,6 +2,33 @@
   "shoppingList": {
     "title": "Listas de compras",
     "actions": {
+      "messages": {
+        "error": {
+          "notFound": "Lista de compras no encontrada",
+          "fetch": "Error al obtener la lista de compras",
+          "create": "Error al crear la lista de compras",
+          "update": "Error al actualizar la lista de compras",
+          "remove": "Error al eliminar la lista de compras",
+          "removeItem": "Error al eliminar el artículo de la lista de compras",
+          "quantity": "Error al actualizar la cantidad del artículo",
+          "missingName": "Falta el nombre de la lista de compras",
+          "sameName": "El nombre de la lista de compras es el mismo que el actual",
+          "cartId": "Falta el ID de la lista",
+          "itemId": "Falta el ID del artículo",
+          "setCurrent": "Error al establecer la lista de compras como actual",
+          "order": "Error al realizar el pedido"
+        },
+        "success": {
+          "created": "Lista de compras creada con éxito",
+          "updated": "Lista de compras actualizada con éxito",
+          "removed": "Lista de compras eliminada con éxito",
+          "removeItem": "Artículo eliminado con éxito de la lista de compras",
+          "quantity": "Cantidad del artículo actualizada con éxito",
+          "order": "Pedido realizado con éxito",
+          "setCurrent": "Lista de compras establecida como actual con éxito",
+          "addedProducts": "{count, plural, =0 {No se agregaron productos} one {# producto agregado} other {# productos agregados}}"
+        }
+      },
       "create": {
         "label": "Crear lista de compras",
         "modal": {
@@ -433,7 +460,9 @@
   "language": {
     "label": "Idioma",
     "select": "Seleccione un idioma",
-    "changed": "El idioma se cambió correctamente."
+    "changed": "Idioma cambiado con éxito",
+    "error": "Algo salió mal al elegir tu idioma",
+    "noLanguageSelected": "Ningún idioma seleccionado"
   },
   "login": {
     "portal": {

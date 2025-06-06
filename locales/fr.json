@@ -3,6 +3,33 @@
     "title": "Listes de courses",
     "actions": {
       "create": {
+        "messages": {
+          "error": {
+            "notFound": "Liste de courses introuvable",
+            "fetch": "Erreur lors de la récupération de la liste de courses",
+            "create": "Erreur lors de la création de la liste de courses",
+            "update": "Erreur lors de la mise à jour de la liste de courses",
+            "remove": "Erreur lors de la suppression de la liste de courses",
+            "removeItem": "Erreur lors de la suppression de l'article de la liste de courses",
+            "quantity": "Erreur lors de la mise à jour de la quantité de l'article",
+            "missingName": "Nom de la liste de courses manquant",
+            "sameName": "Le nom de la liste de courses est identique à l’actuel",
+            "cartId": "ID de la liste manquant",
+            "itemId": "ID de l'article manquant",
+            "setCurrent": "Erreur lors de la définition de la liste de courses comme actuelle",
+            "order": "Erreur lors de la passation de la commande"
+          },
+          "success": {
+            "created": "Liste de courses créée avec succès",
+            "updated": "Liste de courses mise à jour avec succès",
+            "removed": "Liste de courses supprimée avec succès",
+            "removeItem": "Article supprimé avec succès de la liste de courses",
+            "quantity": "Quantité de l'article mise à jour avec succès",
+            "order": "Commande passée avec succès",
+            "setCurrent": "Liste de courses définie comme actuelle avec succès",
+            "addedProducts": "{count, plural, =0 {Aucun produit ajouté} one {# produit ajouté} other {# produits ajoutés}}"
+          }
+        },
         "label": "Créer une liste de courses",
         "modal": {
           "title": "Créer une nouvelle liste de courses",
@@ -433,7 +460,9 @@
   "language": {
     "label": "Langue",
     "select": "Sélectionnez la langue",
-    "changed": "La langue a été modifiée avec succès"
+    "changed": "Langue changée avec succès",
+    "error": "Une erreur s'est produite lors du choix de la langue",
+    "noLanguageSelected": "Aucune langue sélectionnée"
   },
   "login": {
     "portal": {

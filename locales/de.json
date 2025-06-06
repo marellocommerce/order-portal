@@ -2,6 +2,33 @@
   "shoppingList": {
     "title": "Einkaufslisten",
     "actions": {
+      "messages": {
+        "error": {
+          "notFound": "Einkaufsliste nicht gefunden",
+          "fetch": "Fehler beim Abrufen der Einkaufsliste",
+          "create": "Fehler beim Erstellen der Einkaufsliste",
+          "update": "Fehler beim Aktualisieren der Einkaufsliste",
+          "remove": "Fehler beim Entfernen der Einkaufsliste",
+          "removeItem": "Fehler beim Entfernen des Artikels aus der Einkaufsliste",
+          "quantity": "Fehler beim Aktualisieren der Artikelmenge",
+          "missingName": "Name der Einkaufsliste fehlt",
+          "sameName": "Name der Einkaufsliste ist derselbe wie der aktuelle",
+          "cartId": "Listen-ID fehlt",
+          "itemId": "Artikel-ID fehlt",
+          "setCurrent": "Fehler beim Festlegen der Einkaufsliste als aktuell",
+          "order": "Fehler beim Abschicken der Bestellung"
+        },
+        "success": {
+          "created": "Einkaufsliste erfolgreich erstellt",
+          "updated": "Einkaufsliste erfolgreich aktualisiert",
+          "removed": "Einkaufsliste erfolgreich entfernt",
+          "removeItem": "Artikel erfolgreich aus der Einkaufsliste entfernt",
+          "quantity": "Artikelmenge erfolgreich aktualisiert",
+          "order": "Bestellung erfolgreich aufgegeben",
+          "setCurrent": "Einkaufsliste erfolgreich als aktuell festgelegt",
+          "addedProducts": "{count, plural, =0 {Keine Produkte hinzugefügt} one {# Produkt hinzugefügt} other {# Produkte hinzugefügt}}"
+        }
+      },
       "create": {
         "label": "Einkaufsliste erstellen",
         "modal": {
@@ -433,7 +460,9 @@
   "language": {
     "label": "Sprache",
     "select": "Wählen Sie eine Sprache aus",
-    "changed": "Sprache erfolgreich geändert."
+    "changed": "Sprache erfolgreich geändert",
+    "error": "Beim Auswählen der Sprache ist etwas schiefgelaufen",
+    "noLanguageSelected": "Keine Sprache ausgewählt"
   },
   "login": {
     "portal": {

@@ -2,6 +2,33 @@
   "shoppingList": {
     "title": "Shopping lists",
     "actions": {
+      "messages": {
+        "error": {
+          "notFound": "Shopping list not found",
+          "fetch": "Error fetching shopping list",
+          "create": "Error creating shopping list",
+          "update": "Error updating shopping list",
+          "remove": "Error removing shopping list",
+          "removeItem": "Error removing item from shopping list",
+          "quantity": "Error updating item quantity",
+          "missingName": "Missing shopping list name",
+          "sameName": "Shopping list name is the same as the current one",
+          "cartId": "Missing list ID",
+          "itemId": "Missing item ID",
+          "setCurrent": "Error setting shopping list as current",
+          "order": "Error placing order"
+        },
+        "success": {
+          "created": "Shopping list created successfully",
+          "updated": "Shopping list updated successfully",
+          "removed": "Shopping list removed successfully",
+          "removeItem": "Item successfully removed from shopping list",
+          "quantity": "Item quantity updated successfully",
+          "order": "Order placed successfully",
+          "setCurrent": "Shopping list successfully set as current",
+          "addedProducts": "{count, plural, =0 {No products added} one {# product added} other {# products added}}"
+        }
+      },
       "create": {
         "label": "Create Shopping List",
         "modal": {
@@ -433,7 +460,9 @@
   "language": {
     "label": "Language",
     "select": "Select a Language",
-    "changed": "Language successfully changed"
+    "changed": "Language changed successfully",
+    "error": "Something went wrong choosing your language",
+    "noLanguageSelected": "No language selected"
   },
   "login": {
     "portal": {

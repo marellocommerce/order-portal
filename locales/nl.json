@@ -2,6 +2,33 @@
   "shoppingList": {
     "title": "Bestellijsten",
     "actions": {
+      "messages": {
+        "error": {
+          "notFound": "Boodschappenlijst niet gevonden",
+          "fetch": "Fout bij ophalen van boodschappenlijst",
+          "create": "Fout bij aanmaken van boodschappenlijst",
+          "update": "Fout bij bijwerken van boodschappenlijst",
+          "remove": "Fout bij verwijderen van boodschappenlijst",
+          "removeItem": "Fout bij verwijderen van item uit boodschappenlijst",
+          "quantity": "Fout bij bijwerken van itemhoeveelheid",
+          "missingName": "Naam van boodschappenlijst ontbreekt",
+          "sameName": "Naam van boodschappenlijst is hetzelfde als de huidige",
+          "cartId": "Lijst-ID ontbreekt",
+          "itemId": "Item-ID ontbreekt",
+          "setCurrent": "Fout bij instellen van boodschappenlijst als huidig",
+          "order": "Fout bij plaatsen van bestelling"
+        },
+        "success": {
+          "created": "Boodschappenlijst succesvol aangemaakt",
+          "updated": "Boodschappenlijst succesvol bijgewerkt",
+          "removed": "Boodschappenlijst succesvol verwijderd",
+          "removeItem": "Item succesvol verwijderd uit boodschappenlijst",
+          "quantity": "Itemhoeveelheid succesvol bijgewerkt",
+          "order": "Bestelling succesvol geplaatst",
+          "setCurrent": "Boodschappenlijst succesvol ingesteld als huidig",
+          "addedProducts": "{count, plural, =0 {Geen producten toegevoegd} one {# product toegevoegd} other {# producten toegevoegd}}"
+        }
+      },
       "create": {
         "label": "Boodschappenlijst maken",
         "modal": {
@@ -433,7 +460,9 @@
   "language": {
     "label": "Taal",
     "select": "Selecteer een taal",
-    "changed": "Taal succesvol gewijzigd"
+    "changed": "Taal succesvol gewijzigd",
+    "error": "Er is iets misgegaan bij het kiezen van je taal",
+    "noLanguageSelected": "Geen taal geselecteerd"
   },
   "login": {
     "portal": {
