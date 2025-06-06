@@ -132,11 +132,13 @@ export type ProductToAdd = {
 export type CartItemSuccess = {
   error: false;
   productId: string | undefined;
+  productQuantity: number;
   status: number;
 };
 
 export type CartItemError = {
   error: true;
+  productQuantity: number;
   productId: string | undefined;
   status: number;
 };

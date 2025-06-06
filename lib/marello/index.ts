@@ -601,7 +601,7 @@ export async function updateCart(
     let cartTotalQuantity = current
       ? cartResp?.data?.attributes.totalQuantity
       : currentCartData.totalQuantity;
-    console.log(cartResp);
+
     cookies().set(
       'cart',
       JSON.stringify({
@@ -680,27 +680,53 @@ export async function addToCart({
   const data = await Promise.all(
     responses.map(async (res, index) => {
       const productId = productsToAdd[index]?.id;
+      const productQuantity = productsToAdd[index]?.quantity;
       if (!res.ok) {
         return {
           error: true,
           productId,
+          productQuantity: productQuantity ? productQuantity : 0,
           status: res.status
         };
       }
       return {
         error: false,
         productId,
+        productQuantity: productQuantity ? productQuantity : 0,
         status: res.status
       };
     })
   );
-
+  console.log(data);
   // Type guards (optional but helps TS inference)
   const isError = (item: CartItemSuccess | CartItemError): item is CartItemError => item.error;
   const isSuccess = (item: CartItemSuccess | CartItemError): item is CartItemSuccess => !item.error;
 
   const errors = data.filter(isError);
   const cartItems = data.filter(isSuccess);
+  const totalQuantityAdded = cartItems.reduce((acc, item) => acc + item.productQuantity, 0);
+  const currentCartCookie = cookies().get('cart')?.value;
+  const currentCartData = currentCartCookie ? JSON.parse(currentCartCookie) : null;
+  if (currentCartData) {
+    let currentCartId = currentCartData.cartId;
+    let cartLabel = currentCartData.cartLabel;
+    let totalQuantity = currentCartData.totalQuantity
+      ? parseInt(currentCartData.totalQuantity) + totalQuantityAdded
+      : totalQuantityAdded;
+
+    cookies().set(
+      'cart',
+      JSON.stringify({
+        cartId: currentCartId,
+        cartLabel,
+        totalQuantity: totalQuantity.toString()
+      }),
+      {
+        maxAge: 24 * 60 * 60,
+        httpOnly: true
+      }
+    );
+  }
 
   return {
     cartItems,
