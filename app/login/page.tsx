@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { getLocale } from 'lib/marello';
+import { getLocale, getSalesChannelData } from 'lib/marello';
 import { getServerIntl } from 'utils/getServerIntl';
 import LoginForm from './login-form';
 import type { Viewport } from 'next';
@@ -11,13 +11,27 @@ export const metadata = {
 export default async function LoginPage() {
   const locale = await getLocale();
   const intl = await getServerIntl(locale);
+  const salesChannelData = await getSalesChannelData();
+  const { portal_configuration } = salesChannelData || {};
+  const { layout } = portal_configuration || {};
 
   return (
     <div className="grid min-h-dvh xl:grid-cols-[auto_600px]">
-      <div className="flex flex-col gap-y-16 bg-login-page bg-cover bg-center p-4 md:p-16">
+      <div
+        className="flex flex-col gap-y-16 bg-login-page bg-cover bg-center p-4 md:p-16"
+        style={
+          layout?.key_visual
+            ? { backgroundImage: `url(${process.env.MARELLO_STORE_DOMAIN}${layout?.key_visual})` }
+            : undefined
+        }
+      >
         <div className="flex items-center justify-between">
           <Image
-            src="/images/placeholder-logo-black.png"
+            src={
+              layout?.logo
+                ? process.env.MARELLO_STORE_DOMAIN + layout?.logo
+                : '/images/placeholder-logo-black.png'
+            }
             alt={'Login image'}
             width={0}
             height={0}

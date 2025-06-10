@@ -21,11 +21,11 @@ export default function LoginForm() {
     const authorization = await authorizeUser(email as string, password as string);
 
     if (authorization.error) {
-      if (authorization.status === 401) {
-        toast.error('Something went wrong, please try again');
-      } else if (authorization.status === 403) {
+      if (authorization.status === 403) {
         setLoginNotFound(true);
         toast.error('Invalid username or password');
+      } else {
+        toast.error('Something went wrong, please try again');
       }
       return;
     }
@@ -77,10 +77,7 @@ export default function LoginForm() {
           />
         </div>
       </div>
-      <button
-        className="ml-auto mt-4 h-8 w-full max-w-[160px] rounded-lg bg-slate-700 font-medium text-white hover:bg-slate-800"
-        type="submit"
-      >
+      <button className="btn btn-primary ml-auto mt-4 h-8 w-full max-w-[160px]" type="submit">
         {intl.formatMessage({
           id: 'login.form.button',
           defaultMessage: 'Log in'

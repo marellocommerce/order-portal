@@ -17,7 +17,7 @@ export default function TopMenu({
 }) {
   const pathName = usePathname();
 
-  const logo = salesChannelDetails?.logo || null;
+  const logo = salesChannelDetails?.portal_configuration?.layout?.logo || null;
   const isCustomerPortal = pathName.includes('/customer');
 
   return (

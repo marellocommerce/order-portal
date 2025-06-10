@@ -27,7 +27,8 @@ export const viewport = {
 };
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { name } = await getSalesChannelDetails();
+  const { name, portal_configuration } = await getSalesChannelDetails();
+  const favicon = portal_configuration?.layout?.favicon;
   const { TWITTER_CREATOR, TWITTER_SITE, SITE_NAME } = process.env;
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL
     ? `https://${process.env.NEXT_PUBLIC_BASE_URL}`
@@ -37,6 +38,11 @@ export async function generateMetadata(): Promise<Metadata> {
 
   return {
     metadataBase: new URL(baseUrl),
+    icons: {
+      icon: favicon ? `${process.env.MARELLO_STORE_DOMAIN}${favicon}` : '/icon.ico',
+      apple: favicon ? `${process.env.MARELLO_STORE_DOMAIN}${favicon}` : '/icon.ico',
+      shortcut: favicon ? `${process.env.MARELLO_STORE_DOMAIN}${favicon}` : '/icon.ico'
+    },
     title: {
       default: name!,
       template: `%s | ${name}`
@@ -59,10 +65,19 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const locale = await getLocale();
   const messages = getMessages(locale);
+  const { portal_configuration } = await getSalesChannelDetails();
+  const { layout } = portal_configuration || {};
+  const { primary_color, secondary_color, tertiary_color } = layout || {};
+
+  const styleVariables = {
+    '--color-primary': primary_color || '#334155',
+    '--color-secondary': secondary_color || '#fff',
+    '--color-tertiary': tertiary_color || '#f0f0f0'
+  } as React.CSSProperties;
 
   return (
     <html lang={locale} className={clsx(openSans.variable, montserrat.variable)}>
-      <body className="font-sans font-light text-black">
+      <body className="font-sans font-light text-black" style={styleVariables}>
         <IntlProviderWrapper locale={locale} messages={messages}>
           <Suspense>
             <Toaster

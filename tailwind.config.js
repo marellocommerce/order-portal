@@ -16,14 +16,14 @@ module.exports = {
       backgroundColor: {
         primary: {
           light: colors.amber[100],
-          DEFAULT: colors.amber[500],
+          DEFAULT: 'var(--color-primary)',
           dark: colors.amber[700]
         }
       },
       borderColor: {
         primary: {
           light: colors.amber[100],
-          DEFAULT: colors.amber[500],
+          DEFAULT: 'var(--color-primary)',
           dark: colors.amber[700]
         }
       },

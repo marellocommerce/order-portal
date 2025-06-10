@@ -67,16 +67,18 @@ const Card = ({ items }: { items: any[] }) => {
           <div key={index} className="grid grid-cols-[1fr_64px]">
             <div className="flex flex-col">
               <span className="font-medium">{item.label}</span>
-              <span className="text-sm">
-                {new Date().toLocaleString('en-US', {
-                  month: 'short',
-                  day: 'numeric',
-                  year: 'numeric',
-                  hour: 'numeric',
-                  minute: '2-digit',
-                  hour12: true
-                })}
-              </span>
+              {item.createdAt && (
+                <span className="text-sm">
+                  {new Date(item.createdAt).toLocaleString('en-US', {
+                    month: 'short',
+                    day: 'numeric',
+                    year: 'numeric',
+                    hour: 'numeric',
+                    minute: '2-digit',
+                    hour12: true
+                  })}
+                </span>
+              )}
             </div>
             <div>
               <Link href={`/portal/cart/${item.id}`} className="btn-small btn-secondary text-sm">

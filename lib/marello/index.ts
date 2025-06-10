@@ -195,6 +195,14 @@ export async function getLocale() {
     return cookie.value;
   }
 
+  const salesChannelData = await getSalesChannelDetails();
+  const localeData = salesChannelData?.locale;
+
+  if (localeData) {
+    const localeRaw = localeData.split('_')[0]; // Extract the language code (e.g., 'en' from 'en_US')
+    return localeRaw;
+  }
+
   // Default to 'en' if no locale is set
   return 'en';
 }
@@ -221,7 +229,7 @@ export async function authorizeUser(email: string, password: string) {
   });
 
   if (!res.ok) {
-    return { error: true, status: 403 };
+    return { error: true, status: res.status };
   }
 
   const userRes = await fetch(
@@ -274,20 +282,49 @@ export async function authorizeUser(email: string, password: string) {
   }
 }
 
-const getSalesChannelData = async () => {
-  const cookie = await cookies().get('sales_channel_details');
-  if (cookie) {
-    return cookie.value;
+export async function getSalesChannelData() {
+  const token = await getAuthToken();
+
+  if (!token) {
+    return null;
   }
 
-  return '';
-};
+  const res = await fetch(`${apiEndpoint}/marellosaleschannels/${saleschannel}`, {
+    method: 'GET',
+    headers: {
+      'Content-Type': 'application/vnd.api+json',
+      Authorization: `Bearer ${token}`
+    }
+  });
+
+  if (!res.ok) {
+    return null;
+  }
+
+  const data = await res.json();
+
+  if (!data || !data.data) {
+    return null;
+  }
+
+  const localization = data.included?.find(
+    (item: any) =>
+      item.type === 'localizations' && item.id === data.data.relationships.localization.data.id
+  );
+
+  return {
+    ...data.data.attributes,
+    organization: data?.data?.relationships?.organization?.data?.id,
+    localizationId: localization?.id ? localization.id : null,
+    locale: localization?.attributes?.formattingCode ? localization.attributes.formattingCode : null
+  };
+}
 
 export async function getSalesChannelDetails() {
-  const salesChannelData = await getSalesChannelData();
+  const cookie = await cookies().get('sales_channel_details');
+  const salesChannelData = cookie ? JSON.parse(cookie.value) : await getSalesChannelData();
 
-  const salesChannelDataJson = salesChannelData ? JSON.parse(salesChannelData) : '{}';
-  return salesChannelDataJson;
+  return salesChannelData;
 }
 
 export async function getBarcodeProductExists(barcode: string) {
@@ -697,7 +734,7 @@ export async function addToCart({
       };
     })
   );
-  console.log(data);
+
   // Type guards (optional but helps TS inference)
   const isError = (item: CartItemSuccess | CartItemError): item is CartItemError => item.error;
   const isSuccess = (item: CartItemSuccess | CartItemError): item is CartItemSuccess => !item.error;
