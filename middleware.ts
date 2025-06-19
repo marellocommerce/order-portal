@@ -55,7 +55,7 @@ export async function middleware(req: NextRequest) {
     const response = NextResponse.next();
     try {
       const res = await fetch(
-        `${apiEndpoint}/marellosaleschannels/${saleschannel}?include=localization`,
+        `${apiEndpoint}/marellosaleschannels/${saleschannel}?fields[marellosaleschannels]=salesChannelId,currency,address,email,phone,logo,localization,organization&include=localization`,
         {
           method: 'GET',
           headers: {
