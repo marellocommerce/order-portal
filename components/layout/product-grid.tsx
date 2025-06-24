@@ -5,21 +5,26 @@ import { useState } from 'react';
 import Grid from 'components/grid';
 import ProductGridItems from 'components/layout/product-grid-items';
 import Toolbar from 'components/layout/search/toolbar';
+import clsx from 'clsx';
 
 export default function ProductGrid({
   products,
   currency,
   showToolbar = true,
   discount,
-  totalCount
+  totalCount,
+  columns,
+  defaultViewMode = 'grid'
 }: {
   products: Product[];
   currency: string;
   showToolbar?: boolean;
   discount: number;
   totalCount?: number;
+  columns?: number;
+  defaultViewMode?: string;
 }) {
-  const [viewMode, setViewMode] = useState('grid');
+  const [viewMode, setViewMode] = useState(defaultViewMode);
 
   return (
     <>
@@ -31,7 +36,13 @@ export default function ProductGrid({
           productCount={products.length}
         />
       ) : null}
-      <Grid className="grid-cols-1 py-8 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+      <Grid
+        className={clsx(
+          'grid-cols-1 py-8 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4',
+          columns === 4 ? 'xl:grid-cols-4' : 'xl:grid-cols-5',
+          columns === 3 ? 'xl:grid-cols-3' : 'xl:grid-cols-5'
+        )}
+      >
         <ProductGridItems
           products={products}
           currency={currency}

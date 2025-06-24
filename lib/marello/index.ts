@@ -2195,6 +2195,105 @@ export async function getInvoicesWidget() {
   return filteredInvoices;
 }
 
+export async function getOrderedProducts({
+  page,
+  pageSize
+}: {
+  page?: string | number;
+  pageSize?: string | number;
+}) {
+  const token = await getAuthToken();
+  if (!token) {
+    return {
+      products: [],
+      totalCount: 0
+    };
+  }
+  const customerData = await getCustomerData();
+  const email = customerData ? JSON.parse(customerData).emailLowercase : '';
+  const salesChannelDetails = await getSalesChannelDetails();
+  const organization = salesChannelDetails?.organization;
+
+  if (!email) {
+    return {
+      products: [],
+      totalCount: 0
+    };
+  }
+
+  const res = await fetch(
+    `${apiEndpoint}/marelloorders?filter[customer]=${email}&filter[salesChannel]=${saleschannel}&fields[marelloorderitems]=productSku&fields[marelloorders]=items&include=items&page[number]=1&page[size]=100&sort=id`,
+    {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/vnd.api+json',
+        Authorization: `Bearer ${token}`
+      }
+    }
+  );
+
+  if (!res.ok) {
+    return {
+      products: [],
+      totalCount: 0
+    };
+  }
+
+  const ordersResponse = await res.json();
+  const ordersData = ordersResponse?.data || [];
+  const ordersIncluded = ordersResponse?.included || [];
+  const orderedProductsSkuList = ordersIncluded.map((item: any) => {
+    return item.type === 'marelloorderitems' ? item.attributes.productSku : null;
+  });
+
+  const uniqueOrderedProductsSkuList = Array.from(new Set(orderedProductsSkuList)).filter(
+    (sku) => sku !== null
+  );
+
+  if (uniqueOrderedProductsSkuList.length === 0) {
+    return {
+      products: [],
+      totalCount: 0
+    };
+  }
+  const totalCount = uniqueOrderedProductsSkuList.length;
+
+  const productRes = await fetch(
+    `${apiEndpoint}/marellofrontendproducts?filter[id]=${uniqueOrderedProductsSkuList}&filter[organization]=${organization}&filter[saleschannels]=${saleschannel}&fields[marellofrontendproducts]=frontendData&page[number]=${page}&page[size]=${pageSize}&sort=id`,
+    {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/vnd.api+json',
+        'X-include': 'noHateoas;totalCount',
+        Authorization: `Bearer ${token}`
+      }
+    }
+  );
+
+  const productResData = await productRes.json();
+
+  const products = productResData?.data || [];
+
+  const productsWithMappedImages = products?.map((product: any) => {
+    const mappedImage = product.attributes.frontendData.image.media_url
+      ? domain + product.attributes.frontendData.image.media_url
+      : null;
+
+    return {
+      id: product.id,
+      ...product.attributes.frontendData,
+      image: {
+        media_url: mappedImage ? mappedImage : null
+      }
+    };
+  });
+
+  return {
+    products: productsWithMappedImages ? productsWithMappedImages : [],
+    totalCount: totalCount ? totalCount : 0
+  };
+}
+
 // This is called from `app/api/revalidate.ts` so providers can control revalidation logic.
 export async function revalidate(req: NextRequest): Promise<NextResponse> {
   return NextResponse.json({

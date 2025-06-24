@@ -25,7 +25,7 @@ export default function ProductGridItem({
 }) {
   const viewModeListClasses =
     'grid grid-cols-[64px_1fr] md:grid-cols-[80px_1fr_240px_160px_140px] lg:grid-cols-[160px_1fr_240px_160px_160px] items-start h-full gap-x-4 lg:gap-x-6 col-span-full';
-  const viewModeGridClasses = 'flex flex-col h-full';
+  const viewModeGridClasses = 'flex flex-col h-full md:py-4';
 
   if (!product) return;
 
@@ -97,7 +97,7 @@ export default function ProductGridItem({
 
   return (
     <>
-      <li className={`md:p-4 ${viewMode === 'list' ? viewModeListClasses : viewModeGridClasses}`}>
+      <li className={`md:px-4 ${viewMode === 'list' ? viewModeListClasses : viewModeGridClasses}`}>
         <Link
           className={clsx(
             'relative inline-block aspect-square w-full border border-slate-500',
