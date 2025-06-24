@@ -1,5 +1,5 @@
 import {
-  getCollectionProducts,
+  getCategoryProducts,
   getCategoryDetails,
   getSalesChannelDetails,
   getCustomerData
@@ -45,7 +45,7 @@ export default async function CategoryPage({
 
   const categoryDetails = await getCategoryDetails({ collection: params.collection });
 
-  const categoryData = await getCollectionProducts({
+  const categoryData = await getCategoryProducts({
     collection: params.collection,
     page: page || 1,
     pageSize

@@ -55,7 +55,7 @@ export async function middleware(req: NextRequest) {
     const response = NextResponse.next();
     try {
       const res = await fetch(
-        `${apiEndpoint}/marellosaleschannels/${saleschannel}?fields[marellosaleschannels]=salesChannelId,currency,address,email,phone,logo,localization,organization&include=localization`,
+        `${apiEndpoint}/marellosaleschannels/${saleschannel}?fields[marellosaleschannels]=salesChannelId,currency,address,email,phone,name,localization,organization,portal_configuration&include=localization`,
         {
           method: 'GET',
           headers: {
@@ -81,7 +81,16 @@ export async function middleware(req: NextRequest) {
         response.cookies.set(
           'sales_channel_details',
           JSON.stringify({
-            ...data.data.attributes,
+            salesChannelId: data.data?.attributes?.salesChannelId,
+            currency: data.data?.attributes?.currency,
+            address: data.data?.attributes?.address,
+            email: data.data?.attributes?.email,
+            phone: data.data?.attributes?.phone,
+            logo: data.data?.attributes?.portal_configuration?.layout?.logo,
+            favicon: data.data?.attributes?.portal_configuration?.layout?.favicon,
+            name:
+              data.data?.attributes?.portal_configuration?.general?.portalName ||
+              data.data?.attributes?.name,
             organization: data?.data?.relationships?.organization?.data?.id,
             localizationId: localization?.id ? localization.id : null,
             locale: localization?.attributes?.formattingCode

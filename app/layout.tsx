@@ -27,8 +27,7 @@ export const viewport = {
 };
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { name, portal_configuration } = await getSalesChannelDetails();
-  const favicon = portal_configuration?.layout?.favicon;
+  const { name, favicon } = await getSalesChannelDetails();
   const { TWITTER_CREATOR, TWITTER_SITE, SITE_NAME } = process.env;
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL
     ? `https://${process.env.NEXT_PUBLIC_BASE_URL}`

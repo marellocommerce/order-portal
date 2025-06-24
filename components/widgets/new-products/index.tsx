@@ -1,9 +1,9 @@
 import clsx from 'clsx';
-import { getCollectionProducts, getCustomerData } from 'lib/marello';
+import { getCategoryProducts, getCustomerData } from 'lib/marello';
 import Card from './card';
 
 export default async function NewProductsWidget() {
-  const newProductsCollection = await getCollectionProducts({
+  const newProductsCollection = await getCategoryProducts({
     collection: '17',
     page: 1,
     pageSize: 5

@@ -1,5 +1,6 @@
-import { getLocale } from 'lib/marello';
+import { getLocale, getCollections } from 'lib/marello';
 import { getServerIntl } from 'utils/getServerIntl';
+import ClientComponent from 'components/customer/collections/client-component';
 import type { Metadata } from 'next';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -16,15 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function Collections() {
   const locale = await getLocale();
-  const intl = await getServerIntl(locale);
-  return (
-    <>
-      <h1 className="mb-8 border-b border-slate-700 pb-4 text-2xl uppercase md:text-3xl">
-        {intl.formatMessage({
-          id: 'customer.collections.title',
-          defaultMessage: 'Collections'
-        })}
-      </h1>
-    </>
-  );
+  const collections = await getCollections();
+
+  return <ClientComponent initialCollections={collections} />;
 }

@@ -149,7 +149,63 @@
       "notFound": "Aucune adresse trouvée."
     },
     "collections": {
-      "title": "Collections"
+      "title": "Collections",
+      "actions": {
+        "create": {
+          "label": "Créer une collection",
+          "modal": {
+            "title": "Créer une nouvelle collection",
+            "name": {
+              "label": "Nom",
+              "placeholder": "Entrez un nom pour votre collection"
+            },
+            "description": {
+              "label": "Description",
+              "placeholder": "Entrez une description pour votre collection"
+            },
+            "loading": {
+              "label": "Création"
+            },
+            "cancel": {
+              "label": "Annuler"
+            },
+            "create": {
+              "label": "Créer"
+            }
+          }
+        }
+      },
+      "items": {
+        "actions": "Actions",
+        "name": "Nom",
+        "description": "Description",
+        "products": "Produits",
+        "createdAt": "Créé le",
+        "updatedAt": "Mis à jour le",
+        "view": "Voir",
+        "notFound": "Aucune collection trouvée."
+      }
+    },
+    "collection": {
+      "title": "Détails de la collection",
+      "metaTitle": "Collection {collectionName}",
+      "notFound": "Collection non trouvée.",
+      "back": "Retour à l’aperçu des collections",
+      "name": {
+        "label": "Nom"
+      },
+      "description": {
+        "label": "Description"
+      },
+      "createdAt": {
+        "label": "Créé le"
+      },
+      "updatedAt": {
+        "label": "Mis à jour le"
+      },
+      "products": {
+        "label": "Produits"
+      }
     },
     "myAccount": {
       "title": "Mon compte"

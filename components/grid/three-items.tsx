@@ -1,5 +1,5 @@
 import { GridTileImage } from 'components/grid/tile';
-import { getCollectionProducts } from 'lib/marello';
+import { getCategoryProducts } from 'lib/marello';
 import type { Product } from 'lib/marello/types';
 import Link from 'next/link';
 
@@ -39,7 +39,7 @@ function ThreeItemGridItem({
 
 export async function ThreeItemGrid() {
   // Collections that start with `hidden-*` are hidden from the search page.
-  // const homepageItems = await getCollectionProducts({
+  // const homepageItems = await getCategoryProducts({
   //   collection: 'hidden-homepage-featured-items'
   // });
   // if (!homepageItems[0] || !homepageItems[1] || !homepageItems[2]) return null;

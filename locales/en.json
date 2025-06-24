@@ -149,7 +149,64 @@
       "notFound": "No addresses found."
     },
     "collections": {
-      "title": "Collections"
+      "title": "Collections",
+      "actions": {
+        "create": {
+          "label": "Create Collection",
+          "modal": {
+            "title": "Create a new collection",
+            "name": {
+              "label": "Name",
+              "placeholder": "Enter a name for your collection"
+            },
+            "description": {
+              "label": "Description",
+              "placeholder": "Enter a description for your collection"
+            },
+            "loading": {
+              "label": "Creating"
+            },
+            "cancel": {
+              "label": "Cancel"
+            },
+            "create": {
+              "label": "Create"
+            }
+          }
+        }
+      },
+      "items": {
+        "actions": "Actions",
+        "name": "Name",
+        "description": "Description",
+        "products": "Products",
+        "createdAt": "Created At",
+        "updatedAt": "Updated At",
+        "view": "View",
+        "notFound": "No collections found."
+      }
+    },
+    "collection": {
+      "title": "Collection Details",
+      "metaTitle": "Collection {collectionName}",
+      "notFound": "Collection not found.",
+      "back": "Back to collection overview",
+      "name": {
+        "label": "Name"
+      },
+      "description": {
+        "label": "Description"
+      },
+      "createdAt": {
+        "label": "Created At"
+      },
+      "updatedAt": {
+        "label": "Updated At"
+      },
+      "products": {
+        "title": "Products",
+        "notFound": "No products found in this collection."
+      }
     },
     "myAccount": {
       "title": "My Account"

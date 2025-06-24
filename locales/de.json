@@ -149,7 +149,64 @@
       "notFound": "Keine Adressen gefunden."
     },
     "collections": {
-      "title": "Kollektionen"
+      "title": "Kollektionen",
+      "actions": {
+        "create": {
+          "label": "Kollektion erstellen",
+          "modal": {
+            "title": "Neue Kollektion erstellen",
+            "name": {
+              "label": "Name",
+              "placeholder": "Geben Sie einen Namen für Ihre Kollektion ein"
+            },
+            "description": {
+              "label": "Beschreibung",
+              "placeholder": "Geben Sie eine Beschreibung für Ihre Kollektion ein"
+            },
+            "loading": {
+              "label": "Erstellen"
+            },
+            "cancel": {
+              "label": "Abbrechen"
+            },
+            "create": {
+              "label": "Erstellen"
+            }
+          }
+        }
+      },
+      "items": {
+        "actions": "Aktionen",
+        "name": "Name",
+        "description": "Beschreibung",
+        "products": "Produkte",
+        "createdAt": "Erstellt Am",
+        "updatedAt": "Aktualisiert Am",
+        "view": "Ansehen",
+        "notFound": "Keine Kollektionen gefunden."
+      }
+    },
+    "collection": {
+      "title": "Kollektion",
+      "metaTitle": "Kollektion {collectionName}",
+      "notFound": "Kollektion nicht gefunden.",
+      "back": "Zurück zur Kollektion",
+      "name": {
+        "label": "Name"
+      },
+      "description": {
+        "label": "Beschreibung"
+      },
+      "createdAt": {
+        "label": "Erstellt Am"
+      },
+      "updatedAt": {
+        "label": "Aktualisiert Am"
+      },
+      "products": {
+        "label": "Produkte",
+        "notFound": "Keine Produkte in dieser Kollektion gefunden."
+      }
     },
     "myAccount": {
       "title": "Mein Konto"

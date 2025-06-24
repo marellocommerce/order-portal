@@ -8,7 +8,7 @@ import {
 import { notFound } from 'next/navigation';
 import { getServerIntl } from 'utils/getServerIntl';
 import type { Metadata } from 'next';
-import { LocaleSwitch } from 'components/customer/locale-switch';
+import { LocaleSwitch } from 'components/customer/info/locale-switch';
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();

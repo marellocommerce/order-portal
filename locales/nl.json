@@ -149,7 +149,64 @@
       "notFound": "Geen adressen gevonden."
     },
     "collections": {
-      "title": "Collecties"
+      "title": "Collecties",
+      "actions": {
+        "create": {
+          "label": "Creëer collectie",
+          "modal": {
+            "title": "Nieuwe collectie creëren",
+            "name": {
+              "label": "Naam",
+              "placeholder": "Voer een naam in voor je collectie"
+            },
+            "description": {
+              "label": "Beschrijving",
+              "placeholder": "Voer een beschrijving in voor je collectie"
+            },
+            "loading": {
+              "label": "Bezig met creëren"
+            },
+            "cancel": {
+              "label": "Annuleren"
+            },
+            "create": {
+              "label": "Creëren"
+            }
+          }
+        }
+      },
+      "items": {
+        "actions": "Acties",
+        "name": "Naam",
+        "description": "Beschrijving",
+        "products": "Producten",
+        "createdAt": "Aangemaakt Op",
+        "updatedAt": "Bijgewerkt Op",
+        "view": "Bekijk",
+        "notFound": "Geen collecties gevonden."
+      }
+    },
+    "collection": {
+      "title": "Collectie Details",
+      "metaTitle": "Collectie {collectionName}",
+      "notFound": "Collectie niet gevonden.",
+      "back": "Terug naar collectieoverzicht",
+      "name": {
+        "label": "Naam"
+      },
+      "description": {
+        "label": "Beschrijving"
+      },
+      "createdAt": {
+        "label": "Aangemaakt Op"
+      },
+      "updatedAt": {
+        "label": "Bijgewerkt Op"
+      },
+      "products": {
+        "title": "Producten in deze collectie",
+        "notFound": "Geen producten gevonden in deze collectie."
+      }
     },
     "myAccount": {
       "title": "Mijn Account"

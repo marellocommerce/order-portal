@@ -867,7 +867,7 @@ export async function getCategoryDetails({ collection }: { collection: string })
   return category?.data;
 }
 
-export async function getCollectionProducts({
+export async function getCategoryProducts({
   collection,
   page,
   pageSize
@@ -1170,6 +1170,140 @@ export async function getCustomerTickets() {
   });
 
   return tickets;
+}
+
+export async function getCollections() {
+  const token = await getAuthToken();
+
+  if (!token) {
+    return [];
+  }
+
+  const customerData = await getCustomerData();
+  const email = customerData ? JSON.parse(customerData).emailLowercase : '';
+  if (!email) {
+    return [];
+  }
+
+  const res = await fetch(`${apiEndpoint}/marellocategories?page[number]=1&page[size]=20&sort=id`, {
+    method: 'GET',
+    headers: {
+      'Content-Type': 'application/vnd.api+json',
+      Authorization: `Bearer ${token}`
+    }
+  });
+
+  if (!res.ok) {
+    return [];
+  }
+
+  const categories = await res.json();
+
+  const filteredCategories = categories?.data.filter((category: any) =>
+    category.attributes?.code.includes('collection')
+  );
+
+  if (!filteredCategories || filteredCategories.length === 0) {
+    return [];
+  }
+
+  return filteredCategories.map((category: any) => ({
+    id: category.id,
+    productCount: category?.relationships?.products?.data?.length || 0,
+    ...category.attributes
+  }));
+}
+
+export async function createCollection(name: string, description: string) {
+  const token = await getAuthToken();
+
+  if (!token) {
+    return null;
+  }
+
+  const salesChannelData = await getSalesChannelDetails();
+  const organization = salesChannelData?.organization;
+
+  // with an extra hash to ensure uniqueness
+  const code = `collection-${name.toLowerCase().replace(/\s+/g, '-')}` + `-${Date.now()}`;
+  const res = await fetch(`${apiEndpoint}/marellocategories`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/vnd.api+json',
+      Authorization: `Bearer ${token}`
+    },
+    body: JSON.stringify({
+      data: {
+        type: 'marellocategories',
+        attributes: {
+          code,
+          name,
+          description
+        }
+      }
+    })
+  });
+
+  if (!res.ok) {
+    return null;
+  }
+
+  const categoryResponse = await res.json();
+
+  return {
+    id: categoryResponse.data.id,
+    productCount: 0,
+    ...categoryResponse.data.attributes
+  };
+}
+
+export async function removeCollection(collectionId: string) {
+  const token = await getAuthToken();
+
+  if (!token) {
+    return null;
+  }
+
+  const res = await fetch(`${apiEndpoint}/marellocategories/${collectionId}`, {
+    method: 'DELETE',
+    headers: {
+      'Content-Type': 'application/vnd.api+json',
+      Authorization: `Bearer ${token}`
+    }
+  });
+
+  if (!res.ok) {
+    throw new Error('Failed to delete the collection. Please try again.');
+  }
+
+  return true;
+}
+
+export async function getCollectionDetails(collectionId: string) {
+  const token = await getAuthToken();
+
+  if (!token) {
+    return null;
+  }
+
+  const res = await fetch(
+    `${apiEndpoint}/marellocategories/${collectionId}?fields[marellocategories]=name,description,code`,
+    {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/vnd.api+json',
+        Authorization: `Bearer ${token}`
+      }
+    }
+  );
+
+  if (!res.ok) {
+    return null;
+  }
+
+  const categoryResponse = await res.json();
+
+  return categoryResponse?.data ? categoryResponse.data.attributes : null;
 }
 
 export async function getTicketDetails(ticketId: string) {
