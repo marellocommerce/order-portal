@@ -2294,6 +2294,69 @@ export async function getOrderedProducts({
   };
 }
 
+export async function getShipmentsWidget() {
+  const token = await getAuthToken();
+
+  if (!token) {
+    return [];
+  }
+
+  const customerData = await getCustomerData();
+  const companyId = customerData ? JSON.parse(customerData).companyId : '';
+  const salesChannelData = await getSalesChannelDetails();
+  const organization = salesChannelData?.organization;
+
+  if (!companyId) {
+    return [];
+  }
+
+  const res = await fetch(
+    `${apiEndpoint}/marelloallocations?filter[company]=${companyId}&fields[marelloallocations]=shipment&include=shipment,shipment.trackingInfo&page[number]=1&page[size]=10&sort=id`,
+    {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/vnd.api+json',
+        Authorization: `Bearer ${token}`
+      }
+    }
+  );
+
+  if (!res.ok) {
+    return [];
+  }
+
+  const allocationsResponse = await res.json();
+
+  const allocationsData = allocationsResponse?.data || [];
+  const allocationsIncluded = allocationsResponse?.included || [];
+  const shipmentsData = allocationsIncluded.filter((item: any) => item.type === 'marelloshipments');
+
+  if (shipmentsData.length === 0) {
+    return [];
+  }
+
+  const trackingInfoData = allocationsIncluded.filter(
+    (item: any) => item.type === 'marellotrackinginfos'
+  );
+
+  const formattedShipments = shipmentsData.map((shipment: any) => {
+    const shipmentTrackingInfo = trackingInfoData.find(
+      (tracking: any) => tracking.id === shipment.relationships.trackingInfo.data.id
+    );
+    return {
+      shipment_id: shipment?.id,
+      track_and_trace: shipmentTrackingInfo
+        ? {
+            code: shipmentTrackingInfo.attributes.trackingCode,
+            url: shipmentTrackingInfo.attributes.trackTraceUrl
+          }
+        : null
+    };
+  });
+
+  return formattedShipments;
+}
+
 // This is called from `app/api/revalidate.ts` so providers can control revalidation logic.
 export async function revalidate(req: NextRequest): Promise<NextResponse> {
   return NextResponse.json({

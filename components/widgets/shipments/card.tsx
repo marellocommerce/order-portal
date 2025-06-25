@@ -62,41 +62,51 @@ const Card = ({ items }: { items: any[] }) => {
         </div>
       </div>
       <div className="flex flex-col gap-y-2">
-        {items.map((item, index) => (
-          <div key={index} className="grid grid-cols-[1fr_64px]">
-            <div className="flex flex-col gap-y-1">
-              <span className="font-medium">{item.label}</span>
-              <span className="text-sm">
-                {intl.formatMessage({
-                  id: 'widgets.shipments.shipped.label',
-                  defaultMessage: 'Shipped: '
-                })}
-                {new Date(item.date).toLocaleString('en-US', {
-                  month: 'short',
-                  day: 'numeric',
-                  year: 'numeric',
-                  hour: 'numeric',
-                  minute: '2-digit',
-                  hour12: true
-                })}
-              </span>
-              <span className="text-sm">
-                Track & Trace-code:{' '}
-                <a className="text-blue-500 hover:underline" href="#">
-                  {item.track_and_trace}
-                </a>
-              </span>
+        {items ? (
+          items.map((item, index) => (
+            <div key={index} className="grid grid-cols-[1fr_64px]">
+              <div className="flex flex-col gap-y-1">
+                <span className="font-medium">{item.label}</span>
+                {item.date ? (
+                  <span className="text-sm">
+                    {intl.formatMessage({
+                      id: 'widgets.shipments.shipped.label',
+                      defaultMessage: 'Shipped: '
+                    })}
+
+                    {new Date(item.date).toLocaleString('en-US', {
+                      month: 'short',
+                      day: 'numeric',
+                      year: 'numeric',
+                      hour: 'numeric',
+                      minute: '2-digit',
+                      hour12: true
+                    })}
+                  </span>
+                ) : null}
+                {item.track_and_trace ? (
+                  <span className="text-sm">
+                    Track & Trace-code:{' '}
+                    <a
+                      className="text-blue-500 hover:underline"
+                      href={item.track_and_trace.url}
+                      target="_blank"
+                    >
+                      {item.track_and_trace.code}
+                    </a>
+                  </span>
+                ) : null}
+              </div>
             </div>
-            <div>
-              <Link href={'#'} className="btn-small btn-secondary">
-                {intl.formatMessage({
-                  id: 'widgets.items.view',
-                  defaultMessage: 'View'
-                })}
-              </Link>
-            </div>
+          ))
+        ) : (
+          <div className="text-sm text-gray-500">
+            {intl.formatMessage({
+              id: 'widgets.shipments.noShipments',
+              defaultMessage: 'No shipments available'
+            })}
           </div>
-        ))}
+        )}
       </div>
     </div>
   );
