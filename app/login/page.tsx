@@ -18,7 +18,7 @@ export default async function LoginPage() {
   return (
     <div className="grid min-h-dvh xl:grid-cols-[auto_600px]">
       <div
-        className="flex flex-col gap-y-16 bg-login-page bg-cover bg-center p-4 md:p-16"
+        className="bg-start flex flex-col gap-y-16 bg-login-page bg-cover p-4 md:p-16"
         style={
           layout?.key_visual
             ? { backgroundImage: `url(${process.env.MARELLO_STORE_DOMAIN}${layout?.key_visual})` }

@@ -394,6 +394,30 @@
       "notFound": "No users found."
     }
   },
+  "footer": {
+    "menu": {
+      "quick_links": {
+        "title": "Quick Links",
+        "items": {
+          "orders": "My Orders",
+          "account_info": "My Account Information",
+          "contact": "Contact Us"
+        }
+      },
+      "information": {
+        "title": "Information",
+        "items": {
+          "about_us": "About Us",
+          "customer_service": "Customer Service",
+          "privacy_policy": "Privacy Policy",
+          "general_conditions": "General Conditions"
+        }
+      }
+    },
+    "sales_representative": {
+      "title": "Contact"
+    }
+  },
   "pricing": {
     "perUnit": {
       "label": "Price / Unit"

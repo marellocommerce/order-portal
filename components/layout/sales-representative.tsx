@@ -2,11 +2,14 @@
 
 import { PhoneIcon, MailIcon } from 'lucide-react';
 import Image from 'next/image';
+import { useIntl } from 'react-intl';
 
 export default function SalesRepresentative({ salesRep }: { salesRep: any }) {
   if (!salesRep) {
     return null;
   }
+
+  const intl = useIntl();
 
   const { firstName, lastName, title, phone, email, image } = salesRep;
 
@@ -16,7 +19,12 @@ export default function SalesRepresentative({ salesRep }: { salesRep: any }) {
 
   return (
     <div className="rounded-lg bg-white p-4">
-      <h3 className="mb-2 border-b border-gray-400 pb-2 text-xl font-medium">Contact</h3>
+      <h3 className="mb-2 border-b border-gray-400 pb-2 text-xl font-medium">
+        {intl.formatMessage({
+          id: 'footer.sales_representative.title',
+          defaultMessage: 'Contact'
+        })}
+      </h3>
       <div className="grid grid-cols-[80px_1fr] gap-x-4">
         {image ? (
           <Image

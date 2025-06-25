@@ -394,6 +394,30 @@
       "notFound": "Geen gebruikers gevonden."
     }
   },
+  "footer": {
+    "menu": {
+      "quick_links": {
+        "title": "Snelle links",
+        "items": {
+          "orders": "Mijn bestellingen",
+          "account_info": "Mijn accountinformatie",
+          "contact": "Neem contact met ons op"
+        }
+      },
+      "information": {
+        "title": "Informatie",
+        "items": {
+          "about_us": "Over ons",
+          "customer_service": "Klantenservice",
+          "privacy_policy": "Privacybeleid",
+          "general_conditions": "Algemene voorwaarden"
+        }
+      }
+    },
+    "sales_representative": {
+      "title": "Contact"
+    }
+  },
   "pricing": {
     "perUnit": {
       "label": "Prijs / Eenheid"

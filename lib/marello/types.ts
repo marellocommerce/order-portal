@@ -209,3 +209,5 @@ export type MenuItem = {
   level: number;
   children?: MenuItem[];
 };
+
+export type PageKey = 'about_us' | 'customer_service' | 'privacy_policy' | 'general_conditions';

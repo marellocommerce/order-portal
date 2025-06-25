@@ -1,35 +1,65 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ChevronLeftIcon } from 'lucide-react';
+import { getLocale, getSalesChannelData } from 'lib/marello';
+import { getServerIntl } from 'utils/getServerIntl';
 
 export const metadata = {
   title: 'Forgot Details'
 };
 
-export default function ForgotDetailsPage() {
+export default async function ForgotDetailsPage() {
+  const locale = await getLocale();
+  const intl = await getServerIntl(locale);
+  const salesChannelData = await getSalesChannelData();
+  const { portal_configuration } = salesChannelData || {};
+  const { layout } = portal_configuration || {};
+
   return (
     <div className="grid min-h-dvh md:grid-cols-[auto_600px]">
-      <div className="hidden flex-col gap-y-16 bg-login-page bg-cover p-16 md:flex">
+      <div
+        className="bg-start flex flex-col gap-y-16 bg-login-page bg-cover p-4 md:p-16"
+        style={
+          layout?.key_visual
+            ? { backgroundImage: `url(${process.env.MARELLO_STORE_DOMAIN}${layout?.key_visual})` }
+            : undefined
+        }
+      >
         <div className="flex items-center justify-between">
           <Image
-            src="/images/placeholder-logo-black.png"
+            src={
+              layout?.logo
+                ? process.env.MARELLO_STORE_DOMAIN + layout?.logo
+                : '/images/placeholder-logo-black.png'
+            }
             alt={'Login image'}
             width={0}
             height={0}
             sizes="100vw"
             // style={{ width: '100%', height: 'auto' }} // optional
-            className="max-h-12 w-auto"
+            className="max-h-8 w-auto md:max-h-12"
             priority
           />
-          <h1 className="text-5xl">PORTAL</h1>
+          <h1 className="text-2xl uppercase md:text-5xl">
+            {intl.formatMessage({
+              id: 'login.portal.title',
+              defaultMessage: 'Portal'
+            })}
+          </h1>
         </div>
-        <div className="flex flex-col text-2xl">
-          <span className="font-semibold">FAST, EASY, SELF-SERVICE</span>
+        <div className="hidden flex-col md:flex xl:text-2xl">
+          <span className="font-semibold uppercase">
+            {intl.formatMessage({
+              id: 'login.portal.subtitle',
+              defaultMessage: 'Fast, easy, self-service'
+            })}
+          </span>
           <span className="font-thin">
-            One centralized platform for placing orders, tracking their status, and accessing all
-            your essential documents - tracking numbers, recent orders, ordered products, invoices -
-            and a complete library of product resources like descriptions, photos, videos, technical
-            notices, and more.
+            {intl.formatMessage({
+              id: 'login.portal.description',
+              defaultMessage:
+                'One centralized platform for placing orders, tracking their status, and accessing all your essential documents - tracking numbers, recent orders, ordered products, invoices - and a complete library of product resources like descriptions, photos, videos, technical notices, and more.'
+            })}
           </span>
         </div>
       </div>

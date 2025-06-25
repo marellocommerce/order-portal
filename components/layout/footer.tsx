@@ -1,10 +1,14 @@
-import Link from 'next/link';
-
 import FooterMenu from 'components/layout/footer-menu';
-import LogoSquare from 'components/logo-square';
-import { getCustomerData, getSalesRepresentative } from 'lib/marello';
+import {
+  getCustomerData,
+  getSalesRepresentative,
+  getSalesChannelData,
+  getLocale
+} from 'lib/marello';
 import { Suspense } from 'react';
 import SalesRepresentative from './sales-representative';
+import { PageKey } from 'lib/marello/types';
+import { getServerIntl } from 'utils/getServerIntl';
 
 const { COMPANY_NAME, SITE_NAME } = process.env;
 
@@ -12,47 +16,78 @@ export default async function Footer() {
   const currentYear = new Date().getFullYear();
   const copyrightDate = 2023 + (currentYear > 2023 ? `-${currentYear}` : '');
   const skeleton = 'w-full h-6 animate-pulse rounded bg-neutral-200';
-  // const menu = await getMenu('next-js-frontend-footer-menu');
+  const locale = await getLocale();
+  const intl = await getServerIntl(locale);
   const copyrightName = COMPANY_NAME || SITE_NAME || '';
   const customerDataJson = await getCustomerData();
   const customerData = customerDataJson ? JSON.parse(customerDataJson) : null;
   const companyId = customerData?.companyId;
+  const salesChannelData = await getSalesChannelData();
+  const { portal_configuration } = salesChannelData || {};
+  const { content_setup } = portal_configuration || {};
+  const { pages } = content_setup || {};
 
   const salesRepresentativeData = await getSalesRepresentative(companyId);
 
   const menu = [
     {
-      title: 'My Orders',
+      title: intl.formatMessage({
+        id: 'footer.menu.quick_links.items.orders',
+        defaultMessage: 'My Orders'
+      }),
       path: '/portal/customer/orders'
     },
     {
-      title: 'My Account information',
+      title: intl.formatMessage({
+        id: 'footer.menu.quick_links.items.account_info',
+        defaultMessage: 'My Account Information'
+      }),
       path: '/portal/customer/info'
     },
     {
-      title: 'Contact Us',
+      title: intl.formatMessage({
+        id: 'footer.menu.quick_links.items.contact',
+        defaultMessage: 'Contact Us'
+      }),
       path: '/portal/contact'
     }
   ];
 
-  const infoMenu = [
-    {
-      title: 'About',
-      path: '/'
+  const infoMenuMap = {
+    about_us: {
+      title: intl.formatMessage({
+        id: 'footer.menu.information.items.about_us',
+        defaultMessage: 'About'
+      }),
+      path: '/portal/about-us'
     },
-    {
-      title: 'Customer Service',
-      path: '/'
+    customer_service: {
+      title: intl.formatMessage({
+        id: 'footer.menu.information.items.customer_service',
+        defaultMessage: 'Customer Service'
+      }),
+      path: '/portal/customer-service'
     },
-    {
-      title: 'Privacy Policy',
-      path: '/'
+    general_conditions: {
+      title: intl.formatMessage({
+        id: 'footer.menu.information.items.general_conditions',
+        defaultMessage: 'General Conditions'
+      }),
+      path: '/portal/general-conditions'
     },
-    {
-      title: 'Orders and Returns',
-      path: '/'
+    privacy_policy: {
+      title: intl.formatMessage({
+        id: 'footer.menu.information.items.privacy_policy',
+        defaultMessage: 'Privacy Policy'
+      }),
+      path: '/portal/privacy-policy'
     }
-  ];
+  };
+
+  const infoMenu = (Object.keys(pages) as PageKey[])
+    .filter((key) => pages[key])
+    .filter((key) => salesChannelData[`portal_page_${key}`])
+    .map((key) => infoMenuMap[key]);
 
   return (
     <footer className="bg-slate-100 text-sm">
@@ -69,8 +104,14 @@ export default async function Footer() {
             </div>
           }
         >
-          <FooterMenu menu={menu} title={'Quick Links'} />
-          <FooterMenu menu={infoMenu} title={'Information'} />
+          <FooterMenu
+            menu={menu}
+            title={intl.formatMessage({ id: 'footer.menu.quick_links.title' })}
+          />
+          <FooterMenu
+            menu={infoMenu}
+            title={intl.formatMessage({ id: 'footer.menu.information.title' })}
+          />
           <SalesRepresentative salesRep={salesRepresentativeData} />
         </Suspense>
       </div>

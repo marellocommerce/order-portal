@@ -2,18 +2,37 @@ import Image from 'next/image';
 import RegisterForm from './register-form';
 import { ChevronLeftIcon } from 'lucide-react';
 import Link from 'next/link';
+import { getLocale, getSalesChannelData } from 'lib/marello';
+import { getServerIntl } from 'utils/getServerIntl';
 
 export const metadata = {
   title: 'Register'
 };
 
-export default function RegisterPage() {
+export default async function RegisterPage() {
+  const locale = await getLocale();
+  const intl = await getServerIntl(locale);
+  const salesChannelData = await getSalesChannelData();
+  const { portal_configuration } = salesChannelData || {};
+  const { layout } = portal_configuration || {};
+
   return (
-    <div className="grid min-h-dvh xl:grid-cols-[auto_minmax(1200px,1fr)]">
-      <div className="flex flex-col gap-y-16 bg-login-page bg-cover bg-center p-4 md:p-16">
-        <div className="flex flex-wrap items-center justify-between gap-4">
+    <div className="grid min-h-dvh xl:grid-cols-[600px_minmax(0px,1fr)]">
+      <div
+        className="bg-start flex flex-col gap-y-16 bg-login-page bg-cover p-4 md:p-16"
+        style={
+          layout?.key_visual
+            ? { backgroundImage: `url(${process.env.MARELLO_STORE_DOMAIN}${layout?.key_visual})` }
+            : undefined
+        }
+      >
+        <div className="flex flex-wrap items-center justify-center gap-4">
           <Image
-            src="/images/placeholder-logo-black.png"
+            src={
+              layout?.logo
+                ? process.env.MARELLO_STORE_DOMAIN + layout?.logo
+                : '/images/placeholder-logo-black.png'
+            }
             alt={'Login image'}
             width={0}
             height={0}
@@ -22,7 +41,6 @@ export default function RegisterPage() {
             className="max-h-8 w-auto md:max-h-12"
             priority
           />
-          <h1 className="text-2xl md:text-5xl">PORTAL</h1>
         </div>
       </div>
       <div className="bg-white p-4 md:p-16">
