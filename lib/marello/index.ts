@@ -1799,20 +1799,20 @@ export async function getSalesRepresentative(companyId: string) {
   const salesRepresentative = companyData.included.find(
     (item: any) =>
       item.type === 'users' &&
-      item.id === companyData.data.relationships.salesRepresentative.data.id
+      item.id === companyData.data.relationships.salesRepresentative.data?.id
   );
 
   const salesRepresentativeImage = salesRepresentative?.relationships?.avatar?.data
     ? companyData.included.find(
         (item: any) =>
-          item.type === 'files' && item.id === salesRepresentative.relationships.avatar.data.id
+          item.type === 'files' && item.id === salesRepresentative.relationships.avatar?.data?.id
       )
     : null;
 
   const fallbackSalesRepresentative = companyData.included.find(
     (item: any) =>
       item.type === 'users' &&
-      item.id === companyData.data.relationships.fallbackSalesRepresentative.data.id
+      item.id === companyData.data.relationships.fallbackSalesRepresentative.data?.id
   );
 
   const fallbackSalesRepresentativeImage = fallbackSalesRepresentative?.relationships?.avatar?.data
