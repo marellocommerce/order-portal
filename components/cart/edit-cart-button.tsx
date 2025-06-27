@@ -4,8 +4,8 @@ import { PencilLineIcon } from 'lucide-react';
 import clsx from 'clsx';
 import { editCart } from 'components/cart/actions';
 import LoadingDots from 'components/loading-dots';
-import { useState, useEffect, Fragment } from 'react';
-import { useFormState, useFormStatus } from 'react-dom';
+import { useState, useEffect, Fragment, useActionState } from 'react';
+import { useFormStatus } from 'react-dom';
 import { Dialog, Transition } from '@headlessui/react';
 import { Cart } from 'lib/marello/types';
 import toast from 'react-hot-toast';
@@ -53,7 +53,7 @@ export function EditCartButton({
   onEditCart?: (cartId: string, cartLabel: string) => void;
 }) {
   const [isOpen, setIsOpen] = useState(false);
-  const [state, formAction] = useFormState(editCart, null);
+  const [state, formAction] = useActionState(editCart, null);
   const { label, totalQuantity } = cart;
   const intl = useIntl();
 

@@ -5,7 +5,6 @@ import Prose from 'components/prose';
 import { useState } from 'react';
 import { Product, ProductToAdd } from 'lib/marello/types';
 import { Fragment, Suspense } from 'react';
-import { VariantSelector } from './variant-selector';
 import { QuantityStepper } from './quantity-stepper';
 import { ProductInventory } from './product-inventory';
 import clsx from 'clsx';

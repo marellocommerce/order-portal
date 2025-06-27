@@ -4,8 +4,8 @@ import { PlusIcon } from 'lucide-react';
 import clsx from 'clsx';
 import { createNewCart } from 'components/cart/actions';
 import { useSearchParams } from 'next/navigation';
-import { useFormState, useFormStatus } from 'react-dom';
-import { Fragment, useEffect, useRef, useState } from 'react';
+import { useFormStatus } from 'react-dom';
+import { Fragment, useEffect, useRef, useState, useActionState } from 'react';
 import { Dialog, Transition } from '@headlessui/react';
 import LoadingDots from 'components/loading-dots';
 import toast from 'react-hot-toast';
@@ -48,7 +48,7 @@ export function CreateCart({
 }: {
   onCreateCart: (cartId: string, cartLabel: string) => void;
 }) {
-  const [state, formAction] = useFormState(createNewCart, null);
+  const [state, formAction] = useActionState(createNewCart, null);
   const searchParams = useSearchParams();
   const formRef = useRef<HTMLFormElement>(null); // Create a ref for the form
   const [isOpen, setIsOpen] = useState(false);

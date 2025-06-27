@@ -2,11 +2,11 @@
 
 import clsx from 'clsx';
 import { setCurrentCart } from 'components/cart/actions';
-import { useFormState, useFormStatus } from 'react-dom';
+import { useFormStatus } from 'react-dom';
 import { Cart } from 'lib/marello/types';
 import { PinIcon } from 'lucide-react';
 import LoadingDots from 'components/loading-dots';
-import { useEffect } from 'react';
+import { useEffect, useActionState } from 'react';
 
 function SubmitButton({ isListPage }: { isListPage?: boolean }) {
   const { pending } = useFormStatus();
@@ -37,7 +37,7 @@ export function SetCurrentCartButton({
   onSetCurrent?: (id: string) => void;
   isListPage?: boolean;
 }) {
-  const [state, formAction] = useFormState(setCurrentCart, null);
+  const [state, formAction] = useActionState(setCurrentCart, null);
 
   const { current } = cart;
   const actionWithCart = formAction.bind(null, cart);

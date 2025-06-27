@@ -2,13 +2,13 @@
 
 import { ShoppingCartIcon } from 'lucide-react';
 import clsx from 'clsx';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useActionState } from 'react';
 import { addItem } from 'components/cart/actions';
 import LoadingDots from 'components/loading-dots';
 import { ProductToAdd } from 'lib/marello/types';
 // import { ProductVariant } from 'lib/marello/types';
 import { useSearchParams } from 'next/navigation';
-import { useFormState, useFormStatus } from 'react-dom';
+import { useFormStatus } from 'react-dom';
 import toast from 'react-hot-toast';
 import { useIntl } from 'react-intl';
 
@@ -78,7 +78,7 @@ export function AddToCart({
   isProductPage?: boolean;
   short?: boolean;
 }) {
-  const [state, formAction] = useFormState(addItem, null);
+  const [state, formAction] = useActionState(addItem, null);
   const { pending } = useFormStatus();
 
   useEffect(() => {

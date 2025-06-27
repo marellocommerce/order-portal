@@ -21,7 +21,7 @@ const apiEndpoint = `${domain}/api`;
 const saleschannel = process.env.MARELLO_SALES_CHANNEL;
 
 const getAuthToken = async () => {
-  const cookie = await cookies().get('marello_token');
+  const cookie = await (await cookies()).get('marello_token');
 
   if (!cookie) {
     const tokenResponse = await fetch(`${process.env.MARELLO_STORE_DOMAIN}/oauth2-token`, {
@@ -58,13 +58,13 @@ const getAuthToken = async () => {
 };
 
 export async function getCart() {
-  const cookie = await cookies().get('cart');
+  const cookie = await (await cookies()).get('cart');
 
   return cookie ? cookie.value : null;
 }
 
 export async function getCustomerData() {
-  const cookie = await cookies().get('customer_auth');
+  const cookie = await (await cookies()).get('customer_auth');
 
   return cookie ? cookie.value : null;
 }
@@ -151,7 +151,7 @@ export const editCustomerLanguage = async (langId: string, langCode: string) => 
 
   const formattedLocale = langCode.split('_')[0] ?? ''; // Extract the language code (e.g., 'en' from 'en_US')
 
-  cookies().set('NEXT_LOCALE', formattedLocale, {
+  (await cookies()).set('NEXT_LOCALE', formattedLocale, {
     maxAge: 24 * 60 * 60,
     httpOnly: true
   });
@@ -189,7 +189,7 @@ export async function getLocalizations() {
 }
 
 export async function getLocale() {
-  const cookie = await cookies().get('NEXT_LOCALE');
+  const cookie = await (await cookies()).get('NEXT_LOCALE');
 
   if (cookie) {
     return cookie.value;
@@ -257,12 +257,12 @@ export async function authorizeUser(email: string, password: string) {
     const companyId = companyData ? companyData.id : '';
     const customerDiscount = companyData ? companyData.attributes?.discountPercentage : 0;
 
-    cookies().set('NEXT_LOCALE', locale, {
+    (await cookies()).set('NEXT_LOCALE', locale, {
       maxAge: 24 * 60 * 60,
       httpOnly: true
     });
 
-    cookies().set(
+    (await cookies()).set(
       'customer_auth',
       JSON.stringify({
         ...customerData,
@@ -321,7 +321,7 @@ export async function getSalesChannelData() {
 }
 
 export async function getSalesChannelDetails() {
-  const cookie = await cookies().get('sales_channel_details');
+  const cookie = await (await cookies()).get('sales_channel_details');
   const salesChannelData = cookie ? JSON.parse(cookie.value) : await getSalesChannelData();
 
   return salesChannelData;
@@ -494,7 +494,7 @@ export async function createCart(cartName: string) {
     return '';
   }
 
-  const currentCartCookie = cookies().get('cart')?.value;
+  const currentCartCookie = (await cookies()).get('cart')?.value;
   const currentCartData = currentCartCookie ? JSON.parse(currentCartCookie) : null;
 
   const res = await fetch(`${apiEndpoint}/marelloshoppinglists`, {
@@ -531,7 +531,7 @@ export async function createCart(cartName: string) {
   if (cartRes?.data?.id && currentCartData) {
     return cartRes.data.id;
   } else if (cartRes.data?.id && !currentCartData) {
-    cookies().set(
+    (await cookies()).set(
       'cart',
       JSON.stringify({
         cartId: cartRes.data.id,
@@ -568,14 +568,14 @@ export async function deleteCart(cartId: string) {
     throw new Error('Failed to delete the cart. Please try again.');
   }
 
-  const currentCartCookie = cookies().get('cart')?.value;
+  const currentCartCookie = (await cookies()).get('cart')?.value;
   const currentCartData = currentCartCookie ? JSON.parse(currentCartCookie) : null;
 
   if (currentCartData) {
     let currentCartId = currentCartData.cartId;
     let cartLabel = currentCartData.cartLabel;
 
-    cookies().set(
+    (await cookies()).set(
       'cart',
       JSON.stringify({
         cartId: currentCartId,
@@ -629,7 +629,7 @@ export async function updateCart(
   }
 
   const cartResp = await res.json();
-  const currentCartCookie = cookies().get('cart')?.value;
+  const currentCartCookie = (await cookies()).get('cart')?.value;
   const currentCartData = currentCartCookie ? JSON.parse(currentCartCookie) : null;
 
   if (cartResp?.data && currentCartData) {
@@ -639,7 +639,7 @@ export async function updateCart(
       ? cartResp?.data?.attributes.totalQuantity
       : currentCartData.totalQuantity;
 
-    cookies().set(
+    (await cookies()).set(
       'cart',
       JSON.stringify({
         cartId,
@@ -670,7 +670,7 @@ export async function addToCart({
     };
   }
 
-  let cartCookie = cookies().get('cart')?.value;
+  let cartCookie = (await cookies()).get('cart')?.value;
   let cartId = cartCookie ? JSON.parse(cartCookie).cartId : null;
 
   if (!cartId) {
@@ -742,7 +742,7 @@ export async function addToCart({
   const errors = data.filter(isError);
   const cartItems = data.filter(isSuccess);
   const totalQuantityAdded = cartItems.reduce((acc, item) => acc + item.productQuantity, 0);
-  const currentCartCookie = cookies().get('cart')?.value;
+  const currentCartCookie = (await cookies()).get('cart')?.value;
   const currentCartData = currentCartCookie ? JSON.parse(currentCartCookie) : null;
   if (currentCartData) {
     let currentCartId = currentCartData.cartId;
@@ -751,7 +751,7 @@ export async function addToCart({
       ? parseInt(currentCartData.totalQuantity) + totalQuantityAdded
       : totalQuantityAdded;
 
-    cookies().set(
+    (await cookies()).set(
       'cart',
       JSON.stringify({
         cartId: currentCartId,

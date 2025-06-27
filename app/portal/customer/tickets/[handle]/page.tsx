@@ -5,11 +5,10 @@ import { ChevronLeftIcon } from 'lucide-react';
 import { getServerIntl } from 'utils/getServerIntl';
 import type { Metadata } from 'next';
 
-export async function generateMetadata({
-  params
-}: {
-  params: { handle: string };
+export async function generateMetadata(props: {
+  params: Promise<{ handle: string }>;
 }): Promise<Metadata> {
+  const params = await props.params;
   const ticketDetails = await getTicketDetails(params.handle);
 
   if (!ticketDetails) return notFound();
@@ -27,7 +26,8 @@ export async function generateMetadata({
   };
 }
 
-export default async function TicketDetails({ params }: { params: { handle: string } }) {
+export default async function TicketDetails(props: { params: Promise<{ handle: string }> }) {
+  const params = await props.params;
   const ticketDetails = await getTicketDetails(params.handle);
 
   if (!ticketDetails) return notFound();

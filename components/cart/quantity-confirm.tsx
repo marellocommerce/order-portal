@@ -5,8 +5,8 @@ import clsx from 'clsx';
 import { editItemQuantity } from 'components/cart/actions';
 import type { CartItem } from 'lib/marello/types';
 import { Dialog, Transition } from '@headlessui/react';
-import { Fragment, useEffect, useState } from 'react';
-import { useFormState, useFormStatus } from 'react-dom';
+import { Fragment, useEffect, useState, useActionState } from 'react';
+import { useFormStatus } from 'react-dom';
 import toast from 'react-hot-toast';
 
 function SubmitButton({ item, originalItem }: { item: CartItem; originalItem: CartItem }) {
@@ -33,7 +33,7 @@ function SubmitButton({ item, originalItem }: { item: CartItem; originalItem: Ca
 }
 
 export function QuantityConfirm({ cartId, item }: { cartId: string; item: CartItem }) {
-  const [state, formAction] = useFormState(editItemQuantity, null);
+  const [state, formAction] = useActionState(editItemQuantity, null);
   const [originalItem, setOriginalItem] = useState({ ...item });
 
   useEffect(() => {

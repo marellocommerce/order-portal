@@ -7,11 +7,10 @@ import clsx from 'clsx';
 import { getServerIntl } from 'utils/getServerIntl';
 import type { Metadata } from 'next';
 
-export async function generateMetadata({
-  params
-}: {
-  params: { handle: string };
+export async function generateMetadata(props: {
+  params: Promise<{ handle: string }>;
 }): Promise<Metadata> {
+  const params = await props.params;
   const invoiceDetails = await getInvoiceDetails(params.handle);
 
   if (!invoiceDetails) return notFound();
@@ -29,7 +28,8 @@ export async function generateMetadata({
   };
 }
 
-export default async function InvoiceDetails({ params }: { params: { handle: string } }) {
+export default async function InvoiceDetails(props: { params: Promise<{ handle: string }> }) {
+  const params = await props.params;
   const invoiceDetails = await getInvoiceDetails(params.handle);
 
   if (!invoiceDetails) return notFound();

@@ -24,11 +24,10 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function products({
-  searchParams
-}: {
-  searchParams?: { [key: string]: string | string[] | undefined };
+export default async function products(props: {
+  searchParams?: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
+  const searchParams = await props.searchParams;
   const locale = await getLocale();
 
   const intl = await getServerIntl(locale);

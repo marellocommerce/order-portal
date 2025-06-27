@@ -4,9 +4,9 @@ import { PlusIcon } from 'lucide-react';
 import clsx from 'clsx';
 import { createNewOrder } from 'components/cart/actions';
 import { useSearchParams } from 'next/navigation';
-import { useFormState, useFormStatus } from 'react-dom';
+import { useFormStatus } from 'react-dom';
 import { CartItem } from 'lib/marello/types';
-import { useRef, useEffect } from 'react';
+import { useRef, useEffect, useActionState } from 'react';
 import toast from 'react-hot-toast';
 import { useIntl } from 'react-intl';
 
@@ -34,7 +34,7 @@ function PlaceOrderButton({ items }: { items: CartItem[] }) {
 }
 
 export function PlaceOrder({ items, addresses }: { items: CartItem[]; addresses: any }) {
-  const [state, formAction] = useFormState(createNewOrder, null);
+  const [state, formAction] = useActionState(createNewOrder, null);
   const searchParams = useSearchParams();
   const formRef = useRef<HTMLFormElement>(null); // Create a ref for the form
   const intl = useIntl();

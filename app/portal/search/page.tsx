@@ -8,11 +8,10 @@ import { getServerIntl } from 'utils/getServerIntl';
 
 export const runtime = 'edge';
 
-export async function generateMetadata({
-  searchParams
-}: {
-  searchParams?: { [key: string]: string | string[] | undefined };
+export async function generateMetadata(props: {
+  searchParams?: Promise<{ [key: string]: string | string[] | undefined }>;
 }): Promise<Metadata> {
+  const searchParams = await props.searchParams;
   const locale = await getLocale();
   const intl = await getServerIntl(locale);
   const { q: searchValue } = searchParams as { [key: string]: string };
@@ -31,11 +30,10 @@ export async function generateMetadata({
 
 const pageSize = 20;
 
-export default async function SearchPage({
-  searchParams
-}: {
-  searchParams?: { [key: string]: string | string[] | undefined };
+export default async function SearchPage(props: {
+  searchParams?: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
+  const searchParams = await props.searchParams;
   const { sort, q: searchValue, page } = searchParams as { [key: string]: string };
   const { sortKey, reverse } = sorting.find((item) => item.slug === sort) || defaultSort;
   const searchData = await getSearchProducts({ query: searchValue, page, pageSize });

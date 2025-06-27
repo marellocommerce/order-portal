@@ -4,8 +4,8 @@ import { CheckIcon } from 'lucide-react';
 import clsx from 'clsx';
 import { editLanguage } from 'components/customer/actions';
 import { useSearchParams } from 'next/navigation';
-import { useFormState, useFormStatus } from 'react-dom';
-import { Fragment, useEffect, useRef, useState } from 'react';
+import { useFormStatus } from 'react-dom';
+import { Fragment, useEffect, useRef, useState, useActionState } from 'react';
 import { Dialog, Transition } from '@headlessui/react';
 import LoadingDots from 'components/loading-dots';
 import toast from 'react-hot-toast';
@@ -30,7 +30,7 @@ function ConfirmButton() {
 }
 
 export function LocaleSwitch({ locales, currentLocale }: { locales: any; currentLocale: string }) {
-  const [state, formAction] = useFormState(editLanguage, null);
+  const [state, formAction] = useActionState(editLanguage, null);
   const searchParams = useSearchParams();
   const formRef = useRef<HTMLFormElement>(null); // Create a ref for the form
   const currentLocaleId = locales.find(

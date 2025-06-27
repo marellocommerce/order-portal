@@ -8,7 +8,8 @@ import { getServerIntl } from 'utils/getServerIntl';
 
 export const runtime = 'edge';
 
-export default async function CartPage({ params }: { params: { handle: string } }) {
+export default async function CartPage(props: { params: Promise<{ handle: string }> }) {
+  const params = await props.params;
   const cartDetails = await getCartDetails(params.handle);
 
   if (!cartDetails) return notFound();

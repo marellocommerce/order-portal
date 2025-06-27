@@ -6,7 +6,6 @@ import Price from 'components/price';
 import Prose from 'components/prose';
 import { Variant, ProductToAdd, Product } from 'lib/marello/types';
 import { Fragment, Suspense } from 'react';
-import { VariantSelector } from './variant-selector';
 import { QuantityStepper } from './quantity-stepper';
 import { ProductInventory } from './product-inventory';
 import Link from 'next/link';

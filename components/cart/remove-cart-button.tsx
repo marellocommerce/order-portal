@@ -4,8 +4,8 @@ import { Trash2Icon } from 'lucide-react';
 import clsx from 'clsx';
 import { removeCart } from 'components/cart/actions';
 import LoadingDots from 'components/loading-dots';
-import { useState, useEffect, Fragment } from 'react';
-import { useFormState, useFormStatus } from 'react-dom';
+import { useState, useEffect, Fragment, useActionState } from 'react';
+import { useFormStatus } from 'react-dom';
 import { Dialog, Transition } from '@headlessui/react';
 import toast from 'react-hot-toast';
 import { useIntl } from 'react-intl';
@@ -53,7 +53,7 @@ export function RemoveCartButton({
   onRemoveCart?: (cartId: string) => void;
 }) {
   const [isOpen, setIsOpen] = useState(false);
-  const [state, formAction] = useFormState(removeCart, null);
+  const [state, formAction] = useActionState(removeCart, null);
   const actionWithCartId = formAction.bind(null, cartId);
   const intl = useIntl();
 

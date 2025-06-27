@@ -5,16 +5,16 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ChevronLeftIcon } from 'lucide-react';
 
-export async function generateMetadata({
-  params
-}: {
-  params: { handle: string };
+export async function generateMetadata(props: {
+  params: Promise<{ handle: string }>;
 }): Promise<Metadata> {
+  const params = await props.params;
   return {
     title: params.handle || ''
   };
 }
-export default async function Collections({ params }: { params: { handle: string } }) {
+export default async function Collections(props: { params: Promise<{ handle: string }> }) {
+  const params = await props.params;
   const locale = await getLocale();
   const intl = await getServerIntl(locale);
   const collectionDetails = await getCollectionDetails(params.handle);

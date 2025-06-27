@@ -2,8 +2,8 @@
 
 import { deleteCollection } from 'components/customer/actions';
 import { useSearchParams } from 'next/navigation';
-import { useFormState, useFormStatus } from 'react-dom';
-import { Fragment, useEffect, useRef, useState } from 'react';
+import { useFormStatus } from 'react-dom';
+import { Fragment, useEffect, useRef, useState, useActionState } from 'react';
 import { Trash2Icon } from 'lucide-react';
 import { Dialog, Transition } from '@headlessui/react';
 import LoadingDots from 'components/loading-dots';
@@ -49,7 +49,7 @@ export function DeleteCollection({
   collectionId: string;
   onSuccess?: (collectionId: string) => void;
 }) {
-  const [state, formAction] = useFormState(deleteCollection, null);
+  const [state, formAction] = useActionState(deleteCollection, null);
   const searchParams = useSearchParams();
   const formRef = useRef<HTMLFormElement>(null); // Create a ref for the form
   const [isOpen, setIsOpen] = useState(false);

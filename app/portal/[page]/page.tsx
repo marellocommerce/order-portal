@@ -6,7 +6,8 @@ import { notFound } from 'next/navigation';
 
 export const runtime = 'edge';
 
-export default async function Page({ params }: { params: { page: string } }) {
+export default async function Page(props: { params: Promise<{ page: string }> }) {
+  const params = await props.params;
   const salesChannelData = await getSalesChannelData();
   const { portal_configuration } = salesChannelData || {};
   const { content_setup } = portal_configuration || {};

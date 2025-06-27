@@ -2,8 +2,8 @@
 
 import { createNewCollection } from 'components/customer/actions';
 import { useSearchParams } from 'next/navigation';
-import { useFormState, useFormStatus } from 'react-dom';
-import { Fragment, useEffect, useRef, useState } from 'react';
+import { useFormStatus } from 'react-dom';
+import { Fragment, useEffect, useRef, useState, useActionState } from 'react';
 import { Dialog, Transition } from '@headlessui/react';
 import LoadingDots from 'components/loading-dots';
 import toast from 'react-hot-toast';
@@ -42,7 +42,7 @@ function CreateCollectionButton() {
 }
 
 export function CreateCollection({ onSuccess }: { onSuccess?: (newCollection: any) => void }) {
-  const [state, formAction] = useFormState(createNewCollection, null);
+  const [state, formAction] = useActionState(createNewCollection, null);
   const searchParams = useSearchParams();
   const formRef = useRef<HTMLFormElement>(null); // Create a ref for the form
   const [isOpen, setIsOpen] = useState(false);

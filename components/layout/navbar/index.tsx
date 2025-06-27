@@ -18,7 +18,7 @@ export default async function Navbar() {
   // const menu = await getMenu('next-js-frontend-header-menu');
   const categories: Categories = await getCategories();
   const salesChannelDetails = await getSalesChannelDetails();
-  const cart = await cookies().get('cart')?.value;
+  const cart = await (await cookies()).get('cart')?.value;
   if (!categories || !categories.data.length) {
     return null;
   }

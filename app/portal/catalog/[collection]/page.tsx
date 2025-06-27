@@ -16,11 +16,10 @@ export const runtime = 'edge';
 
 const pageSize = 20;
 
-export async function generateMetadata({
-  params
-}: {
-  params: { collection: string };
+export async function generateMetadata(props: {
+  params: Promise<{ collection: string }>;
 }): Promise<Metadata> {
+  const params = await props.params;
   const categoryDetails = await getCategoryDetails({ collection: params.collection });
 
   if (!categoryDetails) {
@@ -34,13 +33,12 @@ export async function generateMetadata({
   };
 }
 
-export default async function CategoryPage({
-  params,
-  searchParams
-}: {
-  params: { collection: string };
-  searchParams?: { [key: string]: string | string[] | undefined };
+export default async function CategoryPage(props: {
+  params: Promise<{ collection: string }>;
+  searchParams?: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   const { page } = searchParams as { [key: string]: string };
 
   const categoryDetails = await getCategoryDetails({ collection: params.collection });

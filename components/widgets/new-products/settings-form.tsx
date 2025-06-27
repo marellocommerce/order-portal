@@ -1,9 +1,10 @@
 'use client';
+import { useActionState } from 'react';
 
 import { CheckIcon, XIcon } from 'lucide-react';
 import { updateSettings } from 'components/widgets/shopping-lists/actions';
 
-import { useFormState, useFormStatus } from 'react-dom';
+import { useFormStatus } from 'react-dom';
 import LoadingDots from 'components/loading-dots';
 import toast from 'react-hot-toast';
 
@@ -40,7 +41,7 @@ export function SettingsForm({
   settings: any;
   handleCloseSettings: () => void;
 }) {
-  const [state, formAction] = useFormState(updateSettings, null);
+  const [state, formAction] = useActionState(updateSettings, null);
   const { amountToShow } = settings;
   return (
     <>
