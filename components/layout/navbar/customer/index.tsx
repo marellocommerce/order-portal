@@ -4,7 +4,7 @@ import CustomerModal from 'components/customer/modal';
 import { RocketIcon } from 'lucide-react';
 import { useIntl } from 'react-intl';
 
-export default async function Customer({ customerData }: { customerData: any }) {
+export default function Customer({ customerData }: { customerData: any }) {
   const intl = useIntl();
   return (
     <div className="flex items-center lg:gap-x-4">
