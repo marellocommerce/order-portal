@@ -19,7 +19,7 @@ export default async function RegisterPage() {
   return (
     <div className="grid min-h-dvh xl:grid-cols-[600px_minmax(0px,1fr)]">
       <div
-        className="bg-start flex flex-col gap-y-16 bg-login-page bg-cover p-4 md:p-16"
+        className="flex flex-col gap-y-16 bg-login-page bg-cover bg-center p-4 md:p-16"
         style={
           layout?.key_visual
             ? { backgroundImage: `url(${process.env.MARELLO_STORE_DOMAIN}${layout?.key_visual})` }
