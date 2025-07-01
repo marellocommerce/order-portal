@@ -113,7 +113,8 @@
       "showDetails": "Afficher les détails",
       "hideDetails": "Masquer les détails"
     },
-    "totalItems": "{count, plural, =0 {0 Items} one {# Item} other {# Items}}"
+    "totalItems": "{count, plural, =0 {0 Items} one {# Item} other {# Items}}",
+    "notFound": "Aucune liste de courses trouvée."
   },
   "customer": {
     "contact": "Contact",

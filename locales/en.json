@@ -113,7 +113,8 @@
       "showDetails": "Show details",
       "hideDetails": "Hide details"
     },
-    "totalItems": "{count, plural, =0 {0 Items} one {# Item} other {# Items}}"
+    "totalItems": "{count, plural, =0 {0 Items} one {# Item} other {# Items}}",
+    "notFound": "Shopping list can't be found."
   },
   "customer": {
     "contact": "Contact",

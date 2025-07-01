@@ -113,7 +113,8 @@
       "showDetails": "Details anzeigen",
       "hideDetails": "Details ausblenden"
     },
-    "totalItems": "{count, plural, =0 {0 Items} one {# Item} other {# Items}}"
+    "totalItems": "{count, plural, =0 {0 Items} one {# Item} other {# Items}}",
+    "notFound": "Keine Einkaufslisten gefunden."
   },
   "customer": {
     "contact": "Kontakt",

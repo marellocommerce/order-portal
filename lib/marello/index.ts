@@ -414,8 +414,13 @@ export async function getCartDetails(cartId: string) {
     }
   );
 
+  if (!res.ok) {
+    return null;
+  }
+
   const cart = await res.json();
   const cartAttributes = cart?.data?.attributes;
+
   const cartItems = cart?.included?.filter(
     (item: CartItem) => item.type === 'marelloshoppinglistitems'
   );

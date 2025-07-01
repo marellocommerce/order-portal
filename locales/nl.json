@@ -113,7 +113,8 @@
       "showDetails": "Toon details",
       "hideDetails": "Verberg details"
     },
-    "totalItems": "{count, plural, =0 {0 Items} one {# Item} other {# Items}}"
+    "totalItems": "{count, plural, =0 {0 Items} one {# Item} other {# Items}}",
+    "notFound": "Geen bestellijsten gevonden."
   },
   "customer": {
     "contact": "Contact",

@@ -113,7 +113,8 @@
       "showDetails": "Mostrar detalles",
       "hideDetails": "Ocultar detalles"
     },
-    "totalItems": "{count, plural, =0 {0 Items} one {# Item} other {# Items}}"
+    "totalItems": "{count, plural, =0 {0 Items} one {# Item} other {# Items}}",
+    "notFound": "No se encontraron listas de compras."
   },
   "customer": {
     "contact": "Contacto",

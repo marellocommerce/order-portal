@@ -11,12 +11,18 @@ export const runtime = 'edge';
 export default async function CartPage(props: { params: Promise<{ handle: string }> }) {
   const params = await props.params;
   const cartDetails = await getCartDetails(params.handle);
-
-  if (!cartDetails) return notFound();
-
   const locale = await getLocale();
 
   const intl = await getServerIntl(locale);
+  if (!cartDetails)
+    return (
+      <div className="mx-auto max-w-screen-2xl px-4 py-8 md:py-12">
+        {intl.formatMessage({
+          id: 'shoppingList.notFound',
+          defaultMessage: "Shopping list can't be found"
+        })}
+      </div>
+    );
 
   const customerDataJSON = await getCustomerData();
   const customerData = customerDataJSON ? JSON.parse(customerDataJSON) : null;
