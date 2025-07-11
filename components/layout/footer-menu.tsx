@@ -1,7 +1,6 @@
 'use client';
 
 import clsx from 'clsx';
-import { Menu } from 'lib/marello/types';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
@@ -38,7 +37,7 @@ export default function FooterMenu({ menu, title }: { menu: any[]; title: string
     <nav className="rounded-lg bg-white p-4">
       {title && <h3 className="mb-4 text-xl font-medium">{title}</h3>}
       <ul className="list-inside list-disc">
-        {menu.map((item: Menu) => {
+        {menu.map((item: any) => {
           return <FooterMenuItem key={item.title} item={item} />;
         })}
       </ul>
