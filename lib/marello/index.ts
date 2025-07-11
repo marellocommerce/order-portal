@@ -11,7 +11,8 @@ import {
   ProductToAdd,
   CartItemResponse,
   CartItemSuccess,
-  CartItemError
+  CartItemError,
+  MenuItem
 } from './types';
 import { cookies } from 'next/headers';
 import { title } from 'process';
@@ -149,9 +150,7 @@ export const editCustomerLanguage = async (langId: string, langCode: string) => 
     throw new Error('Failed to update customer language');
   }
 
-  const formattedLocale = langCode.split('_')[0] ?? ''; // Extract the language code (e.g., 'en' from 'en_US')
-
-  (await cookies()).set('NEXT_LOCALE', formattedLocale, {
+  (await cookies()).set('NEXT_LOCALE', langCode, {
     maxAge: 24 * 60 * 60,
     httpOnly: true
   });
@@ -192,7 +191,8 @@ export async function getLocale() {
   const cookie = await (await cookies()).get('NEXT_LOCALE');
 
   if (cookie) {
-    return cookie.value;
+    const formattedValue = cookie.value.split('_')[0]; // Extract the language code (e.g., 'en' from 'en_US')
+    return formattedValue;
   }
 
   const salesChannelData = await getSalesChannelDetails();
@@ -250,8 +250,7 @@ export async function authorizeUser(email: string, password: string) {
     const customerEmail = data?.data?.id.toLowerCase();
     const companyData = data?.included?.find((item: any) => item.type === 'marellocompanies');
     const localeData = data?.included?.find((item: any) => item.type === 'localizations');
-    const localeRaw = localeData ? localeData.attributes.formattingCode : 'en';
-    const locale = localeRaw.split('_')[0]; // Extract the language code (e.g., 'en' from 'en_US')
+    const locale = localeData ? localeData.attributes.formattingCode : 'en_US'; // Default to 'en_US' if no locale is set
 
     const companyName = companyData ? companyData?.attributes?.name : '';
     const companyId = companyData ? companyData.id : '';
@@ -280,6 +279,112 @@ export async function authorizeUser(email: string, password: string) {
   } else {
     return { error: true, status: res.status };
   }
+}
+
+export async function getMegaMenu() {
+  const token = await getAuthToken();
+
+  if (!token) {
+    return [];
+  }
+
+  const salesChannelRes = await fetch(
+    `${apiEndpoint}/marellosaleschannels/${saleschannel}?fields[marellosaleschannels]=portal_configuration`,
+    {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/vnd.api+json',
+        Authorization: `Bearer ${token}`
+      }
+    }
+  );
+
+  const salesChannelData = await salesChannelRes.json();
+  const currentLanguage = (await cookies()).get('NEXT_LOCALE')?.value || 'en_US';
+
+  if (!salesChannelRes.ok || !salesChannelData?.data?.attributes?.portal_configuration) {
+    return [];
+  }
+
+  const frontendMenuId =
+    salesChannelData.data.attributes.portal_configuration.general?.frontend_menu?.id || '';
+
+  if (!frontendMenuId) {
+    return [];
+  }
+
+  const res = await fetch(
+    `${apiEndpoint}/marellofrontendmenus?filter[id]=${frontendMenuId}&filter[locale]=${currentLanguage}&page[number]=1&page[size]=10&sort=id`,
+    {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/vnd.api+json',
+        Authorization: `Bearer ${token}`
+      }
+    }
+  );
+
+  if (!res.ok) {
+    return [];
+  }
+
+  const data = await res.json();
+
+  if (!data || !data.data) {
+    return [];
+  }
+
+  const menuData = data.data.map((menu: any) => {
+    return {
+      id: menu.id,
+      menuCode: menu.attributes.menuCode || '',
+      menuName: menu.attributes.menuName || '',
+      appearance: menu.relationships.appearance?.data?.id || '',
+      items: buildMenuTree(menu.attributes.items || [])
+    };
+  });
+
+  return menuData;
+}
+
+function buildMenuTree(items: MenuItem[]): MenuItem[] {
+  const lookup: { [key: string]: MenuItem } = {};
+  const rootItems: MenuItem[] = [];
+
+  // Initialize lookup map
+  for (const item of items) {
+    lookup[item.key] = { ...item, children: [] };
+  }
+
+  // Build tree
+  for (const item of items) {
+    if (item.parent) {
+      const parent = lookup[item.parent];
+      if (parent) {
+        parent.children!.push(lookup[item.key]!);
+      } else {
+        console.warn(`Parent with key "${item.parent}" not found for item "${item.key}"`);
+      }
+    } else {
+      rootItems.push(lookup[item.key]!);
+    }
+  }
+
+  // Sort children by priority
+  const sortByPriority = (a: MenuItem, b: MenuItem) => a.priority - b.priority;
+
+  function sortTree(items: MenuItem[]) {
+    items.sort(sortByPriority);
+    for (const item of items) {
+      if (item.children && item.children.length > 0) {
+        sortTree(item.children);
+      }
+    }
+  }
+
+  sortTree(rootItems);
+
+  return rootItems;
 }
 
 export async function getSalesChannelData() {

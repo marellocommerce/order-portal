@@ -8,15 +8,17 @@ import { Fragment, Suspense, useEffect, useState } from 'react';
 import { MenuIcon, XIcon, ChevronRightIcon, ChevronLeftIcon } from 'lucide-react';
 // import { Menu } from 'lib/marello/types';
 import Search, { SearchSkeleton } from './search';
-import { MenuItem } from 'lib/marello/types';
+import { Menu, MenuItem } from 'lib/marello/types';
 
-export default function MobileMenu({ menu }: { menu: MenuItem[] }) {
+export default function MobileMenu({ menus }: { menus: Menu[] }) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const [isOpen, setIsOpen] = useState(false);
   const openMobileMenu = () => setIsOpen(true);
   const closeMobileMenu = () => setIsOpen(false);
-  const [menuStack, setMenuStack] = useState<MenuItem[][]>([menu]);
+  const [menuStack, setMenuStack] = useState<MenuItem[][]>([
+    menus.map((menu) => menu.items).flat()
+  ]);
 
   useEffect(() => {
     const handleResize = () => {
@@ -89,7 +91,7 @@ export default function MobileMenu({ menu }: { menu: MenuItem[] }) {
                   <button
                     className="ml-auto flex h-10 w-10 items-center justify-center text-black transition-colors"
                     onClick={closeMobileMenu}
-                    aria-label="Close mobile menu"
+                    aria-key="Close mobile menu"
                   >
                     <XIcon className="h-6" />
                   </button>
@@ -99,16 +101,20 @@ export default function MobileMenu({ menu }: { menu: MenuItem[] }) {
                   {currentMenu && currentMenu.length > 0
                     ? currentMenu.map((item) => (
                         <li
-                          key={`${item.label}-${item.id}`}
+                          key={`${item.key}-${item.id}`}
                           className="flex items-center justify-between py-2 text-xl text-black transition-colors hover:text-neutral-500"
                         >
-                          <Link
-                            className="w-full"
-                            href={`/portal/catalog/${item.id}`}
-                            onClick={closeMobileMenu}
-                          >
-                            {item.label}
-                          </Link>
+                          {item.category ? (
+                            <Link
+                              className="w-full"
+                              href={`/portal/catalog/${item.category}`}
+                              onClick={closeMobileMenu}
+                            >
+                              {item.title}
+                            </Link>
+                          ) : (
+                            <span className="w-full cursor-pointer">{item.title}</span>
+                          )}
                           {item.children && item.children.length > 0 ? (
                             <button
                               className="flex h-10 w-10 items-center justify-center text-black transition-colors"

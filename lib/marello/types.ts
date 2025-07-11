@@ -199,14 +199,22 @@ export type Variant = {
 };
 
 export type Menu = {
-  title: string;
-  path: string;
+  id: string;
+  items: MenuItem[];
+  menuCode: string;
+  menuName: string;
 };
 
 export type MenuItem = {
   id: string;
-  label: string;
-  level: number;
+  menu: string;
+  key: string;
+  parent: string | null;
+  title: string;
+  category: number | null;
+  icon: string | null;
+  uri: string | null;
+  priority: number;
   children?: MenuItem[];
 };
 
