@@ -101,7 +101,7 @@ const Card = ({ items }: { items: any[] }) => {
             : null}
         </div>
       ) : (
-        <div className="text-center">
+        <div>
           <p>
             {intl.formatMessage({
               id: 'widgets.orders.noOrders',

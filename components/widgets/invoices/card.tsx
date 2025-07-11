@@ -127,8 +127,13 @@ const Card = ({ items }: { items: any[] }) => {
           })}
         </div>
       ) : (
-        <div className="flex flex-col gap-y-2">
-          <p className="text-sm">No open invoices</p>
+        <div>
+          <p>
+            {intl.formatMessage({
+              id: 'widgets.invoices.noInvoices',
+              defaultMessage: 'No open invoices found.'
+            })}
+          </p>
         </div>
       )}
     </div>

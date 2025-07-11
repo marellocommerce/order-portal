@@ -102,7 +102,7 @@ const Card = ({ items }: { items: any[] }) => {
           })}
         </div>
       ) : (
-        <div className="text-center">
+        <div>
           <p>
             {intl.formatMessage({
               id: 'widgets.tickets.noTickets',

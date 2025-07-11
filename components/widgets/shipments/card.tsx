@@ -62,7 +62,7 @@ const Card = ({ items }: { items: any[] }) => {
         </div>
       </div>
       <div className="flex flex-col gap-y-2">
-        {items ? (
+        {items && items.length > 0 ? (
           items.map((item, index) => (
             <div key={index} className="grid grid-cols-[1fr_64px]">
               <div className="flex flex-col gap-y-1">
@@ -100,7 +100,7 @@ const Card = ({ items }: { items: any[] }) => {
             </div>
           ))
         ) : (
-          <div className="text-sm text-gray-500">
+          <div>
             {intl.formatMessage({
               id: 'widgets.shipments.noShipments',
               defaultMessage: 'No shipments available'
