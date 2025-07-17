@@ -10,15 +10,13 @@ import { MenuIcon, XIcon, ChevronRightIcon, ChevronLeftIcon } from 'lucide-react
 import Search, { SearchSkeleton } from './search';
 import { Menu, MenuItem } from 'lib/marello/types';
 
-export default function MobileMenu({ menus }: { menus: Menu[] }) {
+export default function MobileMenu({ menu }: { menu: Menu }) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const [isOpen, setIsOpen] = useState(false);
   const openMobileMenu = () => setIsOpen(true);
   const closeMobileMenu = () => setIsOpen(false);
-  const [menuStack, setMenuStack] = useState<MenuItem[][]>([
-    menus.map((menu) => menu.items).flat()
-  ]);
+  const [menuStack, setMenuStack] = useState<MenuItem[][]>([menu.items]);
 
   useEffect(() => {
     const handleResize = () => {
@@ -91,7 +89,7 @@ export default function MobileMenu({ menus }: { menus: Menu[] }) {
                   <button
                     className="ml-auto flex h-10 w-10 items-center justify-center text-black transition-colors"
                     onClick={closeMobileMenu}
-                    aria-key="Close mobile menu"
+                    aria-label="Close mobile menu"
                   >
                     <XIcon className="h-6" />
                   </button>

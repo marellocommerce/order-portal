@@ -314,7 +314,7 @@ export async function getMegaMenu() {
   }
 
   const res = await fetch(
-    `${apiEndpoint}/marellofrontendmenus?filter[id]=${frontendMenuId}&filter[locale]=${currentLanguage}&page[number]=1&page[size]=10&sort=id`,
+    `${apiEndpoint}/marellofrontendmenus/${frontendMenuId}?filter[locale]=${currentLanguage}`,
     {
       method: 'GET',
       headers: {
@@ -327,24 +327,21 @@ export async function getMegaMenu() {
   if (!res.ok) {
     return [];
   }
-
   const data = await res.json();
 
   if (!data || !data.data) {
     return [];
   }
 
-  const menuData = data.data.map((menu: any) => {
-    return {
-      id: menu.id,
-      menuCode: menu.attributes.menuCode || '',
-      menuName: menu.attributes.menuName || '',
-      appearance: menu.relationships.appearance?.data?.id || '',
-      items: buildMenuTree(menu.attributes.items || [])
-    };
-  });
+  const menuData = data.data;
 
-  return menuData;
+  return {
+    id: menuData.id,
+    menuCode: menuData.attributes.menuCode || '',
+    menuName: menuData.attributes.menuName || '',
+    appearance: menuData.relationships.appearance?.data?.id || '',
+    items: buildMenuTree(menuData.attributes.items || [])
+  };
 }
 
 function buildMenuTree(items: MenuItem[]): MenuItem[] {

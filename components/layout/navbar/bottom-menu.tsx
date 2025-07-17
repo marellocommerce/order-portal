@@ -27,11 +27,11 @@ export default function BottomMenu({ megaMenuData, cart }: { megaMenuData: any; 
         )}
       >
         <div className="flex w-full max-w-screen-2xl flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-2 md:py-0">
-          {megaMenuData?.length ? (
+          {megaMenuData ? (
             <>
-              <MegaMenu menus={megaMenuData} />
+              <MegaMenu menu={megaMenuData} />
               <div className="block flex-none lg:hidden">
-                <Suspense fallback={null}>{<MobileMenu menus={megaMenuData} />}</Suspense>
+                <Suspense fallback={null}>{<MobileMenu menu={megaMenuData} />}</Suspense>
               </div>
             </>
           ) : null}
