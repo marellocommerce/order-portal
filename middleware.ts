@@ -72,11 +72,13 @@ export async function middleware(req: NextRequest) {
       const data = await res.json();
 
       if (data.data) {
-        const localization = data.included.find(
-          (item: any) =>
-            item.type === 'localizations' &&
-            item.id === data.data.relationships.localization.data.id
-        );
+        const localization = data.included
+          ? data.included.find(
+              (item: any) =>
+                item.type === 'localizations' &&
+                item.id === data.data.relationships.localization.data.id
+            )
+          : null;
 
         response.cookies.set(
           'sales_channel_details',
