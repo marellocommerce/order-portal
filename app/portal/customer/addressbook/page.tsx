@@ -25,7 +25,7 @@ export default async function AddressBook() {
   const companyAddresses = companyId ? await getCompanyAddresses(companyId) : null;
   return (
     <>
-      <h1 className="mb-8 border-b border-slate-700 pb-4 text-2xl uppercase md:text-3xl">
+      <h1 className="mb-4 border-b border-slate-700 pb-4 text-2xl uppercase md:mb-8 md:text-3xl">
         {intl.formatMessage({
           id: 'customer.addressbook.title',
           defaultMessage: 'Address Book'

@@ -53,7 +53,7 @@ export default async function OrderPage() {
               )}
             </>
           ) : (
-            <div className="text-center">
+            <div className="">
               <p>
                 {intl.formatMessage({
                   id: 'customer.orders.notFound',

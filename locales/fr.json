@@ -194,6 +194,9 @@
       "metaTitle": "Collection {collectionName}",
       "notFound": "Collection non trouvée.",
       "back": "Retour à l’aperçu des collections",
+      "details": {
+        "label": "Détails de la collection"
+      },
       "name": {
         "label": "Nom"
       },
@@ -207,7 +210,8 @@
         "label": "Mis à jour le"
       },
       "products": {
-        "label": "Produits"
+        "title": "Produits",
+        "notFound": "Aucun produit trouvé dans cette collection."
       }
     },
     "myAccount": {
@@ -299,7 +303,8 @@
       }
     },
     "order": {
-      "title": "Détails de la commande",
+      "title": "Commande #{orderNumber}",
+      "details": "Détails de la commande",
       "metaTitle": "Commande #{orderNumber}",
       "notFound": "Commande non trouvée.",
       "back": "Retour à l’aperçu des commandes",

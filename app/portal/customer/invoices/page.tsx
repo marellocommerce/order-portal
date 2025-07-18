@@ -20,7 +20,7 @@ export default async function InvoicesPage() {
 
   if (!invoices) {
     return (
-      <div className="text-center">
+      <div className="">
         <p>
           {intl.formatMessage({
             id: 'customer.invoices.notFound',

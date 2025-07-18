@@ -1394,7 +1394,7 @@ export async function getCollectionDetails(collectionId: string) {
   }
 
   const res = await fetch(
-    `${apiEndpoint}/marellocategories/${collectionId}?fields[marellocategories]=name,description,code`,
+    `${apiEndpoint}/marellocategories/${collectionId}?fields[marellocategories]=name,description,code,createdAt,updatedAt`,
     {
       method: 'GET',
       headers: {

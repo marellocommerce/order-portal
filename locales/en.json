@@ -194,6 +194,9 @@
       "metaTitle": "Collection {collectionName}",
       "notFound": "Collection not found.",
       "back": "Back to collection overview",
+      "details": {
+        "label": "Collection Details"
+      },
       "name": {
         "label": "Name"
       },
@@ -300,7 +303,8 @@
       }
     },
     "order": {
-      "title": "Order Details",
+      "title": "Order #{orderNumber}",
+      "details": "Order Details",
       "metaTitle": "Order #{orderNumber}",
       "notFound": "Order not found.",
       "back": "Back to order overview",

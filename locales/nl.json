@@ -4,38 +4,38 @@
     "actions": {
       "messages": {
         "error": {
-          "notFound": "Boodschappenlijst niet gevonden",
-          "fetch": "Fout bij ophalen van boodschappenlijst",
-          "create": "Fout bij aanmaken van boodschappenlijst",
-          "update": "Fout bij bijwerken van boodschappenlijst",
-          "remove": "Fout bij verwijderen van boodschappenlijst",
-          "removeItem": "Fout bij verwijderen van item uit boodschappenlijst",
+          "notFound": "Bestellijst niet gevonden",
+          "fetch": "Fout bij ophalen van bestellijst",
+          "create": "Fout bij aanmaken van bestellijst",
+          "update": "Fout bij bijwerken van bestellijst",
+          "remove": "Fout bij verwijderen van bestellijst",
+          "removeItem": "Fout bij verwijderen van item uit bestellijst",
           "quantity": "Fout bij bijwerken van itemhoeveelheid",
-          "missingName": "Naam van boodschappenlijst ontbreekt",
-          "sameName": "Naam van boodschappenlijst is hetzelfde als de huidige",
+          "missingName": "Naam van bestellijst ontbreekt",
+          "sameName": "Naam van bestellijst is hetzelfde als de huidige",
           "cartId": "Lijst-ID ontbreekt",
           "itemId": "Item-ID ontbreekt",
-          "setCurrent": "Fout bij instellen van boodschappenlijst als huidig",
+          "setCurrent": "Fout bij instellen van bestellijst als huidig",
           "order": "Fout bij plaatsen van bestelling"
         },
         "success": {
-          "created": "Boodschappenlijst succesvol aangemaakt",
-          "updated": "Boodschappenlijst succesvol bijgewerkt",
-          "removed": "Boodschappenlijst succesvol verwijderd",
-          "removeItem": "Item succesvol verwijderd uit boodschappenlijst",
+          "created": "Bestellijst succesvol aangemaakt",
+          "updated": "Bestellijst succesvol bijgewerkt",
+          "removed": "Bestellijst succesvol verwijderd",
+          "removeItem": "Item succesvol verwijderd uit bestellijst",
           "quantity": "Itemhoeveelheid succesvol bijgewerkt",
           "order": "Bestelling succesvol geplaatst",
-          "setCurrent": "Boodschappenlijst succesvol ingesteld als huidig",
+          "setCurrent": "Bestellijst succesvol ingesteld als huidig",
           "addedProducts": "{count, plural, =0 {Geen producten toegevoegd} one {# product toegevoegd} other {# producten toegevoegd}}"
         }
       },
       "create": {
-        "label": "Boodschappenlijst maken",
+        "label": "Bestellijst maken",
         "modal": {
-          "title": "Nieuwe boodschappenlijst maken",
+          "title": "Nieuwe bestellijst maken",
           "name": {
             "label": "Naam",
-            "placeholder": "Voer een naam in voor je boodschappenlijst"
+            "placeholder": "Voer een naam in voor je bestellijst"
           },
           "loading": {
             "label": "Bezig met maken"
@@ -49,12 +49,12 @@
         }
       },
       "edit": {
-        "label": "Boodschappenlijst bewerken",
+        "label": "Bestellijst bewerken",
         "modal": {
-          "title": "Boodschappenlijst bewerken",
+          "title": "Bestellijst bewerken",
           "name": {
             "label": "Naam",
-            "placeholder": "Voer een naam in voor je boodschappenlijst"
+            "placeholder": "Voer een naam in voor je bestellijst"
           },
           "loading": {
             "label": "Bezig met opslaan"
@@ -68,10 +68,10 @@
         }
       },
       "remove": {
-        "label": "Boodschappenlijst verwijderen",
+        "label": "Bestellijst verwijderen",
         "modal": {
-          "title": "Boodschappenlijst verwijderen",
-          "message": "Weet je zeker dat je deze boodschappenlijst wilt verwijderen?",
+          "title": "Bestellijst verwijderen",
+          "message": "Weet je zeker dat je deze bestellijst wilt verwijderen?",
           "loading": {
             "label": "Bezig met verwijderen"
           },
@@ -194,6 +194,9 @@
       "metaTitle": "Collectie {collectionName}",
       "notFound": "Collectie niet gevonden.",
       "back": "Terug naar collectieoverzicht",
+      "details": {
+        "label": "Collectie Details"
+      },
       "name": {
         "label": "Naam"
       },
@@ -207,7 +210,7 @@
         "label": "Bijgewerkt Op"
       },
       "products": {
-        "title": "Producten in deze collectie",
+        "title": "Producten",
         "notFound": "Geen producten gevonden in deze collectie."
       }
     },
@@ -300,7 +303,8 @@
       }
     },
     "order": {
-      "title": "Bestelgegevens",
+      "title": "Bestelling #{orderNumber}",
+      "details": "Bestelgegevens",
       "metaTitle": "Bestelling #{orderNumber}",
       "notFound": "Bestelling niet gevonden.",
       "back": "Terug naar bestellingsoverzicht",

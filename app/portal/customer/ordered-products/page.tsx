@@ -48,7 +48,7 @@ export default async function products(props: {
 
   return (
     <>
-      <h1 className="pb-4 text-2xl uppercase md:text-3xl">
+      <h1 className="mb-4 border-b border-slate-700 pb-4 text-2xl uppercase md:mb-8 md:text-3xl">
         {intl.formatMessage({
           id: 'customer.orderedProducts.title',
           defaultMessage: 'Ordered Products'
@@ -73,7 +73,7 @@ export default async function products(props: {
           ) : null}
         </>
       ) : (
-        <p className="text-gray-500">
+        <p className="">
           {intl.formatMessage({
             id: 'customer.products.noProducts',
             defaultMessage: 'No ordered products found.'

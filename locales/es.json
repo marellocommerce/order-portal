@@ -194,20 +194,24 @@
       "metaTitle": "Colección {collectionName}",
       "notFound": "Colección no encontrada.",
       "back": "Volver al resumen de colecciones",
+      "details": {
+        "label": "Detalles de la colección"
+      },
       "name": {
         "label": "Nombre"
       },
       "description": {
         "label": "Descripción"
       },
-      "products": {
-        "label": "Productos"
-      },
       "createdAt": {
         "label": "Creado el"
       },
       "updatedAt": {
         "label": "Actualizado el"
+      },
+      "products": {
+        "title": "Productos",
+        "notFound": "No se encontraron productos en esta colección."
       }
     },
     "myAccount": {
@@ -299,7 +303,8 @@
       }
     },
     "order": {
-      "title": "Detalles del pedido",
+      "title": "Pedido #{orderNumber}",
+      "details": "Detalles del pedido",
       "metaTitle": "Pedido #{orderNumber}",
       "notFound": "Pedido no encontrado.",
       "back": "Volver al resumen de pedidos",

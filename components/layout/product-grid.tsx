@@ -39,8 +39,7 @@ export default function ProductGrid({
       <Grid
         className={clsx(
           'grid-cols-1 py-8 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4',
-          columns === 4 ? 'xl:grid-cols-4' : 'xl:grid-cols-5',
-          columns === 3 ? 'xl:grid-cols-3' : 'xl:grid-cols-5'
+          columns === 4 ? 'xl:grid-cols-4' : columns === 3 ? 'xl:grid-cols-3' : 'xl:grid-cols-5'
         )}
       >
         <ProductGridItems

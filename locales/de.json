@@ -194,6 +194,9 @@
       "metaTitle": "Kollektion {collectionName}",
       "notFound": "Kollektion nicht gefunden.",
       "back": "Zurück zur Kollektion",
+      "details": {
+        "label": "Kollektion Details"
+      },
       "name": {
         "label": "Name"
       },
@@ -207,7 +210,7 @@
         "label": "Aktualisiert Am"
       },
       "products": {
-        "label": "Produkte",
+        "title": "Produkte",
         "notFound": "Keine Produkte in dieser Kollektion gefunden."
       }
     },
@@ -300,7 +303,8 @@
       }
     },
     "order": {
-      "title": "Bestelldetails",
+      "title": "Bestellung #{orderNumber}",
+      "details": "Bestelldetails",
       "metaTitle": "Bestellung #{orderNumber}",
       "notFound": "Bestellung nicht gefunden.",
       "back": "Zurück zur Bestellübersicht",

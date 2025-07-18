@@ -31,7 +31,7 @@ export default function CartList({ closeCart }: { closeCart: () => void }) {
       setIsFetchingCarts(false);
     });
   }, []);
-  console.log(carts);
+
   if (isFetchingCarts) {
     return (
       <div className="flex h-full items-center justify-center transition-opacity">

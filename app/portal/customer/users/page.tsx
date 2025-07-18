@@ -24,7 +24,7 @@ export default async function Users() {
 
   return (
     <>
-      <h1 className="mb-8 border-b border-slate-700 pb-4 text-2xl uppercase md:text-3xl">
+      <h1 className="mb-4 border-b border-slate-700 pb-4 text-2xl uppercase md:mb-8 md:text-3xl">
         {intl.formatMessage({
           id: 'customer.users.title',
           defaultMessage: 'Users'
@@ -49,7 +49,7 @@ export default async function Users() {
         </div>
       ) : (
         <div>
-          <p className="text-center">
+          <p className="">
             {intl.formatMessage({
               id: 'customer.users.notFound',
               defaultMessage: 'No users found.'

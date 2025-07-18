@@ -88,8 +88,20 @@ export default function ClientComponent({ initialCollections }: { initialCollect
                   {collection.description ? collection.description : '-'}
                 </div>
                 <div>{collection.productCount}</div>
-                <div></div>
-                <div></div>
+                <div>
+                  {new Date(collection.createdAt).toLocaleDateString('en-US', {
+                    month: 'short',
+                    day: 'numeric',
+                    year: 'numeric'
+                  })}
+                </div>
+                <div>
+                  {new Date(collection.updatedAt).toLocaleDateString('en-US', {
+                    month: 'short',
+                    day: 'numeric',
+                    year: 'numeric'
+                  })}
+                </div>
                 <div>
                   <DeleteCollection collectionId={collection.id} onSuccess={removeCollection} />
                 </div>

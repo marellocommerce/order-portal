@@ -53,12 +53,18 @@ export default async function OrderDetails(props: { params: Promise<{ handle: st
           })}
         </Link>
       </div>
+      <h1 className="mb-4 border-b border-slate-700 pb-4 text-2xl uppercase md:mb-8 md:text-3xl">
+        {intl.formatMessage(
+          { id: 'customer.order.title', defaultMessage: 'Order #{orderNumber}' },
+          { orderNumber }
+        )}
+      </h1>
       <div className="grid gap-x-4 border-b border-slate-700 pb-4 md:px-4 md:pb-8 lg:grid-cols-2">
         <div>
-          <h2 className="text-2xl uppercase md:text-3xl">
-            {intl.formatMessage({ id: 'customer.order.title', defaultMessage: 'Order Details' })}
+          <h2 className="mb-6 text-xl uppercase md:text-2xl">
+            {intl.formatMessage({ id: 'customer.order.details', defaultMessage: 'Order Details' })}
           </h2>
-          <div className="mt-4 grid grid-cols-2 gap-x-4 gap-y-1 md:gap-y-2">
+          <div className="grid grid-cols-2 gap-x-4 gap-y-1 md:gap-y-2">
             <div className="font-medium">
               {intl.formatMessage({
                 id: 'customer.order.number.label',
@@ -104,7 +110,7 @@ export default async function OrderDetails(props: { params: Promise<{ handle: st
       </div>
       {items.length > 0 && (
         <div className="mt-4 border-b border-slate-700 pb-8 md:mt-8 md:px-4">
-          <h2 className="mb-4 text-2xl uppercase md:text-3xl">
+          <h2 className="mb-6 text-xl uppercase md:text-2xl">
             {intl.formatMessage({
               id: 'customer.order.items.title',
               defaultMessage: 'Order Items'

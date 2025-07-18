@@ -20,7 +20,7 @@ export default async function TicketsPage() {
 
   if (!tickets) {
     return (
-      <div className="text-center">
+      <div className="">
         <p>
           {intl.formatMessage({
             id: 'customer.tickets.notFound',

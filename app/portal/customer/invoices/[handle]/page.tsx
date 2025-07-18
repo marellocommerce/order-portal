@@ -61,13 +61,13 @@ export default async function InvoiceDetails(props: { params: Promise<{ handle: 
         </div>
         <div className="grid gap-x-4 border-b border-slate-700 pb-4 md:px-4 md:pb-8 lg:grid-cols-2">
           <div>
-            <h2 className="text-2xl uppercase md:text-3xl">
+            <h2 className="mb-6 text-xl uppercase md:text-2xl">
               {intl.formatMessage({
                 id: 'customer.invoice.title',
                 defaultMessage: 'Invoice Details'
               })}
             </h2>
-            <div className="mt-4 grid grid-cols-2 gap-x-4 gap-y-1 md:gap-y-2">
+            <div className="grid grid-cols-2 gap-x-4 gap-y-1 md:gap-y-2">
               <div className="font-medium">
                 {intl.formatMessage({
                   id: 'customer.invoice.number.label',
@@ -134,7 +134,7 @@ export default async function InvoiceDetails(props: { params: Promise<{ handle: 
         </div>
         {items.length > 0 && (
           <div className="mt-4 border-b border-slate-700 pb-8 md:mt-8 md:px-4">
-            <h2 className="mb-4 text-2xl uppercase md:text-3xl">
+            <h2 className="mb-6 text-xl uppercase md:text-2xl">
               {intl.formatMessage({
                 id: 'customer.invoice.items.title',
                 defaultMessage: 'Invoice Items'

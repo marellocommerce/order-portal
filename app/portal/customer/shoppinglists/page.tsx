@@ -192,7 +192,7 @@ export default async function OrderPage() {
             </div>
           </div>
         ) : (
-          <div className="text-center">
+          <div className="">
             <p>
               {intl.formatMessage({
                 id: 'customer.shoppinglists.notFound',
