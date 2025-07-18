@@ -49,7 +49,7 @@ export default async function AddressBook() {
         </div>
       ) : (
         <div>
-          <p className="text-center">
+          <p className="">
             {intl.formatMessage({
               id: 'customer.addressbook.notFound',
               defaultMessage: 'No addresses found.'

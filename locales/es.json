@@ -91,7 +91,8 @@
       "shippingAddress": {
         "label": "Dirección de envío",
         "placeholder": "Seleccione una dirección de envío",
-        "warning": "Por favor seleccione una dirección de envío"
+        "warning": "Por favor seleccione una dirección de envío",
+        "noAddresses": "No se encontraron direcciones"
       },
       "shippingDate": {
         "label": "Fecha de envío",
@@ -114,7 +115,8 @@
       "hideDetails": "Ocultar detalles"
     },
     "totalItems": "{count, plural, =0 {0 Items} one {# Item} other {# Items}}",
-    "notFound": "No se encontraron listas de compras."
+    "notFound": "No se encontraron listas de compras.",
+    "empty": "Tu lista de compras está vacía."
   },
   "customer": {
     "contact": "Contacto",

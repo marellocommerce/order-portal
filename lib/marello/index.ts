@@ -474,7 +474,7 @@ export async function getCartsForCustomer() {
   }
 
   const res = await fetch(
-    `${apiEndpoint}/marelloshoppinglists?filter[customer]=${email}&page[number]=1&page[size]=100&sort=id`,
+    `${apiEndpoint}/marelloshoppinglists?filter[customer]=${encodeURIComponent(email)}&page[number]=1&page[size]=100&sort=id`,
     {
       method: 'GET',
       headers: {
@@ -1671,6 +1671,11 @@ export async function getCompanyAddresses(companyId: string) {
   const addresses = companyResponse?.included?.filter(
     (item: any) => item.type === 'marelloaddresses'
   );
+
+  if (!addresses || addresses.length === 0) {
+    return [];
+  }
+
   const formattedAddresses = addresses.map((address: any) => {
     return {
       id: address.id,

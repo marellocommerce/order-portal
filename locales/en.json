@@ -91,7 +91,8 @@
       "shippingAddress": {
         "label": "Shipping Address",
         "placeholder": "Select a shipping address",
-        "warning": "Please select a shipping address"
+        "warning": "Please select a shipping address",
+        "noAddresses": "No addresses found"
       },
       "shippingDate": {
         "label": "Shipping Date",
@@ -114,7 +115,8 @@
       "hideDetails": "Hide details"
     },
     "totalItems": "{count, plural, =0 {0 Items} one {# Item} other {# Items}}",
-    "notFound": "Shopping list can't be found."
+    "notFound": "Shopping list can't be found.",
+    "empty": "Your shopping list is empty."
   },
   "customer": {
     "contact": "Contact",

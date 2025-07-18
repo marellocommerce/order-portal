@@ -183,7 +183,7 @@ export async function middleware(req: NextRequest) {
             }
           })
         });
-
+        console.log(createRes.status, createRes.statusText);
         if (!createRes.ok) {
           throw new Error('Failed to create cart for customer. ' + createRes.statusText);
         }

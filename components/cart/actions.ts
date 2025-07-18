@@ -282,6 +282,16 @@ export async function createNewOrder(prevState: any, formData: FormData) {
   const locale = await getLocale();
   const intl = await getServerIntl(locale);
 
+  if (!shippingAddress) {
+    return {
+      success: false,
+      message: intl.formatMessage({
+        id: 'shoppingList.actions.messages.error.missingAddress',
+        defaultMessage: 'Missing shipping address'
+      })
+    };
+  }
+
   try {
     await createOrder({ items, shippingAddress, shippingDate, poNumber, orderNote });
     return {

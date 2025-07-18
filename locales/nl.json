@@ -91,7 +91,8 @@
       "shippingAddress": {
         "label": "Verzendadres",
         "placeholder": "Selecteer een verzendadres",
-        "warning": "Selecteer een verzendadres"
+        "warning": "Selecteer een verzendadres",
+        "noAddresses": "Geen adressen gevonden"
       },
       "shippingDate": {
         "label": "Verzenddatum",
@@ -114,7 +115,8 @@
       "hideDetails": "Verberg details"
     },
     "totalItems": "{count, plural, =0 {0 Items} one {# Item} other {# Items}}",
-    "notFound": "Geen bestellijsten gevonden."
+    "notFound": "Geen bestellijsten gevonden.",
+    "empty": "Je bestellijst is leeg."
   },
   "customer": {
     "contact": "Contact",

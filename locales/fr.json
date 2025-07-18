@@ -91,7 +91,8 @@
       "shippingAddress": {
         "label": "Adresse de livraison",
         "placeholder": "Sélectionnez une adresse de livraison",
-        "warning": "Veuillez sélectionner une adresse de livraison"
+        "warning": "Veuillez sélectionner une adresse de livraison",
+        "noAddresses": "Aucune adresse trouvée"
       },
       "shippingDate": {
         "label": "Date de livraison",
@@ -114,7 +115,8 @@
       "hideDetails": "Masquer les détails"
     },
     "totalItems": "{count, plural, =0 {0 Items} one {# Item} other {# Items}}",
-    "notFound": "Aucune liste de courses trouvée."
+    "notFound": "Aucune liste de courses trouvée.",
+    "empty": "Votre liste de courses est vide."
   },
   "customer": {
     "contact": "Contact",

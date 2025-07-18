@@ -78,32 +78,41 @@ export function PlaceOrder({ items, addresses }: { items: CartItem[]; addresses:
             defaultMessage: 'Shipping Address'
           })}
         </span>
-        <select
-          name="shipping-address"
-          className="h-10"
-          onInvalid={(e) =>
-            (e.target as HTMLInputElement).setCustomValidity(
-              intl.formatMessage({
-                id: 'shoppingList.form.shippingAddress.warning',
-                defaultMessage: 'Please select a shipping address'
-              })
-            )
-          }
-          onInput={(e) => (e.target as HTMLInputElement).setCustomValidity('')}
-          required
-        >
-          <option value="">
-            {intl.formatMessage({
-              id: 'shoppingList.form.shippingAddress.placeholder',
-              defaultMessage: 'Select shipping address'
-            })}
-          </option>
-          {addresses.map((address: any) => (
-            <option key={address.id} value={address.id}>
-              {address.street} {address.postalCode} {address.city}, {address.country}
+        {addresses && addresses.length > 0 ? (
+          <select
+            name="shipping-address"
+            className="h-10"
+            onInvalid={(e) =>
+              (e.target as HTMLInputElement).setCustomValidity(
+                intl.formatMessage({
+                  id: 'shoppingList.form.shippingAddress.warning',
+                  defaultMessage: 'Please select a shipping address'
+                })
+              )
+            }
+            onInput={(e) => (e.target as HTMLInputElement).setCustomValidity('')}
+            required
+          >
+            <option value="">
+              {intl.formatMessage({
+                id: 'shoppingList.form.shippingAddress.placeholder',
+                defaultMessage: 'Select shipping address'
+              })}
             </option>
-          ))}
-        </select>
+            {addresses.map((address: any) => (
+              <option key={address.id} value={address.id}>
+                {address.street} {address.postalCode} {address.city}, {address.country}
+              </option>
+            ))}
+          </select>
+        ) : (
+          <span>
+            {intl.formatMessage({
+              id: 'shoppingList.form.shippingAddress.noAddresses',
+              defaultMessage: 'No addresses found'
+            })}
+          </span>
+        )}
       </div>
       <div>
         <span className="mb-1 block font-medium">
