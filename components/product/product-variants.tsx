@@ -96,8 +96,8 @@ export function ProductVariants({
   };
 
   return (
-    <div className="col-span-full">
-      <h2 className="mb-4 text-3xl uppercase">
+    <div id="variants" className="col-span-full scroll-mt-24 border-b border-slate-500  pb-8">
+      <h2 className="mb-4 text-3xl uppercase md:mb-8">
         {intl.formatMessage({
           id: 'product.variants.title',
           defaultMessage: 'Variants'
@@ -105,7 +105,7 @@ export function ProductVariants({
       </h2>
       <div className="flex flex-col gap-4 md:gap-2">
         <div
-          className={`hidden grid-cols-variant-custom-layout items-center gap-8 font-medium md:grid`}
+          className={`hidden grid-cols-variant-custom-layout items-center font-medium md:grid md:gap-6`}
           style={{ '--grid-columns': gridColumns } as React.CSSProperties}
         >
           <div>SKU</div>

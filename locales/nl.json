@@ -500,11 +500,26 @@
     "specifications": {
       "title": "Specificaties"
     },
+    "specifications_assets": {
+      "title": "Specificaties & Bestanden"
+    },
     "toolbar": {
       "productCount": "<b>{count}</b> van de <b>{total}</b> producten aan het tonen"
     },
     "unit": {
       "label": "Eenheid"
+    },
+    "related": {
+      "title": "Gerelateerde Producten",
+      "name": {
+        "label": "Naam"
+      }
+    },
+    "upsell": {
+      "title": "Alternatieve Producten",
+      "name": {
+        "label": "Naam"
+      }
     },
     "variants": {
       "title": "Varianten"

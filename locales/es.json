@@ -500,11 +500,26 @@
     "specifications": {
       "title": "Especificaciones"
     },
+    "specifications_assets": {
+      "title": "Especificaciones y Archivos"
+    },
     "toolbar": {
       "productCount": "Mostrando <b>{count}</b> de <b>{total}</b> productos"
     },
     "unit": {
       "label": "Unidad"
+    },
+    "related": {
+      "title": "Productos Relacionados",
+      "name": {
+        "label": "Nombre"
+      }
+    },
+    "upsell": {
+      "title": "Productos Alternativos",
+      "name": {
+        "label": "Nombre"
+      }
     },
     "variants": {
       "title": "Variantes"

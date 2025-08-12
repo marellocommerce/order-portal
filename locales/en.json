@@ -506,6 +506,18 @@
     "unit": {
       "label": "Unit"
     },
+    "related": {
+      "title": "Related Products",
+      "name": {
+        "label": "Name"
+      }
+    },
+    "upsell": {
+      "title": "Alternative Products",
+      "name": {
+        "label": "Name"
+      }
+    },
     "variants": {
       "title": "Variants"
     },

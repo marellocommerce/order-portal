@@ -5,7 +5,7 @@ import { useIntl } from 'react-intl';
 export function ProductSpecifications() {
   const intl = useIntl();
   return (
-    <div className="lg:col-span-6">
+    <div id="specifications" className="scroll-mt-24 lg:col-span-6">
       <h2 className="mb-4 text-3xl uppercase">
         {intl.formatMessage({
           id: 'product.specifications.title',

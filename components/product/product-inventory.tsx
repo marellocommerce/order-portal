@@ -4,7 +4,7 @@ export function ProductInventory({ inventoryData }: { inventoryData: InventoryDa
   const fallback = {
     type: 'fallback',
     code: 'fallback',
-    label: 'Not currently available',
+    label: 'Not available',
     minDays: 0,
     maxDays: 0
   };

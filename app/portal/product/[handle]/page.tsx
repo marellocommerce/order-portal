@@ -7,12 +7,21 @@ import Footer from 'components/layout/footer';
 import { Gallery } from 'components/product/gallery';
 import { ProductDescription } from 'components/product/product-description';
 import { HIDDEN_PRODUCT_TAG } from 'lib/constants';
-import { getCustomerData, getProducts, getSalesChannelDetails } from 'lib/marello';
+import {
+  getCustomerData,
+  getProducts,
+  getRelatedProducts,
+  getUpsellProducts,
+  getSalesChannelDetails
+} from 'lib/marello';
 import { Variant } from 'lib/marello/types';
 import { ProductVariants } from 'components/product/product-variants';
 import { ProductSpecifications } from 'components/product/product-specifications';
 import { ProductAssets } from 'components/product/product-assets';
 import Link from 'next/link';
+import { ProductRelated } from 'components/product/product-related';
+import { ProductUpsell } from 'components/product/product-upsell';
+import { ProductNavigation } from 'components/product/product-navigation';
 
 export const runtime = 'edge';
 
@@ -37,6 +46,8 @@ export default async function ProductPage(props: { params: Promise<{ handle: str
   if (!productData) return notFound();
 
   const salesChannelDetails = await getSalesChannelDetails();
+  const relatedProducts = await getRelatedProducts(params.handle);
+  const upsellProducts = await getUpsellProducts(params.handle);
   const { currency } = salesChannelDetails;
   const customerData = await getCustomerData();
   const discountPercentage = customerData ? JSON.parse(customerData).discountPercentage : 0;
@@ -48,7 +59,7 @@ export default async function ProductPage(props: { params: Promise<{ handle: str
   return (
     <>
       <div className="mx-auto max-w-screen-2xl">
-        <div className="grid gap-x-6 gap-y-8 rounded-lg px-4 py-8 md:gap-y-16 lg:grid-cols-12 lg:flex-row lg:py-12">
+        <div className="grid gap-x-6 gap-y-8 rounded-lg px-4 py-8 lg:grid-cols-12 lg:flex-row lg:py-12">
           <div className="h-full w-full lg:col-span-4">
             <Suspense
               fallback={
@@ -75,10 +86,32 @@ export default async function ProductPage(props: { params: Promise<{ handle: str
               discount={discountPercentage}
             />
           </div>
+
+          <ProductNavigation
+            hasRelated={relatedProducts && relatedProducts.length > 0 ? true : false}
+            hasUpsell={upsellProducts && upsellProducts.length > 0 ? true : false}
+            hasVariants={variants && variants.length > 0 ? true : false}
+          />
+          {relatedProducts && relatedProducts.length > 0 && (
+            <ProductRelated
+              parentId={params.handle}
+              products={relatedProducts}
+              currency={currency}
+              discount={discountPercentage}
+            />
+          )}
           {variants && variants.length > 0 && (
             <ProductVariants
               parentId={params.handle}
               variants={variants}
+              currency={currency}
+              discount={discountPercentage}
+            />
+          )}
+          {upsellProducts && upsellProducts.length > 0 && (
+            <ProductUpsell
+              parentId={params.handle}
+              products={upsellProducts}
               currency={currency}
               discount={discountPercentage}
             />

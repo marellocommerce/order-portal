@@ -1206,6 +1206,124 @@ export async function getProducts(handle: string) {
   return { id: productData.data[0]?.id, ...productData.data[0]?.attributes?.frontendData };
 }
 
+export async function getRelatedProducts(id: string, pageSize: number = 10) {
+  const token = await getAuthToken();
+  if (!token) {
+    return [];
+  }
+
+  const res = await fetch(
+    `${apiEndpoint}/marellorelatedproducts?filter[productSku]=${id}&fields[marellorelatedproducts]=relatedItem&page[number]=1&page[size]=${pageSize}&sort=id`,
+    {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/vnd.api+json',
+        Authorization: `Bearer ${token}`
+      }
+    }
+  );
+
+  if (!res.ok) {
+    return [];
+  }
+
+  const relatedProductsData = await res.json();
+
+  if (!relatedProductsData.data || relatedProductsData.data.length === 0) {
+    return [];
+  }
+
+  const relatedProductSkus = relatedProductsData.data.map(
+    (item: any) => item.relationships.relatedItem.data.id
+  );
+
+  const salesChannelData = await getSalesChannelDetails();
+  const organization = salesChannelData?.organization;
+  const productRes = await fetch(
+    `${apiEndpoint}/marellofrontendproducts?filter[id]=${relatedProductSkus}&filter[organization]=${organization}&filter[saleschannels]=${saleschannel}&fields[marellofrontendproducts]=frontendData&page[number]=1&page[size]=${pageSize}&sort=id`,
+    {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/vnd.api+json',
+        Authorization: `Bearer ${token}`
+      }
+    }
+  );
+  if (!productRes.ok) {
+    return [];
+  }
+  const productData = await productRes.json();
+  if (!productData.data || productData.data.length === 0) {
+    return [];
+  }
+  // add domain to image_url
+  productData.data.forEach((product: any) => {
+    if (product.attributes.frontendData.image.media_url) {
+      product.attributes.frontendData.image.media_url = `${domain}${product.attributes.frontendData.image.media_url}`;
+    }
+  });
+  return productData.data.map((product: any) => ({
+    id: product.id,
+    ...product.attributes.frontendData
+  }));
+}
+
+export async function getUpsellProducts(id: string, pageSize: number = 10) {
+  const token = await getAuthToken();
+  if (!token) {
+    return [];
+  }
+  const res = await fetch(
+    `${apiEndpoint}/marelloupsellproducts?filter[productSku]=${id}&fields[marelloupsellproducts]=relatedItem&page[number]=1&page[size]=${pageSize}&sort=id`,
+    {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/vnd.api+json',
+        Authorization: `Bearer ${token}`
+      }
+    }
+  );
+  if (!res.ok) {
+    return [];
+  }
+  const upsellProductsData = await res.json();
+  if (!upsellProductsData.data || upsellProductsData.data.length === 0) {
+    return [];
+  }
+  const upsellProductSkus = upsellProductsData.data.map(
+    (item: any) => item.relationships.relatedItem.data.id
+  );
+  const salesChannelData = await getSalesChannelDetails();
+  const organization = salesChannelData?.organization;
+  const productRes = await fetch(
+    `${apiEndpoint}/marellofrontendproducts?filter[id]=${upsellProductSkus}&filter[organization]=${organization}&filter[saleschannels]=${saleschannel}&fields[marellofrontendproducts]=frontendData&page[number]=1&page[size]=${pageSize}&sort=id`,
+    {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/vnd.api+json',
+        Authorization: `Bearer ${token}`
+      }
+    }
+  );
+  if (!productRes.ok) {
+    return [];
+  }
+  const productData = await productRes.json();
+  if (!productData.data || productData.data.length === 0) {
+    return [];
+  }
+  // add domain to image_url
+  productData.data.forEach((product: any) => {
+    if (product.attributes.frontendData.image.media_url) {
+      product.attributes.frontendData.image.media_url = `${domain}${product.attributes.frontendData.image.media_url}`;
+    }
+  });
+  return productData.data.map((product: any) => ({
+    id: product.id,
+    ...product.attributes.frontendData
+  }));
+}
+
 export async function getCustomerTickets() {
   const token = await getAuthToken();
 
