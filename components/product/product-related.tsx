@@ -11,6 +11,7 @@ import { QuantityStepper } from './quantity-stepper';
 import { ProductInventory } from './product-inventory';
 import Link from 'next/link';
 import { useIntl } from 'react-intl';
+import clsx from 'clsx';
 
 type ExpandedState = Record<string, boolean>;
 
@@ -203,7 +204,7 @@ export function ProductRelated({
               className={`${gridClass} text-sm md:grid-cols-related-custom-layout md:text-base`}
               style={{ '--grid-columns': gridColumns } as React.CSSProperties}
             >
-              <div className="col-span-2 grid grid-cols-[64px_1fr] gap-2 md:col-span-1 md:grid-cols-[64x_1fr]">
+              <div className="col-span-full flex grid-cols-[64px_1fr] flex-col gap-2 md:col-span-1 md:grid">
                 <Link href={`/portal/product/${id}`}>
                   {image ? (
                     <img
@@ -215,7 +216,7 @@ export function ProductRelated({
                     <div className="h-16 w-16 rounded-md bg-gray-200" />
                   )}
                 </Link>
-                <div>
+                <div className="flex flex-col gap-2 md:gap-0">
                   <span className="flex justify-between">
                     <span className="font-medium md:hidden">Name</span>
                     {name}
@@ -226,19 +227,26 @@ export function ProductRelated({
                   </span>
                   {variantAttributes && variantAttributes.length > 0 ? (
                     <>
-                      <div>
-                        <div className={expandedItems[id] ? 'flex flex-col' : 'hidden'}>
-                          {variantAttributes.map((attribute: any) => {
-                            return (
-                              <div key={attribute?.name} className="text-sm">
-                                {attribute?.name}: {attribute?.value}
-                              </div>
-                            );
-                          })}
-                        </div>
+                      <div
+                        className={
+                          expandedItems[id] ? 'flex flex-col' : 'flex flex-col gap-2 md:hidden'
+                        }
+                      >
+                        {variantAttributes.map((attribute: any) => {
+                          return (
+                            <div
+                              key={attribute?.name}
+                              className="flex justify-between text-sm md:justify-start"
+                            >
+                              <span className="font-medium md:font-thin">{attribute?.name}</span>
+                              <span className="hidden md:block">:&nbsp;</span>
+                              <span>{attribute?.value}</span>
+                            </div>
+                          );
+                        })}
                       </div>
                       <button
-                        className="flex items-center text-sm text-blue-500"
+                        className="hidden items-center text-sm text-blue-500 md:flex"
                         type="button"
                         onClick={() => toggleItem(id)}
                       >
@@ -260,7 +268,12 @@ export function ProductRelated({
                 </div>
               </div>
               {hasMsrpPrice ? (
-                <span className="flex justify-between">
+                <span
+                  className={clsx(
+                    '',
+                    msrpPrice ? 'flex justify-between' : 'hidden justify-between md:flex'
+                  )}
+                >
                   <span className="font-medium md:hidden">
                     {intl.formatMessage({
                       id: 'pricing.msrp.label',
