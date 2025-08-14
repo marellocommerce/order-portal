@@ -176,6 +176,68 @@
               "label": "Erstellen"
             }
           }
+        },
+        "update": {
+          "label": "Kollektion bearbeiten",
+          "modal": {
+            "title": "Kollektion bearbeiten",
+            "name": {
+              "label": "Name",
+              "placeholder": "Geben Sie einen Namen für Ihre Kollektion ein"
+            },
+            "description": {
+              "label": "Beschreibung",
+              "placeholder": "Geben Sie eine Beschreibung für Ihre Kollektion ein"
+            },
+            "loading": {
+              "label": "Speichern"
+            },
+            "cancel": {
+              "label": "Abbrechen"
+            },
+            "save": {
+              "label": "Speichern"
+            }
+          }
+        },
+        "remove": {
+          "label": "Kollektion entfernen",
+          "modal": {
+            "title": "Kollektion entfernen",
+            "message": "Sind Sie sicher, dass Sie diese Kollektion entfernen möchten?",
+            "loading": {
+              "label": "Entfernen"
+            },
+            "cancel": {
+              "label": "Abbrechen"
+            },
+            "remove": {
+              "label": "Entfernen"
+            }
+          }
+        },
+        "removeProduct": {
+          "label": "Produkt aus Kollektion entfernen",
+          "modal": {
+            "title": "Produkt aus Kollektion entfernen",
+            "description": "Sind Sie sicher, dass Sie dieses Produkt aus der Kollektion entfernen möchten?",
+            "loading": {
+              "label": "Entfernen"
+            },
+            "cancel": {
+              "label": "Abbrechen"
+            },
+            "remove": {
+              "label": "Entfernen"
+            }
+          }
+        },
+        "addProduct": {
+          "modal": {
+            "title": "Zur Kollektion hinzufügen",
+            "loading": "Kollektionen werden geladen...",
+            "noCollections": "Keine Kollektionen gefunden."
+          }
         }
       },
       "items": {
@@ -472,6 +534,9 @@
     "description": "Beschreibung",
     "addToCart": {
       "label": "Hinzufügen"
+    },
+    "addToCollectionButton": {
+      "label": "Bestätigen"
     },
     "addToWishlist": {
       "label": "Zur Wunschliste hinzufügen"

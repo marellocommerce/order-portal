@@ -20,7 +20,7 @@ function DeleteCollectionButton() {
       onClick={(e: React.FormEvent<HTMLButtonElement>) => {
         if (pending) e.preventDefault();
       }}
-      aria-label="Create collection"
+      aria-label="Remove collection"
       aria-disabled={pending}
       className="btn bg-green-600 py-3 text-white hover:bg-green-700"
     >
@@ -28,14 +28,14 @@ function DeleteCollectionButton() {
         <>
           <LoadingDots className="bg-white" />
           {intl.formatMessage({
-            id: 'customer.collections.actions.create.modal.loading.label',
-            defaultMessage: 'Creating'
+            id: 'customer.collections.actions.remove.modal.loading.label',
+            defaultMessage: 'Removing'
           })}
         </>
       ) : (
         intl.formatMessage({
-          id: 'customer.collections.actions.create.modal.create.label',
-          defaultMessage: 'Create'
+          id: 'customer.collections.actions.remove.modal.remove.label',
+          defaultMessage: 'Remove'
         })
       )}
     </button>
@@ -70,8 +70,8 @@ export function DeleteCollection({
       type="button"
       onClick={() => setIsOpen(true)}
       aria-label={intl.formatMessage({
-        id: 'customer.collections.actions.create.label',
-        defaultMessage: 'Add Collection'
+        id: 'customer.collections.actions.remove.label',
+        defaultMessage: 'Remove collection'
       })}
       className={''}
     >
@@ -92,32 +92,20 @@ export function DeleteCollection({
           </Transition.Child>
           <Dialog.Panel className="fixed left-1/2 top-1/2 flex w-full -translate-x-1/2 -translate-y-1/2 flex-col gap-y-4 border-l border-neutral-200 bg-white p-6 text-black backdrop-blur-xl md:w-[500px]">
             <form ref={formRef} action={formAction} className="flex flex-col gap-y-2">
-              <h3 className="font-semibold">
+              <h2 className="text-xl font-semibold">
                 {intl.formatMessage({
-                  id: 'customer.collections.actions.create.modal.title',
-                  defaultMessage: 'Add a new collection'
+                  id: 'customer.collections.actions.remove.modal.title',
+                  defaultMessage: 'Remove collection'
                 })}
-              </h3>
+              </h2>
+              <input type="hidden" name="collectionId" value={collectionId} />
               <div className="grid grid-cols-2 gap-4">
-                <input
-                  className="col-span-full"
-                  type="text"
-                  name="name"
-                  placeholder={intl.formatMessage({
-                    id: 'customer.collections.actions.create.modal.name.placeholder',
-                    defaultMessage: 'Enter a name for your collection'
+                <p className="col-span-full">
+                  {intl.formatMessage({
+                    id: 'customer.collections.actions.remove.modal.message',
+                    defaultMessage: 'Are you sure you want to remove this collection?'
                   })}
-                  required
-                  autoFocus
-                />
-                <textarea
-                  className="col-span-full"
-                  name="description"
-                  placeholder={intl.formatMessage({
-                    id: 'customer.collections.actions.create.modal.description.placeholder',
-                    defaultMessage: 'Enter a description for your collection'
-                  })}
-                />
+                </p>
                 <button
                   type="button"
                   onClick={() => setIsOpen(false)}

@@ -297,7 +297,7 @@ export default function UploadFileForm() {
               >
                 <XIcon className="h-5 w-5" />
               </button>
-              <h2 className="text-2xl">
+              <h2 className="text-xl font-semibold">
                 {intl.formatMessage({
                   id: 'quickOrder.acceptedFileStructure',
                   defaultMessage: 'Accepted file structure'

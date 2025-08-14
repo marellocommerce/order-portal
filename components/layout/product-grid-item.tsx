@@ -11,17 +11,23 @@ import { ProductInventory } from 'components/product/product-inventory';
 import { QuantityStepper } from 'components/product/quantity-stepper';
 import { AddToCart } from 'components/cart/add-to-cart';
 import { useIntl } from 'react-intl';
+import { AddToCollection } from 'components/customer/collections/add-to-collection';
+import { RemoveFromCollection } from 'components/customer/collections/remove-from-collection';
 
 export default function ProductGridItem({
   product,
   currency,
   viewMode,
-  discount
+  discount,
+  collectionId,
+  collectionProductIds
 }: {
   product: Product;
   currency: string;
   viewMode: string;
   discount: number;
+  collectionId?: string;
+  collectionProductIds?: { id: string }[];
 }) {
   const viewModeListClasses =
     'grid grid-cols-[64px_1fr] md:grid-cols-[80px_1fr_240px_160px_140px] lg:grid-cols-[160px_1fr_240px_160px_160px] items-start h-full gap-x-4 lg:gap-x-6 col-span-full';
@@ -224,21 +230,35 @@ export default function ProductGridItem({
             />
           </Suspense>
         </div>
-
-        <Link
+        <div
           className={clsx(
-            'btn btn-secondary w-full',
-            viewMode === 'grid' ? '' : 'col-span-2 md:col-span-1'
+            'gap-2',
+            viewMode === 'grid'
+              ? 'grid grid-cols-[32px_1fr]'
+              : 'col-span-2 grid grid-cols-[32px_1fr] md:col-span-1 md:flex md:flex-col md:items-end md:gap-4'
           )}
-          href={`/portal/product/${id}`}
         >
-          <span>
-            {intl.formatMessage({
-              id: 'product.viewDetails.label',
-              defaultMessage: 'View details'
-            })}
-          </span>
-        </Link>
+          {collectionId ? (
+            <RemoveFromCollection
+              productId={id}
+              collectionId={collectionId}
+              collectionProductIds={collectionProductIds ?? []}
+            />
+          ) : (
+            <AddToCollection productId={id} />
+          )}
+          <Link
+            className={clsx('btn btn-secondary w-full', viewMode === 'grid' ? '' : '')}
+            href={`/portal/product/${id}`}
+          >
+            <span>
+              {intl.formatMessage({
+                id: 'product.viewDetails.label',
+                defaultMessage: 'View details'
+              })}
+            </span>
+          </Link>
+        </div>
       </li>
     </>
   );

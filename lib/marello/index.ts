@@ -1435,6 +1435,7 @@ export async function getCollections() {
   return filteredCategories.map((category: any) => ({
     id: category.id,
     productCount: category?.relationships?.products?.data?.length || 0,
+    products: category.relationships.products?.data || [],
     ...category.attributes
   }));
 }
@@ -1482,6 +1483,44 @@ export async function createCollection(name: string, description: string) {
   };
 }
 
+export async function updateCollection(collectionId: string, name: string, description: string) {
+  const token = await getAuthToken();
+
+  if (!token) {
+    return null;
+  }
+
+  const res = await fetch(`${apiEndpoint}/marellocategories/${collectionId}`, {
+    method: 'PATCH',
+    headers: {
+      'Content-Type': 'application/vnd.api+json',
+      Authorization: `Bearer ${token}`
+    },
+    body: JSON.stringify({
+      data: {
+        type: 'marellocategories',
+        id: collectionId,
+        attributes: {
+          name,
+          description
+        }
+      }
+    })
+  });
+
+  if (!res.ok) {
+    throw new Error('Failed to update the collection. Please try again.');
+  }
+
+  const categoryResponse = await res.json();
+
+  return {
+    id: categoryResponse.data.id,
+    productCount: categoryResponse?.data?.relationships?.products?.data?.length || 0,
+    ...categoryResponse.data.attributes
+  };
+}
+
 export async function removeCollection(collectionId: string) {
   const token = await getAuthToken();
 
@@ -1499,6 +1538,88 @@ export async function removeCollection(collectionId: string) {
 
   if (!res.ok) {
     throw new Error('Failed to delete the collection. Please try again.');
+  }
+
+  return true;
+}
+
+export async function addProductToCollection(
+  collectionId: string,
+  productId: string,
+  collectionProducts: string[] = []
+) {
+  const token = await getAuthToken();
+
+  if (!token) {
+    return null;
+  }
+
+  const res = await fetch(`${apiEndpoint}/marellocategories/${collectionId}`, {
+    method: 'PATCH',
+    headers: {
+      'Content-Type': 'application/vnd.api+json',
+      Authorization: `Bearer ${token}`
+    },
+    body: JSON.stringify({
+      data: {
+        type: 'marellocategories',
+        id: collectionId,
+        relationships: {
+          products: {
+            data: [
+              ...collectionProducts.map((id) => ({
+                type: 'marelloproducts',
+                id
+              }))
+            ]
+          }
+        }
+      }
+    })
+  });
+
+  if (!res.ok) {
+    throw new Error('Failed to add the product to the collection. Please try again.');
+  }
+
+  return true;
+}
+
+export async function removeProductFromCollection(
+  collectionId: string,
+  collectionProducts: string[] = []
+) {
+  const token = await getAuthToken();
+  if (!token) {
+    return null;
+  }
+
+  const res = await fetch(`${apiEndpoint}/marellocategories/${collectionId}`, {
+    method: 'PATCH',
+    headers: {
+      'Content-Type': 'application/vnd.api+json',
+      Authorization: `Bearer ${token}`
+    },
+    body: JSON.stringify({
+      data: {
+        type: 'marellocategories',
+        id: collectionId,
+        relationships: {
+          products: {
+            data: [
+              ...collectionProducts.map((id) => ({
+                type: 'marelloproducts',
+                id
+              }))
+            ]
+          }
+        }
+      }
+    })
+  });
+
+  if (!res.ok) {
+    throw new Error('Failed to remove the product from the collection. Please try again.');
   }
 
   return true;

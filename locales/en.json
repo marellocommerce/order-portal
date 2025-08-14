@@ -176,6 +176,68 @@
               "label": "Create"
             }
           }
+        },
+        "update": {
+          "label": "Edit Collection",
+          "modal": {
+            "title": "Edit collection",
+            "name": {
+              "label": "Name",
+              "placeholder": "Enter a name for your collection"
+            },
+            "description": {
+              "label": "Description",
+              "placeholder": "Enter a description for your collection"
+            },
+            "loading": {
+              "label": "Saving"
+            },
+            "cancel": {
+              "label": "Cancel"
+            },
+            "save": {
+              "label": "Save"
+            }
+          }
+        },
+        "remove": {
+          "label": "Remove Collection",
+          "modal": {
+            "title": "Remove collection",
+            "message": "Are you sure you want to remove this collection?",
+            "loading": {
+              "label": "Removing"
+            },
+            "cancel": {
+              "label": "Cancel"
+            },
+            "remove": {
+              "label": "Remove"
+            }
+          }
+        },
+        "removeProduct": {
+          "label": "Remove Product from Collection",
+          "modal": {
+            "title": "Remove product from collection",
+            "description": "Are you sure you want to remove this product from the collection?",
+            "loading": {
+              "label": "Removing"
+            },
+            "cancel": {
+              "label": "Cancel"
+            },
+            "remove": {
+              "label": "Remove"
+            }
+          }
+        },
+        "addProduct": {
+          "modal": {
+            "title": "Add to collection",
+            "loading": "Loading collections...",
+            "noCollections": "No collections found."
+          }
         }
       },
       "items": {
@@ -473,6 +535,9 @@
     "addToCart": {
       "label": "Add to Cart"
     },
+    "addToCollectionButton": {
+      "label": "Confirm"
+    },
     "addToWishlist": {
       "label": "Add to Wishlist"
     },
@@ -499,6 +564,9 @@
     },
     "specifications": {
       "title": "Specifications"
+    },
+    "specifications_assets": {
+      "title": "Specifications & Assets"
     },
     "toolbar": {
       "productCount": "Showing <b>{count}</b> out of <b>{total}</b> products"

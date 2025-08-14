@@ -8,13 +8,21 @@ export default function ProductGridItems({
   products,
   currency,
   viewMode,
-  discount
+  discount,
+  collectionId
 }: {
   products: Product[];
   currency: string;
   viewMode: string;
   discount: number;
+  collectionId?: string;
 }) {
+  const collectionProductIds = collectionId
+    ? products.map((product) => {
+        return { id: product.id };
+      })
+    : [];
+
   return (
     <>
       {products.map((product) => (
@@ -23,6 +31,8 @@ export default function ProductGridItems({
           currency={currency}
           discount={discount}
           viewMode={viewMode}
+          collectionId={collectionId}
+          collectionProductIds={collectionProductIds}
           key={product.id}
         />
       ))}

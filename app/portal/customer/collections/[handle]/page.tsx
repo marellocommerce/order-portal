@@ -171,6 +171,7 @@ export default async function Collections(props: {
             discount={discountPercentage}
             columns={4}
             totalCount={totalCount}
+            collectionId={params.handle}
           />
           {totalPages > 1 ? (
             <Pagination

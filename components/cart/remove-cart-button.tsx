@@ -97,12 +97,12 @@ export function RemoveCartButton({
           </Transition.Child>
           <Dialog.Panel className="fixed left-1/2 top-1/2 flex w-full -translate-x-1/2 -translate-y-1/2 flex-col gap-y-4 border-l border-neutral-200 bg-white p-6 text-black backdrop-blur-xl md:w-[500px]">
             <form action={actionWithCartId} className="flex w-full flex-col gap-y-4">
-              <span className="font-semibold">
+              <h2 className="text-xl font-semibold">
                 {intl.formatMessage({
                   id: 'shoppingList.actions.remove.modal.title',
                   defaultMessage: 'Delete Shopping List'
                 })}
-              </span>
+              </h2>
               {intl.formatMessage({
                 id: 'shoppingList.actions.remove.modal.message',
                 defaultMessage: 'Are you sure you want to delete this shopping list?'

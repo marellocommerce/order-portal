@@ -176,6 +176,68 @@
               "label": "Crear"
             }
           }
+        },
+        "update": {
+          "label": "Editar colección",
+          "modal": {
+            "title": "Editar colección",
+            "name": {
+              "label": "Nombre",
+              "placeholder": "Introduce un nombre para tu colección"
+            },
+            "description": {
+              "label": "Descripción",
+              "placeholder": "Introduce una descripción para tu colección"
+            },
+            "loading": {
+              "label": "Guardando"
+            },
+            "cancel": {
+              "label": "Cancelar"
+            },
+            "save": {
+              "label": "Guardar"
+            }
+          }
+        },
+        "remove": {
+          "label": "Eliminar colección",
+          "modal": {
+            "title": "Eliminar colección",
+            "message": "¿Estás seguro de que deseas eliminar esta colección?",
+            "loading": {
+              "label": "Eliminando"
+            },
+            "cancel": {
+              "label": "Cancelar"
+            },
+            "remove": {
+              "label": "Eliminar"
+            }
+          }
+        },
+        "removeProduct": {
+          "label": "Eliminar producto de la colección",
+          "modal": {
+            "title": "Eliminar producto de la colección",
+            "message": "¿Estás seguro de que deseas eliminar este producto de la colección?",
+            "loading": {
+              "label": "Eliminando"
+            },
+            "cancel": {
+              "label": "Cancelar"
+            },
+            "remove": {
+              "label": "Eliminar"
+            }
+          }
+        },
+        "addProduct": {
+          "modal": {
+            "title": "Añadir a la colección",
+            "loading": "Cargando colecciones...",
+            "noCollections": "No se encontraron colecciones."
+          }
         }
       },
       "items": {
@@ -472,6 +534,9 @@
     "description": "Descripción",
     "addToCart": {
       "label": "Agregar"
+    },
+    "addToCollectionButton": {
+      "label": "Confirmar"
     },
     "addToWishlist": {
       "label": "Añadir a la lista de deseos"

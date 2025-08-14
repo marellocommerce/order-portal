@@ -91,13 +91,13 @@ export function CreateCart({
             <div className="fixed inset-0 bg-black/30" aria-hidden="true" />
           </Transition.Child>
           <Dialog.Panel className="fixed left-1/2 top-1/2 flex w-full -translate-x-1/2 -translate-y-1/2 flex-col gap-y-4 border-l border-neutral-200 bg-white p-6 text-black backdrop-blur-xl md:w-[500px]">
-            <form ref={formRef} action={formAction} className="flex flex-col gap-y-2">
-              <h3 className="font-semibold">
+            <form ref={formRef} action={formAction} className="flex flex-col gap-y-4">
+              <h2 className="text-xl font-semibold">
                 {intl.formatMessage({
                   id: 'shoppingList.actions.create.modal.title',
                   defaultMessage: 'Create a new shopping list'
                 })}
-              </h3>
+              </h2>
               <div className="grid grid-cols-2 gap-4">
                 <input
                   className="col-span-full"

@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { CreateCollection } from 'components/customer/collections/create-collection';
 import { DeleteCollection } from 'components/customer/collections/delete-collection';
+import { UpdateCollection } from 'components/customer/collections/update-collection';
 import { useIntl } from 'react-intl';
 
 export default function ClientComponent({ initialCollections }: { initialCollections: any[] }) {
@@ -14,6 +15,14 @@ export default function ClientComponent({ initialCollections }: { initialCollect
 
   const removeCollection = (collectionId: string) => {
     setCollections((prev) => prev.filter((collection) => collection.id !== collectionId));
+  };
+
+  const updateCollection = (updatedCollection: any) => {
+    setCollections((prev) =>
+      prev.map((collection) =>
+        collection.id === updatedCollection.id ? updatedCollection : collection
+      )
+    );
   };
 
   return (
@@ -29,19 +38,19 @@ export default function ClientComponent({ initialCollections }: { initialCollect
       </div>
       {collections.length > 0 ? (
         <div className="grid grid-cols-1 gap-4">
-          <div className="hidden w-full grid-cols-[1fr_2fr_0.75fr_1fr_1fr_80px_120px] gap-x-8 gap-y-2 pb-2 text-left font-medium md:grid">
+          <div className="hidden w-full grid-cols-[2fr_0.75fr_1fr_1fr_80px_120px] gap-x-8 gap-y-2 text-left font-medium md:grid">
             <div>
               {intl.formatMessage({
                 id: 'customer.collections.items.name',
                 defaultMessage: 'Name'
               })}
             </div>
-            <div>
+            {/* <div>
               {intl.formatMessage({
                 id: 'customer.collections.items.description',
                 defaultMessage: 'Description'
               })}
-            </div>
+            </div> */}
             <div>
               {intl.formatMessage({
                 id: 'customer.collections.items.products',
@@ -81,12 +90,12 @@ export default function ClientComponent({ initialCollections }: { initialCollect
             {collections.map((collection: any) => (
               <div
                 key={collection.id}
-                className="grid grid-cols-[1fr_2fr_0.75fr_1fr_1fr_80px_120px] gap-x-8"
+                className="grid grid-cols-[2fr_0.75fr_1fr_1fr_80px_120px] items-center gap-x-8"
               >
-                <div>{collection.name}</div>
-                <div className="truncate">
+                <div className="truncate text-ellipsis">{collection.name}</div>
+                {/* <div className="truncate">
                   {collection.description ? collection.description : '-'}
-                </div>
+                </div> */}
                 <div>{collection.productCount}</div>
                 <div>
                   {new Date(collection.createdAt).toLocaleDateString('en-US', {
@@ -102,7 +111,8 @@ export default function ClientComponent({ initialCollections }: { initialCollect
                     year: 'numeric'
                   })}
                 </div>
-                <div>
+                <div className="flex items-center gap-x-2">
+                  <UpdateCollection collection={collection} onSuccess={updateCollection} />
                   <DeleteCollection collectionId={collection.id} onSuccess={removeCollection} />
                 </div>
                 <div>

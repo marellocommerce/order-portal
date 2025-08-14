@@ -176,6 +176,68 @@
               "label": "Creëren"
             }
           }
+        },
+        "update": {
+          "label": "Bewerk collectie",
+          "modal": {
+            "title": "Collectie bewerken",
+            "name": {
+              "label": "Naam",
+              "placeholder": "Voer een naam in voor je collectie"
+            },
+            "description": {
+              "label": "Beschrijving",
+              "placeholder": "Voer een beschrijving in voor je collectie"
+            },
+            "loading": {
+              "label": "Bezig met opslaan"
+            },
+            "cancel": {
+              "label": "Annuleren"
+            },
+            "save": {
+              "label": "Opslaan"
+            }
+          }
+        },
+        "remove": {
+          "label": "Verwijder collectie",
+          "modal": {
+            "title": "Collectie verwijderen",
+            "message": "Weet je zeker dat je deze collectie wilt verwijderen?",
+            "loading": {
+              "label": "Bezig met verwijderen"
+            },
+            "cancel": {
+              "label": "Annuleren"
+            },
+            "remove": {
+              "label": "Verwijderen"
+            }
+          }
+        },
+        "removeProduct": {
+          "label": "Verwijder product uit collectie",
+          "modal": {
+            "title": "Product uit collectie verwijderen",
+            "description": "Weet je zeker dat je dit product uit de collectie wilt verwijderen?",
+            "loading": {
+              "label": "Bezig met verwijderen"
+            },
+            "cancel": {
+              "label": "Annuleren"
+            },
+            "remove": {
+              "label": "Verwijderen"
+            }
+          }
+        },
+        "addProduct": {
+          "modal": {
+            "title": "Voeg toe aan collectie",
+            "loading": "Collecties laden...",
+            "noCollections": "Geen collecties gevonden."
+          }
         }
       },
       "items": {
@@ -472,6 +534,9 @@
     "description": "Beschrijving",
     "addToCart": {
       "label": "Voeg toe"
+    },
+    "addToCollectionButton": {
+      "label": "Bevestig"
     },
     "addToWishlist": {
       "label": "Add to Wishlist"

@@ -14,7 +14,8 @@ export default function ProductGrid({
   discount,
   totalCount,
   columns,
-  defaultViewMode = 'grid'
+  defaultViewMode = 'grid',
+  collectionId = ''
 }: {
   products: Product[];
   currency: string;
@@ -23,6 +24,7 @@ export default function ProductGrid({
   totalCount?: number;
   columns?: number;
   defaultViewMode?: string;
+  collectionId?: string;
 }) {
   const [viewMode, setViewMode] = useState(defaultViewMode);
 
@@ -47,6 +49,7 @@ export default function ProductGrid({
           currency={currency}
           viewMode={viewMode}
           discount={discount}
+          collectionId={collectionId}
         />
       </Grid>
     </>

@@ -75,7 +75,7 @@ export function EditCartButton({
         setIsOpen(true);
       }}
       aria-label={intl.formatMessage({
-        id: 'shoppingList.actions.edit.modal.label',
+        id: 'shoppingList.actions.edit.modal.title',
         defaultMessage: 'Edit Shopping List'
       })}
       className={'ease flex h-5 w-5 items-center justify-center transition-all duration-200'}
@@ -96,12 +96,12 @@ export function EditCartButton({
           </Transition.Child>
           <Dialog.Panel className="fixed left-1/2 top-1/2 flex w-full -translate-x-1/2 -translate-y-1/2 flex-col gap-y-4 border-l border-neutral-200 bg-white p-6 text-black backdrop-blur-xl md:w-[500px]">
             <form action={formAction} className="flex w-full flex-col gap-y-4">
-              <span className="font-semibold">
+              <h2 className="text-xl font-semibold">
                 {intl.formatMessage({
                   id: 'shoppingList.actions.edit.modal.title',
                   defaultMessage: 'Edit shopping list'
                 })}
-              </span>
+              </h2>
               <div className="grid w-full grid-cols-2 gap-4">
                 <input type="hidden" name="cart-id" value={cart.id} />
                 <input type="hidden" name="cart-label" value={cart.label} />

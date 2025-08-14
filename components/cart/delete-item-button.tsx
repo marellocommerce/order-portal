@@ -84,6 +84,7 @@ export function DeleteItemButton({
               onSubmit={handleSubmit}
               className="flex w-full flex-col gap-y-4"
             >
+              <h2 className="text-xl font-semibold">Delete Item</h2>
               Are you sure you want to remove this item from your shopping list?
               <div className="grid w-full grid-cols-2 gap-x-4">
                 <button
