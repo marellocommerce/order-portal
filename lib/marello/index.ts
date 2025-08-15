@@ -1851,28 +1851,7 @@ export async function createTicket({
       }
     }
   };
-  console.log(
-    JSON.stringify({
-      data: {
-        type: 'marellotickets',
-        attributes: {
-          ...customerData
-        },
-        relationships: {
-          ...ticketCategoryData,
-          ...ticketStatusData,
-          ...ticketPriorityData,
-          ...ticketSourceData,
-          organization: {
-            data: {
-              type: 'organizations',
-              id: organization
-            }
-          }
-        }
-      }
-    })
-  );
+
   const res = await fetch(`${apiEndpoint}/marellotickets`, {
     method: 'POST',
     headers: {

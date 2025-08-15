@@ -388,6 +388,15 @@
       },
       "status": {
         "label": "Estado"
+      },
+      "createTicket": {
+        "button": {
+          "label": "Crear ticket"
+        },
+        "modal": {
+          "title": "Ticket de pedido",
+          "description": "Por favor, completa el formulario a continuación para crear un ticket para tu pedido. Nos pondremos en contacto contigo lo antes posible."
+        }
       }
     },
     "orderedProducts": {
@@ -486,6 +495,10 @@
     "sales_representative": {
       "title": "Contacto"
     }
+  },
+  "mobileMenu": {
+    "back": "Volver",
+    "parentCategoryLink": "Todos los {categoryName}"
   },
   "pricing": {
     "perUnit": {

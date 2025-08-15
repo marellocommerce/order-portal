@@ -1,10 +1,11 @@
 import { notFound } from 'next/navigation';
-import { getOrderDetails, getLocale } from 'lib/marello';
+import { getOrderDetails, getLocale, getCustomerData } from 'lib/marello';
 import Link from 'next/link';
 import Price from 'components/price';
 import { ChevronLeftIcon } from 'lucide-react';
 import { getServerIntl } from 'utils/getServerIntl';
 import type { Metadata } from 'next';
+import CreateTicket from 'components/customer/orders/create-ticket';
 
 export async function generateMetadata(props: {
   params: Promise<{ handle: string }>;
@@ -30,6 +31,8 @@ export async function generateMetadata(props: {
 export default async function OrderDetails(props: { params: Promise<{ handle: string }> }) {
   const params = await props.params;
   const orderDetails = await getOrderDetails(params.handle);
+  const customerDataString = await getCustomerData();
+  const customerData = customerDataString ? JSON.parse(customerDataString) : null;
 
   if (!orderDetails) return notFound();
 
@@ -53,12 +56,15 @@ export default async function OrderDetails(props: { params: Promise<{ handle: st
           })}
         </Link>
       </div>
-      <h1 className="mb-4 border-b border-slate-700 pb-4 text-2xl uppercase md:mb-8 md:text-3xl">
-        {intl.formatMessage(
-          { id: 'customer.order.title', defaultMessage: 'Order #{orderNumber}' },
-          { orderNumber }
-        )}
-      </h1>
+      <div className="mb-4 flex flex-wrap justify-between gap-x-6 gap-y-4 border-b border-slate-700 pb-4 md:mb-8 ">
+        <h1 className="text-2xl uppercase md:text-3xl">
+          {intl.formatMessage(
+            { id: 'customer.order.title', defaultMessage: 'Order #{orderNumber}' },
+            { orderNumber }
+          )}
+        </h1>
+        <CreateTicket orderNumber={orderNumber} customerData={customerData} />
+      </div>
       <div className="grid gap-x-4 border-b border-slate-700 pb-4 md:px-4 md:pb-8 lg:grid-cols-2">
         <div>
           <h2 className="mb-6 text-xl uppercase md:text-2xl">

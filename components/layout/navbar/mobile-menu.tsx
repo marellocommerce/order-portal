@@ -9,6 +9,7 @@ import { MenuIcon, XIcon, ChevronRightIcon, ChevronLeftIcon } from 'lucide-react
 // import { Menu } from 'lib/marello/types';
 import Search, { SearchSkeleton } from './search';
 import { Menu, MenuItem } from 'lib/marello/types';
+import { useIntl } from 'react-intl';
 
 export default function MobileMenu({ menu }: { menu: Menu }) {
   const pathname = usePathname();
@@ -17,6 +18,7 @@ export default function MobileMenu({ menu }: { menu: Menu }) {
   const openMobileMenu = () => setIsOpen(true);
   const closeMobileMenu = () => setIsOpen(false);
   const [menuStack, setMenuStack] = useState<MenuItem[][]>([menu.items]);
+  const intl = useIntl();
 
   useEffect(() => {
     const handleResize = () => {
@@ -42,7 +44,11 @@ export default function MobileMenu({ menu }: { menu: Menu }) {
     }
   };
 
+  const parentMenu = menuStack[menuStack.length - 2];
   const currentMenu = menuStack[menuStack.length - 1] ?? [];
+  const parentMenuCategory = parentMenu?.find(
+    (menu) => menu.key === currentMenu[0]?.parent
+  )?.category;
 
   return (
     <>
@@ -76,14 +82,18 @@ export default function MobileMenu({ menu }: { menu: Menu }) {
             leaveTo="translate-x-[-100%]"
           >
             <Dialog.Panel className="fixed bottom-0 left-0 right-0 top-0 flex h-full w-full flex-col bg-white pb-6">
-              <div className="p-4">
+              <div className="h-full p-4">
                 <div className="flex">
                   {menuStack.length > 1 && (
                     <button
                       onClick={goBack}
                       className="flex items-center gap-x-2 text-left text-black hover:text-neutral-500"
                     >
-                      <ChevronLeftIcon className="h-6 w-6" /> Back
+                      <ChevronLeftIcon className="h-6 w-6" />
+                      {intl.formatMessage({
+                        id: 'mobileMenu.back',
+                        defaultMessage: 'Back'
+                      })}
                     </button>
                   )}
                   <button
@@ -95,32 +105,53 @@ export default function MobileMenu({ menu }: { menu: Menu }) {
                   </button>
                 </div>
 
-                <ul className="flex w-full flex-col">
+                <ul className="flex h-full w-full flex-col overflow-y-auto">
+                  {parentMenuCategory && (
+                    <li className="my-2">
+                      <Link
+                        href={`/portal/catalog/${parentMenuCategory}`}
+                        className="font-medium text-blue-500 hover:text-blue-600"
+                        onClick={closeMobileMenu}
+                      >
+                        {intl.formatMessage(
+                          {
+                            id: 'mobileMenu.parentCategoryLink',
+                            defaultMessage: 'All {categoryName}'
+                          },
+                          {
+                            categoryName:
+                              parentMenu?.find((item) => item.category === parentMenuCategory)
+                                ?.title || ''
+                          }
+                        )}
+                      </Link>
+                    </li>
+                  )}
                   {currentMenu && currentMenu.length > 0
                     ? currentMenu.map((item) => (
                         <li
                           key={`${item.key}-${item.id}`}
-                          className="flex items-center justify-between py-2 text-xl text-black transition-colors hover:text-neutral-500"
+                          className="flex items-center justify-between text-lg text-black transition-colors hover:text-neutral-500"
                         >
-                          {item.category ? (
+                          {item.children && item.children.length > 0 ? (
+                            <button
+                              className="flex w-full items-center justify-between text-black transition-colors"
+                              onClick={() => goToChildren(item.children!)}
+                            >
+                              {item.title}
+                              <ChevronRightIcon className="h-10 w-10 p-2" />
+                            </button>
+                          ) : item.category ? (
                             <Link
-                              className="w-full"
+                              className="w-full py-1.5"
                               href={`/portal/catalog/${item.category}`}
                               onClick={closeMobileMenu}
                             >
                               {item.title}
                             </Link>
                           ) : (
-                            <span className="w-full cursor-pointer">{item.title}</span>
+                            <span className="w-full cursor-pointer py-1.5">{item.title}</span>
                           )}
-                          {item.children && item.children.length > 0 ? (
-                            <button
-                              className="flex h-10 w-10 items-center justify-center text-black transition-colors"
-                              onClick={() => goToChildren(item.children!)}
-                            >
-                              <ChevronRightIcon className="h-6 w-6" />
-                            </button>
-                          ) : null}
                         </li>
                       ))
                     : null}

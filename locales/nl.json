@@ -388,6 +388,15 @@
       },
       "status": {
         "label": "Status"
+      },
+      "createTicket": {
+        "button": {
+          "label": "Maak Ticket Aan"
+        },
+        "modal": {
+          "title": "Bestelling ticket",
+          "description": "Vul het onderstaande formulier in om een ticket aan te maken voor deze bestelling. We nemen zo snel mogelijk contact met je op."
+        }
       }
     },
     "orderedProducts": {
@@ -486,6 +495,10 @@
     "sales_representative": {
       "title": "Contact"
     }
+  },
+  "mobileMenu": {
+    "back": "Terug",
+    "parentCategoryLink": "Alle {categoryName}"
   },
   "pricing": {
     "perUnit": {
