@@ -12,6 +12,7 @@ import { ProductInventory } from './product-inventory';
 import Link from 'next/link';
 import { useIntl } from 'react-intl';
 import clsx from 'clsx';
+import { AddToCollection } from 'components/customer/collections/add-to-collection';
 
 type ExpandedState = Record<string, boolean>;
 
@@ -57,7 +58,7 @@ export function ProductRelated({
     gridColumns++;
   }
 
-  const gridClass = `grid items-start gap-2 md:gap-6`;
+  const gridClass = `grid items-start gap-1 md:gap-6`;
 
   const [productsToAdd, setProductsToAdd] = useState<ProductToAdd[]>([]);
   const [expandedItems, setExpandedItems] = useState<ExpandedState>({});
@@ -101,14 +102,14 @@ export function ProductRelated({
   };
 
   return (
-    <div id="related" className="col-span-full scroll-mt-24 border-b border-slate-500  pb-8">
-      <h2 className="mb-4 text-3xl uppercase md:mb-8">
+    <div id="related" className="col-span-full scroll-mt-24 border-b border-slate-500 md:pb-8">
+      <h2 className="mb-4 text-xl uppercase md:mb-8 md:text-3xl">
         {intl.formatMessage({
           id: 'product.related.title',
           defaultMessage: 'Related'
         })}
       </h2>
-      <div className="flex flex-col gap-4">
+      <div className="flex flex-col md:gap-4">
         <div
           className={`hidden grid-cols-related-custom-layout items-center font-medium md:grid md:gap-6`}
           style={{ '--grid-columns': gridColumns } as React.CSSProperties}
@@ -201,10 +202,10 @@ export function ProductRelated({
           return (
             <div
               key={id}
-              className={`${gridClass} text-sm md:grid-cols-related-custom-layout md:text-base`}
+              className={`${gridClass} border-t border-slate-500 py-4 text-sm md:grid-cols-related-custom-layout md:border-none md:py-0 md:text-base`}
               style={{ '--grid-columns': gridColumns } as React.CSSProperties}
             >
-              <div className="col-span-full flex grid-cols-[64px_1fr] flex-col gap-2 md:col-span-1 md:grid">
+              <div className="col-span-full grid grid-cols-[64px_1fr] gap-2 md:col-span-1">
                 <Link href={`/portal/product/${id}`}>
                   {image ? (
                     <img
@@ -216,20 +217,14 @@ export function ProductRelated({
                     <div className="h-16 w-16 rounded-md bg-gray-200" />
                   )}
                 </Link>
-                <div className="flex flex-col gap-2 md:gap-0">
-                  <span className="flex justify-between">
-                    <span className="font-medium md:hidden">Name</span>
-                    {name}
-                  </span>
-                  <span className="flex justify-between text-sm">
-                    <span className="font-medium md:hidden">SKU</span>
-                    {id}
-                  </span>
+                <div className="flex flex-col gap-1 md:gap-0">
+                  <span className="flex justify-between font-bold md:font-thin">{name}</span>
+                  <span className="flex justify-between text-sm">{id}</span>
                   {variantAttributes && variantAttributes.length > 0 ? (
                     <>
                       <div
                         className={
-                          expandedItems[id] ? 'flex flex-col' : 'flex flex-col gap-2 md:hidden'
+                          expandedItems[id] ? 'flex flex-col' : 'flex flex-col gap-1 md:hidden'
                         }
                       >
                         {variantAttributes.map((attribute: any) => {
@@ -271,7 +266,9 @@ export function ProductRelated({
                 <span
                   className={clsx(
                     '',
-                    msrpPrice ? 'flex justify-between' : 'hidden justify-between md:flex'
+                    msrpPrice
+                      ? 'flex justify-between pl-[72px] md:pl-0'
+                      : 'hidden justify-between md:flex'
                   )}
                 >
                   <span className="font-medium md:hidden">
@@ -283,7 +280,7 @@ export function ProductRelated({
                   {msrpPrice ? <Price amount={msrpPrice} currencyCode={currency} /> : null}
                 </span>
               ) : null}
-              <div className="flex justify-between">
+              <div className="flex justify-between pl-[72px] md:pl-0">
                 <span className="font-medium md:hidden">
                   {intl.formatMessage({
                     id: 'product.inventory.estimatedShipping.label',
@@ -293,7 +290,7 @@ export function ProductRelated({
                 <ProductInventory inventoryData={inventoryData} />
               </div>
               {productUnit ? (
-                <span className="flex justify-between">
+                <span className="flex justify-between pl-[72px] md:pl-0">
                   <span className="font-medium md:hidden">
                     {intl.formatMessage({
                       id: 'product.unit.label',
@@ -304,7 +301,7 @@ export function ProductRelated({
                 </span>
               ) : null}
               {hasDefaultPrice ? (
-                <span className="flex justify-between font-medium">
+                <span className="flex justify-between pl-[72px] font-medium md:pl-0">
                   <span className="md:hidden">
                     {intl.formatMessage({
                       id: 'pricing.netPrice.label',
@@ -314,25 +311,40 @@ export function ProductRelated({
                   {price ? <Price amount={priceWithDiscount} currencyCode={currency} /> : null}
                 </span>
               ) : null}
-              <QuantityStepper
-                handleChange={handleQuantityChange}
-                id={id}
-                value={quantity}
-                availableForSale={isProductSalable}
-              />
-              {id !== parentId ? (
-                <Link href={`/portal/product/${id}`} className="btn btn-secondary">
-                  {intl.formatMessage({
-                    id: 'product.view.label',
-                    defaultMessage: 'View'
-                  })}
-                </Link>
-              ) : null}
+              <div className="my-1 grid grid-cols-[1fr_64px] gap-2 pl-[72px] md:my-0 md:grid-cols-1 md:pl-0">
+                <QuantityStepper
+                  handleChange={handleQuantityChange}
+                  id={id}
+                  value={quantity}
+                  availableForSale={isProductSalable}
+                />
+                <div className="md:hidden">
+                  <AddToCart
+                    availableForSale={true}
+                    productsToAdd={productsToAdd.filter(
+                      (product: ProductToAdd) => product.id === id
+                    )}
+                    short={true}
+                    afterSubmit={resetQuantities}
+                  />
+                </div>
+              </div>
+              <div className="grid grid-cols-[32px_1fr] gap-2 pl-[72px] md:pl-0">
+                <AddToCollection productId={id} />
+                {id !== parentId ? (
+                  <Link href={`/portal/product/${id}`} className="btn btn-secondary">
+                    {intl.formatMessage({
+                      id: 'product.view.label',
+                      defaultMessage: 'View'
+                    })}
+                  </Link>
+                ) : null}
+              </div>
             </div>
           );
         })}
       </div>
-      <div className="mt-4 grid-cols-[1fr_156px] justify-end pt-4 md:grid md:pr-[136px]">
+      <div className="mt-4 hidden grid-cols-[1fr_156px] justify-end pt-4 md:grid md:pr-[136px]">
         <span></span>
         <AddToCart
           availableForSale={true}

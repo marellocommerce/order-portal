@@ -92,18 +92,18 @@ export default async function ProductPage(props: { params: Promise<{ handle: str
             hasUpsell={upsellProducts && upsellProducts.length > 0 ? true : false}
             hasVariants={variants && variants.length > 0 ? true : false}
           />
-          {relatedProducts && relatedProducts.length > 0 && (
-            <ProductRelated
-              parentId={params.handle}
-              products={relatedProducts}
-              currency={currency}
-              discount={discountPercentage}
-            />
-          )}
           {variants && variants.length > 0 && (
             <ProductVariants
               parentId={params.handle}
               variants={variants}
+              currency={currency}
+              discount={discountPercentage}
+            />
+          )}
+          {relatedProducts && relatedProducts.length > 0 && (
+            <ProductRelated
+              parentId={params.handle}
+              products={relatedProducts}
               currency={currency}
               discount={discountPercentage}
             />

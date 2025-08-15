@@ -97,7 +97,7 @@ export function ProductVariants({
 
   return (
     <div id="variants" className="col-span-full scroll-mt-24 border-b border-slate-500  pb-8">
-      <h2 className="mb-4 text-3xl uppercase md:mb-8">
+      <h2 className="mb-4 text-xl uppercase md:mb-8 md:text-3xl">
         {intl.formatMessage({
           id: 'product.variants.title',
           defaultMessage: 'Variants'
