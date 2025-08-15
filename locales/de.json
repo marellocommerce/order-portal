@@ -640,7 +640,18 @@
     },
     "register": {
       "text": "Haben Sie kein Konto?",
-      "button": "Registrieren"
+      "button": "Registrieren",
+      "modal": {
+        "title": "Neues Kundenanfrage",
+        "description": "Um die Bedürfnisse Ihres Unternehmens besser zu verstehen und zu bestimmen, wie wir Ihr Geschäft unterstützen können, geben Sie bitte einen kurzen Überblick über Ihre Organisation."
+      }
+    },
+    "forgotPassword": {
+      "modal": {
+        "title": "Passwort vergessen",
+        "description": "Bitte geben Sie Ihre E-Mail-Adresse unten ein, und wir senden Ihnen einen Link zum Zurücksetzen Ihres Passworts.",
+        "submit": "Link zum Zurücksetzen senden"
+      }
     },
     "form": {
       "username": {
@@ -655,8 +666,13 @@
     },
     "forgotDetails": "Haben Sie Ihren Benutzernamen oder Ihr Passwort vergessen? Klicken Sie <link>hier</link>."
   },
+  "company": {
+    "label": "Unternehmen",
+    "placeholder": "Geben Sie Ihren Firmennamen ein"
+  },
   "details": {
-    "title": "Ihre Details"
+    "title": "Ihre Details",
+    "label": "Details"
   },
   "name": {
     "label": "Name",

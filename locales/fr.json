@@ -640,7 +640,18 @@
     },
     "register": {
       "text": "Vous n'avez pas de compte ?",
-      "button": "S'inscrire"
+      "button": "S'inscrire",
+      "modal": {
+        "title": "Demande de nouveau client",
+        "description": "Pour mieux comprendre les besoins de votre entreprise et déterminer comment nous pouvons soutenir votre activité, veuillez fournir un bref aperçu de votre organisation."
+      }
+    },
+    "forgotPassword": {
+      "modal": {
+        "title": "Mot de passe oublié",
+        "description": "Veuillez entrer votre adresse email ci-dessous, et nous vous enverrons un lien pour réinitialiser votre mot de passe.",
+        "submit": "Envoyer le lien de réinitialisation"
+      }
     },
     "form": {
       "username": {
@@ -655,8 +666,13 @@
     },
     "forgotDetails": "Vous avez oublié votre nom d'utilisateur ou votre mot de passe ? Cliquez <link>ici</link>."
   },
+  "company": {
+    "label": "Entreprise",
+    "placeholder": "Entrez le nom de votre entreprise"
+  },
   "details": {
-    "title": "Vos détails"
+    "title": "Vos détails",
+    "label": "Détails"
   },
   "name": {
     "label": "Nom",

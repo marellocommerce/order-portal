@@ -640,7 +640,18 @@
     },
     "register": {
       "text": "Heb je nog geen account?",
-      "button": "Registreren"
+      "button": "Registreren",
+      "modal": {
+        "title": "Nieuw klantverzoek",
+        "description": "Om de behoeften van jouw bedrijf beter te begrijpen en te bepalen hoe we jouw bedrijf kunnen ondersteunen, vragen we je om een kort overzicht van jouw organisatie te geven."
+      }
+    },
+    "forgotPassword": {
+      "modal": {
+        "title": "Wachtwoord vergeten",
+        "description": "Voer hieronder je e-mailadres in, en we sturen je een link om je wachtwoord te resetten.",
+        "submit": "Stuur resetlink"
+      }
     },
     "form": {
       "username": {
@@ -655,8 +666,13 @@
     },
     "forgotDetails": "Gebruikersnaam of wachtwoord vergeten? Klik <link>hier</link>."
   },
+  "company": {
+    "label": "Bedrijf",
+    "placeholder": "Voer uw bedrijfsnaam in"
+  },
   "details": {
-    "title": "Uw gegevens"
+    "title": "Uw gegevens",
+    "label": "Details"
   },
   "name": {
     "label": "Naam",

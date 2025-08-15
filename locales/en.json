@@ -640,7 +640,18 @@
     },
     "register": {
       "text": "Don't have an account?",
-      "button": "Register"
+      "button": "Register",
+      "modal": {
+        "title": "New Customer Request",
+        "description": "To better understand your company’s needs and determine how we can support your business, please provide a brief overview of your organization."
+      }
+    },
+    "forgotPassword": {
+      "modal": {
+        "title": "Forgot Password",
+        "description": "Please enter your email address below, and we will send you a link to reset your password.",
+        "submit": "Send Reset Link"
+      }
     },
     "form": {
       "username": {
@@ -655,8 +666,13 @@
     },
     "forgotDetails": "Forgot your username or password? Click <link>here</link>."
   },
+  "company": {
+    "label": "Company",
+    "placeholder": "Enter your company name"
+  },
   "details": {
-    "title": "Your details"
+    "title": "Your details",
+    "label": "Details"
   },
   "name": {
     "label": "Name",

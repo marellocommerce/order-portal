@@ -5,14 +5,18 @@ import { FormEvent, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { authorizeUser, getCart } from 'lib/marello';
 import toast from 'react-hot-toast';
+import LoadingDots from 'components/loading-dots';
+import clsx from 'clsx';
 
 export default function LoginForm() {
   const router = useRouter();
   const [loginNotFound, setLoginNotFound] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const intl = useIntl();
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    setIsLoading(true);
 
     const formData = new FormData(event.currentTarget);
     const email = formData.get('email');
@@ -27,6 +31,7 @@ export default function LoginForm() {
       } else {
         toast.error('Something went wrong, please try again');
       }
+      setIsLoading(false);
       return;
     }
     setLoginNotFound(false);
@@ -38,68 +43,57 @@ export default function LoginForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex w-full flex-col">
-      <div className="flex flex-col gap-y-2">
-        <div className="grid grid-cols-[1fr_2fr] items-center gap-x-6 text-sm">
-          <label className="text-end font-semibold" htmlFor="email">
-            {intl.formatMessage({
-              id: 'login.form.username.label',
-              defaultMessage: 'Username'
-            })}
-          </label>
-          <input
-            className={loginNotFound ? 'input-error' : ''}
-            type="email"
-            name="email"
-            placeholder={intl.formatMessage({
-              id: 'login.form.username.placeholder',
-              defaultMessage: 'Username'
-            })}
-            required
-          />
+    <>
+      <form onSubmit={handleSubmit} className="flex w-full flex-col">
+        <div className="flex flex-col gap-y-2">
+          <div className="grid grid-cols-[142px_290px] items-center justify-end gap-x-6 text-sm">
+            <label className="text-end font-semibold" htmlFor="email">
+              {intl.formatMessage({
+                id: 'login.form.username.label',
+                defaultMessage: 'Username'
+              })}
+            </label>
+            <input
+              className={clsx('max-w-[290px]', loginNotFound ? 'input-error' : '')}
+              type="email"
+              name="email"
+              placeholder={intl.formatMessage({
+                id: 'login.form.username.placeholder',
+                defaultMessage: 'Username'
+              })}
+              required
+            />
+          </div>
+          <div className="grid grid-cols-[142px_290px] items-center justify-end gap-x-6 text-sm">
+            <label className="text-end font-semibold" htmlFor="email">
+              {intl.formatMessage({
+                id: 'login.form.password.label',
+                defaultMessage: 'Password'
+              })}
+            </label>
+            <input
+              className={loginNotFound ? 'input-error' : ''}
+              type="password"
+              name="password"
+              placeholder={intl.formatMessage({
+                id: 'login.form.password.placeholder',
+                defaultMessage: 'Password'
+              })}
+              required
+            />
+          </div>
         </div>
-        <div className="grid grid-cols-[1fr_2fr] items-center gap-x-6 text-sm">
-          <label className="text-end font-semibold" htmlFor="email">
-            {intl.formatMessage({
-              id: 'login.form.password.label',
-              defaultMessage: 'Password'
-            })}
-          </label>
-          <input
-            className={loginNotFound ? 'input-error' : ''}
-            type="password"
-            name="password"
-            placeholder={intl.formatMessage({
-              id: 'login.form.password.placeholder',
-              defaultMessage: 'Password'
-            })}
-            required
-          />
-        </div>
-      </div>
-      <button className="btn btn-primary ml-auto mt-4 h-8 w-full max-w-[160px]" type="submit">
-        {intl.formatMessage({
-          id: 'login.form.button',
-          defaultMessage: 'Log in'
-        })}
-      </button>
-      <div className="mt-4 flex justify-end">
-        <p>
-          {intl.formatMessage(
-            {
-              id: 'login.forgotDetails',
-              defaultMessage: 'Forgot your username or password? Click <link>here</link>.'
-            },
-            {
-              link: (chunks: React.ReactNode) => (
-                <a href="/forgot-details" className="underline">
-                  {chunks}
-                </a>
-              )
-            }
+        <button className="btn btn-primary ml-auto mt-4 h-8 w-full max-w-[160px]" type="submit">
+          {isLoading ? (
+            <LoadingDots className="bg-white" />
+          ) : (
+            intl.formatMessage({
+              id: 'login.form.submit',
+              defaultMessage: 'Login'
+            })
           )}
-        </p>
-      </div>
-    </form>
+        </button>
+      </form>
+    </>
   );
 }

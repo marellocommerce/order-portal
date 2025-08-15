@@ -640,7 +640,18 @@
     },
     "register": {
       "text": "¿No tienes una cuenta?",
-      "button": "Registrarse"
+      "button": "Registrarse",
+      "modal": {
+        "title": "Solicitud de nuevo cliente",
+        "description": "Para comprender mejor las necesidades de tu empresa y determinar cómo podemos apoyar tu negocio, por favor proporciona una breve descripción de tu organización."
+      }
+    },
+    "forgotPassword": {
+      "modal": {
+        "title": "Olvidé mi contraseña",
+        "description": "Por favor, introduce tu dirección de correo electrónico a continuación y te enviaremos un enlace para restablecer tu contraseña.",
+        "submit": "Enviar enlace de restablecimiento"
+      }
     },
     "form": {
       "username": {
@@ -655,8 +666,13 @@
     },
     "forgotDetails": "¿Olvidaste tu nombre de usuario o contraseña? Haz clic <link>aquí</link>."
   },
+  "company": {
+    "label": "Empresa",
+    "placeholder": "Introduce el nombre de tu empresa"
+  },
   "details": {
-    "title": "Tus detalles"
+    "title": "Tus detalles",
+    "label": "Detalles"
   },
   "name": {
     "label": "Nombre",

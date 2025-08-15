@@ -3,6 +3,8 @@ import { getLocale, getSalesChannelData } from 'lib/marello';
 import { getServerIntl } from 'utils/getServerIntl';
 import LoginForm from './login-form';
 import type { Viewport } from 'next';
+import RegisterForm from 'components/customer/register-form';
+import ForgotPasswordForm from 'components/customer/forgot-password-form';
 
 export const metadata = {
   title: 'Login'
@@ -64,25 +66,10 @@ export default async function LoginPage() {
         </div>
       </div>
       <div className="bg-white p-4 md:p-16">
-        <div className="flex items-center justify-end gap-x-4">
-          <span>
-            {intl.formatMessage({
-              id: 'login.register.text',
-              defaultMessage: "Don't have an account?"
-            })}
-          </span>
-          <a
-            href="/register"
-            className="w-full max-w-[160px] rounded-lg border border-gray-900 px-4 py-2 text-center font-medium leading-none hover:bg-gray-900 hover:text-white"
-          >
-            {intl.formatMessage({
-              id: 'login.register.button',
-              defaultMessage: 'Register'
-            })}
-          </a>
-        </div>
-        <div className="flex h-full w-full items-center">
+        <RegisterForm />
+        <div className="flex h-full w-full flex-col items-center justify-center">
           <LoginForm />
+          <ForgotPasswordForm />
         </div>
       </div>
     </div>
