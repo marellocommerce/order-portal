@@ -213,12 +213,16 @@ export async function authorizeUser(email: string, password: string) {
   if (!token) {
     return { error: true, status: 401 };
   }
+
   //First check if user password is correct
   const res = await fetch(`${apiEndpoint}/marelloapicustomers`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/vnd.api+json',
-      Authorization: `Bearer ${token}`
+      'X-Marello-Portal-Signature': 'signature',
+      'X-Marello-Portal-Client': process.env.MARELLO_STOREFRONT_CLIENT_ID
+        ? process.env.MARELLO_STOREFRONT_CLIENT_ID
+        : ''
     },
     body: JSON.stringify({
       meta: {
