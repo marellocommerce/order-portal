@@ -19,7 +19,9 @@ export async function middleware(req: NextRequest) {
         ? customerAuth
           ? NextResponse.redirect(new URL('/portal', req.url))
           : NextResponse.redirect(new URL('/login', req.url))
-        : NextResponse.next();
+        : customerAuth
+          ? NextResponse.next()
+          : NextResponse.redirect(new URL('/login', req.url));
     try {
       const tokenResponse = await fetch(`${domain}/oauth2-token`, {
         method: 'POST',
