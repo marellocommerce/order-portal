@@ -117,7 +117,6 @@ export function ProductDescription({
                   id: 'pricing.msrp.label',
                   defaultMessage: 'MSRP'
                 })}
-                :
               </span>
               <Price amount={prices?.msrp} currencyCode={currency} />
             </li>
