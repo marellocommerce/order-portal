@@ -42,10 +42,21 @@ export default function RegisterForm() {
       if (formRef.current) {
         formRef.current.reset();
       }
-      toast.success('Your request has been submitted successfully. We will get back to you soon.');
+      toast.success(
+        intl.formatMessage({
+          id: 'widgets.tickets.success',
+          defaultMessage:
+            'Your request has been submitted successfully. We will get back to you soon.'
+        })
+      );
       setOpen(false);
     } else {
-      toast.error('There was an error submitting your request. Please try again later.');
+      toast.error(
+        intl.formatMessage({
+          id: 'widgets.tickets.error',
+          defaultMessage: 'There was an error submitting your request. Please try again later.'
+        })
+      );
     }
   }
 

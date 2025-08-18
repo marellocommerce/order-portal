@@ -813,7 +813,9 @@
     },
     "tickets": {
       "title": "Tickets abiertos",
-      "noTickets": "No se encontraron tickets."
+      "noTickets": "No se encontraron tickets.",
+      "success": "Tu solicitud ha sido enviada con éxito. Nos pondremos en contacto contigo pronto.",
+      "error": "Hubo un error al enviar tu solicitud. Por favor, inténtalo de nuevo más tarde."
     }
   }
 }

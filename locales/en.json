@@ -813,7 +813,9 @@
     },
     "tickets": {
       "title": "Open Tickets",
-      "noTickets": "No tickets found."
+      "noTickets": "No tickets found.",
+      "success": "Your request has been submitted successfully. We will get back to you soon.",
+      "error": "There was an error submitting your request. Please try again later."
     }
   }
 }

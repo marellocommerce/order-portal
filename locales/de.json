@@ -813,7 +813,9 @@
     },
     "tickets": {
       "title": "Offene Tickets",
-      "noTickets": "Keine Tickets gefunden."
+      "noTickets": "Keine Tickets gefunden.",
+      "success": "Ihre Anfrage wurde erfolgreich gesendet. Wir werden uns so schnell wie möglich bei Ihnen melden.",
+      "error": "Beim Senden Ihrer Anfrage ist ein Fehler aufgetreten. Bitte versuchen Sie es später noch einmal."
     }
   }
 }
