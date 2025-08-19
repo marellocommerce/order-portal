@@ -21,7 +21,7 @@ export function ProductSpecifications({ attributes }: { attributes: any[] }) {
               className="flex justify-between leading-8 md:grid md:grid-cols-[1fr_4fr]"
             >
               <span className="font-medium">{attribute.name}</span>
-              <span>{attribute.value}</span>
+              <span>{typeof attribute?.value === 'string' ? attribute?.value : null}</span>
             </li>
           ))}
         </ul>
