@@ -25,7 +25,7 @@ export function ProductDescription({
 }) {
   if (!product) return null;
 
-  const { id, attributes, prices, name, inventoryData, variantAttributes } = product;
+  const { id, defaultAttributes, prices, name, inventoryData, variantAttributes } = product;
   const intl = useIntl();
 
   const specialPriceFromCheck = prices?.special_from
@@ -102,8 +102,8 @@ export function ProductDescription({
               <span>{id}</span>
             </li>
           )}
-          {attributes
-            ? attributes.map((attribute, index) => (
+          {defaultAttributes?.length > 0
+            ? defaultAttributes.map((attribute, index) => (
                 <li key={index} className="flex justify-between">
                   <span className="font-medium">{attribute.name}</span>
                   <span>{attribute.value}</span>

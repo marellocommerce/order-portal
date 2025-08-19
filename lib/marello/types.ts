@@ -18,6 +18,12 @@ export type Product = {
   image: {
     media_url: string;
   };
+  defaultAttributes: [
+    {
+      name: string;
+      value: string;
+    }
+  ];
   attributes: [
     {
       name: string;

@@ -576,7 +576,8 @@
       }
     },
     "specifications": {
-      "title": "Spécifications"
+      "title": "Spécifications",
+      "empty": "Aucune spécification disponible."
     },
     "specifications_assets": {
       "title": "Spécifications & Fichiers"

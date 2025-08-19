@@ -116,7 +116,7 @@ export default async function ProductPage(props: { params: Promise<{ handle: str
               discount={discountPercentage}
             />
           )}
-          <ProductSpecifications />
+          <ProductSpecifications attributes={productData?.attributes} />
           <ProductAssets />
         </div>
       </div>
