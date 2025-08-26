@@ -21,7 +21,17 @@ export function ProductSpecifications({ attributes }: { attributes: any[] }) {
               className="flex justify-between leading-8 md:grid md:grid-cols-[1fr_4fr]"
             >
               <span className="font-medium">{attribute.name}</span>
-              <span>{typeof attribute?.value === 'string' ? attribute?.value : null}</span>
+              {typeof attribute?.value === 'string' ? (
+                <span>{attribute?.value}</span>
+              ) : attribute?.value?.length ? (
+                <div className="flex flex-col gap-y-2">
+                  {attribute.value.map((value: any, idx: number) => (
+                    <span key={idx} className="">
+                      {value}
+                    </span>
+                  ))}
+                </div>
+              ) : null}
             </li>
           ))}
         </ul>

@@ -7,6 +7,7 @@ import ContactWidget from 'components/widgets/contact';
 import OrdersWidget from 'components/widgets/orders';
 import NewProductsWidget from 'components/widgets/new-products';
 import TicketsWidget from 'components/widgets/tickets';
+import MessagesWidget from 'components/widgets/messages';
 import { getLocale, getSalesChannelData } from 'lib/marello';
 import { getServerIntl } from 'utils/getServerIntl';
 import type { Metadata } from 'next';
@@ -105,6 +106,7 @@ export default async function HomePage() {
                   })}
                 </h1>
                 {new_products && <NewProductsWidget />}
+                {messages && <MessagesWidget />}
                 <TicketsWidget />
                 {contact_us && <ContactWidget />}
               </div>

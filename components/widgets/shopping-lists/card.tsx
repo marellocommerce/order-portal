@@ -39,9 +39,9 @@ const Card = ({ items }: { items: any[] }) => {
           })}
         </h2>
         <div className="flex gap-x-2">
-          <button type="button" onClick={() => setSettingsOpen(!settingsOpen)}>
+          {/* <button type="button" onClick={() => setSettingsOpen(!settingsOpen)}>
             <Settings2 className="h-6 w-6 stroke-1" />
-          </button>
+          </button> */}
           <Link href={`/portal/customer/shoppinglists`} className="btn-small btn-secondary">
             {intl.formatMessage({
               id: 'widgets.viewAll',

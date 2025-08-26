@@ -259,6 +259,7 @@ export async function authorizeUser(email: string, password: string) {
     const companyName = companyData ? companyData?.attributes?.name : '';
     const companyId = companyData ? companyData.id : '';
     const customerDiscount = companyData ? companyData.attributes?.discountPercentage : 0;
+    const customerGroup = data?.data?.relationships?.customerGroup?.data?.id || null;
 
     (await cookies()).set('NEXT_LOCALE', locale, {
       maxAge: 24 * 60 * 60,
@@ -269,6 +270,8 @@ export async function authorizeUser(email: string, password: string) {
       'customer_auth',
       JSON.stringify({
         ...customerData,
+        localizationId: localeData ? localeData.id : null,
+        customerGroup: customerGroup,
         company: companyName,
         companyId: companyId,
         discountPercentage: customerDiscount,
@@ -1889,6 +1892,104 @@ export async function createTicket({
   }
 
   return res.ok;
+}
+
+export async function getMessagesWidget() {
+  const token = await getAuthToken();
+
+  if (!token) {
+    return [];
+  }
+
+  const customerData = await getCustomerData();
+  const email = customerData ? JSON.parse(customerData).emailLowercase : '';
+  const salesChannelData = await getSalesChannelDetails();
+  const organization = salesChannelData?.organization;
+  const localizationId = customerData ? JSON.parse(customerData).localizationId : '';
+  const customerGroup = customerData ? JSON.parse(customerData)?.customerGroup : '';
+
+  if (!email) {
+    return [];
+  }
+
+  const res = await fetch(
+    `${apiEndpoint}/marellofrontendmessages?filter[organization]=${organization}&include=titles,texts&page[number]=1&page[size]=5&sort=-id`,
+    {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/vnd.api+json',
+        Authorization: `Bearer ${token}`
+      }
+    }
+  );
+
+  if (!res.ok) {
+    return [];
+  }
+
+  const messagesResponse = await res.json();
+
+  const messagesData = messagesResponse?.data || [];
+  const includedData = messagesResponse?.included || [];
+  const filteredMessages = messagesData.filter(
+    (message: any) =>
+      message.relationships?.customerGroup?.data?.id === customerGroup ||
+      !message.relationships?.customerGroup?.data
+  );
+
+  const messages = filteredMessages.map((message: any) => {
+    const titles =
+      message?.relationships?.titles?.data && message.relationships.titles.data.length > 0
+        ? message.relationships.titles.data.map((title: any) => {
+            const titleData = includedData.find(
+              (item: any) => item.id === title.id && item.type === 'localizedfallbackvalues'
+            );
+            return titleData ? titleData : '';
+          })
+        : [];
+    const title =
+      titles.find((title: any) => title.relationships?.localization?.data?.id === localizationId)
+        ?.attributes?.string ||
+      titles.find((title: any) => title.relationships?.localization?.data === null)?.attributes
+        ?.string ||
+      '';
+
+    const texts =
+      message?.relationships?.texts?.data && message.relationships.texts.data.length > 0
+        ? message.relationships.texts.data.map((text: any) => {
+            const textData = includedData.find(
+              (item: any) => item.id === text.id && item.type === 'localizedfallbackvalues'
+            );
+            return textData ? textData : '';
+          })
+        : [];
+
+    const text =
+      texts.find((text: any) => text.relationships?.localization?.data?.id === localizationId)
+        ?.attributes?.text ||
+      texts.find((text: any) => text.relationships?.localization?.data === null)?.attributes
+        ?.text ||
+      '';
+
+    return {
+      id: message.id,
+      type: message.attributes.frontendMessageType,
+      createdAt: message.attributes.createdAt,
+      promote: message.attributes.promote,
+      title,
+      text
+    };
+  });
+  // Sort message by type === 'alert' first, then by promote === true, then by createdAt
+  messages.sort((a: any, b: any) => {
+    if (a.type === 'alert' && b.type !== 'alert') return -1;
+    if (a.type !== 'alert' && b.type === 'alert') return 1;
+    if (a.promote && !b.promote) return -1;
+    if (!a.promote && b.promote) return 1;
+    return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
+  });
+
+  return messages;
 }
 
 export async function getCompanyAddresses(companyId: string) {

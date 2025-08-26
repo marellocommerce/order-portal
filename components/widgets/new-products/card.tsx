@@ -42,9 +42,9 @@ const Card = ({ items, discount }: { items: any[]; discount: number }) => {
           })}
         </h2>
         <div className="flex gap-x-2">
-          <button type="button" onClick={() => setSettingsOpen(!settingsOpen)}>
+          {/* <button type="button" onClick={() => setSettingsOpen(!settingsOpen)}>
             <Settings2 className="h-6 w-6 stroke-1" />
-          </button>
+          </button> */}
         </div>
         <div
           className="w-full"
