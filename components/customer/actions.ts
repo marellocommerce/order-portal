@@ -50,6 +50,12 @@ export async function editLanguage(prevState: any, formData: FormData) {
 export async function createNewCollection(prevState: any, formData: FormData) {
   const name = formData.get('name') as string;
   const description = formData.get('description') as string;
+  const isPersonal = formData.get('isPersonal') === 'on';
+  // isPersonal is a boolean, so we check if the value is 'on' to determine if it should be true
+  // If the checkbox is not checked, isPersonal will be undefined, which is falsy
+  // If the checkbox is checked, isPersonal will be 'on', which is truthy
+  // We can safely convert it to a boolean by checking if it is 'on'
+
   const locale = await getLocale();
   const intl = await getServerIntl(locale);
 
@@ -65,7 +71,7 @@ export async function createNewCollection(prevState: any, formData: FormData) {
 
   try {
     // Assuming createCollection is a function that creates a new collection
-    const newCollection = await createCollection(name, description);
+    const newCollection = await createCollection(name, description, isPersonal);
 
     return {
       success: true,
@@ -92,6 +98,7 @@ export async function updateCollectionAction(prevState: any, formData: FormData)
   const collectionId = formData.get('collectionId') as string;
   const name = formData.get('name') as string;
   const description = formData.get('description') as string;
+  const isPersonal = formData.get('isPersonal') === 'on'; // Uncomment if you want to use it
   const locale = await getLocale();
   const intl = await getServerIntl(locale);
   if (!collectionId || !name) {
@@ -106,7 +113,7 @@ export async function updateCollectionAction(prevState: any, formData: FormData)
 
   try {
     // Assuming updateCollection is a function that updates an existing collection
-    const updatedCollection = await updateCollection(collectionId, name, description);
+    const updatedCollection = await updateCollection(collectionId, name, description, isPersonal);
 
     return {
       success: true,

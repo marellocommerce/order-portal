@@ -41,7 +41,7 @@ function CreateCollectionButton() {
   );
 }
 
-export function CreateCollection({ onSuccess }: { onSuccess?: (newCollection: any) => void }) {
+export function CreateCollection({ onSuccess }: { onSuccess?: () => void }) {
   const [state, formAction] = useActionState(createNewCollection, null);
   const searchParams = useSearchParams();
   const formRef = useRef<HTMLFormElement>(null); // Create a ref for the form
@@ -51,7 +51,7 @@ export function CreateCollection({ onSuccess }: { onSuccess?: (newCollection: an
   useEffect(() => {
     if (state && state.success) {
       if (onSuccess) {
-        onSuccess(state.collection);
+        onSuccess();
       }
       toast.success(state.message);
       setIsOpen(false);
@@ -114,6 +114,17 @@ export function CreateCollection({ onSuccess }: { onSuccess?: (newCollection: an
                     defaultMessage: 'Enter a description for your collection'
                   })}
                 />
+                <label className="col-span-full flex items-center gap-2">
+                  <input
+                    type="checkbox"
+                    name="isPersonal"
+                    className="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                  />
+                  {intl.formatMessage({
+                    id: 'customer.collections.actions.create.modal.personal.label',
+                    defaultMessage: 'Personal collection'
+                  })}
+                </label>
                 <button
                   type="button"
                   onClick={() => setIsOpen(false)}

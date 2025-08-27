@@ -153,6 +153,7 @@
     },
     "collections": {
       "title": "Colecciones",
+      "companyCollections": "Personales y de empresa",
       "actions": {
         "create": {
           "label": "Crear colección",
@@ -174,6 +175,10 @@
             },
             "create": {
               "label": "Crear"
+            },
+            "personal": {
+              "label": "Colección personal",
+              "description": "Esta colección es solo visible para ti."
             }
           }
         },
@@ -817,6 +822,10 @@
       "noTickets": "No se encontraron tickets.",
       "success": "Tu solicitud ha sido enviada con éxito. Nos pondremos en contacto contigo pronto.",
       "error": "Hubo un error al enviar tu solicitud. Por favor, inténtalo de nuevo más tarde."
+    },
+    "messages": {
+      "title": "Mensajes",
+      "noMessages": "No se encontraron mensajes."
     }
   }
 }

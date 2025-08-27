@@ -47,7 +47,7 @@ export function DeleteCollection({
   onSuccess
 }: {
   collectionId: string;
-  onSuccess?: (collectionId: string) => void;
+  onSuccess?: () => void;
 }) {
   const [state, formAction] = useActionState(deleteCollection, null);
   const searchParams = useSearchParams();
@@ -58,7 +58,7 @@ export function DeleteCollection({
   useEffect(() => {
     if (state && state.success) {
       if (onSuccess) {
-        onSuccess(collectionId);
+        onSuccess();
       }
       toast.success(state.message);
       setIsOpen(false);

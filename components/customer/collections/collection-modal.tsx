@@ -46,8 +46,8 @@ export function AddToCollectionModal({
   const [state, formAction] = useActionState(addToCollection, null);
   const searchParams = useSearchParams();
   const formRef = useRef<HTMLFormElement>(null); // Create a ref for the form
-  async function fetchCarts() {
-    const res = await fetch('/api/collections');
+  async function fetchCollections() {
+    const res = await fetch('/api/collections/customer');
     const data = await res.json();
     setCollections(data);
   }
@@ -55,7 +55,7 @@ export function AddToCollectionModal({
   useEffect(() => {
     setIsFetchingCollections(true);
 
-    fetchCarts().then(() => {
+    fetchCollections().then(() => {
       setIsFetchingCollections(false);
     });
   }, []);

@@ -47,18 +47,18 @@ export function UpdateCollection({
   onSuccess
 }: {
   collection: any;
-  onSuccess?: (newCollection: any) => void;
+  onSuccess?: () => void;
 }) {
   const [state, formAction] = useActionState(updateCollectionAction, null);
   const searchParams = useSearchParams();
   const formRef = useRef<HTMLFormElement>(null); // Create a ref for the form
   const [isOpen, setIsOpen] = useState(false);
   const intl = useIntl();
-
+  const { isPersonal } = collection;
   useEffect(() => {
     if (state && state.success) {
       if (onSuccess) {
-        onSuccess(state.collection);
+        onSuccess();
       }
       toast.success(state.message);
       setIsOpen(false);
@@ -121,6 +121,18 @@ export function UpdateCollection({
                   })}
                   defaultValue={collection.description}
                 />
+                <label className="col-span-full flex items-center gap-2">
+                  <input
+                    type="checkbox"
+                    name="isPersonal"
+                    className="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                    defaultChecked={isPersonal}
+                  />
+                  {intl.formatMessage({
+                    id: 'customer.collections.actions.create.modal.personal.label',
+                    defaultMessage: 'Personal collection'
+                  })}
+                </label>
                 <button
                   type="button"
                   onClick={() => setIsOpen(false)}

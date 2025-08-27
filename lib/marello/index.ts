@@ -1408,57 +1408,130 @@ export async function getCollections() {
   const token = await getAuthToken();
 
   if (!token) {
-    return [];
+    return { defaultCollections: [], companyCollections: [] };
   }
 
   const customerData = await getCustomerData();
   const email = customerData ? JSON.parse(customerData).emailLowercase : '';
+  const companyId = customerData ? JSON.parse(customerData).companyId : '';
+  if (!email) {
+    return { defaultCollections: [], companyCollections: [] };
+  }
+
+  const res = await fetch(
+    `${apiEndpoint}/marellocategories?filter[companies]=${companyId}&filter[type]=default&page[number]=1&page[size]=20&sort=id`,
+    {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/vnd.api+json',
+        Authorization: `Bearer ${token}`
+      }
+    }
+  );
+
+  const defaultCollectionsJson = await res.json();
+  const defaultCollectionsData = defaultCollectionsJson?.data || [];
+
+  const defaultCollections =
+    defaultCollectionsData && defaultCollectionsData.length > 0
+      ? defaultCollectionsData.map((category: any) => ({
+          id: category.id,
+          productCount: category?.relationships?.products?.data?.length || 0,
+          products: category.relationships.products?.data || [],
+          ...category.attributes
+        }))
+      : [];
+
+  const companyRes = await fetch(
+    `${apiEndpoint}/marellocategories?filter[companies]=${companyId}&filter[type]=customer&page[number]=1&page[size]=20&sort=id`,
+    {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/vnd.api+json',
+        Authorization: `Bearer ${token}`
+      }
+    }
+  );
+  const companyCollectionsJson = await companyRes.json();
+  const companyCollectionsData = companyCollectionsJson?.data || [];
+
+  // Filter out categories that have isPersonal set to true and relationship customer id is not current user email
+  const filteredCompanyCollections = companyCollectionsData.filter((category: any) => {
+    const isPersonal = category.attributes.isPersonal;
+    const customerRelationship = category.relationships.customer?.data;
+    return !isPersonal || (customerRelationship && customerRelationship.id === email);
+  });
+
+  const companyCollections =
+    filteredCompanyCollections && filteredCompanyCollections.length > 0
+      ? filteredCompanyCollections.map((category: any) => ({
+          id: category.id,
+          productCount: category?.relationships?.products?.data?.length || 0,
+          products: category.relationships.products?.data || [],
+          isCurrentUser: category.relationships.customer?.data?.id === email,
+          ...category.attributes
+        }))
+      : [];
+
+  return {
+    defaultCollections,
+    companyCollections
+  };
+}
+
+export async function getCustomerCollections() {
+  const token = await getAuthToken();
+  if (!token) {
+    return [];
+  }
+  const customerData = await getCustomerData();
+  const email = customerData ? JSON.parse(customerData).emailLowercase : '';
+
   if (!email) {
     return [];
   }
 
-  const res = await fetch(`${apiEndpoint}/marellocategories?page[number]=1&page[size]=20&sort=id`, {
-    method: 'GET',
-    headers: {
-      'Content-Type': 'application/vnd.api+json',
-      Authorization: `Bearer ${token}`
+  const res = await fetch(
+    `${apiEndpoint}/marellocategories?filter[customer]=${email}&filter[type]=customer&page[number]=1&page[size]=20&sort=id`,
+    {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/vnd.api+json',
+        Authorization: `Bearer ${token}`
+      }
     }
-  });
+  );
 
   if (!res.ok) {
     return [];
   }
 
-  const categories = await res.json();
+  const categoriesResponse = await res.json();
 
-  const filteredCategories = categories?.data.filter((category: any) =>
-    category.attributes?.code.includes('collection')
-  );
+  const categoriesData = categoriesResponse?.data || [];
 
-  if (!filteredCategories || filteredCategories.length === 0) {
-    return [];
-  }
-
-  return filteredCategories.map((category: any) => ({
+  const categories = categoriesData.map((category: any) => ({
     id: category.id,
     productCount: category?.relationships?.products?.data?.length || 0,
     products: category.relationships.products?.data || [],
     ...category.attributes
   }));
+  return categories;
 }
 
-export async function createCollection(name: string, description: string) {
+export async function createCollection(name: string, description: string, isPersonal: boolean) {
   const token = await getAuthToken();
 
   if (!token) {
     return null;
   }
 
-  const salesChannelData = await getSalesChannelDetails();
-  const organization = salesChannelData?.organization;
-
+  const customerData = await getCustomerData();
+  const email = customerData ? JSON.parse(customerData).emailLowercase : '';
+  const companyId = customerData ? JSON.parse(customerData).companyId : '';
   // with an extra hash to ensure uniqueness
   const code = `collection-${name.toLowerCase().replace(/\s+/g, '-')}` + `-${Date.now()}`;
+
   const res = await fetch(`${apiEndpoint}/marellocategories`, {
     method: 'POST',
     headers: {
@@ -1470,8 +1543,28 @@ export async function createCollection(name: string, description: string) {
         type: 'marellocategories',
         attributes: {
           code,
+          categoryType: 'customer',
           name,
-          description
+          description,
+          isPersonal: isPersonal
+        },
+        relationships: {
+          companies: {
+            data: companyId
+              ? [
+                  {
+                    type: 'marellocompanies',
+                    id: companyId
+                  }
+                ]
+              : []
+          },
+          customer: {
+            data: {
+              type: 'marellocustomers',
+              id: email
+            }
+          }
         }
       }
     })
@@ -1490,7 +1583,12 @@ export async function createCollection(name: string, description: string) {
   };
 }
 
-export async function updateCollection(collectionId: string, name: string, description: string) {
+export async function updateCollection(
+  collectionId: string,
+  name: string,
+  description: string,
+  isPersonal: boolean
+) {
   const token = await getAuthToken();
 
   if (!token) {
@@ -1509,7 +1607,8 @@ export async function updateCollection(collectionId: string, name: string, descr
         id: collectionId,
         attributes: {
           name,
-          description
+          description,
+          isPersonal
         }
       }
     })

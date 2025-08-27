@@ -153,6 +153,7 @@
     },
     "collections": {
       "title": "Collections",
+      "companyCollections": "Personal & Company",
       "actions": {
         "create": {
           "label": "Create Collection",
@@ -174,6 +175,10 @@
             },
             "create": {
               "label": "Create"
+            },
+            "personal": {
+              "label": "Personal Collection",
+              "description": "This collection is only visible to you."
             }
           }
         },
@@ -817,6 +822,10 @@
       "noTickets": "No tickets found.",
       "success": "Your request has been submitted successfully. We will get back to you soon.",
       "error": "There was an error submitting your request. Please try again later."
+    },
+    "messages": {
+      "title": "Messages",
+      "noMessages": "No messages found."
     }
   }
 }

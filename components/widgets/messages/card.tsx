@@ -59,7 +59,7 @@ const Card = ({ items }: { items: any[] }) => {
         <div>
           <p>
             {intl.formatMessage({
-              id: 'widgets.messages.noTickets',
+              id: 'widgets.messages.noMessages',
               defaultMessage: 'No messages found.'
             })}
           </p>
