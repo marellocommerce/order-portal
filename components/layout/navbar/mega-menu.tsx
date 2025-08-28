@@ -33,9 +33,9 @@ export default function MegaMenu({ menu }: { menu: any }) {
                   <div className="grid grid-cols-5 gap-4 py-6">
                     {item.children.map((subItem: any, subIndex: number) => (
                       <div key={subItem.key}>
-                        {subItem.category ? (
+                        {subItem.category?.id ? (
                           <a
-                            href={`/portal/catalog/${subItem.category}`}
+                            href={`/portal/catalog/${subItem.category.id}`}
                             className="flex items-center gap-x-2 py-2 font-semibold text-gray-800 hover:underline"
                           >
                             {subItem.title}
@@ -50,9 +50,9 @@ export default function MegaMenu({ menu }: { menu: any }) {
                           <ul className="">
                             {subItem.children.map((subSubItem: any, subSubIndex: number) => (
                               <li key={subSubItem.key}>
-                                {subSubItem.category ? (
+                                {subSubItem.category?.id ? (
                                   <a
-                                    href={`/portal/catalog/${subSubItem.category}`}
+                                    href={`/portal/catalog/${subSubItem.category.id}`}
                                     className="block py-1 text-sm text-gray-600 hover:text-gray-800 hover:underline"
                                   >
                                     {subSubItem.title}

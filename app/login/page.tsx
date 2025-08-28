@@ -38,7 +38,7 @@ export default async function LoginPage() {
             width={0}
             height={96}
             sizes="100vw"
-            // style={{ width: '100%', height: 'auto' }} // optional
+            style={{ width: '100%', height: 'auto' }} // optional
             className="h-full max-h-8 w-auto md:max-h-24 md:max-w-[320px]"
             priority
           />

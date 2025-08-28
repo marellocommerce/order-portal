@@ -2912,6 +2912,83 @@ export async function getShipmentsWidget() {
   return formattedShipments;
 }
 
+export async function getBannersWidget() {
+  const token = await getAuthToken();
+  if (!token) {
+    return null;
+  }
+  const customerData = await getCustomerData();
+  const email = customerData ? JSON.parse(customerData).emailLowercase : '';
+  const customerGroup = customerData ? JSON.parse(customerData).customerGroup : '';
+  const salesChannelData = await getSalesChannelDetails();
+  const organization = salesChannelData?.organization;
+
+  if (!email) {
+    return null;
+  }
+
+  const res = await fetch(
+    `${apiEndpoint}/marellofrontendbanners?include=image&page[number]=1&page[size]=10&sort=-id`,
+    {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/vnd.api+json',
+        Authorization: `Bearer ${token}`
+      }
+    }
+  );
+
+  if (!res.ok) {
+    return null;
+  }
+
+  const bannersResponse = await res.json();
+  const bannersData = bannersResponse?.data || [];
+  const includedData = bannersResponse?.included || [];
+
+  if (bannersData.length === 0) {
+    return null;
+  }
+
+  // Filter banners based on customer group
+  const filteredBanners = bannersData.filter(
+    (banner: any) =>
+      banner.attributes.enabled &&
+      (banner.relationships?.customerGroup?.data?.id === customerGroup ||
+        !banner.relationships?.customerGroup?.data)
+  );
+
+  const banners = filteredBanners.map((banner: any) => {
+    const imageData = banner.relationships.image.data
+      ? includedData.find(
+          (item: any) => item.id === banner.relationships.image.data.id && item.type === 'files'
+        )
+      : null;
+    const image = imageData ? `${domain}${imageData.attributes.media_url}` : null;
+
+    const link = banner.attributes.linkTo
+      ? banner.attributes.linkTo === 'category'
+        ? banner.relationships?.category?.data
+          ? `/portal/catalog/${banner.relationships.category.data.id}`
+          : ''
+        : banner.attributes.linkTo === 'product'
+          ? banner.relationships?.product?.data
+            ? `/portal/product/${banner.relationships.product.data.id}`
+            : ''
+          : ''
+      : '';
+
+    return {
+      id: banner.id,
+      name: banner.attributes.name,
+      link: link,
+      image: image
+    };
+  });
+
+  return banners;
+}
+
 // This is called from `app/api/revalidate.ts` so providers can control revalidation logic.
 export async function revalidate(req: NextRequest): Promise<NextResponse> {
   return NextResponse.json({

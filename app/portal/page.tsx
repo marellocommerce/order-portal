@@ -8,6 +8,7 @@ import OrdersWidget from 'components/widgets/orders';
 import NewProductsWidget from 'components/widgets/new-products';
 import TicketsWidget from 'components/widgets/tickets';
 import MessagesWidget from 'components/widgets/messages';
+import BannersWidget from 'components/widgets/banners';
 import { getLocale, getSalesChannelData } from 'lib/marello';
 import { getServerIntl } from 'utils/getServerIntl';
 import type { Metadata } from 'next';
@@ -46,6 +47,7 @@ export default async function HomePage() {
     reorder_suggestions,
     frequently_bought,
     product_recall,
+    banners,
     messages,
     new_products,
     contact_us
@@ -105,6 +107,7 @@ export default async function HomePage() {
                     defaultMessage: 'Information'
                   })}
                 </h1>
+                {banners && <BannersWidget />}
                 {new_products && <NewProductsWidget />}
                 {messages && <MessagesWidget />}
                 <TicketsWidget />
