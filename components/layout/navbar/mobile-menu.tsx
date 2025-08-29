@@ -46,9 +46,8 @@ export default function MobileMenu({ menu }: { menu: Menu }) {
 
   const parentMenu = menuStack[menuStack.length - 2];
   const currentMenu = menuStack[menuStack.length - 1] ?? [];
-  const parentMenuCategory = parentMenu?.find(
-    (menu) => menu.key === currentMenu[0]?.parent
-  )?.category;
+  const parentMenuCategory = parentMenu?.find((menu) => menu.key === currentMenu[0]?.parent)
+    ?.category?.id;
 
   return (
     <>
@@ -120,7 +119,7 @@ export default function MobileMenu({ menu }: { menu: Menu }) {
                           },
                           {
                             categoryName:
-                              parentMenu?.find((item) => item.category === parentMenuCategory)
+                              parentMenu?.find((item) => item.category?.id === parentMenuCategory)
                                 ?.title || ''
                           }
                         )}
@@ -141,10 +140,10 @@ export default function MobileMenu({ menu }: { menu: Menu }) {
                               {item.title}
                               <ChevronRightIcon className="h-10 w-10 p-2" />
                             </button>
-                          ) : item.category ? (
+                          ) : item.category?.id ? (
                             <Link
                               className="w-full py-1.5"
-                              href={`/portal/catalog/${item.category}`}
+                              href={`/portal/catalog/${item.category?.id}`}
                               onClick={closeMobileMenu}
                             >
                               {item.title}

@@ -217,7 +217,11 @@ export type MenuItem = {
   key: string;
   parent: string | null;
   title: string;
-  category: number | null;
+  category: {
+    id: string | null;
+    companies: [] | null;
+    totalProducts: number;
+  };
   icon: string | null;
   uri: string | null;
   priority: number;
