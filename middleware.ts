@@ -11,6 +11,7 @@ export async function middleware(req: NextRequest) {
   const salesChannelDetails = req.cookies.get('sales_channel_details')?.value;
   const cart = req.cookies.get('cart')?.value;
   const response = NextResponse.next();
+  const loginUrl = new URL('/login', req.url);
 
   // 🔹 Step 1: Fetch Marello Token if not available
   if (!marelloToken) {
@@ -18,10 +19,17 @@ export async function middleware(req: NextRequest) {
       path === '/'
         ? customerAuth
           ? NextResponse.redirect(new URL('/portal', req.url))
-          : NextResponse.redirect(new URL('/login', req.url))
+          : NextResponse.redirect(loginUrl)
         : customerAuth
           ? NextResponse.next()
-          : NextResponse.redirect(new URL('/login', req.url));
+          : NextResponse.redirect(loginUrl);
+    if (!customerAuth) {
+      response.cookies.set('redirectTo', req.nextUrl.pathname + req.nextUrl.search, {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production',
+        sameSite: 'lax'
+      });
+    }
     try {
       const tokenResponse = await fetch(`${domain}/oauth2-token`, {
         method: 'POST',
@@ -118,7 +126,14 @@ export async function middleware(req: NextRequest) {
 
   // 🔹 Step 3: Ensure customer is authenticated
   if (!customerAuth && path !== '/login' && path !== '/register' && path !== '/forgot-details') {
-    return NextResponse.redirect(new URL('/login', req.url));
+    const response = NextResponse.redirect(loginUrl);
+    response.cookies.set('redirectTo', req.nextUrl.pathname + req.nextUrl.search, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax'
+    });
+
+    return response;
   }
 
   // 🔹 Step 4: Fetch or Create Cart if Missing

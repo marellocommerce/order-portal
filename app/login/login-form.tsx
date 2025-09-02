@@ -38,7 +38,11 @@ export default function LoginForm() {
     const hasCart = await getCart();
 
     if (!authorization.error && hasCart) {
-      router.push('/portal');
+      if (authorization.redirectTo) {
+        router.push(authorization.redirectTo);
+      } else {
+        router.push('/portal');
+      }
     }
   }
 
@@ -88,7 +92,7 @@ export default function LoginForm() {
             <LoadingDots className="bg-white" />
           ) : (
             intl.formatMessage({
-              id: 'login.form.submit',
+              id: 'login.form.button',
               defaultMessage: 'Login'
             })
           )}

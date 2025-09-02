@@ -255,6 +255,7 @@ export async function authorizeUser(email: string, password: string) {
     const companyData = data?.included?.find((item: any) => item.type === 'marellocompanies');
     const localeData = data?.included?.find((item: any) => item.type === 'localizations');
     const locale = localeData ? localeData.attributes.formattingCode : 'en_US'; // Default to 'en_US' if no locale is set
+    const redirectTo = (await cookies()).get('redirectTo')?.value || '/portal';
 
     const companyName = companyData ? companyData?.attributes?.name : '';
     const companyId = companyData ? companyData.id : '';
@@ -282,7 +283,7 @@ export async function authorizeUser(email: string, password: string) {
         httpOnly: true
       }
     );
-    return { error: false, status: res.status };
+    return { error: false, status: res.status, redirectTo: redirectTo };
   } else {
     return { error: true, status: res.status };
   }
@@ -1012,9 +1013,13 @@ export async function getCategoryProducts({
       }
     }
   );
+  console.log(res.status);
 
   if (!res.ok) {
-    throw new Error('Failed to fetch products for the collection');
+    return {
+      products: [],
+      totalCount: 0
+    };
   }
 
   const totalCount = res.headers.get('x-include-total-count');

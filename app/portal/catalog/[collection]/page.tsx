@@ -42,6 +42,9 @@ export default async function CategoryPage(props: {
   const { page } = searchParams as { [key: string]: string };
 
   const categoryDetails = await getCategoryDetails({ collection: params.collection });
+  if (!categoryDetails) {
+    return notFound();
+  }
 
   const categoryData = await getCategoryProducts({
     collection: params.collection,
