@@ -98,7 +98,7 @@ export async function middleware(req: NextRequest) {
             address: data.data?.attributes?.address,
             email: data.data?.attributes?.email,
             phone: data.data?.attributes?.phone,
-            logo: data.data?.attributes?.portal_configuration?.layout?.logo,
+            logo: data.data?.attributes?.portal_configuration?.layout?.default_logo,
             favicon: data.data?.attributes?.portal_configuration?.layout?.favicon,
             name:
               data.data?.attributes?.portal_configuration?.general?.portalName ||
