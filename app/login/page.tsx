@@ -15,8 +15,15 @@ export default async function LoginPage() {
   const locale = await getLocale();
   const intl = await getServerIntl(locale);
   const salesChannelData = await getSalesChannelData();
-  const { portal_configuration, content_block_welcome, content_block_register } =
-    salesChannelData || {};
+  const {
+    portal_configuration,
+    content_block_welcome,
+    content_block_register
+  }: {
+    portal_configuration: any | undefined;
+    content_block_welcome: string | undefined;
+    content_block_register: string | undefined;
+  } = salesChannelData || {};
   const { layout } = portal_configuration || {};
 
   const logo = layout?.login_logo
