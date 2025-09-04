@@ -71,7 +71,7 @@ export default async function LoginPage() {
         </div>
       </div>
       <div className="bg-white p-4 md:p-16">
-        <RegisterForm text={content_block_register} />
+        <RegisterForm content={content_block_register} />
         <div className="flex h-full w-full flex-col items-center justify-center">
           <LoginForm />
           <ForgotPasswordForm />
