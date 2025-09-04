@@ -5,6 +5,7 @@ import LoginForm from './login-form';
 import type { Viewport } from 'next';
 import RegisterForm from 'components/customer/register-form';
 import ForgotPasswordForm from 'components/customer/forgot-password-form';
+import clsx from 'clsx';
 
 export const metadata = {
   title: 'Login'
@@ -14,9 +15,15 @@ export default async function LoginPage() {
   const locale = await getLocale();
   const intl = await getServerIntl(locale);
   const salesChannelData = await getSalesChannelData();
-  const { portal_configuration } = salesChannelData || {};
+  const { portal_configuration, content_block_welcome, content_block_register } =
+    salesChannelData || {};
   const { layout } = portal_configuration || {};
 
+  const logo = layout?.login_logo
+    ? `${process.env.MARELLO_STORE_DOMAIN}${layout.login_logo}`
+    : layout?.default_logo
+      ? `${process.env.MARELLO_STORE_DOMAIN}${layout.default_logo}`
+      : '/images/placeholder-logo-black.png';
   return (
     <div className="grid min-h-dvh xl:grid-cols-[auto_600px]">
       <div
@@ -29,11 +36,7 @@ export default async function LoginPage() {
       >
         <div className="flex items-center justify-between">
           <Image
-            src={
-              layout?.logo
-                ? process.env.MARELLO_STORE_DOMAIN + layout?.logo
-                : '/images/placeholder-logo-black.png'
-            }
+            src={logo}
             alt={'Login image'}
             width={0}
             height={96}
@@ -42,31 +45,33 @@ export default async function LoginPage() {
             className="h-full max-h-8 w-auto md:max-h-24 md:max-w-[320px]"
             priority
           />
-          <h1 className="text-2xl uppercase md:text-5xl">
+          <h1
+            className={clsx(
+              'text-2xl uppercase [text-shadow:_0_1px_2px_rgb(0_0_0_/_0.3)] md:text-5xl',
+              layout?.login_text_theme === 'dark' ? 'text-black' : 'text-white'
+            )}
+          >
             {intl.formatMessage({
               id: 'login.portal.title',
               defaultMessage: 'Portal'
             })}
           </h1>
         </div>
-        <div className="hidden flex-col md:flex xl:text-2xl">
-          <span className="font-semibold uppercase">
-            {intl.formatMessage({
-              id: 'login.portal.subtitle',
-              defaultMessage: 'Fast, easy, self-service'
-            })}
-          </span>
-          <span className="font-thin">
-            {intl.formatMessage({
-              id: 'login.portal.description',
-              defaultMessage:
-                'One centralized platform for placing orders, tracking their status, and accessing all your essential documents - tracking numbers, recent orders, ordered products, invoices - and a complete library of product resources like descriptions, photos, videos, technical notices, and more.'
-            })}
-          </span>
+        <div
+          className={clsx(
+            'hidden flex-col [text-shadow:_0_1px_2px_rgb(0_0_0_/_0.3)] md:flex xl:text-2xl',
+            layout?.login_text_theme === 'dark' ? 'text-black' : 'text-white'
+          )}
+        >
+          {content_block_welcome && (
+            <span className="font-thin">
+              {<div dangerouslySetInnerHTML={{ __html: content_block_welcome as string }} />}
+            </span>
+          )}
         </div>
       </div>
       <div className="bg-white p-4 md:p-16">
-        <RegisterForm />
+        <RegisterForm text={content_block_register} />
         <div className="flex h-full w-full flex-col items-center justify-center">
           <LoginForm />
           <ForgotPasswordForm />
