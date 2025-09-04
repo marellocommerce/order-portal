@@ -7,7 +7,7 @@ import { useIntl } from 'react-intl';
 import { Dialog, Transition } from '@headlessui/react';
 import { XIcon } from 'lucide-react';
 
-export default function RegisterForm() {
+export default function RegisterForm({ content }: { content?: string | undefined }) {
   const formRef = useRef<HTMLFormElement>(null);
   const intl = useIntl();
   const [open, setOpen] = useState(false);
@@ -117,13 +117,7 @@ export default function RegisterForm() {
               >
                 <XIcon className="h-6 w-6" />
               </button>
-              <p>
-                {intl.formatMessage({
-                  id: 'login.register.modal.description',
-                  defaultMessage:
-                    'To better understand your company’s needs and determine how we can support your business, please provide a brief overview of your organization.'
-                })}
-              </p>
+              {content && <div dangerouslySetInnerHTML={{ __html: content as string }} />}
               <form className="flex flex-col gap-y-6" ref={formRef} onSubmit={handleSubmit}>
                 <input type="hidden" name="ticketStatus" value="open" />
                 <input type="hidden" name="ticketSource" value="web" />
