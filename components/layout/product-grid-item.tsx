@@ -31,7 +31,8 @@ export default function ProductGridItem({
 }) {
   const viewModeListClasses =
     'grid grid-cols-[64px_1fr] md:grid-cols-[80px_1fr_240px_160px_140px] lg:grid-cols-[160px_1fr_240px_160px_160px] items-start h-full gap-x-4 lg:gap-x-6 col-span-full';
-  const viewModeGridClasses = 'flex flex-col h-full md:py-4';
+  const viewModeGridClasses =
+    'grid grid-cols-[64px_1fr] gap-x-4 md:gap-x-0 md:flex md:flex-col h-full md:py-4';
 
   if (!product) return;
 
@@ -107,7 +108,7 @@ export default function ProductGridItem({
         <Link
           className={clsx(
             'relative inline-block aspect-square w-full border border-slate-500',
-            viewMode === 'grid' ? 'mb-4' : ''
+            viewMode === 'grid' ? 'md:mb-4' : ''
           )}
           href={`/portal/product/${id}`}
         >
@@ -121,7 +122,7 @@ export default function ProductGridItem({
             />
           )}
         </Link>
-        <div className={clsx('', viewMode === 'grid' ? 'mb-2' : '')}>
+        <div className={clsx('', viewMode === 'grid' ? 'md:mb-2' : '')}>
           <Link className="" href={`/portal/product/${id}`}>
             <h3 className="mr-4 line-clamp-2 flex-grow font-semibold tracking-tight">{name}</h3>
           </Link>
@@ -130,8 +131,8 @@ export default function ProductGridItem({
         </div>
         <div
           className={clsx(
-            'mb-2 h-12 w-full',
-            viewMode === 'grid' ? 'mt-auto' : 'col-span-2 md:col-span-1 md:max-w-[320px]'
+            'col-span-full mb-2 h-12 w-full',
+            viewMode === 'grid' ? 'mt-auto' : 'md:col-span-1 md:max-w-[320px]'
           )}
         >
           <div className="flex items-center justify-between font-medium">
@@ -208,10 +209,10 @@ export default function ProductGridItem({
 
         <div
           className={clsx(
-            'mb-2 gap-2',
+            'col-span-2 mb-2 gap-2 ',
             viewMode === 'grid'
               ? 'grid grid-cols-[1fr_64px]'
-              : 'col-span-2 grid w-full grid-cols-[1fr_64px] flex-col md:col-span-1 md:flex'
+              : 'grid w-full grid-cols-[1fr_64px] flex-col md:col-span-1 md:flex'
           )}
         >
           <QuantityStepper
@@ -232,10 +233,10 @@ export default function ProductGridItem({
         </div>
         <div
           className={clsx(
-            'gap-2',
+            'col-span-full gap-2',
             viewMode === 'grid'
               ? 'grid grid-cols-[32px_1fr]'
-              : 'col-span-2 grid grid-cols-[32px_1fr] md:col-span-1 md:flex md:flex-col md:items-end md:gap-4'
+              : 'grid grid-cols-[32px_1fr] md:col-span-1 md:flex md:flex-col md:items-end md:gap-4'
           )}
         >
           {collectionId ? (

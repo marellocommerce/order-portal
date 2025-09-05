@@ -120,6 +120,14 @@ textarea {
   }
 }
 
+.lucide {
+  stroke-width: 1.5;
+}
+
+.lucide * {
+  vector-effect: non-scaling-stroke;
+}
+
 #reader > video {
   width: 100% !important;
   height: auto !important;

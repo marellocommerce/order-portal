@@ -1,6 +1,9 @@
+'use client';
+
 import Link from 'next/link';
 import { useMemo } from 'react';
-
+import { createQueryString, createUrl } from 'lib/utils';
+import { usePathname, useSearchParams } from 'next/navigation';
 interface PaginationProps {
   currentPage: number;
   totalPages: number;
@@ -8,6 +11,8 @@ interface PaginationProps {
 }
 
 export default function Pagination({ currentPage, totalPages, basePath }: PaginationProps) {
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
   const pageNumbers = useMemo(() => {
     const delta = 2;
     const range: number[] = [];
@@ -39,7 +44,10 @@ export default function Pagination({ currentPage, totalPages, basePath }: Pagina
     <nav aria-label="Pagination" className="flex items-center justify-center space-x-1">
       <PaginationLink
         disabled={currentPage === 1}
-        href={`${basePath}${basePath.includes('search') ? '&' : '?'}page=${currentPage - 1}`}
+        href={createUrl(
+          pathname,
+          createQueryString(searchParams, 'page', (currentPage - 1).toString())
+        )}
         label="Prev"
       />
 
@@ -47,7 +55,7 @@ export default function Pagination({ currentPage, totalPages, basePath }: Pagina
         typeof page === 'number' ? (
           <PaginationLink
             key={i}
-            href={`${basePath}${basePath.includes('search') ? '&' : '?'}page=${page}`}
+            href={createUrl(pathname, createQueryString(searchParams, 'page', page.toString()))}
             label={page.toString()}
             active={page === currentPage}
           />
@@ -60,7 +68,10 @@ export default function Pagination({ currentPage, totalPages, basePath }: Pagina
 
       <PaginationLink
         disabled={currentPage === totalPages}
-        href={`${basePath}${basePath.includes('search') ? '&' : '?'}page=${currentPage + 1}`}
+        href={createUrl(
+          basePath,
+          createQueryString(searchParams, 'page', (currentPage + 1).toString())
+        )}
         label="Next"
       />
     </nav>

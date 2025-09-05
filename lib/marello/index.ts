@@ -985,11 +985,15 @@ export async function getCategoryDetails({ collection }: { collection: string })
 export async function getCategoryProducts({
   collection,
   page,
-  pageSize
+  pageSize,
+  sortBy,
+  sortOrder
 }: {
   collection: string;
   page?: string | number;
   pageSize?: string | number;
+  sortBy?: string;
+  sortOrder?: string;
 }) {
   const token = await getAuthToken();
 
@@ -1003,7 +1007,7 @@ export async function getCategoryProducts({
   const salesChannelData = await getSalesChannelDetails();
 
   const res = await fetch(
-    `${apiEndpoint}/marellocategories/${collection}/products?filter[saleschannels]=${saleschannel}&fields[marelloproducts]=id&page[number]=${page}&page[size]=${pageSize}&sort=id`,
+    `${apiEndpoint}/marellocategories/${collection}/products?filter[saleschannels]=${saleschannel}&fields[marelloproducts]=id,prices&page[number]=${page}&page[size]=${pageSize}&sort=${sortOrder === 'asc' ? sortBy : `-${sortBy}`}`,
     {
       method: 'GET',
       headers: {
@@ -1013,7 +1017,6 @@ export async function getCategoryProducts({
       }
     }
   );
-  console.log(res.status);
 
   if (!res.ok) {
     return {
@@ -1031,7 +1034,7 @@ export async function getCategoryProducts({
     const productList = products.data.map((product: any) => product.id);
 
     const productsRes = await fetch(
-      `${apiEndpoint}/marellofrontendproducts?filter[id]=${productList}&filter[organization]=${organization}&filter[saleschannels]=${saleschannel}&fields[marellofrontendproducts]=frontendData&page[size]=${pageSize}&sort=id`,
+      `${apiEndpoint}/marellofrontendproducts?filter[id]=${productList}&filter[organization]=${organization}&filter[saleschannels]=${saleschannel}&fields[marellofrontendproducts]=frontendData&page[size]=${pageSize}&sort=${sortOrder === 'asc' ? sortBy : `-${sortBy}`}`,
       {
         method: 'GET',
         headers: {

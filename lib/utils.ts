@@ -1,5 +1,16 @@
 import { ReadonlyURLSearchParams } from 'next/navigation';
 
+export const createQueryString = (
+  existingParams: URLSearchParams | ReadonlyURLSearchParams,
+  name: string,
+  value: string
+) => {
+  const params = new URLSearchParams(existingParams.toString());
+  params.set(name, value);
+
+  return params;
+};
+
 export const createUrl = (pathname: string, params: URLSearchParams | ReadonlyURLSearchParams) => {
   const paramsString = params.toString();
   const queryString = `${paramsString.length ? '?' : ''}${paramsString}`;

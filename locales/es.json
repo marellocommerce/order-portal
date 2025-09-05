@@ -588,7 +588,7 @@
       "title": "Especificaciones y Archivos"
     },
     "toolbar": {
-      "productCount": "Mostrando <b>{count}</b> de <b>{total}</b> productos"
+      "productCount": "Mostrando <b>{start}–{end}</b> de <b>{total}</b> productos"
     },
     "unit": {
       "label": "Unidad"
@@ -779,6 +779,21 @@
     },
     "success": {
       "addedProducts": "{count} producto(s) añadidos correctamente"
+    }
+  },
+  "sorters": {
+    "sortBy": {
+      "label": "Ordenar por"
+    },
+    "createdAt": {
+      "label": "Fecha de creación",
+      "asc": "Más antiguo primero",
+      "desc": "Más reciente primero"
+    },
+    "id": {
+      "label": "SKU",
+      "asc": "Ascendente",
+      "desc": "Descendente"
     }
   },
   "submit": {

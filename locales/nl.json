@@ -588,7 +588,7 @@
       "title": "Specificaties & Bestanden"
     },
     "toolbar": {
-      "productCount": "<b>{count}</b> van de <b>{total}</b> producten aan het tonen"
+      "productCount": "Toont <b>{start}–{end}</b> van <b>{total}</b> producten"
     },
     "unit": {
       "label": "Eenheid"
@@ -779,6 +779,21 @@
     },
     "success": {
       "addedProducts": "{count} product(s) added successfully"
+    }
+  },
+  "sorters": {
+    "sortBy": {
+      "label": "Sorteer op"
+    },
+    "createdAt": {
+      "label": "Aangemaakt op",
+      "asc": "Oudste eerst",
+      "desc": "Nieuwste eerst"
+    },
+    "id": {
+      "label": "SKU",
+      "asc": "Oplopend",
+      "desc": "Aflopend"
     }
   },
   "submit": {

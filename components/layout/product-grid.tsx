@@ -35,7 +35,7 @@ export default function ProductGrid({
           viewMode={viewMode}
           setViewMode={setViewMode}
           totalCount={totalCount}
-          productCount={products.length}
+          pageSize={20}
         />
       ) : null}
       <Grid

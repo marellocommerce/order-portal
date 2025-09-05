@@ -39,7 +39,7 @@ export default async function CategoryPage(props: {
 }) {
   const searchParams = await props.searchParams;
   const params = await props.params;
-  const { page } = searchParams as { [key: string]: string };
+  const { page, sort_by, sort_order } = searchParams as { [key: string]: string };
 
   const categoryDetails = await getCategoryDetails({ collection: params.collection });
   if (!categoryDetails) {
@@ -49,7 +49,9 @@ export default async function CategoryPage(props: {
   const categoryData = await getCategoryProducts({
     collection: params.collection,
     page: page || 1,
-    pageSize
+    pageSize,
+    sortBy: sort_by || 'createdAt',
+    sortOrder: sort_order || 'desc'
   });
   const salesChannelDetails = await getSalesChannelDetails();
   const customerData = await getCustomerData();

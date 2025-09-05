@@ -588,7 +588,7 @@
       "title": "Spezifikationen & Dateien"
     },
     "toolbar": {
-      "productCount": "Zeige <b>{count}</b> von <b>{total}</b> Produkten"
+      "productCount": "Zeige <b>{start}–{end}</b> von <b>{total}</b> Produkten"
     },
     "unit": {
       "label": "Einheit"
@@ -779,6 +779,21 @@
     },
     "success": {
       "addedProducts": "{count} Produkt(e) erfolgreich hinzugefügt"
+    }
+  },
+  "sorters": {
+    "sortBy": {
+      "label": "Sortieren nach"
+    },
+    "createdAt": {
+      "label": "Erstellt Am",
+      "asc": "Älteste zuerst",
+      "desc": "Neueste zuerst"
+    },
+    "id": {
+      "label": "SKU",
+      "asc": "Aufsteigend",
+      "desc": "Absteigend"
     }
   },
   "submit": {
