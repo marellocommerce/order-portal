@@ -50,6 +50,7 @@ export default function ProductGrid({
           viewMode={viewMode}
           discount={discount}
           collectionId={collectionId}
+          columns={columns || 5}
         />
       </Grid>
     </>

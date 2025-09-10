@@ -83,7 +83,7 @@ textarea {
 }
 
 .btn-secondary {
-  @apply border border-slate-800  hover:bg-slate-900 hover:text-white disabled:hover:bg-none disabled:hover:text-black;
+  @apply border border-primary  hover:bg-primary hover:text-white disabled:hover:bg-none disabled:hover:text-black;
 }
 
 .card {

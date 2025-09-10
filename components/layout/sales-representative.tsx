@@ -33,7 +33,7 @@ export default function SalesRepresentative({ salesRep }: { salesRep: any }) {
             width={80}
             height={80}
             className="rounded-full"
-            priority
+            loading="lazy"
           />
         ) : (
           <div></div>

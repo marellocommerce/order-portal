@@ -149,7 +149,7 @@ export function ProductDescription({
           </div>
 
           {prices?.default ? (
-            <div className="flex justify-between text-2xl font-semibold">
+            <div className="flex justify-between text-xl font-semibold lg:text-2xl">
               <span>
                 {intl.formatMessage({
                   id: 'pricing.netPrice.label',

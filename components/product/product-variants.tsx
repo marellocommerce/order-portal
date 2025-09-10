@@ -253,12 +253,24 @@ export function ProductVariants({
                   {price ? <Price amount={priceWithDiscount} currencyCode={currency} /> : null}
                 </span>
               ) : null}
-              <QuantityStepper
-                handleChange={handleQuantityChange}
-                id={sku}
-                value={quantity}
-                availableForSale={isProductSalable}
-              />
+              <div className="my-1 grid grid-cols-[1fr_64px] gap-2 md:my-0 md:grid-cols-1">
+                <QuantityStepper
+                  handleChange={handleQuantityChange}
+                  id={sku}
+                  value={quantity}
+                  availableForSale={isProductSalable}
+                />
+                <div className="md:hidden">
+                  <AddToCart
+                    availableForSale={true}
+                    productsToAdd={productsToAdd.filter(
+                      (product: ProductToAdd) => product.id === sku
+                    )}
+                    short={true}
+                    afterSubmit={resetQuantities}
+                  />
+                </div>
+              </div>
               {sku !== parentId ? (
                 <Link href={`/portal/product/${sku}`} className="btn btn-secondary">
                   {intl.formatMessage({
@@ -271,7 +283,7 @@ export function ProductVariants({
           );
         })}
       </div>
-      <div className="mt-4 grid-cols-[1fr_156px] justify-end pt-4 md:grid md:pr-[136px]">
+      <div className="mt-4 hidden grid-cols-[1fr_156px] justify-end pt-4 md:grid md:pr-[136px]">
         <span></span>
         <AddToCart
           availableForSale={true}

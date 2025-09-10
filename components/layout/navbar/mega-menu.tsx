@@ -8,9 +8,9 @@ export default function MegaMenu({ menu }: { menu: any }) {
       <ul className="hidden md:flex" key={menu.id}>
         {menu.items.map((item: any, index: number) => (
           <li key={item.key} className="group">
-            {item.category ? (
+            {item.category?.id ? (
               <a
-                href={`/portal/catalog/${item.category}`}
+                href={`/portal/catalog/${item.category.id}`}
                 className="block px-4 py-6 font-medium uppercase text-white group-hover:bg-gray-700"
               >
                 {item.title}

@@ -842,5 +842,10 @@
       "title": "Berichten",
       "noMessages": "Geen berichten gevonden."
     }
+  },
+  "salesassistant": {
+    "login": {
+      "title": "Sales Assistant"
+    }
   }
 }

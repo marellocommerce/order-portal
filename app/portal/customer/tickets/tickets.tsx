@@ -83,7 +83,7 @@ export default function Tickets({
               key={ticket.id}
               className="relative grid items-center gap-x-6 gap-y-1 pr-8 md:grid-cols-[56px_1fr_1fr_0.75fr_0.75fr_0.75fr_0.75fr_128px] md:pr-0"
             >
-              <div className="flex justify-between">
+              <div className="flex justify-between gap-x-6">
                 <span className="font-medium md:hidden">
                   {intl.formatMessage({
                     id: 'customer.tickets.items.id',
@@ -92,7 +92,7 @@ export default function Tickets({
                 </span>
                 {ticket?.id}
               </div>
-              <div className="flex justify-between">
+              <div className="flex justify-between gap-x-6">
                 <span className="font-medium md:hidden">
                   {intl.formatMessage({
                     id: 'customer.tickets.items.subject',
@@ -101,7 +101,7 @@ export default function Tickets({
                 </span>
                 {ticket?.subject}
               </div>
-              <div className="flex justify-between">
+              <div className="flex justify-between gap-x-6">
                 <span className="font-medium md:hidden">
                   {intl.formatMessage({
                     id: 'customer.tickets.items.category',
@@ -110,7 +110,7 @@ export default function Tickets({
                 </span>
                 {ticket?.category}
               </div>
-              <div className="flex justify-between">
+              <div className="flex justify-between gap-x-6">
                 <span className="font-medium md:hidden">
                   {intl.formatMessage({
                     id: 'customer.tickets.items.priority',
@@ -119,7 +119,7 @@ export default function Tickets({
                 </span>
                 {ticket?.priority}
               </div>
-              <div className="flex justify-between">
+              <div className="flex justify-between gap-x-6">
                 <span className="font-medium md:hidden">
                   {intl.formatMessage({
                     id: 'customer.tickets.items.status',
@@ -128,7 +128,7 @@ export default function Tickets({
                 </span>
                 {ticket?.status}
               </div>
-              <div className="flex justify-between">
+              <div className="flex justify-between gap-x-6">
                 <span className="font-medium md:hidden">
                   {intl.formatMessage({
                     id: 'customer.tickets.items.createdAt',
@@ -141,7 +141,7 @@ export default function Tickets({
                   year: 'numeric'
                 })}
               </div>
-              <div className="flex justify-between">
+              <div className="flex justify-between gap-x-6">
                 <span className="font-medium md:hidden">
                   {intl.formatMessage({
                     id: 'customer.tickets.items.updatedAt',

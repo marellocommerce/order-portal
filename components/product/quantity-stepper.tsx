@@ -18,7 +18,7 @@ export function QuantityStepper({
   availableForSale?: boolean;
 }) {
   const inputRef = useRef<HTMLInputElement>(null);
-  const buttonClass = `flex shrink-0 justify-center items-center bg-slate-800 hover:bg-slate-900 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-slate-800 text-white rounded-lg text-lg ${isProductPage ? 'h-12 w-12' : 'h-8 w-8'}`;
+  const buttonClass = `flex shrink-0 justify-center items-center bg-primary disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-slate-800 text-white rounded-lg text-lg ${isProductPage ? 'h-10 w-10 lg:h-12 lg:w-12' : 'h-8 w-8'}`;
 
   const updateValue = (newValue: number) => {
     handleChange({ target: { value: newValue } }, id);
@@ -42,7 +42,7 @@ export function QuantityStepper({
         onChange={(e) => handleChange(e, id)}
         className={clsx({
           'text-center': true,
-          'h-12': isProductPage
+          'h-10 lg:h-12': isProductPage
         })}
       />
       <button

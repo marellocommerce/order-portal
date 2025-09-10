@@ -6,7 +6,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import clsx from 'clsx';
 import Price from 'components/price';
-import { useState, Suspense } from 'react';
+import { useState, useEffect, Suspense } from 'react';
 import { ProductInventory } from 'components/product/product-inventory';
 import { QuantityStepper } from 'components/product/quantity-stepper';
 import { AddToCart } from 'components/cart/add-to-cart';
@@ -15,19 +15,23 @@ import { AddToCollection } from 'components/customer/collections/add-to-collecti
 import { RemoveFromCollection } from 'components/customer/collections/remove-from-collection';
 
 export default function ProductGridItem({
+  index,
   product,
   currency,
   viewMode,
   discount,
   collectionId,
-  collectionProductIds
+  collectionProductIds,
+  columns
 }: {
+  index: number;
   product: Product;
   currency: string;
   viewMode: string;
   discount: number;
   collectionId?: string;
   collectionProductIds?: { id: string }[];
+  columns?: number;
 }) {
   const viewModeListClasses =
     'grid grid-cols-[64px_1fr] md:grid-cols-[80px_1fr_240px_160px_140px] lg:grid-cols-[160px_1fr_240px_160px_160px] items-start h-full gap-x-4 lg:gap-x-6 col-span-full';
@@ -37,9 +41,26 @@ export default function ProductGridItem({
   if (!product) return;
 
   const intl = useIntl();
-
+  const [windowWidth, setWindowWidth] = useState<number>(0);
   const { id, prices, image, name, inventoryData, suppliers } = product;
   const [productsToAdd, setProductsToAdd] = useState<ProductToAdd>({ id: id, quantity: 1 });
+
+  // Track window size for breakpoints
+  useEffect(() => {
+    const handleResize = () => setWindowWidth(window.innerWidth);
+    handleResize();
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  // Determine how many images get priority based on breakpoints
+  const getPriorityCount = () => {
+    if (windowWidth >= 1280) return columns || 5; // Desktop
+    if (windowWidth >= 1024) return 4; // Desktop Small
+    if (windowWidth >= 768) return 3; // Tablet
+    return 2; // Mobile
+  };
+  const priorityCount = getPriorityCount();
 
   const specialPriceFromCheck = prices?.special_from
     ? Date.now() > new Date(prices?.special_from?.date).getTime()
@@ -118,6 +139,7 @@ export default function ProductGridItem({
               className={clsx('relative h-full object-contain')}
               src={image.media_url}
               fill
+              priority={index < priorityCount}
               sizes="(min-width: 768px) 33vw, (min-width: 640px) 50vw, 100vw"
             />
           )}

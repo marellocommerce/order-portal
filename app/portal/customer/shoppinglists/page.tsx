@@ -101,7 +101,7 @@ export default async function OrderPage() {
                     key={cart.id}
                     className="grid items-start gap-x-8 gap-y-1 font-light md:grid-cols-[1fr_0.5fr_0.5fr_1fr_1fr_80px_120px] md:gap-y-2"
                   >
-                    <span className="flex justify-between">
+                    <span className="flex justify-between gap-x-6">
                       <span className="font-medium md:hidden">
                         {intl.formatMessage({
                           id: 'customer.shoppinglists.items.name',
@@ -110,7 +110,7 @@ export default async function OrderPage() {
                       </span>
                       {cart.label}
                     </span>
-                    <span className="flex justify-between">
+                    <span className="flex justify-between gap-x-6">
                       <span className="font-medium md:hidden">
                         {intl.formatMessage({
                           id: 'customer.shoppinglists.items.items',
@@ -119,7 +119,7 @@ export default async function OrderPage() {
                       </span>
                       {cart.totalQuantity}
                     </span>
-                    <span className="flex justify-between">
+                    <span className="flex justify-between gap-x-6">
                       <span className="font-medium md:hidden">
                         {intl.formatMessage({
                           id: 'customer.shoppinglists.items.products',
@@ -141,7 +141,7 @@ export default async function OrderPage() {
                           className="text-lg font-medium"
                         />
                       </span> */}
-                    <span className="flex justify-between">
+                    <span className="flex justify-between gap-x-6">
                       <span className="font-medium md:hidden">
                         {intl.formatMessage({
                           id: 'customer.shoppinglists.items.createdAt',
@@ -157,7 +157,7 @@ export default async function OrderPage() {
                         hour12: true
                       })}
                     </span>
-                    <span className="flex justify-between">
+                    <span className="flex justify-between gap-x-6">
                       <span className="font-medium md:hidden">
                         {intl.formatMessage({
                           id: 'customer.shoppinglists.items.updatedAt',

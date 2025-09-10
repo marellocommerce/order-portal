@@ -22,7 +22,7 @@ function SubmitButton({
   short?: boolean;
 }) {
   const { pending } = useFormStatus();
-  const buttonClasses = `relative flex w-full items-center justify-center btn btn-primary ${isProductPage ? 'h-12' : ''}`;
+  const buttonClasses = `relative flex w-full items-center justify-center btn btn-primary ${isProductPage ? 'h-10 lg:h-12' : ''}`;
   const intl = useIntl();
 
   if (!availableForSale) {

@@ -50,7 +50,7 @@ export default function LoginForm() {
     <>
       <form onSubmit={handleSubmit} className="flex w-full flex-col">
         <div className="flex flex-col gap-y-2">
-          <div className="grid grid-cols-[142px_290px] items-center justify-end gap-x-6 text-sm">
+          <div className="grid grid-cols-[80_1fr] items-center justify-end gap-x-6 text-sm md:grid-cols-[142px_290px]">
             <label className="text-end font-semibold" htmlFor="email">
               {intl.formatMessage({
                 id: 'login.form.username.label',
@@ -58,7 +58,7 @@ export default function LoginForm() {
               })}
             </label>
             <input
-              className={clsx('max-w-[290px]', loginNotFound ? 'input-error' : '')}
+              className={clsx('', loginNotFound ? 'input-error' : '')}
               type="email"
               name="email"
               placeholder={intl.formatMessage({
@@ -68,7 +68,7 @@ export default function LoginForm() {
               required
             />
           </div>
-          <div className="grid grid-cols-[142px_290px] items-center justify-end gap-x-6 text-sm">
+          <div className="grid grid-cols-[80px_1fr] items-center justify-end gap-x-6 text-sm md:grid-cols-[142px_290px]">
             <label className="text-end font-semibold" htmlFor="email">
               {intl.formatMessage({
                 id: 'login.form.password.label',

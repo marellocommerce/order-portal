@@ -32,7 +32,7 @@ export default async function LoginPage() {
       ? `${process.env.MARELLO_STORE_DOMAIN}${layout.default_logo}`
       : '/images/placeholder-logo-black.png';
   return (
-    <div className="grid min-h-dvh xl:grid-cols-[auto_600px]">
+    <div className="box-border grid min-h-screen xl:grid-cols-[auto_600px]">
       <div
         className="flex flex-col gap-y-16 bg-login-page bg-cover bg-center p-4 md:p-16"
         style={
@@ -41,15 +41,15 @@ export default async function LoginPage() {
             : undefined
         }
       >
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between">
           <Image
             src={logo}
             alt={'Login image'}
             width={0}
             height={96}
             sizes="100vw"
-            style={{ width: '100%', height: 'auto' }} // optional
-            className="h-full max-h-8 w-auto md:max-h-24 md:max-w-[320px]"
+            style={{ width: 'auto', height: 'auto' }} // optional
+            className="max-h-8 w-auto max-w-[320px] md:max-h-24"
             priority
           />
           <h1
