@@ -23,11 +23,11 @@ export default function BottomMenu({ megaMenuData, cart }: { megaMenuData: any; 
       <div
         className={clsx(
           'z-40 flex w-full justify-center bg-slate-800',
-          !isCustomerPortal ? 'sticky top-0 shadow-sm' : 'relative'
+          !isCustomerPortal ? 'shadow-xs sticky top-0' : 'relative'
         )}
       >
         <div className="flex w-full max-w-screen-2xl flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-2 md:py-0">
-          {megaMenuData ? (
+          {megaMenuData && megaMenuData.items.length > 0 ? (
             <>
               <MegaMenu menu={megaMenuData} />
               <div className="block flex-none lg:hidden">

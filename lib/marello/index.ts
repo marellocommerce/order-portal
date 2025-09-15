@@ -293,7 +293,13 @@ export async function getMegaMenu() {
   const token = await getAuthToken();
 
   if (!token) {
-    return [];
+    return {
+      id: '',
+      menuCode: '',
+      menuName: '',
+      appearance: '',
+      items: []
+    };
   }
 
   const salesChannelRes = await fetch(
@@ -311,14 +317,26 @@ export async function getMegaMenu() {
   const currentLanguage = (await cookies()).get('NEXT_LOCALE')?.value || 'en_US';
 
   if (!salesChannelRes.ok || !salesChannelData?.data?.attributes?.portal_configuration) {
-    return [];
+    return {
+      id: '',
+      menuCode: '',
+      menuName: '',
+      appearance: '',
+      items: []
+    };
   }
 
   const frontendMenuId =
     salesChannelData.data.attributes.portal_configuration.general?.frontend_menu?.id || '';
 
   if (!frontendMenuId) {
-    return [];
+    return {
+      id: '',
+      menuCode: '',
+      menuName: '',
+      appearance: '',
+      items: []
+    };
   }
 
   const res = await fetch(
@@ -333,12 +351,24 @@ export async function getMegaMenu() {
   );
 
   if (!res.ok) {
-    return [];
+    return {
+      id: '',
+      menuCode: '',
+      menuName: '',
+      appearance: '',
+      items: []
+    };
   }
   const data = await res.json();
 
   if (!data || !data.data) {
-    return [];
+    return {
+      id: '',
+      menuCode: '',
+      menuName: '',
+      appearance: '',
+      items: []
+    };
   }
 
   const menuData = data.data;
