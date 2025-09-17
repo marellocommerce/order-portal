@@ -63,7 +63,7 @@ export default function Search() {
           })}
           minLength={3}
           defaultValue={searchParams?.get('q') || ''}
-          className="w-full rounded-lg border bg-white px-4 py-2 text-sm text-black placeholder:text-neutral-500"
+          className="w-full rounded-lg bg-white px-4 py-2 text-sm text-black placeholder:text-neutral-500"
         />
         <button type="button" onClick={clearSearchInput}>
           <div className="absolute right-0 top-0 mr-3 flex h-full items-center">
@@ -94,7 +94,7 @@ export function SearchSkeleton() {
           id: 'search.placeholder',
           defaultMessage: 'Search for products...'
         })}
-        className="w-full rounded-lg border bg-white px-4 py-2 text-sm text-black placeholder:text-neutral-500 "
+        className="w-full rounded-lg bg-white px-4 py-2 text-sm text-black placeholder:text-neutral-500 "
       />
       <div className="absolute right-0 top-0 mr-3 flex h-full items-center">
         <SearchIcon className="h-4" />

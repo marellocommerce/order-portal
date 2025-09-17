@@ -118,7 +118,7 @@ export function CreateCollection({ onSuccess }: { onSuccess?: () => void }) {
                   <input
                     type="checkbox"
                     name="isPersonal"
-                    className="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                    className="h-4 w-4 rounded-sm border-gray-300 text-blue-600 focus:ring-blue-500"
                   />
                   {intl.formatMessage({
                     id: 'customer.collections.actions.create.modal.personal.label',

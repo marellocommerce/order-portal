@@ -41,7 +41,7 @@ export default function Pagination({ currentPage, totalPages, basePath }: Pagina
   }, [currentPage, totalPages]);
 
   return (
-    <nav aria-label="Pagination" className="flex items-center justify-center space-x-1">
+    <nav aria-label="Pagination" className="flex items-center justify-center gap-x-1">
       <PaginationLink
         disabled={currentPage === 1}
         href={createUrl(

@@ -15,7 +15,7 @@ const { COMPANY_NAME, SITE_NAME } = process.env;
 export default async function Footer() {
   const currentYear = new Date().getFullYear();
   const copyrightDate = 2023 + (currentYear > 2023 ? `-${currentYear}` : '');
-  const skeleton = 'w-full h-6 animate-pulse rounded bg-neutral-200';
+  const skeleton = 'w-full h-6 animate-pulse rounded-sm bg-neutral-200';
   const locale = await getLocale();
   const intl = await getServerIntl(locale);
   const copyrightName = COMPANY_NAME || SITE_NAME || '';

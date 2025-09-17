@@ -1,0 +1,86 @@
+@theme {
+  /* Import Tailwind's built-in color palette */
+
+  /* Fonts */
+  --font-sans: var(--font-open-sans);
+  --font-title: var(--font-montserrat);
+
+  /* Background images */
+  --bg-login-page: url('/images/login-page-bg.jpg');
+
+  /* Colors */
+  --color-primary-light: theme(colors.amber.100);
+  --color-primary: var(--color-primary);
+  --color-primary-dark: theme(colors.amber.700);
+
+  /* Borders */
+  --border-primary-light: theme(colors.amber.100);
+  --border-primary: var(--color-primary);
+  --border-primary-dark: theme(colors.amber.700);
+
+  /* Keyframes */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes marquee {
+    0% {
+      transform: translateX(0%);
+    }
+    100% {
+      transform: translateX(-100%);
+    }
+  }
+
+  @keyframes blink {
+    0% {
+      opacity: 0.2;
+    }
+    20% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0.2;
+    }
+  }
+
+  @keyframes highlight-flash {
+    0% {
+      background-color: #dbeafe; /* blue-100 */
+    }
+    50% {
+      background-color: #f1f5f9; /* slate-100 */
+    }
+    100% {
+      background-color: #dbeafe; /* blue-100 */
+    }
+  }
+
+  @keyframes highlight-flash-success {
+    0% {
+      background-color: #dcfce7; /* green-100 */
+    }
+    50% {
+      background-color: #f1f5f9; /* slate-100 */
+    }
+    100% {
+      background-color: #dcfce7; /* green-100 */
+    }
+  }
+
+  /* Animations */
+  --animate-fadeIn: fadeIn 0.3s ease-in-out;
+  --animate-carousel: marquee 60s linear infinite;
+  --animate-blink: blink 1.4s both infinite;
+  --animate-highlight-flash: highlight-flash 1.5s ease-in-out infinite;
+  --animate-highlight-flash-success: highlight-flash-success 1.5s ease-in-out infinite;
+
+  /* Grid templates */
+  --grid-cols-variant-custom-layout: repeat(var(--grid-columns), minmax(0, 1fr)) 156px 112px;
+  --grid-cols-related-custom-layout: 400px repeat(var(--grid-columns), minmax(0, 1fr)) 156px 112px;
+}

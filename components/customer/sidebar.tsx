@@ -89,7 +89,7 @@ export default function CustomerSidebar() {
         {menu.map((item) => (
           <li key={item.href} className="flex">
             <Link
-              className={`flex h-10 w-full items-center rounded px-2 text-xl font-light ${
+              className={`flex h-10 w-full items-center rounded-sm px-2 text-xl font-light ${
                 pathname.includes(item.href) ? 'bg-slate-800 text-white' : ''
               }`}
               href={item.href}

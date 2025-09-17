@@ -55,9 +55,7 @@ export default async function LoginPage() {
           <h1
             className={clsx(
               'text-2xl uppercase md:text-5xl',
-              layout?.login_text_theme === 'dark'
-                ? 'text-black'
-                : 'text-white [text-shadow:_0_1px_2px_rgb(0_0_0_/_0.3)]'
+              layout?.login_text_theme === 'dark' ? 'text-black' : 'text-shadow-md text-white'
             )}
           >
             {intl.formatMessage({
@@ -69,9 +67,7 @@ export default async function LoginPage() {
         <div
           className={clsx(
             'hidden flex-col md:flex xl:text-2xl',
-            layout?.login_text_theme === 'dark'
-              ? 'text-black'
-              : 'text-white [text-shadow:_0_1px_2px_rgb(0_0_0_/_0.3)]'
+            layout?.login_text_theme === 'dark' ? 'text-black' : 'text-shadow-md text-white'
           )}
         >
           {content_block_welcome && (

@@ -125,7 +125,7 @@ export function UpdateCollection({
                   <input
                     type="checkbox"
                     name="isPersonal"
-                    className="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                    className="h-4 w-4 rounded-sm border-gray-300 text-blue-600 focus:ring-blue-500"
                     defaultChecked={isPersonal}
                   />
                   {intl.formatMessage({

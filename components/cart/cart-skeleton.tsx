@@ -25,7 +25,7 @@ export default function CartSkeleton() {
       </div>
 
       {/* Right column / summary box or similar */}
-      <div className="h-40 w-full animate-pulse rounded bg-neutral-200" />
+      <div className="h-40 w-full animate-pulse rounded-sm bg-neutral-200" />
     </div>
   );
 }

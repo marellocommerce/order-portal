@@ -25,7 +25,7 @@ export default function TopMenu({
       <div
         className={clsx(
           'flex w-full bg-white',
-          isCustomerPortal ? 'sticky top-0 z-50 shadow-sm' : 'relative'
+          isCustomerPortal ? 'shadow-xs sticky top-0 z-50' : 'relative'
         )}
       >
         <div className="mx-auto flex w-full max-w-screen-2xl justify-between px-4 py-2">

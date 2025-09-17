@@ -132,7 +132,7 @@ export default function CustomerModal({ customer }: { customer: any }) {
                   {menu.map((item) => (
                     <li key={item.href} className="flex">
                       <a
-                        className={`flex h-10 w-full items-center rounded text-lg font-light`}
+                        className={`flex h-10 w-full items-center rounded-sm text-lg font-light`}
                         href={item.href}
                       >
                         {item.label}
