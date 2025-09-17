@@ -185,6 +185,8 @@ export async function middleware(req: NextRequest) {
 
         return response;
       } else {
+        const salesChannelData = JSON.parse(salesChannelDetails);
+
         // No cart exists, create a new one
         const createRes = await fetch(`${apiEndpoint}/marelloshoppinglists`, {
           method: 'POST',
@@ -195,9 +197,14 @@ export async function middleware(req: NextRequest) {
           body: JSON.stringify({
             data: {
               type: 'marelloshoppinglists',
-              attributes: { current: 1, label: 'Shopping List' },
+              attributes: {
+                currency: salesChannelData?.currency || 'EUR',
+                current: 1,
+                label: 'Shopping List'
+              },
               relationships: {
-                customer: { data: { type: 'marellocustomers', id: email } }
+                customer: { data: { type: 'marellocustomers', id: email } },
+                salesChannel: { data: { type: 'marellosaleschannels', id: saleschannel } }
               }
             }
           })

@@ -247,6 +247,10 @@ export async function authorizeUser(email: string, password: string) {
     }
   );
 
+  if (!userRes.ok) {
+    return { error: true, status: userRes.status };
+  }
+
   const data = await userRes.json();
 
   if (userRes.ok) {
@@ -641,6 +645,7 @@ export async function createCart(cartName: string) {
 
   const currentCartCookie = (await cookies()).get('cart')?.value;
   const currentCartData = currentCartCookie ? JSON.parse(currentCartCookie) : null;
+  const salesChannelDetails = await getSalesChannelDetails();
 
   const res = await fetch(`${apiEndpoint}/marelloshoppinglists`, {
     method: 'POST',
@@ -652,6 +657,7 @@ export async function createCart(cartName: string) {
       data: {
         type: 'marelloshoppinglists',
         attributes: {
+          currency: salesChannelDetails?.currency || 'EUR',
           current: currentCartData ? 0 : 1,
           label: cartName ? cartName : 'Shopping List'
         },
@@ -660,6 +666,12 @@ export async function createCart(cartName: string) {
             data: {
               type: 'marellocustomers',
               id: email
+            }
+          },
+          salesChannel: {
+            data: {
+              type: 'marellosaleschannels',
+              id: saleschannel
             }
           }
         }
@@ -1237,7 +1249,7 @@ export async function getProducts(handle: string) {
   }
   const productData = await res.json();
 
-  if (!productData.data) {
+  if (!productData.data || productData.data.length === 0) {
     return null;
   }
 
