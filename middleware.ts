@@ -125,7 +125,7 @@ export async function middleware(req: NextRequest) {
   }
 
   // 🔹 Step 3: Ensure customer is authenticated
-  if (!customerAuth && path !== '/login' && path !== '/register' && path !== '/forgot-details') {
+  if (!customerAuth && path !== '/login' && path !== '/register') {
     const response = NextResponse.redirect(loginUrl);
     response.cookies.set('redirectTo', req.nextUrl.pathname + req.nextUrl.search, {
       httpOnly: true,

@@ -6,7 +6,7 @@
   --font-title: var(--font-montserrat);
 
   /* Background images */
-  --bg-login-page: url('/images/login-page-bg.jpg');
+  --background-image-login-page: url('/images/login-page-bg.jpg');
 
   /* Colors */
   --color-primary-light: theme(colors.amber.100);
