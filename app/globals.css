@@ -54,6 +54,7 @@
   input[type='password'],
   input[type='search'],
   input[type='date'] {
+    background-color: white;
     min-height: calc(var(--spacing) * 8) /* 2rem = 32px */;
     width: 100%;
     border-radius: var(--radius-sm) /* 0.25rem = 4px */;
@@ -101,6 +102,7 @@
     border-width: 0.5px;
     border-color: var(--color-gray-400) /* oklch(70.7% 0.022 261.325) = #99a1af */;
     padding: calc(var(--spacing) * 2) /* 0.5rem = 8px */;
+    background-color: white;
 
     &:focus {
       border-color: var(--color-blue-500) /* oklch(70.7% 0.022 261.325) = #3b82f6 */;
