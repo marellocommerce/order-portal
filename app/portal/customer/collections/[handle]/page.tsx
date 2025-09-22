@@ -31,13 +31,15 @@ export default async function Collections(props: {
   const locale = await getLocale();
   const intl = await getServerIntl(locale);
   const searchParams = await props.searchParams;
-  const { page } = searchParams as { [key: string]: string };
+  const { page, sort_by, sort_order } = searchParams as { [key: string]: string };
 
   const collectionDetails = await getCollectionDetails(params.handle);
   const productData = await getCategoryProducts({
     collection: params.handle,
     page: page || 1,
-    pageSize
+    pageSize,
+    sortBy: sort_by || 'createdAt',
+    sortOrder: sort_order || 'desc'
   });
 
   const { products, totalCount } = productData;
