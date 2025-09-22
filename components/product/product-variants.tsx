@@ -105,7 +105,7 @@ export function ProductVariants({
       </h2>
       <div className="flex flex-col gap-4 md:gap-2">
         <div
-          className={`hidden grid-cols-variant-custom-layout items-center font-medium md:grid md:gap-6`}
+          className={`hidden items-center font-medium [grid-template-columns:repeat(var(--grid-columns,1),minmax(0,1fr))_156px_112px] md:grid md:gap-6`}
           style={{ '--grid-columns': gridColumns } as React.CSSProperties}
         >
           <div>SKU</div>
@@ -196,7 +196,7 @@ export function ProductVariants({
           return (
             <div
               key={sku}
-              className={`${gridClass} text-sm md:grid-cols-variant-custom-layout md:text-base`}
+              className={`${gridClass} text-sm md:text-base md:[grid-template-columns:repeat(var(--grid-columns,1),minmax(0,1fr))_156px_112px]`}
               style={{ '--grid-columns': gridColumns } as React.CSSProperties}
             >
               <span className="flex justify-between">

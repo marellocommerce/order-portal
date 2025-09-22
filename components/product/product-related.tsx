@@ -111,7 +111,7 @@ export function ProductRelated({
       </h2>
       <div className="flex flex-col md:gap-4">
         <div
-          className={`hidden grid-cols-related-custom-layout items-center font-medium md:grid md:gap-6`}
+          className={`hidden items-center font-medium [grid-template-columns:400px_repeat(var(--grid-columns,1),minmax(0,1fr))_156px_112px] md:grid md:gap-6`}
           style={{ '--grid-columns': gridColumns } as React.CSSProperties}
         >
           <div>Item</div>
@@ -202,7 +202,7 @@ export function ProductRelated({
           return (
             <div
               key={id}
-              className={`${gridClass} border-t border-slate-500 py-4 text-sm md:grid-cols-related-custom-layout md:border-none md:py-0 md:text-base`}
+              className={`${gridClass} border-t border-slate-500 py-4 text-sm md:border-none md:py-0 md:text-base md:[grid-template-columns:400px_repeat(var(--grid-columns,1),minmax(0,1fr))_156px_112px]`}
               style={{ '--grid-columns': gridColumns } as React.CSSProperties}
             >
               <div className="col-span-full grid grid-cols-[64px_1fr] gap-2 md:col-span-1">

@@ -1,3 +1,5 @@
+@import 'tailwindcss';
+
 @theme {
   /* Import Tailwind's built-in color palette */
 
@@ -79,8 +81,4 @@
   --animate-blink: blink 1.4s both infinite;
   --animate-highlight-flash: highlight-flash 1.5s ease-in-out infinite;
   --animate-highlight-flash-success: highlight-flash-success 1.5s ease-in-out infinite;
-
-  /* Grid templates */
-  --grid-cols-variant-custom-layout: repeat(var(--grid-columns), minmax(0, 1fr)) 156px 112px;
-  --grid-cols-related-custom-layout: 400px repeat(var(--grid-columns), minmax(0, 1fr)) 156px 112px;
 }
