@@ -13,13 +13,11 @@ import { useIntl } from 'react-intl';
 export default function Item({
   item,
   cartId,
-  discount,
   handleDeleteItem,
   handleQuantityChange
 }: {
   item: CartItem;
   cartId: string;
-  discount: number;
   handleDeleteItem: (cartItemId: string) => void;
   handleQuantityChange: (e: React.ChangeEvent<HTMLInputElement>, id: string) => void;
 }) {
@@ -28,7 +26,7 @@ export default function Item({
     item?.productData?.image && item.productData.image.media_url
       ? item.productData.image.media_url
       : null;
-  const prices = item?.productData?.prices;
+  const price = item?.attributes?.price;
   const unit = item?.productData?.inventoryData?.productUnit;
   const variantAttributes = item?.productData?.variantAttributes;
   const intl = useIntl();
@@ -88,18 +86,10 @@ export default function Item({
         </div>
       </div>
       <div className="col-span-1 col-start-2 flex justify-between sm:col-span-1 sm:col-start-1 md:col-start-auto md:justify-end md:leading-8">
-        {prices ? (
+        {price ? (
           <span className="flex items-center gap-x-1">
             <Price
-              amount={
-                prices?.default
-                  ? discount > 0
-                    ? (Number(prices.default) - (Number(prices.default) * discount) / 100).toFixed(
-                        2
-                      )
-                    : prices.default
-                  : '0'
-              }
+              amount={price}
               currencyCode={'EUR'}
               currencyCodeClassName="hidden @[275px]/label:inline"
             />
@@ -107,19 +97,10 @@ export default function Item({
           </span>
         ) : null}
         <div className="block md:hidden">
-          {prices && (
+          {price && (
             <Price
               className="font-medium"
-              amount={(
-                Number(item.attributes.quantity) *
-                Number(
-                  prices.default
-                    ? discount > 0
-                      ? Number(prices.default) - (Number(prices.default) * discount) / 100
-                      : prices.default
-                    : 0
-                )
-              ).toFixed(2)}
+              amount={(Number(item.attributes.quantity) * Number(price)).toFixed(2)}
               currencyCode={'EUR'}
               currencyCodeClassName="hidden @[275px]/label:inline"
             />
@@ -135,20 +116,9 @@ export default function Item({
         <QuantityConfirm item={item} cartId={cartId} />
       </div>
       <div className="col-span-1 col-start-2 hidden justify-between font-medium sm:col-span-1 sm:col-start-1 md:col-start-auto md:flex md:justify-end md:leading-8">
-        {prices && (
+        {price && (
           <Price
-            amount={(
-              Number(item.attributes.quantity) *
-              Number(
-                prices.default
-                  ? discount > 0
-                    ? (Number(prices.default) - (Number(prices.default) * discount) / 100).toFixed(
-                        2
-                      )
-                    : prices.default
-                  : 0
-              )
-            ).toFixed(2)}
+            amount={(Number(item.attributes.quantity) * Number(price)).toFixed(2)}
             currencyCode={'EUR'}
             currencyCodeClassName="hidden @[275px]/label:inline"
           />

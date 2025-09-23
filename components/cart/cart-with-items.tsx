@@ -10,13 +10,11 @@ import { useIntl } from 'react-intl';
 export default function CartWithItems({
   cartId,
   cartItems: initialItems,
-  addresses,
-  discount
+  addresses
 }: {
   cartId: string;
   cartItems: CartItem[];
   addresses: any[];
-  discount: number;
 }) {
   const [cartItems, setCartItems] = useState<CartItem[]>(initialItems);
   const intl = useIntl();
@@ -43,7 +41,6 @@ export default function CartWithItems({
           cartId={cartId}
           handleDeleteItem={handleDeleteItem}
           handleQuantityChange={handleQuantityChange}
-          discount={discount}
         />
       ) : (
         <div className="text-lg">
@@ -55,7 +52,7 @@ export default function CartWithItems({
       )}
 
       <div className="relative col-start-2 flex">
-        <PlaceOrder items={cartItems} addresses={addresses} />
+        <PlaceOrder shoppingListId={cartId} itemCount={cartItems.length} addresses={addresses} />
       </div>
     </div>
   );

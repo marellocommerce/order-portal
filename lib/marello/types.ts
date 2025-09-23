@@ -176,6 +176,7 @@ export type CartItem = {
     productName: string;
     productSku: string;
     quantity: number;
+    price: string;
   };
   relationships: {
     product: {

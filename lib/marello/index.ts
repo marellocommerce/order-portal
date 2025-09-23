@@ -548,7 +548,7 @@ export async function getCartDetails(cartId: string) {
   }
 
   const res = await fetch(
-    `${apiEndpoint}/marelloshoppinglists/${cartId}?fields[marelloshoppinglistitems]=product,quantity,productName,productSku&include=items`,
+    `${apiEndpoint}/marelloshoppinglists/${cartId}?fields[marelloshoppinglistitems]=product,quantity,productName,productSku,price&include=items`,
     {
       method: 'GET',
       headers: {
@@ -2208,13 +2208,13 @@ export async function getCompanyUsers(companyId: string) {
 }
 
 export async function createOrder({
-  items,
+  shoppingListId,
   shippingAddress,
   shippingDate,
   poNumber,
   orderNote
 }: {
-  items: any;
+  shoppingListId: string;
   shippingAddress: string;
   shippingDate: string;
   poNumber: string;
@@ -2228,106 +2228,22 @@ export async function createOrder({
 
   const customerData = await getCustomerData();
   const email = customerData ? JSON.parse(customerData).emailLowercase : '';
-  const discount = customerData ? JSON.parse(customerData).discountPercentage : 0;
 
-  if (!email) {
+  if (!email || !shoppingListId) {
     return null;
   }
 
-  //add totals of each item
-  const total = items.reduce((acc: number, item: any) => {
-    const totalPrice = discount
-      ? Number(item.total) - (Number(item.total) * discount) / 100
-      : item.total;
-    return acc + totalPrice;
-  }, 0);
-
-  const res = await fetch(`${apiEndpoint}/marelloorders`, {
+  const res = await fetch(`${apiEndpoint}/convertshoppinglisttoorder`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/vnd.api+json',
       Authorization: `Bearer ${token}`
     },
     body: JSON.stringify({
-      data: {
-        type: 'marelloorders',
-        attributes: {
-          poNumber: poNumber,
-          orderNote: orderNote,
-          paymentMethod: 'mastercard',
-          shippingMethod: 'manual_shipping_3',
-          subtotal: total,
-          grandTotal: total
-        },
-        relationships: {
-          billingAddress: {
-            data: {
-              type: 'marelloaddresses',
-              id: shippingAddress
-            }
-          },
-          shippingAddress: {
-            data: {
-              type: 'marelloaddresses',
-              id: shippingAddress
-            }
-          },
-          customer: {
-            data: {
-              type: 'marellocustomers',
-              id: email
-            }
-          },
-          salesChannel: {
-            data: {
-              type: 'marellosaleschannels',
-              id: saleschannel
-            }
-          },
-          items: {
-            data: items.map((item: any) => {
-              return {
-                type: 'marelloorderitems',
-                id: `unique-id-${item.id}`
-              };
-            })
-          }
-        }
-      },
-      included: items.map((item: any) => {
-        return {
-          type: 'marelloorderitems',
-          id: `unique-id-${item.id}`,
-          attributes: {
-            quantity: item.quantity,
-            price: discount
-              ? Number(item.price) - (Number(item.price) * discount) / 100
-              : item.price,
-            tax: 0,
-            rowTotalInclTax: discount
-              ? Number(item.total) - (Number(item.total) * discount) / 100
-              : item.total,
-            rowTotalExclTax: discount
-              ? Number(item.total) - (Number(item.total) * discount) / 100
-              : item.total,
-            itemType: 'delivery'
-          },
-          relationships: {
-            product: {
-              data: {
-                type: 'marelloproducts',
-                id: item.sku
-              }
-            },
-            taxCode: {
-              data: {
-                type: 'marellotaxcodes',
-                id: 'NL_high'
-              }
-            }
-          }
-        };
-      })
+      meta: {
+        shoppingList: parseInt(shoppingListId),
+        customer: email
+      }
     })
   });
 

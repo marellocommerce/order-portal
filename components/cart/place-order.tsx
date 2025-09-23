@@ -10,7 +10,7 @@ import { useRef, useEffect, useActionState } from 'react';
 import toast from 'react-hot-toast';
 import { useIntl } from 'react-intl';
 
-function PlaceOrderButton({ items }: { items: CartItem[] }) {
+function PlaceOrderButton({ itemCount }: { itemCount: number }) {
   const { pending } = useFormStatus();
   const intl = useIntl();
 
@@ -20,7 +20,7 @@ function PlaceOrderButton({ items }: { items: CartItem[] }) {
       // onClick={(e: React.FormEvent<HTMLButtonElement>) => {
       //   if (pending) e.preventDefault();
       // }}
-      disabled={items.length === 0 || pending}
+      disabled={itemCount === 0 || pending}
       aria-label="Create cart"
       aria-disabled={pending}
       className="btn btn-primary h-12"
@@ -33,21 +33,19 @@ function PlaceOrderButton({ items }: { items: CartItem[] }) {
   );
 }
 
-export function PlaceOrder({ items, addresses }: { items: CartItem[]; addresses: any }) {
+export function PlaceOrder({
+  shoppingListId,
+  itemCount,
+  addresses
+}: {
+  shoppingListId: string;
+  itemCount: number;
+  addresses: any;
+}) {
   const [state, formAction] = useActionState(createNewOrder, null);
   const searchParams = useSearchParams();
   const formRef = useRef<HTMLFormElement>(null); // Create a ref for the form
   const intl = useIntl();
-
-  const formattedItems = items.map((item: CartItem) => {
-    return {
-      id: item.id,
-      sku: item.attributes.productSku,
-      quantity: item.attributes.quantity,
-      price: item.productData?.prices?.default,
-      total: Number(item.productData?.prices?.default) * item.attributes.quantity
-    };
-  });
 
   useEffect(() => {
     if (state?.success && state?.message) {
@@ -70,7 +68,7 @@ export function PlaceOrder({ items, addresses }: { items: CartItem[]; addresses:
       action={createCartAction}
       className="sticky top-0 flex h-fit w-full flex-col gap-y-4 rounded-lg bg-slate-100 p-4 "
     >
-      <input type="hidden" name="items" value={JSON.stringify(formattedItems)}></input>
+      <input type="hidden" name="shoppingListId" value={shoppingListId}></input>
       <div>
         <span className="mb-1 block font-medium">
           {intl.formatMessage({
@@ -163,7 +161,7 @@ export function PlaceOrder({ items, addresses }: { items: CartItem[]; addresses:
           })}
         />
       </div>
-      <PlaceOrderButton items={items} />
+      <PlaceOrderButton itemCount={itemCount} />
     </form>
   );
 }
