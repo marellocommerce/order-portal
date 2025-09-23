@@ -1,6 +1,6 @@
 'use client';
 import { Product } from 'lib/marello/types';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 import Grid from 'components/grid';
 import ProductGridItems from 'components/layout/product-grid-items';
@@ -14,7 +14,7 @@ export default function ProductGrid({
   discount,
   totalCount,
   columns,
-  defaultViewMode = 'grid',
+  initialViewMode = 'grid',
   collectionId = ''
 }: {
   products: Product[];
@@ -23,10 +23,14 @@ export default function ProductGrid({
   discount: number;
   totalCount?: number;
   columns?: number;
-  defaultViewMode?: string;
+  initialViewMode?: string;
   collectionId?: string;
 }) {
-  const [viewMode, setViewMode] = useState(defaultViewMode);
+  const [viewMode, setViewMode] = useState<string>(initialViewMode);
+
+  useEffect(() => {
+    document.cookie = `productViewMode=${viewMode}; path=/; max-age=31536000`; // 1 year
+  }, [viewMode]);
 
   return (
     <>

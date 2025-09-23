@@ -1,10 +1,10 @@
-import Grid from 'components/grid';
 import ProductGrid from 'components/layout/product-grid';
 import { defaultSort, sorting } from 'lib/constants';
 import { getSearchProducts, getSalesChannelDetails, getCustomerData, getLocale } from 'lib/marello';
 import Pagination from 'components/pagination';
 import { Metadata } from 'next';
 import { getServerIntl } from 'utils/getServerIntl';
+import { cookies } from 'next/headers';
 
 export const runtime = 'edge';
 
@@ -51,6 +51,8 @@ export default async function SearchPage(props: {
   const salesChannelDetails = await getSalesChannelDetails();
   const customerData = await getCustomerData();
   const discountPercentage = customerData ? JSON.parse(customerData).discountPercentage : 0;
+  const cookiesStore = await cookies();
+  const initialViewMode = cookiesStore.get('productViewMode')?.value || 'grid';
 
   const { currency } = salesChannelDetails;
 
@@ -88,6 +90,7 @@ export default async function SearchPage(props: {
             currency={currency}
             discount={discountPercentage}
             totalCount={totalCount}
+            initialViewMode={initialViewMode}
           />
           {totalPages > 1 ? (
             <Pagination

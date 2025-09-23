@@ -9,6 +9,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import ProductGrid from 'components/layout/product-grid';
 import Pagination from 'components/pagination';
+import { cookies } from 'next/headers';
 
 const pageSize = 16;
 
@@ -45,6 +46,8 @@ export default async function products(props: {
   const discountPercentage = customerData ? JSON.parse(customerData).discountPercentage : 0;
   const { currency } = salesChannelDetails;
   const totalPages = Math.ceil(totalCount / pageSize);
+  const cookiesStore = await cookies();
+  const initialViewMode = cookiesStore.get('productViewMode')?.value || 'list';
 
   return (
     <>
@@ -62,7 +65,7 @@ export default async function products(props: {
             discount={discountPercentage}
             totalCount={totalCount}
             columns={4}
-            defaultViewMode="list"
+            initialViewMode={initialViewMode}
           />
           {totalPages > 1 ? (
             <Pagination

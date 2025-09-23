@@ -6,12 +6,12 @@ import {
   getCustomerData
 } from 'lib/marello';
 import { getServerIntl } from 'utils/getServerIntl';
-import ClientComponent from 'components/customer/collections/client-component';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ChevronLeftIcon } from 'lucide-react';
 import ProductGrid from 'components/layout/product-grid';
 import Pagination from 'components/pagination';
+import { cookies } from 'next/headers';
 
 const pageSize = 20;
 
@@ -48,6 +48,9 @@ export default async function Collections(props: {
   const discountPercentage = customerData ? JSON.parse(customerData).discountPercentage : 0;
   const { currency } = salesChannelDetails;
   const totalPages = Math.ceil(totalCount / pageSize);
+
+  const cookiesStore = await cookies();
+  const initialViewMode = cookiesStore.get('productViewMode')?.value || 'grid';
 
   if (!collectionDetails)
     return (
@@ -174,6 +177,7 @@ export default async function Collections(props: {
             columns={4}
             totalCount={totalCount}
             collectionId={params.handle}
+            initialViewMode={initialViewMode}
           />
           {totalPages > 1 ? (
             <Pagination

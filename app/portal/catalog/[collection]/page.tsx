@@ -6,8 +6,7 @@ import {
 } from 'lib/marello';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-// import { useState } from 'react';
-
+import { cookies } from 'next/headers';
 import ProductGrid from 'components/layout/product-grid';
 import { defaultSort, sorting } from 'lib/constants';
 import Pagination from 'components/pagination';
@@ -57,6 +56,8 @@ export default async function CategoryPage(props: {
   const customerData = await getCustomerData();
   const discountPercentage = customerData ? JSON.parse(customerData).discountPercentage : 0;
   const { products, totalCount } = categoryData;
+  const cookiesStore = await cookies();
+  const initialViewMode = cookiesStore.get('productViewMode')?.value || 'grid';
 
   const { currency } = salesChannelDetails;
 
@@ -75,6 +76,7 @@ export default async function CategoryPage(props: {
             currency={currency}
             discount={discountPercentage}
             totalCount={totalCount}
+            initialViewMode={initialViewMode}
           />
           {totalPages > 1 ? (
             <Pagination
