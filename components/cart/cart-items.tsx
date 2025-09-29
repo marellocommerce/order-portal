@@ -7,11 +7,13 @@ import { useIntl } from 'react-intl';
 export default function CartItems({
   items,
   cartId,
+  currency,
   handleDeleteItem,
   handleQuantityChange
 }: {
   items: CartItem[];
   cartId: string;
+  currency: string;
   handleDeleteItem: (cartItemId: string) => void;
   handleQuantityChange: (e: React.ChangeEvent<HTMLInputElement>, id: string) => void;
 }) {
@@ -54,6 +56,7 @@ export default function CartItems({
             key={item.id}
             item={item}
             cartId={cartId}
+            currency={currency}
             handleDeleteItem={handleDeleteItem}
             handleQuantityChange={handleQuantityChange}
           />

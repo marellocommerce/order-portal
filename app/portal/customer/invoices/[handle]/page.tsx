@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { getInvoiceDetails, getLocale } from 'lib/marello';
+import { getInvoiceDetails, getLocale, getSalesChannelDetails } from 'lib/marello';
 import Link from 'next/link';
 import Price from 'components/price';
 import { ChevronLeftIcon } from 'lucide-react';
@@ -34,7 +34,8 @@ export default async function InvoiceDetails(props: { params: Promise<{ handle: 
 
   if (!invoiceDetails) return notFound();
   const locale = await getLocale();
-
+  const salesChannelDetails = await getSalesChannelDetails();
+  const currency = salesChannelDetails?.currency || 'EUR';
   const intl = await getServerIntl(locale);
   const { invoiceNumber, orderId, invoicedAtDate, dueDate, items, totals, shippingAddress } =
     invoiceDetails;
@@ -216,7 +217,7 @@ export default async function InvoiceDetails(props: { params: Promise<{ handle: 
                       </span>
                       <Price
                         amount={item?.price}
-                        currencyCode={'EUR'}
+                        currencyCode={currency}
                         currencyCodeClassName="hidden @[275px]/label:inline"
                       />
                     </div>
@@ -229,7 +230,7 @@ export default async function InvoiceDetails(props: { params: Promise<{ handle: 
                       </span>
                       <Price
                         amount={item?.rowTotalInclTax}
-                        currencyCode={'EUR'}
+                        currencyCode={currency}
                         currencyCodeClassName="hidden @[275px]/label:inline"
                       />
                     </div>
@@ -251,7 +252,7 @@ export default async function InvoiceDetails(props: { params: Promise<{ handle: 
               <div className="text-right">
                 <Price
                   amount={totals.subtotal}
-                  currencyCode={'EUR'}
+                  currencyCode={currency}
                   currencyCodeClassName="hidden @[275px]/label:inline"
                 />
               </div>
@@ -264,7 +265,7 @@ export default async function InvoiceDetails(props: { params: Promise<{ handle: 
               <div className="text-right">
                 <Price
                   amount={totals.totalTax}
-                  currencyCode={'EUR'}
+                  currencyCode={currency}
                   currencyCodeClassName="hidden @[275px]/label:inline"
                 />
               </div>
@@ -277,7 +278,7 @@ export default async function InvoiceDetails(props: { params: Promise<{ handle: 
               <div className="text-right">
                 <Price
                   amount={totals.shipping ? totals.shipping : 0}
-                  currencyCode={'EUR'}
+                  currencyCode={currency}
                   currencyCodeClassName="hidden @[275px]/label:inline"
                 />
               </div>
@@ -290,7 +291,7 @@ export default async function InvoiceDetails(props: { params: Promise<{ handle: 
               <div className="text-right text-xl font-medium">
                 <Price
                   amount={totals.grandTotal}
-                  currencyCode={'EUR'}
+                  currencyCode={currency}
                   currencyCodeClassName="hidden @[275px]/label:inline"
                 />
               </div>
@@ -303,7 +304,7 @@ export default async function InvoiceDetails(props: { params: Promise<{ handle: 
               <div className="text-right">
                 <Price
                   amount={totals.totalPaid ? totals.totalPaid : 0}
-                  currencyCode={'EUR'}
+                  currencyCode={currency}
                   currencyCodeClassName="hidden @[275px]/label:inline"
                 />
               </div>
@@ -320,7 +321,7 @@ export default async function InvoiceDetails(props: { params: Promise<{ handle: 
               >
                 <Price
                   amount={totals.totalDue ? totals.totalDue : 0}
-                  currencyCode={'EUR'}
+                  currencyCode={currency}
                   currencyCodeClassName="hidden @[275px]/label:inline"
                 />
               </div>

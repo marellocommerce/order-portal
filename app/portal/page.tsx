@@ -108,7 +108,8 @@ export default async function HomePage() {
                   })}
                 </h1>
                 {banners && <BannersWidget />}
-                {new_products && <NewProductsWidget />}
+                {/* Disable for now */}
+                {/* {new_products && <NewProductsWidget />} */}
                 {messages && <MessagesWidget />}
                 <TicketsWidget />
                 {contact_us && <ContactWidget />}

@@ -1,4 +1,4 @@
-import { getCustomerData, getCustomerOrders, getLocale } from 'lib/marello';
+import { getCustomerData, getCustomerOrders, getLocale, getSalesChannelDetails } from 'lib/marello';
 import { notFound } from 'next/navigation';
 import Price from 'components/price';
 import Orders from './orders';
@@ -23,6 +23,8 @@ export default async function OrderPage() {
   const { emailLowercase } = customerData;
   const orders = await getCustomerOrders(emailLowercase);
   const locale = await getLocale();
+  const salesChannelDetails = await getSalesChannelDetails();
+  const currency = salesChannelDetails?.currency || 'EUR';
 
   const intl = await getServerIntl(locale);
 
@@ -42,10 +44,11 @@ export default async function OrderPage() {
           {orders && orders.length > 0 ? (
             <>
               {activeOrders && activeOrders.length > 0 && (
-                <Orders orders={activeOrders} completed={false} />
+                <Orders currency={currency} orders={activeOrders} completed={false} />
               )}
               {completedOrders && completedOrders.length > 0 && (
                 <Orders
+                  currency={currency}
                   orders={completedOrders}
                   completed={true}
                   hasActiveOrders={activeOrders && activeOrders.length > 0}

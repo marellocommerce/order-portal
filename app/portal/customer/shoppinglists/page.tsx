@@ -136,7 +136,7 @@ export default async function OrderPage() {
                           })}
                         </span>
                         <Price
-                          currencyCode={'EUR'}
+                          currencyCode={currency}
                           amount={cart.subtotal}
                           className="text-lg font-medium"
                         />

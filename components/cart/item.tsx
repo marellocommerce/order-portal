@@ -13,11 +13,13 @@ import { useIntl } from 'react-intl';
 export default function Item({
   item,
   cartId,
+  currency,
   handleDeleteItem,
   handleQuantityChange
 }: {
   item: CartItem;
   cartId: string;
+  currency: string;
   handleDeleteItem: (cartItemId: string) => void;
   handleQuantityChange: (e: React.ChangeEvent<HTMLInputElement>, id: string) => void;
 }) {
@@ -90,7 +92,7 @@ export default function Item({
           <span className="flex items-center gap-x-1">
             <Price
               amount={price}
-              currencyCode={'EUR'}
+              currencyCode={currency}
               currencyCodeClassName="hidden @[275px]/label:inline"
             />
             / {unit}
@@ -101,7 +103,7 @@ export default function Item({
             <Price
               className="font-medium"
               amount={(Number(item.attributes.quantity) * Number(price)).toFixed(2)}
-              currencyCode={'EUR'}
+              currencyCode={currency}
               currencyCodeClassName="hidden @[275px]/label:inline"
             />
           )}
@@ -119,7 +121,7 @@ export default function Item({
         {price && (
           <Price
             amount={(Number(item.attributes.quantity) * Number(price)).toFixed(2)}
-            currencyCode={'EUR'}
+            currencyCode={currency}
             currencyCodeClassName="hidden @[275px]/label:inline"
           />
         )}

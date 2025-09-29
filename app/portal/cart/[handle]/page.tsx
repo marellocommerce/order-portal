@@ -1,5 +1,11 @@
 import { Suspense } from 'react';
-import { getCartDetails, getCustomerData, getCompanyAddresses, getLocale } from 'lib/marello';
+import {
+  getCartDetails,
+  getCustomerData,
+  getCompanyAddresses,
+  getLocale,
+  getSalesChannelDetails
+} from 'lib/marello';
 import { notFound } from 'next/navigation';
 import CartItemsSection from 'components/cart/cart-items-section';
 import { SetCurrentCartButton } from 'components/cart/set-current-cart-button';
@@ -29,6 +35,8 @@ export default async function CartPage(props: { params: Promise<{ handle: string
   const companyId = customerData?.companyId;
 
   const addresses = companyId ? await getCompanyAddresses(companyId) : null;
+  const salesChannelDetails = await getSalesChannelDetails();
+  const currency = salesChannelDetails?.currency || 'EUR';
 
   const {
     label,
@@ -77,6 +85,7 @@ export default async function CartPage(props: { params: Promise<{ handle: string
             <Suspense fallback={<CartSkeleton />}>
               <CartItemsSection
                 cartId={params.handle}
+                currency={currency}
                 items={items}
                 addresses={addresses}
                 cartData={cartData}

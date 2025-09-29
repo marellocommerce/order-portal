@@ -2,14 +2,16 @@
 
 import Price from 'components/price';
 import clsx from 'clsx';
-import { ChevronRightIcon } from 'lucide-react';
+import { ChevronRightIcon, Currency } from 'lucide-react';
 import { useIntl } from 'react-intl';
 
 export default function Orders({
+  currency,
   orders,
   completed,
   hasActiveOrders
 }: {
+  currency: string;
   orders: any[];
   completed?: boolean;
   hasActiveOrders?: boolean;
@@ -119,7 +121,7 @@ export default function Orders({
               </span>
               <Price
                 amount={order?.grandTotal}
-                currencyCode={'EUR'}
+                currencyCode={currency}
                 currencyCodeClassName="hidden @[275px]/label:inline"
               />
             </div>

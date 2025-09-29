@@ -4,7 +4,7 @@ import Card from './card';
 
 export default async function NewProductsWidget() {
   const newProductsCollection = await getCategoryProducts({
-    collection: '17',
+    collection: '',
     page: 1,
     pageSize: 5
   });

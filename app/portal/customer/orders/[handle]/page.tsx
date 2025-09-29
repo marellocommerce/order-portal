@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { getOrderDetails, getLocale, getCustomerData } from 'lib/marello';
+import { getOrderDetails, getLocale, getCustomerData, getSalesChannelDetails } from 'lib/marello';
 import Link from 'next/link';
 import Price from 'components/price';
 import { ChevronLeftIcon } from 'lucide-react';
@@ -37,8 +37,9 @@ export default async function OrderDetails(props: { params: Promise<{ handle: st
   if (!orderDetails) return notFound();
 
   const locale = await getLocale();
-
   const intl = await getServerIntl(locale);
+  const salesChannelDetails = await getSalesChannelDetails();
+  const currency = salesChannelDetails?.currency || 'EUR';
 
   const { orderNumber, purchaseDate, orderStatus, items, totals, shippingAddress } = orderDetails;
 
@@ -197,7 +198,7 @@ export default async function OrderDetails(props: { params: Promise<{ handle: st
                   </span>
                   <Price
                     amount={item?.price}
-                    currencyCode={'EUR'}
+                    currencyCode={currency}
                     currencyCodeClassName="hidden @[275px]/label:inline"
                   />
                 </div>
@@ -207,7 +208,7 @@ export default async function OrderDetails(props: { params: Promise<{ handle: st
                   </span>
                   <Price
                     amount={item?.rowTotalInclTax}
-                    currencyCode={'EUR'}
+                    currencyCode={currency}
                     currencyCodeClassName="hidden @[275px]/label:inline"
                   />
                 </div>
@@ -231,7 +232,7 @@ export default async function OrderDetails(props: { params: Promise<{ handle: st
             <div className="text-right">
               <Price
                 amount={totals.subtotal}
-                currencyCode={'EUR'}
+                currencyCode={currency}
                 currencyCodeClassName="hidden @[275px]/label:inline"
               />
             </div>
@@ -241,7 +242,7 @@ export default async function OrderDetails(props: { params: Promise<{ handle: st
             <div className="text-right">
               <Price
                 amount={totals.totalTax}
-                currencyCode={'EUR'}
+                currencyCode={currency}
                 currencyCodeClassName="hidden @[275px]/label:inline"
               />
             </div>
@@ -251,7 +252,7 @@ export default async function OrderDetails(props: { params: Promise<{ handle: st
             <div className="text-right">
               <Price
                 amount={totals.shipping ? totals.shipping : 0}
-                currencyCode={'EUR'}
+                currencyCode={currency}
                 currencyCodeClassName="hidden @[275px]/label:inline"
               />
             </div>
@@ -264,7 +265,7 @@ export default async function OrderDetails(props: { params: Promise<{ handle: st
             <div className="text-right text-xl font-medium">
               <Price
                 amount={totals.grandTotal}
-                currencyCode={'EUR'}
+                currencyCode={currency}
                 currencyCodeClassName="hidden @[275px]/label:inline"
               />
             </div>

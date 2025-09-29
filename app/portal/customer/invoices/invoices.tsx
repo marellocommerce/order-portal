@@ -7,10 +7,12 @@ import { ChevronRightIcon } from 'lucide-react';
 import { useIntl } from 'react-intl';
 
 export default function Invoices({
+  currency,
   invoices,
   completed,
   hasOpenInvoices
 }: {
+  currency: string;
   invoices: any[];
   completed?: boolean;
   hasOpenInvoices?: boolean;
@@ -143,7 +145,7 @@ export default function Invoices({
                   {intl.formatMessage({ id: 'pricing.total.label', defaultMessage: 'Total' })}
                 </span>
                 {invoiceTotal && (
-                  <Price amount={invoiceTotal} currencyCode="EUR" className="text-right" />
+                  <Price amount={invoiceTotal} currencyCode={currency} className="text-right" />
                 )}
               </div>
               <div className="flex justify-between md:justify-end">
@@ -151,7 +153,7 @@ export default function Invoices({
                   {intl.formatMessage({ id: 'pricing.paid.label', defaultMessage: 'Paid' })}
                 </span>
                 {invoiceTotalPaid && (
-                  <Price amount={invoiceTotalPaid} currencyCode="EUR" className="text-right" />
+                  <Price amount={invoiceTotalPaid} currencyCode={currency} className="text-right" />
                 )}
               </div>
               <div className="flex justify-between md:justify-end">
@@ -166,7 +168,7 @@ export default function Invoices({
                   {invoiceTotalDue && (
                     <Price
                       amount={invoiceTotalDue}
-                      currencyCode="EUR"
+                      currencyCode={currency}
                       className="text-right font-medium"
                     />
                   )}

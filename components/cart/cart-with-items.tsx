@@ -10,11 +10,13 @@ import { useIntl } from 'react-intl';
 export default function CartWithItems({
   cartId,
   cartItems: initialItems,
+  currency,
   addresses,
   cartData
 }: {
   cartId: string;
   cartItems: CartItem[];
+  currency: string;
   addresses: any[];
   cartData: {
     label: string;
@@ -51,6 +53,7 @@ export default function CartWithItems({
         <CartItems
           items={cartItems}
           cartId={cartId}
+          currency={currency}
           handleDeleteItem={handleDeleteItem}
           handleQuantityChange={handleQuantityChange}
         />
@@ -69,6 +72,7 @@ export default function CartWithItems({
           itemCount={cartItems.length}
           addresses={addresses}
           cartData={cartData}
+          currency={currency}
         />
       </div>
     </div>

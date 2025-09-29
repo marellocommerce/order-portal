@@ -8,7 +8,7 @@ import Price from 'components/price';
 import clsx from 'clsx';
 import { useIntl } from 'react-intl';
 
-const Card = ({ items }: { items: any[] }) => {
+const Card = ({ items, currency }: { items: any[]; currency: string }) => {
   const settings = {
     amountToShow: items?.length > 10 ? 10 : items?.length
   };
@@ -76,7 +76,7 @@ const Card = ({ items }: { items: any[] }) => {
                 <div className="flex flex-col gap-y-1">
                   <div className="flex items-center gap-x-1 font-medium">
                     <span>{item.invoiceNumber}</span> -{' '}
-                    <Price currencyCode="EUR" amount={item.grandTotal} />
+                    <Price currencyCode={currency} amount={item.grandTotal} />
                   </div>
                   <div className="grid grid-cols-2 gap-y-1 text-sm md:w-2/3">
                     <span className="font-medium">

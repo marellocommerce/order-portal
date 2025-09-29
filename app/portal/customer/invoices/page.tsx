@@ -1,4 +1,4 @@
-import { getInvoices, getLocale } from 'lib/marello';
+import { getInvoices, getLocale, getSalesChannelDetails } from 'lib/marello';
 import Price from 'components/price';
 import Invoices from './invoices';
 import { getServerIntl } from 'utils/getServerIntl';
@@ -31,6 +31,9 @@ export default async function InvoicesPage() {
     );
   }
 
+  const salesChannelDetails = await getSalesChannelDetails();
+  const currency = salesChannelDetails?.currency || 'EUR';
+
   const completedInvoices = invoices.filter(
     (invoice: any) => Number(invoice.attributes.totalDue) === 0
   );
@@ -43,13 +46,14 @@ export default async function InvoicesPage() {
       </h1>
 
       {openInvoices && openInvoices.length > 0 ? (
-        <Invoices invoices={openInvoices} completed={false} />
+        <Invoices invoices={openInvoices} completed={false} currency={currency} />
       ) : null}
 
       {completedInvoices && completedInvoices.length > 0 ? (
         <Invoices
           invoices={completedInvoices}
           completed={true}
+          currency={currency}
           hasOpenInvoices={openInvoices && openInvoices.length > 0}
         />
       ) : null}

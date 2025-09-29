@@ -35,8 +35,10 @@ export function PlaceOrder({
   shoppingListId,
   itemCount,
   addresses,
-  cartData
+  cartData,
+  currency
 }: {
+  currency: string;
   shoppingListId: string;
   itemCount: number;
   addresses: any;
@@ -203,7 +205,7 @@ export function PlaceOrder({
               </span>
               <Price
                 amount={subtotal}
-                currencyCode={'EUR'}
+                currencyCode={currency}
                 currencyCodeClassName="hidden @[275px]/label:inline"
               />
             </div>
@@ -218,7 +220,7 @@ export function PlaceOrder({
               </span>
               <Price
                 amount={tax}
-                currencyCode={'EUR'}
+                currencyCode={currency}
                 currencyCodeClassName="hidden @[275px]/label:inline"
               />
             </div>
@@ -233,7 +235,7 @@ export function PlaceOrder({
               </span>
               <Price
                 amount={shippingCost}
-                currencyCode={'EUR'}
+                currencyCode={currency}
                 currencyCodeClassName="hidden @[275px]/label:inline"
               />
             </div>
@@ -248,7 +250,7 @@ export function PlaceOrder({
               </span>
               <Price
                 amount={grandTotal}
-                currencyCode={'EUR'}
+                currencyCode={currency}
                 currencyCodeClassName="hidden @[275px]/label:inline"
               />
             </div>
