@@ -1,4 +1,9 @@
 {
+  "name": "marello-order-portal",
+  "version": "1.0.0",
+  "description": "Marello Order Portal",
+  "author": "Marello B.V.",
+  "license": "MIT",
   "private": true,
   "packageManager": "pnpm@8.2.0",
   "engines": {
