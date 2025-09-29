@@ -108,6 +108,21 @@
       },
       "placeOrderButton": {
         "label": "Bestellung aufgeben"
+      },
+      "subtotal": {
+        "label": "Subtotaal"
+      },
+      "shippingCost": {
+        "label": "Versandkosten"
+      },
+      "totalItems": {
+        "label": "{totalItems} Produkte"
+      },
+      "tax": {
+        "label": "Steuer"
+      },
+      "grandTotal": {
+        "label": "Gesamtsumme"
       }
     },
     "item": {

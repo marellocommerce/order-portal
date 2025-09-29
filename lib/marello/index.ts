@@ -318,7 +318,7 @@ export async function getMegaMenu() {
   );
 
   const salesChannelData = await salesChannelRes.json();
-  const currentLanguage = (await cookies()).get('NEXT_LOCALE')?.value || 'en_US';
+  const locale = await getLocale();
 
   if (!salesChannelRes.ok || !salesChannelData?.data?.attributes?.portal_configuration) {
     return {
@@ -344,7 +344,7 @@ export async function getMegaMenu() {
   }
 
   const res = await fetch(
-    `${apiEndpoint}/marellofrontendmenus/${frontendMenuId}?filter[locale]=${currentLanguage}`,
+    `${apiEndpoint}/marellofrontendmenus/${frontendMenuId}?filter[locale]=${locale}`,
     {
       method: 'GET',
       headers: {
@@ -594,9 +594,10 @@ export async function getCartItems(cartItems: CartItem[]) {
   const cartItemsAmount = cartItemsProducts.length;
   const salesChannelData = await getSalesChannelDetails();
   const organization = salesChannelData?.organization;
+  const locale = await getLocale();
 
   const productRes = await fetch(
-    `${apiEndpoint}/marellofrontendproducts?filter[id]=${cartItemsProducts}&filter[organization]=${organization}&filter[saleschannels]=${saleschannel}&fields[marellofrontendproducts]=frontendData&page[number]=1&page[size]=${cartItemsAmount}&sort=id`,
+    `${apiEndpoint}/marellofrontendproducts?filter[id]=${cartItemsProducts}&filter[locale]=${locale}&filter[organization]=${organization}&filter[saleschannels]=${saleschannel}&fields[marellofrontendproducts]=frontendData&page[number]=1&page[size]=${cartItemsAmount}&sort=id`,
     {
       method: 'GET',
       headers: {
@@ -1029,13 +1030,15 @@ export async function getCategoryProducts({
   page,
   pageSize,
   sortBy,
-  sortOrder
+  sortOrder,
+  searchQuery
 }: {
   collection: string;
   page?: string | number;
   pageSize?: string | number;
   sortBy?: string;
   sortOrder?: string;
+  searchQuery?: string;
 }) {
   const token = await getAuthToken();
 
@@ -1047,18 +1050,33 @@ export async function getCategoryProducts({
   }
 
   const salesChannelData = await getSalesChannelDetails();
+  let res;
 
-  const res = await fetch(
-    `${apiEndpoint}/marellocategories/${collection}/products?filter[saleschannels]=${saleschannel}&fields[marelloproducts]=id,prices&page[number]=${page}&page[size]=${pageSize}&sort=${sortOrder === 'asc' ? sortBy : `-${sortBy}`}`,
-    {
-      method: 'GET',
-      headers: {
-        'Content-Type': 'application/vnd.api+json',
-        'X-include': 'noHateoas;totalCount',
-        Authorization: `Bearer ${token}`
+  if (searchQuery) {
+    res = await fetch(
+      `${apiEndpoint}/rest/latest/search/advanced?query=select text.sku from (marello_product, marello_category) where (id = ${collection} and (name ~ ${searchQuery} or sku ~ ${searchQuery} or barcode ~ ${searchQuery}))`,
+      // `${apiEndpoint}/rest/latest/search/advanced?query=select text.sku from (marello_product) where names like "${searchQuery}" or text sku like "${searchQuery}" or text barcode like "${searchQuery}"`,
+      {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/vnd.api+json',
+          Authorization: `Bearer ${token}`
+        }
       }
-    }
-  );
+    );
+  } else {
+    res = await fetch(
+      `${apiEndpoint}/marellocategories/${collection}/products?filter[saleschannels]=${saleschannel}&fields[marelloproducts]=id,prices&page[number]=${page}&page[size]=${pageSize}&sort=${sortOrder === 'asc' ? sortBy : `-${sortBy}`}`,
+      {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/vnd.api+json',
+          'X-include': 'noHateoas;totalCount',
+          Authorization: `Bearer ${token}`
+        }
+      }
+    );
+  }
 
   if (!res.ok) {
     return {
@@ -1071,12 +1089,13 @@ export async function getCategoryProducts({
 
   const products = await res.json();
   const organization = salesChannelData?.organization;
+  const locale = await getLocale();
 
   if (products.data.length > 0) {
     const productList = products.data.map((product: any) => product.id);
 
     const productsRes = await fetch(
-      `${apiEndpoint}/marellofrontendproducts?filter[id]=${productList}&filter[organization]=${organization}&filter[saleschannels]=${saleschannel}&fields[marellofrontendproducts]=frontendData&page[size]=${pageSize}&sort=${sortOrder === 'asc' ? sortBy : `-${sortBy}`}`,
+      `${apiEndpoint}/marellofrontendproducts?filter[id]=${productList}&filter[locale]=${locale}&filter[organization]=${organization}&filter[saleschannels]=${saleschannel}&fields[marellofrontendproducts]=frontendData&page[size]=${pageSize}&sort=${sortOrder === 'asc' ? sortBy : `-${sortBy}`}`,
       {
         method: 'GET',
         headers: {
@@ -1182,8 +1201,10 @@ export async function getSearchProducts({
     return product?.selected_data?.sku;
   });
 
+  const locale = await getLocale();
+
   const productRes = await fetch(
-    `${apiEndpoint}/marellofrontendproducts?filter[id]=${productList}&filter[organization]=${organization}&filter[saleschannels]=${saleschannel}&fields[marellofrontendproducts]=frontendData&page[number]=${page}&page[size]=${pageSize}&sort=id`,
+    `${apiEndpoint}/marellofrontendproducts?filter[id]=${productList}&filter[locale]=${locale}&filter[organization]=${organization}&filter[saleschannels]=${saleschannel}&fields[marellofrontendproducts]=frontendData&page[number]=${page}&page[size]=${pageSize}&sort=id`,
     {
       method: 'GET',
       headers: {
@@ -1232,9 +1253,10 @@ export async function getProducts(handle: string) {
 
   const salesChannelData = await getSalesChannelDetails();
   const organization = salesChannelData?.organization;
+  const locale = await getLocale();
 
   const res = await fetch(
-    `${apiEndpoint}/marellofrontendproducts?filter[id]=${handle}&filter[organization]=${organization}&filter[saleschannels]=${saleschannel}&fields[marellofrontendproducts]=frontendData&include=variants`,
+    `${apiEndpoint}/marellofrontendproducts?filter[id]=${handle}&filter[locale]=${locale}&filter[organization]=${organization}&filter[saleschannels]=${saleschannel}&fields[marellofrontendproducts]=frontendData&include=variants`,
     {
       method: 'GET',
       headers: {
@@ -1296,8 +1318,10 @@ export async function getRelatedProducts(id: string, pageSize: number = 10) {
 
   const salesChannelData = await getSalesChannelDetails();
   const organization = salesChannelData?.organization;
+  const locale = await getLocale();
+
   const productRes = await fetch(
-    `${apiEndpoint}/marellofrontendproducts?filter[id]=${relatedProductSkus}&filter[organization]=${organization}&filter[saleschannels]=${saleschannel}&fields[marellofrontendproducts]=frontendData&page[number]=1&page[size]=${pageSize}&sort=id`,
+    `${apiEndpoint}/marellofrontendproducts?filter[id]=${relatedProductSkus}&filter[locale]=${locale}&filter[organization]=${organization}&filter[saleschannels]=${saleschannel}&fields[marellofrontendproducts]=frontendData&page[number]=1&page[size]=${pageSize}&sort=id`,
     {
       method: 'GET',
       headers: {
@@ -1352,8 +1376,10 @@ export async function getUpsellProducts(id: string, pageSize: number = 10) {
   );
   const salesChannelData = await getSalesChannelDetails();
   const organization = salesChannelData?.organization;
+  const locale = await getLocale();
+
   const productRes = await fetch(
-    `${apiEndpoint}/marellofrontendproducts?filter[id]=${upsellProductSkus}&filter[organization]=${organization}&filter[saleschannels]=${saleschannel}&fields[marellofrontendproducts]=frontendData&page[number]=1&page[size]=${pageSize}&sort=id`,
+    `${apiEndpoint}/marellofrontendproducts?filter[id]=${upsellProductSkus}&filter[locale]=${locale}&filter[organization]=${organization}&filter[saleschannels]=${saleschannel}&fields[marellofrontendproducts]=frontendData&page[number]=1&page[size]=${pageSize}&sort=id`,
     {
       method: 'GET',
       headers: {
@@ -2778,9 +2804,10 @@ export async function getOrderedProducts({
     };
   }
   const totalCount = uniqueOrderedProductsSkuList.length;
+  const locale = await getLocale();
 
   const productRes = await fetch(
-    `${apiEndpoint}/marellofrontendproducts?filter[id]=${uniqueOrderedProductsSkuList}&filter[organization]=${organization}&filter[saleschannels]=${saleschannel}&fields[marellofrontendproducts]=frontendData&page[number]=${page}&page[size]=${pageSize}&sort=id`,
+    `${apiEndpoint}/marellofrontendproducts?filter[id]=${uniqueOrderedProductsSkuList}&filter[locale]=${locale}&filter[organization]=${organization}&filter[saleschannels]=${saleschannel}&fields[marellofrontendproducts]=frontendData&page[number]=${page}&page[size]=${pageSize}&sort=id`,
     {
       method: 'GET',
       headers: {

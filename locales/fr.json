@@ -108,6 +108,21 @@
       },
       "placeOrderButton": {
         "label": "Passer la commande"
+      },
+      "subtotal": {
+        "label": "Sous-total"
+      },
+      "shippingCost": {
+        "label": "Frais de port"
+      },
+      "tax": {
+        "label": "Taxe"
+      },
+      "totalItems": {
+        "label": "{totalItems} produits"
+      },
+      "grandTotal": {
+        "label": "Total général"
       }
     },
     "item": {

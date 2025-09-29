@@ -108,6 +108,21 @@
       },
       "placeOrderButton": {
         "label": "Place Order"
+      },
+      "subtotal": {
+        "label": "Subtotal"
+      },
+      "shippingCost": {
+        "label": "Shipping Cost"
+      },
+      "tax": {
+        "label": "Tax"
+      },
+      "totalItems": {
+        "label": "{totalItems} products"
+      },
+      "grandTotal": {
+        "label": "Grand Total"
       }
     },
     "item": {

@@ -1,14 +1,12 @@
 'use client';
 
-import { PlusIcon } from 'lucide-react';
-import clsx from 'clsx';
 import { createNewOrder } from 'components/cart/actions';
 import { useSearchParams } from 'next/navigation';
 import { useFormStatus } from 'react-dom';
-import { CartItem } from 'lib/marello/types';
 import { useRef, useEffect, useActionState } from 'react';
 import toast from 'react-hot-toast';
 import { useIntl } from 'react-intl';
+import Price from 'components/price';
 
 function PlaceOrderButton({ itemCount }: { itemCount: number }) {
   const { pending } = useFormStatus();
@@ -36,11 +34,23 @@ function PlaceOrderButton({ itemCount }: { itemCount: number }) {
 export function PlaceOrder({
   shoppingListId,
   itemCount,
-  addresses
+  addresses,
+  cartData
 }: {
   shoppingListId: string;
   itemCount: number;
   addresses: any;
+  cartData: {
+    label: string;
+    totalQuantity: number;
+    totalItems: number;
+    totals: {
+      subtotal: string;
+      grandTotal: string;
+      tax: string;
+      shippingCost: string;
+    };
+  };
 }) {
   const [state, formAction] = useActionState(createNewOrder, null);
   const searchParams = useSearchParams();
@@ -58,6 +68,9 @@ export function PlaceOrder({
     }
   }, [state]);
 
+  const { label, totalQuantity, totalItems, totals } = cartData;
+  const { subtotal, grandTotal, tax, shippingCost } = totals;
+
   const createCartAction = async (formData: FormData) => {
     await formAction(formData);
   };
@@ -66,102 +79,183 @@ export function PlaceOrder({
     <form
       ref={formRef}
       action={createCartAction}
-      className="sticky top-0 flex h-fit w-full flex-col gap-y-4 rounded-lg bg-slate-100 p-4 "
+      className="sticky top-24 flex h-fit w-full flex-col rounded-lg bg-slate-100 p-4 "
     >
       <input type="hidden" name="shoppingListId" value={shoppingListId}></input>
-      <div>
-        <span className="mb-1 block font-medium">
-          {intl.formatMessage({
-            id: 'shoppingList.form.shippingAddress.label',
-            defaultMessage: 'Shipping Address'
-          })}
-        </span>
-        {addresses && addresses.length > 0 ? (
-          <select
-            name="shipping-address"
-            className="h-10"
-            onInvalid={(e) =>
-              (e.target as HTMLInputElement).setCustomValidity(
-                intl.formatMessage({
-                  id: 'shoppingList.form.shippingAddress.warning',
-                  defaultMessage: 'Please select a shipping address'
-                })
-              )
-            }
-            onInput={(e) => (e.target as HTMLInputElement).setCustomValidity('')}
-            required
-          >
-            <option value="">
-              {intl.formatMessage({
-                id: 'shoppingList.form.shippingAddress.placeholder',
-                defaultMessage: 'Select shipping address'
-              })}
-            </option>
-            {addresses.map((address: any) => (
-              <option key={address.id} value={address.id}>
-                {address.street} {address.postalCode} {address.city}, {address.country}
-              </option>
-            ))}
-          </select>
-        ) : (
+      <div className="mb-4 border-b border-slate-300 pb-4">
+        <span className="mb-2 block font-medium">{label}</span>
+        <div className="flex items-center gap-1">
+          <span>{totalQuantity} items</span>|
           <span>
+            {intl.formatMessage(
+              {
+                id: 'shoppingList.form.totalItems.label',
+                defaultMessage: '{totalItems} products'
+              },
+              {
+                totalItems
+              }
+            )}
+          </span>
+        </div>
+      </div>
+      <div className="flex flex-col gap-y-4">
+        <div>
+          <span className="mb-1 block font-medium">
             {intl.formatMessage({
-              id: 'shoppingList.form.shippingAddress.noAddresses',
-              defaultMessage: 'No addresses found'
+              id: 'shoppingList.form.shippingAddress.label',
+              defaultMessage: 'Shipping Address'
             })}
           </span>
-        )}
+          {addresses && addresses.length > 0 ? (
+            <select
+              name="shipping-address"
+              className="h-10"
+              onInvalid={(e) =>
+                (e.target as HTMLInputElement).setCustomValidity(
+                  intl.formatMessage({
+                    id: 'shoppingList.form.shippingAddress.warning',
+                    defaultMessage: 'Please select a shipping address'
+                  })
+                )
+              }
+              onInput={(e) => (e.target as HTMLInputElement).setCustomValidity('')}
+              required
+            >
+              <option value="">
+                {intl.formatMessage({
+                  id: 'shoppingList.form.shippingAddress.placeholder',
+                  defaultMessage: 'Select shipping address'
+                })}
+              </option>
+              {addresses.map((address: any) => (
+                <option key={address.id} value={address.id}>
+                  {address.street} {address.postalCode} {address.city}, {address.country}
+                </option>
+              ))}
+            </select>
+          ) : (
+            <span>
+              {intl.formatMessage({
+                id: 'shoppingList.form.shippingAddress.noAddresses',
+                defaultMessage: 'No addresses found'
+              })}
+            </span>
+          )}
+        </div>
+        <div>
+          <span className="mb-1 block font-medium">
+            {intl.formatMessage({
+              id: 'shoppingList.form.shippingDate.label',
+              defaultMessage: 'Shipping Date'
+            })}
+          </span>
+          <input
+            className="h-10"
+            type="date"
+            name="shipping-date"
+            min={new Date().toISOString().split('T')[0]} // Set minimum date to today
+            placeholder={intl.formatMessage({
+              id: 'shoppingList.form.shippingDate.placeholder',
+              defaultMessage: 'dd/mm/yyyy'
+            })}
+          />
+        </div>
+        <div>
+          <span className="mb-1 block font-medium">
+            {intl.formatMessage({
+              id: 'shoppingList.form.poNumber.label',
+              defaultMessage: 'PO Number'
+            })}
+          </span>
+          <input
+            type="text"
+            name="po-number"
+            placeholder={intl.formatMessage({
+              id: 'shoppingList.form.poNumber.placeholder',
+              defaultMessage: 'Enter your PO number'
+            })}
+          />
+        </div>
+        <div>
+          <span className="mb-1 block font-medium">
+            {intl.formatMessage({
+              id: 'shoppingList.form.orderNote.label',
+              defaultMessage: 'Order note'
+            })}
+          </span>
+          <textarea
+            name="order-note"
+            placeholder={intl.formatMessage({
+              id: 'shoppingList.form.orderNote.placeholder',
+              defaultMessage: 'Leave a note for your vendor'
+            })}
+          />
+        </div>
+        <div className="flex flex-col gap-2">
+          {subtotal && (
+            <div className="flex items-center justify-between">
+              <span className="font-semibold">
+                {intl.formatMessage({
+                  id: 'shoppingList.form.subtotal.label',
+                  defaultMessage: 'Subtotal'
+                })}
+              </span>
+              <Price
+                amount={subtotal}
+                currencyCode={'EUR'}
+                currencyCodeClassName="hidden @[275px]/label:inline"
+              />
+            </div>
+          )}
+          {tax && (
+            <div className="flex items-center justify-between">
+              <span className="font-semibold">
+                {intl.formatMessage({
+                  id: 'shoppingList.form.tax.label',
+                  defaultMessage: 'Tax'
+                })}
+              </span>
+              <Price
+                amount={tax}
+                currencyCode={'EUR'}
+                currencyCodeClassName="hidden @[275px]/label:inline"
+              />
+            </div>
+          )}
+          {shippingCost && (
+            <div className="flex items-center justify-between">
+              <span className="font-semibold">
+                {intl.formatMessage({
+                  id: 'shoppingList.form.shippingCost.label',
+                  defaultMessage: 'Shipping Cost'
+                })}
+              </span>
+              <Price
+                amount={shippingCost}
+                currencyCode={'EUR'}
+                currencyCodeClassName="hidden @[275px]/label:inline"
+              />
+            </div>
+          )}
+          {grandTotal && (
+            <div className="flex items-center justify-between text-xl font-semibold">
+              <span className="">
+                {intl.formatMessage({
+                  id: 'shoppingList.form.grandTotal.label',
+                  defaultMessage: 'Grand Total'
+                })}
+              </span>
+              <Price
+                amount={grandTotal}
+                currencyCode={'EUR'}
+                currencyCodeClassName="hidden @[275px]/label:inline"
+              />
+            </div>
+          )}
+        </div>
+        <PlaceOrderButton itemCount={itemCount} />
       </div>
-      <div>
-        <span className="mb-1 block font-medium">
-          {intl.formatMessage({
-            id: 'shoppingList.form.shippingDate.label',
-            defaultMessage: 'Shipping Date'
-          })}
-        </span>
-        <input
-          className="h-10"
-          type="date"
-          name="shipping-date"
-          min={new Date().toISOString().split('T')[0]} // Set minimum date to today
-          placeholder={intl.formatMessage({
-            id: 'shoppingList.form.shippingDate.placeholder',
-            defaultMessage: 'dd/mm/yyyy'
-          })}
-        />
-      </div>
-      <div>
-        <span className="mb-1 block font-medium">
-          {intl.formatMessage({
-            id: 'shoppingList.form.poNumber.label',
-            defaultMessage: 'PO Number'
-          })}
-        </span>
-        <input
-          type="text"
-          name="po-number"
-          placeholder={intl.formatMessage({
-            id: 'shoppingList.form.poNumber.placeholder',
-            defaultMessage: 'Enter your PO number'
-          })}
-        />
-      </div>
-      <div>
-        <span className="mb-1 block font-medium">
-          {intl.formatMessage({
-            id: 'shoppingList.form.orderNote.label',
-            defaultMessage: 'Order note'
-          })}
-        </span>
-        <textarea
-          name="order-note"
-          placeholder={intl.formatMessage({
-            id: 'shoppingList.form.orderNote.placeholder',
-            defaultMessage: 'Leave a note for your vendor'
-          })}
-        />
-      </div>
-      <PlaceOrderButton itemCount={itemCount} />
     </form>
   );
 }

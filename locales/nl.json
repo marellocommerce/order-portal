@@ -108,6 +108,21 @@
       },
       "placeOrderButton": {
         "label": "Bestelling plaatsen"
+      },
+      "subtotal": {
+        "label": "Subtotaal"
+      },
+      "shippingCost": {
+        "label": "Verzendkosten"
+      },
+      "tax": {
+        "label": "BTW"
+      },
+      "totalItems": {
+        "label": "{totalItems} producten"
+      },
+      "grandTotal": {
+        "label": "Eindtotaal"
       }
     },
     "item": {

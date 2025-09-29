@@ -1,15 +1,11 @@
 'use client';
 
-import Link from 'next/link';
-import Image from 'next/image';
-import Customer from './customer';
 import { usePathname } from 'next/navigation';
 import clsx from 'clsx';
 import { Suspense } from 'react';
 import MobileMenu from './mobile-menu';
 import MegaMenu from './mega-menu';
 import Cart from 'components/cart';
-import { Categories } from 'lib/marello/types';
 import Search from './search';
 import { SearchSkeleton } from './search';
 
@@ -35,11 +31,9 @@ export default function BottomMenu({ megaMenuData, cart }: { megaMenuData: any; 
               </div>
             </>
           ) : null}
-          {/* <div className="hidden justify-end gap-x-4 ml-auto md:flex md:w-1/4"> */}
           <Suspense fallback={<SearchSkeleton />}>
             <Search />
           </Suspense>
-          {/* </div> */}
           <Cart cart={cart} />
         </div>
       </div>

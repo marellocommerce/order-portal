@@ -47,7 +47,7 @@ export default function Item({
         </Link>
         <div className="flex flex-col pr-10 md:pr-0">
           <Link href={`/portal/product/${item?.attributes?.productSku}`}>
-            <h3 className="md:mt-1">{item?.attributes?.productName}</h3>
+            <h3 className="md:mt-1">{item?.productData?.name}</h3>
           </Link>
           <span className="text-sm">{item?.attributes?.productSku}</span>
           {variantAttributes && variantAttributes.length > 0 ? (

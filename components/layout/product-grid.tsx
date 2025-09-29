@@ -15,7 +15,9 @@ export default function ProductGrid({
   totalCount,
   columns,
   initialViewMode = 'grid',
-  collectionId = ''
+  collectionId = '',
+  searchable = false,
+  basePath = ''
 }: {
   products: Product[];
   currency: string;
@@ -25,6 +27,8 @@ export default function ProductGrid({
   columns?: number;
   initialViewMode?: string;
   collectionId?: string;
+  searchable?: boolean;
+  basePath?: string;
 }) {
   const [viewMode, setViewMode] = useState<string>(initialViewMode);
 
@@ -40,6 +44,8 @@ export default function ProductGrid({
           setViewMode={setViewMode}
           totalCount={totalCount}
           pageSize={20}
+          searchable={searchable}
+          basePath={basePath}
         />
       ) : null}
       <Grid

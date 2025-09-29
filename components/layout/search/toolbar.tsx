@@ -6,17 +6,22 @@ import { Suspense } from 'react';
 import { useIntl } from 'react-intl';
 import { Sorter } from 'components/product/sorter';
 import { useSearchParams } from 'next/navigation';
+import Search from './search';
 
 export default function Toolbar({
   viewMode,
   setViewMode,
   totalCount = 0,
-  pageSize = 20
+  pageSize = 20,
+  searchable = false,
+  basePath = ''
 }: {
   viewMode: string;
   setViewMode: (mode: string) => void;
   totalCount?: number;
   pageSize?: number;
+  searchable?: boolean;
+  basePath?: string;
 }) {
   const intl = useIntl();
   const searchParams = useSearchParams();
@@ -42,6 +47,10 @@ export default function Toolbar({
           )}
         </p>
         <div className="ml-auto flex gap-x-4">
+          {/* Disable collection search until API support */}
+          {/* {searchable && (
+            <Search basePath={basePath} />
+          )} */}
           <Sorter />
           <div className="hidden items-center gap-x-2 md:flex">
             <button type="button" className="" onClick={() => setViewMode('list')}>

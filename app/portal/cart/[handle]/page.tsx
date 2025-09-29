@@ -30,7 +30,28 @@ export default async function CartPage(props: { params: Promise<{ handle: string
 
   const addresses = companyId ? await getCompanyAddresses(companyId) : null;
 
-  const { label, current, items, totalQuantity, totalItems } = cartDetails;
+  const {
+    label,
+    current,
+    items,
+    totalQuantity,
+    totalItems,
+    subtotal,
+    grandTotal,
+    tax,
+    shippingCost
+  } = cartDetails;
+  const cartData = {
+    label: label || '',
+    totalQuantity: totalQuantity || 0,
+    totalItems: totalItems || 0,
+    totals: {
+      subtotal: subtotal || '0',
+      grandTotal: grandTotal || '0',
+      tax: tax || '0',
+      shippingCost: shippingCost || '0'
+    }
+  };
 
   return (
     <>
@@ -54,7 +75,12 @@ export default async function CartPage(props: { params: Promise<{ handle: string
               )}
             </div>
             <Suspense fallback={<CartSkeleton />}>
-              <CartItemsSection cartId={params.handle} items={items} addresses={addresses} />
+              <CartItemsSection
+                cartId={params.handle}
+                items={items}
+                addresses={addresses}
+                cartData={cartData}
+              />
             </Suspense>
           </div>
         </div>

@@ -31,7 +31,7 @@ export default async function Collections(props: {
   const locale = await getLocale();
   const intl = await getServerIntl(locale);
   const searchParams = await props.searchParams;
-  const { page, sort_by, sort_order } = searchParams as { [key: string]: string };
+  const { page, sort_by, sort_order, q } = searchParams as { [key: string]: string };
 
   const collectionDetails = await getCollectionDetails(params.handle);
   const productData = await getCategoryProducts({
@@ -39,7 +39,8 @@ export default async function Collections(props: {
     page: page || 1,
     pageSize,
     sortBy: sort_by || 'createdAt',
-    sortOrder: sort_order || 'desc'
+    sortOrder: sort_order || 'desc',
+    searchQuery: q || ''
   });
 
   const { products, totalCount } = productData;
@@ -178,6 +179,8 @@ export default async function Collections(props: {
             totalCount={totalCount}
             collectionId={params.handle}
             initialViewMode={initialViewMode}
+            basePath={`/portal/customer/collections/` + params.handle}
+            searchable={true}
           />
           {totalPages > 1 ? (
             <Pagination
